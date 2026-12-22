@@ -8,6 +8,9 @@ import { type WithClassNameProps } from "@/types"
 
 const AVAILABLE = true
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Digest.dc.html
+ */
 export default function Digest({ className }: WithClassNameProps) {
   const [t] = useTranslation()
 

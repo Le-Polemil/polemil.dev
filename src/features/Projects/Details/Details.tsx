@@ -12,6 +12,9 @@ interface IDetails {
   className?: string
 }
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Details.dc.html
+ */
 export default function Details({ className, index }: IDetails) {
   const { i18n } = useTranslation()
 

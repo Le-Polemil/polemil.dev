@@ -9,6 +9,9 @@ import SVG from "@/components/svg"
 import { cN } from "@/lib"
 import { WithClassNameProps } from "@/types"
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Picture.dc.html
+ */
 export default function Picture({ className }: WithClassNameProps) {
   const [t] = useTranslation()
 

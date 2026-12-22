@@ -1,5 +1,8 @@
 import { IIcon } from "../../../types"
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#FranceFlag.dc.html
+ */
 export default function FranceFlag({
   size,
   height = size,

@@ -5,6 +5,9 @@ import { container, fadeInItem } from "@/animations/pageContainer"
 import { cN } from "@/lib"
 import css from "./timeline.module.scss"
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Timeline.dc.html
+ */
 export default function Timeline({
   rgbGradient,
   children,
