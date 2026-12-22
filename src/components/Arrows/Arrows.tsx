@@ -8,6 +8,10 @@ import { useRouter } from "next/router"
 import { useEffect, useRef, useState } from "react"
 import { appearFromLeft, appearFromRight } from "../../animations/pageContainer"
 
+const isEditable = (target: EventTarget | null) =>
+  target instanceof HTMLElement &&
+  (target.isContentEditable || target.matches("input, textarea, select"))
+
 export default function Arrows() {
   const [scrollQty, setScrollQty] = useState(0)
   const { previousTab, currentTab, nextTab } = useTabs()
@@ -18,6 +22,10 @@ export default function Arrows() {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || isEditable(event.target)) return
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+        return
+
       const currentTime = Date.now()
       if (currentTime - lastExecutionTime.current < PAGE_ANIM_MS) return
 
