@@ -1,1 +1,18 @@
 title: Мои навыки
+heading: Мои навыки, от самого частого к самому редкому
+previous: Предыдущий навык
+next: Следующий навык
+ai:
+  name: ИИ
+  text: Я пишу бриф, он пишет код, я проверяю.
+rest:
+  name: Остальное
+  label: других
+projects:
+  one: проект
+  few: проекта
+  many: проектов
+  other: проекта
+more:
+  one: и ещё {count}
+  other: и ещё {count}

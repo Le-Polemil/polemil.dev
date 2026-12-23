@@ -1,4 +1,5 @@
 # Toutes les compétences, une seule fois. La clé sert de référence dans stack.yml et dans `skills:` des projets.
+# shortName : nom court, écrit en grand sur la roue de la page Compétences.
 # level : willing_to_learn, beginner, experienced, confident, expert (non affiché pour l'instant).
 angular:
   name: Angular
@@ -11,6 +12,7 @@ c++:
   level: experienced
 css:
   name: CSS 3 (SASS, Stylus)
+  shortName: CSS
   level: expert
   link: https://developer.mozilla.org/fr/docs/Web/CSS
 express:
@@ -25,6 +27,7 @@ graphql:
   link: https://graphql.org/
 html:
   name: HTML5
+  shortName: HTML
   level: confident
 jenkins:
   name: Jenkins
@@ -34,11 +37,13 @@ jest:
   level: confident
 koa:
   name: Koa (Strapi)
+  shortName: Koa
   level: confident
 materialUI:
   name:
     fr: Material UI 4/5
     en: Material UI 4/5 (with sx)
+  shortName: Material UI
   level: confident
   link: https://mui.com/material-ui/
 mocha:
@@ -46,20 +51,25 @@ mocha:
   level: confident
 mongodb:
   name: MongoDB (Mongoose)
+  shortName: MongoDB
   level: confident
 techs.next:
   name: Next JS
+  shortName: Next
   level: confident
   link: https://nextjs.org/
 node:
   name: Node JS
+  shortName: Node
   level: confident
 techs.react:
   name: React JS
+  shortName: React
   level: expert
   link: https://fr.react.dev/
 techs.reactNative:
   name: React-Native
+  shortName: React Native
   level: experienced
   link: https://reactnative.dev/
 rubyOnRails:
@@ -68,6 +78,7 @@ rubyOnRails:
   link: https://rubyonrails.org/
 sql:
   name: SQL (MariaDB / MySQL)
+  shortName: SQL
   level: confident
 techs.strapi:
   name: Strapi
@@ -82,6 +93,7 @@ symfony:
   link: https://symfony.com/
 tailwind:
   name: TailwindCSS
+  shortName: Tailwind
   level: confident
   link: https://tailwindcss.com/
 typescript:
@@ -93,9 +105,11 @@ ux_ui:
   level: confident
 vite:
   name: Vite JS
+  shortName: Vite
   level: confident
 vue:
   name: Vue 2
+  shortName: Vue
   level: confident
 webpack:
   name: Webpack
@@ -138,6 +152,7 @@ ruby:
   level: confident
 discordjs:
   name: Discord JS (bots)
+  shortName: Discord JS
   level: confident
 dart:
   name: Dart
@@ -268,3 +283,11 @@ javascript:
 astro:
   name: Astro
   level: confident
+supabase:
+  name: Supabase
+storybook:
+  name: Storybook
+vitest:
+  name: Vitest
+playwright:
+  name: Playwright

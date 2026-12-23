@@ -1,5 +1,6 @@
 ---
 name: Sunzil Solae
+shortName: Solae
 subTitle: Simulateur et générateur de devis photovoltaïques pour les DOM-TOM.
 order: 30
 dateInfos: En staging
@@ -7,6 +8,17 @@ link: https://www.sunzil.com/
 isPaused: false
 isDone: false
 isDev: true
+skills:
+  - techs.react
+  - typescript
+  - vite
+  - tailwind
+  - materialUI
+  - graphql
+  - symfony
+  - php
+  - sql
+  - css
 image:
   src: /images/projects/sunzil.png
   width: 1090

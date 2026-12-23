@@ -1,5 +1,6 @@
 ---
 name: UNAYA
+shortName: Unaya
 subTitle: Calendrier émotionnel pour repérer ce qui pèse sur le moral.
 order: 31
 dateInfos: En développement
@@ -7,6 +8,17 @@ link: https://www.unaya-yourwaytohealth.fr
 isPaused: false
 isDone: false
 isDev: true
+skills:
+  - techs.react
+  - typescript
+  - vite
+  - tailwind
+  - css
+  - apiRest
+  - supabase
+  - storybook
+  - vitest
+  - playwright
 image:
   src: /images/projects/unaya.avif
   width: 740

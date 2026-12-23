@@ -6,6 +6,15 @@ dateInfos: Développement en cours
 isPaused: false
 isDone: false
 isDev: true
+skills:
+  - techs.react
+  - typescript
+  - vite
+  - graphql
+  - symfony
+  - php
+  - sql
+  - vitest
 image:
   src: /images/projects/ansara.png
   width: 1076

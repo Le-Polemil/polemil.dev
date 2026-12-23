@@ -1,5 +1,6 @@
 ---
 name: Sondages internes CGT
+shortName: CGT
 subTitle: Une gestion fine des accès pour des sondages pertinents.
 order: 7
 dateInfos: Décembre 2020 - Mars 2021

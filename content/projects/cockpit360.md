@@ -6,6 +6,12 @@ dateInfos: Développement en cours
 isPaused: false
 isDone: false
 isDev: true
+skills:
+  - techs.react
+  - typescript
+  - vite
+  - graphql
+  - css
 details: React / Vite / GraphQL Yoga / Turborepo / pnpm
 ---
 

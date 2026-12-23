@@ -12,6 +12,11 @@ skills:
   - techs.react
   - techs.strapi
   - typescript
+  - vite
+  - tailwind
+  - supabase
+  - vitest
+  - playwright
 image:
   src: /images/projects/bhuumi.jpg
   alt: Page d'accueil de Bhuumi.land (illustrations de la BNF, en attendant d'avoir mon propre landscape)

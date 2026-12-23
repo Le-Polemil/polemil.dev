@@ -28,6 +28,8 @@ export interface NavigationItem {
 export interface Skill {
   key: string
   name: string
+  /** For the wheel of the Stack page, where the name is written large. */
+  shortName?: string
   level?: string
   link?: string
 }
@@ -35,6 +37,8 @@ export interface Skill {
 export interface Project {
   key: string
   name: string
+  /** For the lists of projects, when the name is a sentence. */
+  shortName?: string
   subTitle?: string
   order: number
   dateInfos?: string
@@ -89,6 +93,23 @@ export interface SkillCategory {
   subCategories: Array<{ name: string; skills: Skill[] }>
 }
 
+/** One notch of the wheel of the Stack page. */
+export interface WheelItem {
+  key: string
+  name: string
+  /** Written in the disc: a number with its label, or a sentence. */
+  hub: { count: number; label: string } | { text: string }
+  /** What backs the skill up, most often projects. */
+  proof: string
+  /** Same, short enough for one line of a phone. */
+  shortProof: string
+}
+
+/** One text per plural category of the language, "other" being the fallback. */
+export type Plural = Partial<Record<Intl.LDMLPluralRule, string>> & {
+  other: string
+}
+
 export interface WorkflowStep {
   who: Array<"me" | "ai">
   title: string
@@ -121,7 +142,17 @@ export interface Pages {
     >
   }
   projects: { title: string }
-  stack: { title: string }
+  stack: {
+    title: string
+    heading: string
+    previous: string
+    next: string
+    ai: { name: string; text: string }
+    rest: { name: string; label: string }
+    projects: Plural
+    /** `{count}` stands for a number. */
+    more: Plural
+  }
   timeline: {
     headTitle: string
     title: string

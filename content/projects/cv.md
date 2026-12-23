@@ -1,5 +1,6 @@
 ---
 name: CV version site web
+shortName: CV Web v1
 subTitle: Fonctionnel, multilingue, mais moins élégant.
 order: 2
 dateInfos: Mai 2023

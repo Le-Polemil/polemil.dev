@@ -1,5 +1,6 @@
 ---
 name: Panneau Pocket — SAG
+shortName: Panneau Pocket
 subTitle: Usine à sites web pour les collectivités PanneauPocket.
 order: 29
 dateInfos: Développement en cours
@@ -9,6 +10,7 @@ isDone: false
 isDev: true
 skills:
   - astro
+  - techs.strapi
 image:
   src: /images/projects/panneaupocket.webp
   alt: Bannière panneau pocket

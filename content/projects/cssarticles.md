@@ -7,6 +7,8 @@ link: https://www.elao.com/blog
 isPaused: false
 isDone: false
 isDev: true
+skills:
+  - css
 details: CSS / Veille / Articles techniques
 ---
 
