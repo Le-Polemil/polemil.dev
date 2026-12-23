@@ -1,4 +1,4 @@
-import { PAGE_ANIM_MS } from "@/constants"
+import { BLOCKS_ANIM_MS, PAGE_ANIM_MS } from "@/constants"
 
 export function animate({ transition, ...variants }: any = {}) {
   return {
@@ -10,6 +10,13 @@ export function animate({ transition, ...variants }: any = {}) {
   }
 }
 
+/** Exit of a page: it stays in place until the next one covers it. */
+export const stay = {
+  x: "0%",
+  y: "0%",
+  transition: { delay: BLOCKS_ANIM_MS / 1000, duration: 0 },
+}
+
 export const appearFromTop = {
   initial: { y: "-100%", x: "0%" },
   animate: {
@@ -17,11 +24,7 @@ export const appearFromTop = {
     x: "0%",
     transition: { duration: PAGE_ANIM_MS / 1000, ease: "easeOut" },
   },
-  exit: {
-    y: "0%",
-    x: "0%",
-    transition: { delay: PAGE_ANIM_MS / 1000, duration: 0 },
-  },
+  exit: stay,
 }
 
 export const appearFromBottom = {
@@ -31,11 +34,7 @@ export const appearFromBottom = {
     x: "0%",
     transition: { duration: PAGE_ANIM_MS / 1000, ease: "easeOut" },
   },
-  exit: {
-    y: "0%",
-    x: "0%",
-    transition: { delay: PAGE_ANIM_MS / 1000, duration: 0 },
-  },
+  exit: stay,
 }
 
 export const appearFromLeft = {
@@ -45,11 +44,7 @@ export const appearFromLeft = {
     y: "0%",
     transition: { duration: PAGE_ANIM_MS / 1000, ease: "easeOut" },
   },
-  exit: {
-    x: "0%",
-    y: "0%",
-    transition: { delay: PAGE_ANIM_MS / 1000, duration: 0 },
-  },
+  exit: stay,
 }
 
 export const appearFromRight = {
@@ -59,11 +54,7 @@ export const appearFromRight = {
     y: "0%",
     transition: { duration: PAGE_ANIM_MS / 1000, ease: "easeOut" },
   },
-  exit: {
-    x: "0%",
-    y: "0%",
-    transition: { delay: PAGE_ANIM_MS / 1000, duration: 0 },
-  },
+  exit: stay,
 }
 
 export const fadeInItem = {

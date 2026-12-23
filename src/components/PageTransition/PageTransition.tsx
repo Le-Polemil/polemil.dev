@@ -1,7 +1,7 @@
+import PageHead from "@/components/PageHead"
 import useAnimatePageProps from "@/hooks/useAnimatePageProps"
-import { DOMAIN, cN } from "@/lib"
+import { cN } from "@/lib"
 import { motion as m } from "framer-motion"
-import Head from "next/head"
 import { ReactNode } from "react"
 
 interface IPageTransition {
@@ -28,8 +28,6 @@ export default function PageTransition({
 }: IPageTransition) {
   const animation = useAnimatePageProps(previousRoute)
 
-  const titleSuffix = `Polémil - ${DOMAIN}`
-
   return (
     <m.div
       className={cN(
@@ -42,11 +40,7 @@ export default function PageTransition({
       )}
       {...animation}
     >
-      <Head>
-        <title>
-          {headTitle ? `${headTitle} - ${titleSuffix}` : titleSuffix}
-        </title>
-      </Head>
+      <PageHead title={headTitle} />
 
       {children}
     </m.div>

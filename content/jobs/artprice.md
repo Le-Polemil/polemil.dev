@@ -5,9 +5,9 @@ companyDetails: St-Romain-au-Mont-d'Or
 dateStart: 2018-05-14
 dateEnd: 2019-10-20
 missions:
-  - Site de référencement de vente aux enchères d'art
-  - Migration en ReactJS du site marchand
-  - Gestion d'évènements (backoffice, site marchand)
+  - "Site de référencement de vente aux enchères d'art"
+  - "Migration en ReactJS du site marchand"
+  - "Gestion d'évènements"
 ---
 
 J'intègre Artprice ! Une entreprise de cotation d'art et d'artistes.

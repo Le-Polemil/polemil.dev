@@ -1,0 +1,435 @@
+@use "../../styles/blocks" as *;
+
+@include keyframes;
+
+.main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 22fr) minmax(0, 17fr);
+  grid-template-areas:
+    "title     title  "
+    "diagram   diagram"
+    "harness   harness"
+    "expertise tools  ";
+  align-content: start;
+
+  @include desktop {
+    grid-template-rows: 152fr 192fr 364fr;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-areas:
+      "title   harness   harness"
+      "title   expertise tools  "
+      "diagram diagram   diagram";
+    align-content: stretch;
+  }
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  color: #1c1917;
+
+  @include motion {
+    @include mobile {
+      @include assemble(left);
+    }
+
+    @include desktop {
+      --clip: inset(0 0 100% 0);
+      --delay: calc(0.26s + var(--lag) + var(--i) * 0.06s);
+      animation: unroll 0.36s $ease-out var(--delay) backwards;
+
+      > * {
+        animation: rise 0.32s $ease-out calc(var(--delay) + 0.1s) backwards;
+      }
+    }
+  }
+}
+
+.title {
+  --i: 0;
+  grid-area: title;
+  padding: 0.25rem 1.25rem 2rem;
+  color: var(--page-ink);
+
+  @include mobile {
+    background: var(--page-bg);
+  }
+
+  h1 {
+    // Longer lines, as in Russian, get smaller letters.
+    font-size: min(14.8vw, 172vw / var(--chars), 6.5rem);
+    line-height: 1;
+
+    > span {
+      display: block;
+    }
+  }
+
+  @include desktop {
+    justify-content: center;
+    padding: 0 0 0 u(40px);
+
+    h1 {
+      font-size: min(#{u(120px)}, #{u(1270px)} / var(--chars));
+      line-height: 1.02;
+      white-space: nowrap;
+    }
+  }
+
+  @include motion {
+    @include desktop {
+      animation: none;
+
+      // Written from left to right.
+      > h1 {
+        --clip: inset(0 100% 0 0);
+        animation: unroll 0.56s $ease-out calc(0.24s + var(--lag)) backwards;
+      }
+    }
+  }
+}
+
+.label {
+  margin-bottom: 0.75rem;
+  font-family: RubikBold;
+  font-size: 1.125rem;
+
+  @include desktop {
+    display: none;
+  }
+}
+
+.harness {
+  --i: 0;
+  grid-area: harness;
+  gap: 0.625rem;
+  padding: 1.5rem 1.25rem;
+  background: #818cf8;
+
+  h2 {
+    font-size: 1.75rem;
+    line-height: 1.1;
+  }
+
+  p {
+    font-size: 1.125rem;
+    line-height: 1.45;
+  }
+
+  @include desktop {
+    gap: u(10px);
+    padding: u(20px) u(40px) u(20px) u(32px);
+
+    h2 {
+      font-size: u(44px);
+    }
+
+    p {
+      font-size: text(18px);
+    }
+  }
+
+  @include motion {
+    @include mobile {
+      --i: 2;
+    }
+  }
+}
+
+.expertise {
+  --i: 1;
+  grid-area: expertise;
+  gap: 1.25rem;
+  padding: 1.25rem 0.875rem 1.5rem 1.25rem;
+  background: #f9a8b4;
+
+  h2 {
+    font-size: min(7.1vw, 2.75rem);
+    line-height: 1.17;
+  }
+
+  p {
+    line-height: 1.5;
+  }
+
+  @include desktop {
+    gap: u(8px);
+    padding: u(20px) u(24px) u(20px) u(32px);
+
+    h2 {
+      font-size: u(28px);
+      line-height: 1.14;
+    }
+
+    p {
+      font-size: text(17px);
+      line-height: 1.42;
+    }
+  }
+
+  @include motion {
+    @include mobile {
+      --i: 3;
+    }
+  }
+}
+
+.tools {
+  --i: 2;
+  grid-area: tools;
+  gap: 1.25rem;
+  padding: 1.25rem 1rem 1.5rem;
+  background: #1c1917;
+  color: #fafaf9;
+
+  h2 {
+    font-family: RubikBold;
+    font-size: 1.125rem;
+    line-height: 1.35;
+  }
+
+  ul {
+    font-family: Archivo, RubikBold;
+    font-size: min(6.66vw, 2.75rem);
+    line-height: 1.2;
+  }
+
+  @include desktop {
+    gap: u(8px);
+    padding: u(20px) u(24px);
+
+    h2 {
+      font-size: text(17px);
+    }
+
+    ul {
+      font-size: u(28px);
+    }
+  }
+
+  @include motion {
+    @include mobile {
+      --i: 3;
+      @include assemble(right);
+    }
+  }
+}
+
+.diagram {
+  --i: 1;
+  grid-area: diagram;
+  padding: 0 1.25rem 2.25rem;
+
+  @include mobile {
+    background: var(--page-bg);
+  }
+
+  @include desktop {
+    padding: u(24px) u(40px);
+  }
+
+  @include motion {
+    @include mobile {
+      @include assemble(right);
+    }
+
+    // Only the steps move.
+    @include desktop {
+      animation: none;
+
+      > * {
+        animation: none;
+      }
+    }
+  }
+}
+
+$gap-x: u(52px);
+$gap-y: u(36px);
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+
+  // 1 2 3, then back: 6 5 4.
+  @include desktop {
+    display: grid;
+    flex: 1;
+    grid-template-rows: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $gap-y $gap-x;
+  }
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.625rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding: 0.75rem 1rem 0.875rem;
+  background: #fafaf9;
+  color: #1c1917;
+
+  h2 {
+    font-size: 1.5625rem;
+    line-height: 1.12;
+  }
+
+  h2 + p {
+    margin-top: 0.25rem;
+    line-height: 1.375;
+    text-wrap: pretty;
+  }
+
+  @include desktop {
+    grid-template-columns: u(76px) minmax(0, 1fr);
+    gap: u(18px);
+    padding: u(10px) u(12px) u(12px) u(18px);
+
+    h2 {
+      font-size: u(34px);
+
+      &.long {
+        font-size: u(26px);
+      }
+    }
+
+    h2 + p {
+      margin-top: u(4px);
+      font-size: text(16px);
+    }
+
+    &:nth-child(4) {
+      grid-area: 2 / 3;
+    }
+    &:nth-child(5) {
+      grid-area: 2 / 2;
+    }
+    &:nth-child(6) {
+      grid-area: 2 / 1;
+    }
+  }
+
+  @include motion {
+    @include mobile {
+      --rise: 40px;
+      animation: rise 0.32s $ease-out calc(0.48s + var(--i) * 80ms) backwards;
+    }
+
+    // Each step comes out of the previous one, along the arrow.
+    @include desktop {
+      --delay: calc(0.42s + var(--lag) + var(--i) * 0.13s);
+      --slide: calc(-100% - #{$gap-x}) 0;
+      z-index: calc(6 - var(--i));
+      animation:
+        appear 1ms var(--delay) backwards,
+        slide 0.4s $ease-out var(--delay) backwards;
+
+      &:nth-child(1) {
+        --clip: inset(0 100% 0 0);
+        animation: unroll 0.3s $ease-out var(--delay) backwards;
+      }
+      &:nth-child(4) {
+        --slide: 0 calc(-100% - #{$gap-y});
+      }
+      &:nth-child(n + 5) {
+        --slide: calc(100% + #{$gap-x}) 0;
+      }
+    }
+  }
+}
+
+.byAi {
+  background: #fdba74;
+}
+
+.who {
+  text-align: center;
+
+  p {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.3em;
+    font-family: RubikBold;
+    font-size: 1rem;
+    line-height: 1;
+
+    @include desktop {
+      font-size: text(17px);
+    }
+  }
+}
+
+.number {
+  display: block;
+  font-family: Archivo;
+  font-size: 3.5rem;
+  line-height: 0.945;
+
+  @include desktop {
+    font-size: u(88px);
+  }
+}
+
+// Optical alignment: the label sits on the feet of "me", and is centred on the
+// head of the robot.
+.me,
+.ai {
+  position: relative;
+  flex: none;
+}
+.me {
+  top: 0.12em;
+}
+.ai {
+  top: 0.287em;
+
+  .me + & {
+    top: 0.183em;
+  }
+}
+
+.arrow {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 1.6875rem;
+  width: 2.25rem;
+  height: 1.75rem;
+  fill: none;
+  stroke: #fafaf9;
+  stroke-width: 5;
+  rotate: 90deg;
+
+  @include desktop {
+    top: calc(50% - #{u(14px)});
+    left: calc(100% + #{u(4px)});
+    width: u(44px);
+    height: u(28px);
+    rotate: none;
+
+    .step:nth-child(3) > & {
+      top: calc(100% + #{u(4px)});
+      left: calc(50% - #{u(22px)});
+      rotate: 90deg;
+      scale: 0.7;
+    }
+
+    .step:nth-child(n + 4) > & {
+      right: calc(100% + #{u(4px)});
+      left: auto;
+      rotate: 180deg;
+    }
+  }
+
+  @include motion {
+    @include desktop {
+      animation: appear 0.16s calc(var(--delay) + 0.33s) backwards;
+    }
+  }
+}

@@ -1,7 +1,8 @@
-next:
-  title: Peut-être chez vous ?
-  button: M'embaucher
-headTitle: Mes expériences pro
-title: Mes expériences
-titleSuffix: pro
-subTitle: Et mes diplômes
+headTitle: Mon expérience pro
+title: Expérience pro
+missions: Missions
+diplomas: Diplômes
+# {start} et {end} sont remplacés par le mois et l'année.
+dates:
+  since: depuis {start}
+  period: "{start} à {end}"

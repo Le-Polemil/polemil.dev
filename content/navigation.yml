@@ -1,4 +1,5 @@
 # Le menu, dans l'ordre d'affichage. `hidden: true` retire l'entrée du menu sans l'effacer.
+# `inTabs: false` ne l'affiche que dans le menu des pages en blocs, pas dans les anciens onglets.
 - key: profile
   label:
     fr: Profil
@@ -13,10 +14,17 @@
     ru: Навыки
   icon: lightbulb
   url: /stack
+- key: workflow
+  label:
+    fr: Comment je travaille
+    en: How I work
+    ru: Как я работаю
+  icon: account_tree
+  url: /how-i-work
 - key: timeline
   label:
-    fr: Exp. Pros
-    en: Jobs
+    fr: Expérience pro
+    en: Experience
     ru: Опыт
   icon: work
   url: /timeline
@@ -27,6 +35,14 @@
     ru: Проекты
   icon: construction
   url: /projects
+- key: contact
+  label:
+    fr: Contact
+    en: Contact
+    ru: Контакты
+  icon: mail
+  url: /contact
+  inTabs: false
 - key: educations
   label:
     fr: Formations

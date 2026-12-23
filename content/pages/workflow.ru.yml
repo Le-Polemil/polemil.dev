@@ -1,0 +1,34 @@
+headTitle: Как я работаю
+label: Как я работаю
+title:
+  - Я проектирую.
+  - ИИ пишет код.
+harness:
+  title: Harness, rules, skills
+  text: Я создаю инструменты, чтобы front-end разработчики работали с ИИ.
+expertise:
+  title: "Девять лет опыта во front-\u2060end" # \u2060 keeps "front-end" on one line
+  text: Я знаю, что просить у ИИ, и вижу, когда его код плохой.
+tools:
+  title: Мои ИИ сейчас
+diagram: Схема моей работы
+me: Я
+ai: ИИ
+steps:
+  conception:
+    title: Анализ
+    text: На встречах с клиентом я изучаю его дело и потребности, затем пишу бриф.
+  mockup:
+    title: Макет
+    text: UX-дизайнер или я вместе с ИИ. В Figma или Claude Design.
+  draft:
+    text: По брифу я описываю UX, архитектуру, тесты и план работы.
+  development:
+    title: Вёрстка и разработка
+    text: Сначала в Storybook, источнике истины, затем в приложении.
+  evolution:
+    title: Развитие приложения
+    text: Всегда на основе компонентов Storybook.
+  update:
+    title: Обновление макетов
+    text: Они следуют за изменениями в приложении.

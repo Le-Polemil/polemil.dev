@@ -1,0 +1,75 @@
+@use "../../styles/blocks" as *;
+
+@include keyframes;
+
+.page {
+  // One pixel of the 1440 x 780 mockup.
+  --u: min(100vw / 1440, 100vh / 780);
+  // The content waits a little longer for a background coming from the side.
+  --lag: 0.11s;
+
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  color: var(--page-ink);
+
+  &[data-from="right"] {
+    --clip: inset(0 0 0 100%);
+  }
+  &[data-from="left"] {
+    --clip: inset(0 100% 0 0);
+  }
+  &[data-from="top"] {
+    --clip: inset(0 0 100% 0);
+    --lag: 0s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: appear 0.2s;
+  }
+}
+
+.leaving {
+  z-index: 0;
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  background: var(--page-bg);
+
+  @include motion {
+    @include desktop {
+      animation: unroll 0.38s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+    }
+    // The blocks slide over the previous page: fill the gaps once they are set.
+    @include mobile {
+      animation: appear 1ms 1s backwards;
+    }
+  }
+}
+
+.scroller {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden auto;
+}
+
+.header {
+  flex: none;
+  background: var(--page-bg);
+
+  @include motion {
+    animation: appear 0.2s backwards;
+
+    // Same movement as the background, so that both read as one.
+    @include desktop {
+      .page:not([data-from="top"]) & {
+        animation: unroll 0.38s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+      }
+    }
+  }
+}

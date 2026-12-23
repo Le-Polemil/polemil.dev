@@ -155,38 +155,41 @@ export function getHobbies(locale: Locale): Hobby[] {
     })) as Hobby[]
 }
 
-/** "2018-05-14" gives "Mai 2018", "May 2018" or "Май 2018". */
+/** "2018-05-14" gives "mai 2018", "May 2018" or "май 2018". */
 function formatMonth(date: string, locale: Locale) {
   const month = new Date(date).toLocaleDateString(locale, {
     month: "long",
     timeZone: "UTC",
   })
-  return `${month.charAt(0).toUpperCase()}${month.slice(1)} ${date.slice(0, 4)}`
+  return `${month} ${date.slice(0, 4)}`
 }
 
-/** Oldest first, as the timeline shows them. */
+function formatPeriod(job: Data, locale: Locale) {
+  const { since, period } = getPage("timeline", locale).dates
+  const label = (job.dateEnd ? period : since)
+    .replace("{start}", formatMonth(job.dateStart, locale))
+    .replace("{end}", job.dateEnd ? formatMonth(job.dateEnd, locale) : "")
+  return `${label.charAt(0).toUpperCase()}${label.slice(1)}`
+}
+
+/** Newest first. */
 export function getJobs(locale: Locale): Job[] {
-  return readFolder("jobs", ["title", "company", "dateStart"], locale)
-    .sort((a, b) => a.dateStart.localeCompare(b.dateStart))
+  return readFolder("jobs", ["company", "dateStart"], locale)
+    .sort((a, b) => b.dateStart.localeCompare(a.dateStart))
     .map(({ body, ...job }) => ({
       ...job,
-      startLabel: formatMonth(job.dateStart, locale),
-      story: (body ?? "").split(/\n\s*\n/).filter(Boolean),
+      missions: job.missions ?? [],
+      period: formatPeriod(job, locale),
     })) as Job[]
 }
 
-/** Oldest first, as the timeline shows them. */
+/** Newest first. */
 export function getEducations(locale: Locale): Education[] {
   return readFolder(
     "educations",
     ["name", "diploma", "graduation", "yearStart"],
     locale
-  )
-    .sort((a, b) => a.yearStart - b.yearStart)
-    .map((education) => ({
-      ...education,
-      graduationLabel: formatMonth(education.graduation, locale),
-    })) as Education[]
+  ).sort((a, b) => b.yearStart - a.yearStart) as Education[]
 }
 
 export function getStack(locale: Locale): SkillCategory[] {
