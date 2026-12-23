@@ -1,0 +1,20 @@
+{
+  "slug": "stack",
+  "at": "2026-12-23T20:45:00Z",
+  "mode": "headless",
+  "brief": "Refonte de la page Compétences",
+  "design_system": {"title": "polemil.dev Design System", "url": "https://claude.ai/artifact/LiUBRvr3sZKXQ6qwNbbXKE"},
+  "topics": {
+    "audience": {"value": ["Recruteur ou employeur français qui vérifie une compétence en moins d'une minute, puis développeur qui juge la profondeur"], "source": "brief"},
+    "platforms": {"value": ["Mobile et desktop"], "source": "brief"},
+    "system": {"value": ["Rester au plus près de l'app"], "source": "brief"},
+    "screens": {"value": ["Stack"], "source": "brief", "routes": ["/stack"]},
+    "tasks": {"value": ["Savoir si une technologie donnée est connue", "Distinguer les compétences principales des occasionnelles", "Voir ce qui appuie une compétence", "Comprendre ce qu'il fait aujourd'hui avec l'IA", "Continuer vers Comment je travaille, Expérience pro ou Projets"], "source": "brief"},
+    "hard_part": {"value": ["43 technologies et méthodes à poids égal, dont 17 citées par un projet, alors que le métier est passé du code à la conception"], "source": "default"},
+    "typography": {"value": ["familles du système"], "source": "brief"},
+    "tone": {"value": [], "source": "default"},
+    "loved": {"value": ["Pages en blocs Expérience pro et Comment je travaille"], "source": "brief"},
+    "hated": {"value": ["Bandes ou rangées régulières", "Cartes encadrées", "Fond beige, sauge ou prune, jaune vif"], "source": "brief"},
+    "density": {"value": ["Aéré", "Dense"], "source": "default"}
+  }
+}
