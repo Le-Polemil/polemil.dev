@@ -1,0 +1,121 @@
+import { motion as m } from "framer-motion"
+import { useState } from "react"
+import { useIsomorphicLayoutEffect } from "usehooks-ts"
+
+import css from "./easterEggs.module.scss"
+import { type Egg, findAnchor, getPicture } from "./eggs"
+
+interface IHiddenDogProps {
+  egg: Egg
+  label: string
+  onCatch: () => void
+}
+
+/** Room kept between a dog and the edges of the window. */
+const MARGIN = 8
+
+/** A dog out of its hiding place, waiting to be clicked. */
+export default function HiddenDog({ egg, label, onCatch }: IHiddenDogProps) {
+  const [box, setBox] = useState<{ left: number; top: number; size: number }>()
+  const isRunning = egg.pose === "run"
+
+  useIsomorphicLayoutEffect(() => {
+    const place = () => {
+      const { innerWidth, innerHeight } = window
+      const size = Math.min(180, Math.max(110, innerHeight * 0.17))
+      const anchor = findAnchor(egg.anchor)?.getBoundingClientRect()
+      const centre = anchor ? anchor.left + anchor.width / 2 : innerWidth / 2
+      // The line the dog stands on, or hides behind.
+      const line = anchor ? anchor.top : innerHeight
+
+      setBox({
+        size,
+        left: Math.max(
+          MARGIN,
+          Math.min(innerWidth - size - MARGIN, centre - size / 2)
+        ),
+        top: Math.max(MARGIN, Math.min(innerHeight, line) - size),
+      })
+    }
+
+    place()
+    window.addEventListener("resize", place)
+    // Captured: the pages scroll in an element of their own.
+    window.addEventListener("scroll", place, { capture: true, passive: true })
+    return () => {
+      window.removeEventListener("resize", place)
+      window.removeEventListener("scroll", place, { capture: true })
+    }
+  }, [egg.anchor])
+
+  if (!box) return null
+  const { size, left, top } = box
+  const hidden = isRunning ? { x: -left - size } : { y: size }
+
+  return (
+    <>
+      {egg.key === "ball" && <Ball left={left + size} floor={top + size} />}
+      <m.div
+        className={css.hidingPlace}
+        data-running={isRunning || undefined}
+        style={{ left, top, width: size, height: size }}
+        // Out of its box, the dog can jump of joy.
+        exit={{ overflow: "visible", transition: { duration: 0 } }}
+      >
+        <m.button
+          type="button"
+          aria-label={label}
+          className={css.dog}
+          onClick={onCatch}
+          initial={hidden}
+          animate={{ x: 0, y: 0 }}
+          exit={{
+            y: [0, -size * 0.4, -size * 0.3],
+            scale: [1, 1.15, 0.4],
+            opacity: [1, 1, 0],
+            transition: { duration: 0.5 },
+          }}
+          transition={
+            isRunning
+              ? { duration: 1.1, delay: 0.3, ease: "easeOut" }
+              : { type: "spring", stiffness: 260, damping: 18 }
+          }
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={getPicture(egg)} alt="" draggable={false} />
+        </m.button>
+      </m.div>
+    </>
+  )
+}
+
+/** The dot of the logo falls, bounces and waits for the dog. */
+function Ball({ left, floor }: { left: number; floor: number }) {
+  const [start] = useState(() =>
+    findAnchor("ball")?.getBoundingClientRect().toJSON()
+  )
+  if (!start) return null
+  const end = floor - 26
+
+  return (
+    <m.span
+      className={css.ball}
+      initial={{ x: start.left, y: start.bottom - 20, scale: 0.4 }}
+      animate={{
+        x: left,
+        y: [start.bottom - 20, end, end - 120, end, end - 40, end],
+        scale: 1,
+      }}
+      exit={{ opacity: 0 }}
+      transition={{
+        duration: 1.1,
+        ease: "linear",
+        y: {
+          duration: 1.1,
+          times: [0, 0.4, 0.57, 0.74, 0.87, 1],
+          ease: ["easeIn", "easeOut", "easeIn", "easeOut", "easeIn"],
+        },
+      }}
+    />
+  )
+}

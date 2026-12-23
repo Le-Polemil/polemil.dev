@@ -26,6 +26,8 @@ interface IProjectListProps {
   /** The project in the showcase. */
   shown: Project
   onShow: (key: string) => void
+  /** Called with the project of the sheet. */
+  onSee: (key: string) => void
 }
 
 const ICONS: Record<string, typeof SVG.Gemstone> = {
@@ -47,6 +49,7 @@ export default function ProjectList({
   byKey,
   shown,
   onShow,
+  onSee,
 }: IProjectListProps) {
   const { clients, personal, articles, labels } = page
   const [sheetKey, setSheetKey] = useState<string>()
@@ -64,6 +67,10 @@ export default function ProjectList({
     setDirection(indexOf(key) > indexOf(shown.key) ? 1 : -1)
     onShow(key)
   }
+
+  useEffect(() => {
+    if (sheetKey) onSee(sheetKey)
+  }, [sheetKey, onSee])
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
@@ -177,7 +184,7 @@ export default function ProjectList({
           {renderNames(apps.small, css.small)}
         </Block>
         <Block index={5} className={css.personalNames}>
-          <div className={css.versions}>
+          <div className={css.versions} data-egg="versions">
             <span>{versions.title}</span>
             <ul>
               {versions.list.map(({ key, label }) => renderName(key, label))}

@@ -3,6 +3,7 @@ import { usePathname } from "next/navigation"
 import { useRef } from "react"
 
 import LanguageSwitcher from "@/components/LanguageSwitcher"
+import { Counter, useEasterEggs } from "@/features/EasterEggs"
 import useNavigation, { getSection } from "@/hooks/useNavigation"
 import css from "./header.module.scss"
 
@@ -18,6 +19,7 @@ export default function Header() {
       <nav aria-label="Menu" className={css.nav}>
         <Links />
       </nav>
+      <Counter className={css.counter} />
       <Languages className={css.languages} />
 
       <button
@@ -59,10 +61,24 @@ export default function Header() {
   )
 }
 
+/** Its dot is a ball: the first click on it is for a hidden dog. */
 function Logo() {
+  const { isFound, reveal } = useEasterEggs()
+
   return (
     <Link href="/" className={css.logo}>
-      Polémil.
+      Polémil
+      <span
+        data-egg="ball"
+        className={css.dot}
+        onClick={(event) => {
+          if (isFound("ball")) return
+          event.preventDefault() // the link goes to the home page
+          reveal("ball")
+        }}
+      >
+        .
+      </span>
     </Link>
   )
 }
