@@ -1,3 +1,4 @@
+headTitle: Besoin d'un dev ?
 title: Besoin d'un dev
 contactLink: Me contacter
 digest:
@@ -30,15 +31,19 @@ links:
   linkedin: https://www.linkedin.com/in/paul-emile-moreau/
   github: https://github.com/Le-Polemil
 stats:
-  - count: 8
-    text: ans d'expérience
+  experience:
+    count: 8
     href: /timeline
-  - count: 20
-    text: projets web
+    text: ans d'expérience
+  projects:
+    count: 20
     href: /projects
-  - count: 23
-    text: technos domptées
+    text: projets web
+  technos:
+    count: 23
     href: /stack
-  - count: 6342
-    text: mots
+    text: technos domptées
+  words:
+    count: 6342
     href: https://docs.google.com/document/d/10EXKfruj-3s_1H7w2wt2i6PjiXV682pkp-26OHBYKUg/edit?usp=sharing
+    text: mots

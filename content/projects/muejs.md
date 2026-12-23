@@ -7,7 +7,10 @@ link: https://github.com/mue-js
 isPaused: true
 isDone: false
 isDev: true
-skills: []
+skills:
+  - css
+  - techs.react
+  - tailwind
 image:
   src: /images/projects/muejs.jpg
   alt: Exemple de l'utilisation de MueJS, librairie SCSS et de sa lib de composants React

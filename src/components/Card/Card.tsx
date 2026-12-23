@@ -30,7 +30,7 @@ export default function Card({
       }}
     >
       <div className={cN("area-[img/overlap]", imgContainerClassName)}>
-        {image?.src && image.width && image.height && (
+        {image && (
           <Image
             src={image.src}
             alt={image.alt ?? ""}

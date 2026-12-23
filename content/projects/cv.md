@@ -8,7 +8,12 @@ githubLink: https://github.com/Le-Polemil/cv
 isPaused: false
 isDone: true
 isDev: true
-skills: []
+skills:
+  - graphql
+  - techs.react
+  - techs.strapi
+  - tailwind
+  - typescript
 image:
   src: /images/projects/cv.jpg
   alt: Page d'accueil de mon ancien CV

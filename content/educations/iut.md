@@ -1,7 +1,7 @@
 ---
 name: IUT Informatique
 diploma: DUT Informatique
-graduation: Juillet 2017
+graduation: 2017-07
 grade: Bac +2
 school: UCBL
 city: Bourg-en-Bresse

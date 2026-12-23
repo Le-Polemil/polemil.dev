@@ -6,7 +6,6 @@ dateInfos: Mars 2023 - Aujourd'hui
 isPaused: false
 isDone: false
 isDev: false
-skills: []
 image:
   src: /images/projects/books.jpg
   alt: Image d'un livre et d'une plume à encre

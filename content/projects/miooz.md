@@ -7,7 +7,6 @@ link: https://www.miooz.com/
 isPaused: false
 isDone: true
 isDev: true
-skills: []
 image:
   src: /images/projects/miooz.png
   width: 1200

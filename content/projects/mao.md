@@ -7,7 +7,6 @@ link: https://www.youtube.com/watch?v=l4-yqrj3Cdo
 isPaused: true
 isDone: false
 isDev: false
-skills: []
 image:
   src: /images/projects/mao.jpg
   alt: Photo de nuée par Daniel Biber, miniature de la musique "Nuée" composée par moi-même

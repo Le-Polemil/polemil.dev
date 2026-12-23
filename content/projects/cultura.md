@@ -7,7 +7,12 @@ link: https://www.cultura.com/
 isPaused: false
 isDone: false
 isDev: true
-skills: []
+skills:
+  - apiRest
+  - materialUI
+  - techs.react
+  - techs.reactNative
+  - typescript
 image:
   src: /images/projects/cultura.jpg
   alt: Devanture d'un magasin Cultura

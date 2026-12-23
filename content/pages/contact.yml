@@ -2,6 +2,8 @@ title: Me contacter
 copyEmail: Copier mon email
 emailCopied: C'est copié !
 or: ou
+mailSubject: Contact de
+error: "Votre message n'est pas parti. Il vous attend dans votre messagerie, ou écrivez-moi à :"
 form:
   title: Un petit formulaire rapidos
   titleMobile: Un petit form' rapidos

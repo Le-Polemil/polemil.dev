@@ -5,7 +5,8 @@ import { CSSProperties, useState } from "react"
 import { container, fadeInItem } from "@/animations/pageContainer"
 import PageTitle from "@/components/PageTitle"
 import PageTransition from "@/components/PageTransition"
-import { getNavigation, getPage, getProjects } from "@/content"
+import { getProjects } from "@/content"
+import { staticProps } from "@/content/staticProps"
 import { cN } from "@/lib"
 import { type IPageProps } from "@/types"
 
@@ -103,10 +104,6 @@ export default function Projects({
   )
 }
 
-export const getStaticProps = () => ({
-  props: {
-    navigation: getNavigation(),
-    page: getPage("projects"),
-    projects: getProjects(),
-  },
-})
+export const getStaticProps = staticProps("projects", (locale) => ({
+  projects: getProjects(locale),
+}))

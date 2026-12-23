@@ -3,13 +3,15 @@ import { AppProps } from "next/app"
 import Head from "next/head"
 import Link from "next/link"
 
-import { type NavigationItem } from "@/content/types"
+import { DEFAULT_LOCALE, LOCALES } from "@/content/locales"
+import { type Locale, type NavigationItem, type Site } from "@/content/types"
 import { NavigationContext } from "@/hooks/useNavigation"
 import usePreviousRoute from "@/hooks/usePreviousRoute"
-import { AUTHOR, cN, SITE_DESCRIPTION, THUMBNAIL_URL } from "@/lib"
+import { AUTHOR, cN, SITE_URL, THUMBNAIL_URL } from "@/lib"
 import { IPageProps } from "@/types"
 
 import Arrows from "@/components/Arrows"
+import LanguageSwitcher from "@/components/LanguageSwitcher"
 import Logo from "@/components/Logo"
 import Tabs from "@/components/Tabs"
 
@@ -21,21 +23,35 @@ import "@/styles/pages.scss"
 import "@/styles/transitions.scss"
 import "@fontsource/material-icons-rounded"
 
-type AppPageProps = IPageProps & { navigation?: NavigationItem[] }
+// Optional: Next.js renders its own error page without them.
+type AppPageProps = IPageProps & { navigation?: NavigationItem[]; site?: Site }
+
+const getUrl = (locale: string, pathname: string) =>
+  SITE_URL + (locale === DEFAULT_LOCALE ? "" : `/${locale}`) + pathname
 
 function MyApp({ Component, pageProps, router }: AppProps<AppPageProps>) {
   const previousRoute = usePreviousRoute()
+  const { site, navigation = [] } = pageProps
+  const { pathname, locale = DEFAULT_LOCALE } = router
 
   return (
-    <NavigationContext.Provider value={pageProps.navigation ?? []}>
+    <NavigationContext.Provider value={navigation}>
       <Head>
         <link rel="shortcut icon" href="/icon/favicon.ico" />
-        <meta name="description" content={SITE_DESCRIPTION} />
+        <meta name="description" content={site?.description} />
         {/* Meta keywords (optionnel, moins utilisé de nos jours) */}
-        <meta
-          name="keywords"
-          content="polemil, dev, développeur, CV en ligne, développeur Web, full-stack, front-end, React, JavaScript, TypeScript, portfolio"
-        />
+        <meta name="keywords" content={site?.keywords} />
+
+        {/* La même page dans les autres langues */}
+        {pathname !== "/404" &&
+          LOCALES.map((lang: Locale) => (
+            <link
+              key={lang}
+              rel="alternate"
+              hrefLang={lang}
+              href={getUrl(lang, pathname)}
+            />
+          ))}
 
         {/* Auteur */}
         <meta
@@ -45,22 +61,16 @@ function MyApp({ Component, pageProps, router }: AppProps<AppPageProps>) {
 
         {/* Open Graph (pour un meilleur partage sur les réseaux sociaux) */}
         <meta property="og:image" content={THUMBNAIL_URL} />
-        <meta
-          property="og:title"
-          content={`Polémil - Développeur Web spécialisé sur React`}
-        />
-        <meta property="og:description" content={SITE_DESCRIPTION} />
+        <meta property="og:title" content={site?.title} />
+        <meta property="og:description" content={site?.description} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://polemil.dev" />
+        <meta property="og:url" content={getUrl(locale, pathname)} />
 
         {/* Twitter Card (pour un meilleur affichage sur Twitter) */}
         <meta name="twitter:image" content={THUMBNAIL_URL} />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content={`Polémil - Développeur Web spécialisé sur React`}
-        />
-        <meta name="twitter:description" content={SITE_DESCRIPTION} />
+        <meta name="twitter:title" content={site?.title} />
+        <meta name="twitter:description" content={site?.description} />
       </Head>
 
       <div
@@ -71,6 +81,8 @@ function MyApp({ Component, pageProps, router }: AppProps<AppPageProps>) {
       >
         <div className="flex justify-between lg:hidden sticky z-30">
           <Logo />
+
+          <LanguageSwitcher className="ml-auto mr-4" />
 
           <AnimatePresence initial={false}>
             {router.pathname !== "/contact" && (
@@ -106,6 +118,7 @@ function MyApp({ Component, pageProps, router }: AppProps<AppPageProps>) {
           <div className="flex-1">
             <Tabs />
           </div>
+          <LanguageSwitcher className="hidden lg:flex text-lg" />
         </div>
         <AnimatePresence initial={false}>
           <Component

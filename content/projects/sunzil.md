@@ -7,7 +7,6 @@ link: https://www.sunzil.com/
 isPaused: false
 isDone: false
 isDev: true
-skills: []
 image:
   src: /images/projects/sunzil.png
   width: 1090

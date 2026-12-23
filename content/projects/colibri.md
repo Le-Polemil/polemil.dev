@@ -6,7 +6,6 @@ dateInfos: En développement
 isPaused: false
 isDone: false
 isDev: true
-skills: []
 details: React / Vite / Supabase / Figma
 ---
 

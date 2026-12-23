@@ -19,7 +19,6 @@ const useTabs = () => {
     previousTab,
     nextTab,
     currentTabIndex,
-    currentTab: currentTabIndex >= 0 ? tabs[currentTabIndex] : null,
   }
 }
 

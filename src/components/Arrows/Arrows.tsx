@@ -13,7 +13,7 @@ import { appearFromLeft, appearFromRight } from "../../animations/pageContainer"
  */
 export default function Arrows() {
   const [scrollQty, setScrollQty] = useState(0)
-  const { previousTab, currentTab, nextTab } = useTabs()
+  const { previousTab, currentTabIndex, nextTab } = useTabs()
   const { push } = useRouter()
   const previousTabUrl = previousTab?.url
   const nextTabUrl = nextTab?.url
@@ -39,7 +39,7 @@ export default function Arrows() {
     }
   }, [push, previousTabUrl, nextTabUrl])
 
-  if (!currentTab) return null
+  if (currentTabIndex === -1) return null
 
   return (
     <>

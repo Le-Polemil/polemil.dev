@@ -13,3 +13,7 @@ missions:
     Using AI skills and MCPs, and maintaining the highest possible level of rigor
   - Various blog posts on the evolution of CSS in modern web development
 ---
+
+I join Elao and work on several front-end apps (React, Astro): healthcare, time tracking and a website factory.
+
+In parallel, I improve the design→dev workflow with new AI tools (MCP Figma, Skills) and write articles on the evolution of CSS.

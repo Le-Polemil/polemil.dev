@@ -6,7 +6,7 @@ import { container, fadeInItem } from "@/animations/pageContainer"
 import PageTitle from "@/components/PageTitle"
 import PageTransition from "@/components/PageTransition"
 import Title from "@/components/Title"
-import { getNavigation, getPage } from "@/content"
+import { staticProps } from "@/content/staticProps"
 import Feat from "@/features/Profile"
 import { AUTHOR, cN } from "@/lib"
 import { type IPageProps } from "@/types"
@@ -17,7 +17,7 @@ export default function Profile({
 }: IPageProps & InferGetStaticPropsType<typeof getStaticProps>) {
   return (
     <PageTransition
-      headTitle={page.title + " ?"}
+      headTitle={page.headTitle}
       previousRoute={previousRoute}
       className="page:profile bg-orange-300"
     >
@@ -70,9 +70,4 @@ export default function Profile({
   )
 }
 
-export const getStaticProps = () => ({
-  props: {
-    navigation: getNavigation(),
-    page: getPage("profile"),
-  },
-})
+export const getStaticProps = staticProps("profile")

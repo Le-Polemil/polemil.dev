@@ -7,7 +7,6 @@ link: /images/projects/drawing.jpg
 isPaused: false
 isDone: false
 isDev: false
-skills: []
 image:
   src: /images/projects/drawing.jpg
   alt: Autoportrait

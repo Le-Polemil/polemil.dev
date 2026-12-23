@@ -1,4 +1,23 @@
 title: Contact me
 copyEmail: Copy my email
-emailCopied: Copied !
+emailCopied: Copied!
 or: or
+mailSubject: Contact from
+error: "Your message was not sent. It is waiting in your mail app, or write to me at:"
+form:
+  title: A quick little form
+  titleMobile: A quick form
+  firstname: First name
+  lastname: Last name
+  phone: Phone number
+  submit: Send
+thanks:
+  message: Thanks for getting in touch!
+  questions:
+    - Can't wait for an answer?
+    - You don't like your contact number?
+    - Was the form that nice?
+    - Feel like spamming with a clear conscience?
+    - Shall we go again?
+  resend: Send me another message
+  resendButton: I need to send another message!

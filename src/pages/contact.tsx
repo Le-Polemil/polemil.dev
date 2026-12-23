@@ -8,7 +8,7 @@ import Button, { Colors } from "@/components/Button"
 import PageTitle from "@/components/PageTitle"
 import PageTransition from "@/components/PageTransition"
 import Title from "@/components/Title"
-import { getNavigation, getPage } from "@/content"
+import { staticProps } from "@/content/staticProps"
 import Feat from "@/features/Contact"
 import { AUTHOR, cN } from "@/lib"
 import { IPageProps } from "@/types"
@@ -32,8 +32,9 @@ export default function Contact({
     setShowThanks(!!lastContactId)
   }, [lastContactId])
 
-  const [id, setId] = useState<string>()
   const [loading, setLoading] = useState(false)
+  /** Set when the message could not be sent: a mail that already contains it. */
+  const [mailto, setMailto] = useState<string>()
 
   const onSubmit: FormEventHandler<HTMLFormElement> = async (event) => {
     event.preventDefault()
@@ -42,6 +43,7 @@ export default function Contact({
     ) as Record<string, string>
 
     setLoading(true)
+    setMailto(undefined)
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -51,15 +53,19 @@ export default function Contact({
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
 
       const { id } = await response.json()
-      setId(id)
       saveLastContactId(id)
       setShowThanks(true)
     } catch {
-      // Nothing is lost: the visitor's mail app opens with the message in it.
-      const subject = `Contact de ${contact.firstname} ${contact.lastname}`
-      window.location.href = `mailto:${AUTHOR.email}?subject=${encodeURIComponent(
+      // Nothing is lost: the visitor's mail app opens with the message in it,
+      // and the page says so to those who have no mail app.
+      const { firstname, lastname, email, phone, message } = contact
+      const subject = `${page.mailSubject} ${firstname} ${lastname}`
+      const body = [message, "", email, phone].join("\n").trim()
+      const url = `mailto:${AUTHOR.email}?subject=${encodeURIComponent(
         subject
-      )}&body=${encodeURIComponent(contact.message)}`
+      )}&body=${encodeURIComponent(body)}`
+      setMailto(url)
+      window.location.href = url
     } finally {
       setLoading(false)
     }
@@ -125,20 +131,30 @@ export default function Contact({
               className="area-[or] justify-self-center"
             />
 
-            <Feat.Form
-              className="area-[form]"
-              onSubmit={onSubmit}
-              loading={loading}
-              text={page.form}
-            />
+            <div className="area-[form] flex flex-col gap-4">
+              {mailto && (
+                <p
+                  role="alert"
+                  className="bg-stone-50 md:mx-20 p-4 rounded-xl text-center"
+                >
+                  {page.error}{" "}
+                  <a className="font-bold underline" href={mailto}>
+                    {AUTHOR.email}
+                  </a>
+                </p>
+              )}
+              <Feat.Form
+                onSubmit={onSubmit}
+                loading={loading}
+                text={page.form}
+              />
+            </div>
           </>
         ) : (
           <div className="area-[form] flex flex-col gap-4 items-center bg-stone-50 md:mx-20 my-auto p-12 rounded-xl">
             <Title.h1
               className="pb-6 justify-self-center mt-auto"
-              text={`#${parseInt(id ?? "0") < 10 ? "0" : ""}${
-                id ?? "?"
-              } - ${page.thanks.message}`}
+              text={`#${lastContactId} - ${page.thanks.message}`}
             />
             <div className="relative md:py-12 md:px-32 -m-4">
               <div className="absolute inset-0 bg-indigo-200 rounded-full blur-2xl"></div>
@@ -179,9 +195,4 @@ export default function Contact({
   )
 }
 
-export const getStaticProps = () => ({
-  props: {
-    navigation: getNavigation(),
-    page: getPage("contact"),
-  },
-})
+export const getStaticProps = staticProps("contact")

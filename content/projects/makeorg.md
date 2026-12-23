@@ -7,7 +7,12 @@ link: https://make.org/FR/browse/consultations/page/1
 isPaused: false
 isDone: true
 isDev: true
-skills: []
+skills:
+  - graphql
+  - techs.next
+  - techs.react
+  - techs.strapi
+  - typescript
 image:
   src: /images/projects/makeorg.jpg
   alt: Concertations sur Make.org
