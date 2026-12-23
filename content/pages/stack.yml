@@ -1,1 +1,20 @@
 title: Mes compétences
+heading: Mes compétences, de la plus utilisée à la moins utilisée
+previous: Compétence précédente
+next: Compétence suivante
+# Le premier cran de la roue. Les outils viennent de workflow.yml.
+ai:
+  name: L'IA
+  text: J'écris le brief, elle code, je relis.
+# Le dernier cran : les compétences qu'aucun projet ne cite.
+rest:
+  name: Le reste
+  label: autres
+# Le mot sous le nombre, selon le nombre (règles de pluriel de la langue).
+projects:
+  one: projet
+  other: projets
+# Suit les premiers noms de projets. {count} est remplacé par le nombre.
+more:
+  one: et {count} autre
+  other: et {count} autres

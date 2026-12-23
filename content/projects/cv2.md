@@ -1,5 +1,6 @@
 ---
 name: cV2 - Refonte du CV
+shortName: CV Web v2
 subTitle: Un nouveau souffle pour mon premier CV.
 order: 1
 dateInfos: Août 2024 - Aujourd'hui
@@ -15,6 +16,7 @@ skills:
   - techs.strapi
   - tailwind
   - typescript
+  - css
 image:
   src: /images/projects/cv2.jpg
   alt: Page d'accueil de polemil.dev

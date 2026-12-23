@@ -6,6 +6,18 @@ dateInfos: En développement
 isPaused: false
 isDone: false
 isDev: true
+skills:
+  - techs.react
+  - typescript
+  - vite
+  - tailwind
+  - astro
+  - apiRest
+  - supabase
+  - storybook
+  - vitest
+  - playwright
+  - figma
 details: React / Vite / Supabase / Figma
 ---
 

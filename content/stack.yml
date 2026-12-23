@@ -1,4 +1,6 @@
-# Les onglets de la page Compétences. `skills` liste des clés de skills.yml, dans l'ordre d'affichage.
+# Les compétences, par famille. La roue de la page Compétences montre celles de `techs`,
+# rangées selon le nombre de projets qui les citent ; `knowHow` et `softSkills` ne sont pas affichés.
+# `skills` liste des clés de skills.yml, dans l'ordre d'affichage.
 - key: techs
   name:
     fr: Technologies
@@ -60,9 +62,12 @@
         - sql
         - mongodb
         - postgre
+        - supabase
     - name: Tests
       skills:
         - cypress
+        - vitest
+        - playwright
         - jest
         - mocha
         - factoryGirl
@@ -73,6 +78,7 @@
       skills:
         - webpack
         - vite
+        - storybook
         - versioning.github
         - versioning.gitlab
         - versioning.bitbucket

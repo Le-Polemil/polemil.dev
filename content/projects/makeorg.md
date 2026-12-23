@@ -1,5 +1,6 @@
 ---
 name: Concertations Make.org
+shortName: Make.org
 subTitle: Une plateforme de projets pour changer la société.
 order: 5
 dateInfos: Juin 2021 - Aout 2021
