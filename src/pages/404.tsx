@@ -1,7 +1,7 @@
 import PageTitle from "@/components/PageTitle"
 import PageTransition from "@/components/PageTransition"
 import Title from "@/components/Title"
-import { getNavigation, getPage } from "@/content"
+import { staticProps } from "@/content/staticProps"
 import { cN } from "@/lib"
 import { type IPageProps } from "@/types"
 import { motion as m } from "framer-motion"
@@ -101,9 +101,4 @@ export default function Error404({
   )
 }
 
-export const getStaticProps = () => ({
-  props: {
-    navigation: getNavigation(),
-    page: getPage("404"),
-  },
-})
+export const getStaticProps = staticProps("404")

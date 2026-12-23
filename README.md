@@ -31,6 +31,7 @@ Every page has its own personality — background color, layout, and animations.
 - Smooth page transitions with staggered animations
 - Swipe navigation on mobile
 - Hover effects everywhere — bubble bursts, tilt-shake, rotating borders, floating icons
+- In French, English (`/en`) and Russian (`/ru`)
 - Fully responsive with a mobile-first approach
 - No back office: every text and image lives in this repository
 
@@ -47,6 +48,7 @@ Edit a file in `content/`, commit, deploy. The pages are generated at build time
 | `content/pages/*.yml` | One file per page: titles, labels, links | YAML: short labels, no prose |
 | `content/skills.yml` | Every skill, once | YAML |
 | `content/stack.yml` | The tabs of the Stack page, pointing to `skills.yml` | YAML |
+| `content/site.yml` | Texts for search engines and link previews | YAML |
 | `content/navigation.yml` | The menu, in display order | YAML |
 | `public/images/` | The images | |
 
@@ -55,7 +57,11 @@ Edit a file in `content/`, commit, deploy. The pages are generated at build time
 - **Images** need `width` and `height`. **Links** start with `https://`, or with `/` for a file of `public/`. The build fails otherwise.
 - **`details`** and **`missions`** are optional. They are not displayed yet, nor is the `level` of a skill.
 - **`hidden: true`** keeps a hobby or a menu entry in the files but off the site.
-- **Translations** go in `<name>.en.md` or `<name>.ru.yml`, with only the fields that differ from French. The site displays French only for now.
+- **Translations** go in `<name>.en.md` or `<name>.ru.yml`, with only the fields that differ from French. A field that is not translated is displayed in French. Names of technologies stay in English. In `navigation.yml`, `stack.yml` and `skills.yml`, the languages are side by side in the same file.
+
+To translate the CV itself, add the file to `public/` and set `links.cv` in `profile.en.yml` or `profile.ru.yml`. Until then, every language downloads `/cv.pdf`.
+
+The languages are listed in `src/content/locales.js`. Visitors arriving on the home page get their browser's language, or the last one they picked in the header.
 
 ## Contact form
 

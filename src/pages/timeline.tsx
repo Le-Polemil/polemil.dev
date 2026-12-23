@@ -7,7 +7,8 @@ import diplomaAnimation from "@/animations/diploma.json"
 import Button from "@/components/Button"
 import PageTitle from "@/components/PageTitle"
 import PageTransition from "@/components/PageTransition"
-import { getEducations, getJobs, getNavigation, getPage } from "@/content"
+import { getEducations, getJobs } from "@/content"
+import { staticProps } from "@/content/staticProps"
 import Feat from "@/features/Timeline"
 import { cN } from "@/lib"
 import { type IPageProps } from "@/types"
@@ -22,16 +23,6 @@ const LENGTHS: Record<string, string> = {
 
 /** Key of the last item, next to those of the content files. */
 const NEXT = "next"
-
-/** "2018-05-14" gives "Mai 2018". */
-function formatMonth(date: string) {
-  const month = new Date(date).toLocaleDateString("fr-FR", {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  })
-  return month.charAt(0).toUpperCase() + month.slice(1)
-}
 
 const Lottie = dynamic(() => import("lottie-react"), { ssr: false })
 export default function JobsAndEducations({
@@ -66,10 +57,10 @@ export default function JobsAndEducations({
 
         <div className="area-[timeline] overflow-y-auto lg:flex lg:items-center">
           <Feat.Timeline rgbGradient="129 140 248" beforeLength="h-8 lg:flex-1">
-            {educations.map(({ key, graduation, diploma }) => (
+            {educations.map(({ key, graduationLabel, diploma }) => (
               <Feat.TimelineItem
                 key={key}
-                title={graduation}
+                title={graduationLabel}
                 subTitle={diploma}
                 subTitleColor="text-indigo-500"
                 color="text-rose-500"
@@ -132,17 +123,12 @@ export default function JobsAndEducations({
   )
 }
 
-export const getStaticProps = () => ({
-  props: {
-    navigation: getNavigation(),
-    page: getPage("timeline"),
-    educations: getEducations(),
-    // Formatted here, so that the browser's language data can't change it.
-    jobs: getJobs().map(({ key, title, story, dateStart }) => ({
-      key,
-      title,
-      story,
-      startLabel: formatMonth(dateStart),
-    })),
-  },
-})
+export const getStaticProps = staticProps("timeline", (locale) => ({
+  educations: getEducations(locale),
+  jobs: getJobs(locale).map(({ key, title, story, startLabel }) => ({
+    key,
+    title,
+    story,
+    startLabel,
+  })),
+}))

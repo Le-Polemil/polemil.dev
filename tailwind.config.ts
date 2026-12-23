@@ -47,7 +47,7 @@ const config: Config = {
       fontFamily: {
         bukhari: "Bukhari", // logo only
         bukhariAlt: "BukhariAlt", // logo only
-        archivo: "Archivo", // titles
+        archivo: ["Archivo", "RubikBold"], // titles; Archivo has no Cyrillic
         rubikBold: "RubikBold",
         rubikReg: "RubikReg",
       },

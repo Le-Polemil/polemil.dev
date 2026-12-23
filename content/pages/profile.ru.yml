@@ -1,10 +1,16 @@
+headTitle: Нужен разработчик?
 title: Нужен разработчик
 contactLink: Связаться со мной
 digest:
   job: Веб-разработчик
-  seniority: Уверенный
+  seniority: с уверенным опытом
   expert: Эксперт
   and: и
+  specialised: специализация
+  degree:
+    before: Диплом
+    name: бакалавра
+    after: по информатике
 photo:
   me: А это я :)
   dog: А это Фло́ки!
@@ -15,3 +21,14 @@ langs:
 stacks:
   prefered: Мой любимый стек
   other: Другие технологии, которые я хорошо знаю
+links:
+  cvLabel: Скачать моё CV
+stats:
+  experience:
+    text: лет опыта
+  projects:
+    text: web проектов
+  technos:
+    text: освоенные технологии
+  words:
+    text: слова
