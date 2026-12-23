@@ -32,7 +32,6 @@ export default function Contact({
     setShowThanks(!!lastContactId)
   }, [lastContactId])
 
-  const [id, setId] = useState<string>()
   const [loading, setLoading] = useState(false)
 
   const onSubmit: FormEventHandler<HTMLFormElement> = async (event) => {
@@ -51,7 +50,6 @@ export default function Contact({
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
 
       const { id } = await response.json()
-      setId(id)
       saveLastContactId(id)
       setShowThanks(true)
     } catch {
@@ -136,9 +134,7 @@ export default function Contact({
           <div className="area-[form] flex flex-col gap-4 items-center bg-stone-50 md:mx-20 my-auto p-12 rounded-xl">
             <Title.h1
               className="pb-6 justify-self-center mt-auto"
-              text={`#${parseInt(id ?? "0") < 10 ? "0" : ""}${
-                id ?? "?"
-              } - ${page.thanks.message}`}
+              text={`#${lastContactId} - ${page.thanks.message}`}
             />
             <div className="relative md:py-12 md:px-32 -m-4">
               <div className="absolute inset-0 bg-indigo-200 rounded-full blur-2xl"></div>

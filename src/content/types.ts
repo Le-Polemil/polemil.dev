@@ -12,7 +12,6 @@ export interface NavigationItem {
   label: string
   icon: string
   url: string
-  hidden?: boolean
 }
 
 export interface Skill {
@@ -36,7 +35,7 @@ export interface Project {
   skills: Skill[]
   image?: ContentImage
   description: string
-  details: string
+  details?: string
 }
 
 export interface Hobby {
@@ -44,7 +43,6 @@ export interface Hobby {
   name?: string
   order: number
   icon: string
-  hidden?: boolean
   image?: ContentImage
   description: string
 }
@@ -56,7 +54,7 @@ export interface Job {
   companyDetails?: string
   dateStart: string
   dateEnd?: string
-  missions: string[]
+  missions?: string[]
   /** One entry per paragraph of the file. */
   story: string[]
 }
