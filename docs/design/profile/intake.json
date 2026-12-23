@@ -1,0 +1,20 @@
+{
+  "slug": "profile",
+  "at": "2026-12-23T21:00:00Z",
+  "mode": "headless",
+  "brief": "Suggest directions for the Profil page",
+  "design_system": {"title": "polemil.dev Design System", "url": "https://claude.ai/artifact/LiUBRvr3sZKXQ6qwNbbXKE"},
+  "topics": {
+    "audience": {"value": ["Recruteur ou employeur français qui survole le site comme un CV en moins d'une minute, puis développeur qui vérifie le fond"], "source": "brief"},
+    "platforms": {"value": ["Mobile et desktop"], "source": "brief"},
+    "system": {"value": ["Explorer tout polemil.dev Design System"], "source": "default"},
+    "screens": {"value": ["Profile"], "source": "brief", "routes": ["/"]},
+    "tasks": {"value": ["Comprendre en quelques secondes qui est Polémil et son métier actuel", "Juger le niveau : années de front-end, langues, diplôme", "Télécharger le CV", "Ouvrir GitHub et LinkedIn", "Continuer vers Comment je travaille, Expérience pro et Projets"], "source": "brief"},
+    "hard_part": {"value": ["Dire qui, quel métier et quel niveau en quelques secondes, tout en servant de carrefour vers trois pages, avec un métier qui a changé et un intitulé pas encore arrêté"], "source": "brief"},
+    "typography": {"value": ["familles du système"], "source": "brief"},
+    "tone": {"value": [], "source": "default"},
+    "loved": {"value": [], "source": "default"},
+    "hated": {"value": ["Prune #704852, fond beige, sauge", "Rangées ou bandes simples empilées"], "source": "brief"},
+    "density": {"value": ["Aéré", "Dense"], "source": "default"}
+  }
+}
