@@ -187,7 +187,7 @@ Axes différents par paire : 1/2 : 3, 1/3 : 4, 1/4 : 3, 2/3 : 3, 2/4 : 4, 3/4 : 
 **Logique** — garde les quatre aplats et les noms géants de la piste 3, et dit en une ligne ce qu'est chaque projet.
 **Ce qui change** — une ligne de texte sous chaque nom ; les anciens clients en plus petit, avec leurs dates ; des lignes plus espacées ; le bloc « 27 projets » remonte en haut de page ; plus d'icônes d'agrandissement.
 **Compromis** — la page défile (1444 px de haut à 1440) : les 27 noms ne tiennent plus dans le premier écran.
-**Contenu** — UNAYA passe dans les projets perso (10 clients, 10 perso).
+**Contenu** — UNAYA est un projet client (11 clients, 9 perso).
 
 ### Écrans
 
