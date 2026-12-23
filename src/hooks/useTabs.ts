@@ -1,15 +1,10 @@
-import { GET_TABS, type TabsDataType } from "@/queries/tabs"
-import { useQuery } from "@apollo/client"
 import { usePathname } from "next/navigation"
-import { useTranslation } from "react-i18next"
+
+import useNavigation from "./useNavigation"
 
 const useTabs = () => {
   const currentRoute = usePathname()
-  const { i18n } = useTranslation()
-  const { data, loading } = useQuery<TabsDataType>(GET_TABS, {
-    variables: { locale: i18n.language },
-  })
-  const tabs = data?.tabs ?? []
+  const tabs = useNavigation()
 
   const currentTabIndex = tabs.findIndex((tab) => tab.url === currentRoute)
   const previousTab =
@@ -20,10 +15,10 @@ const useTabs = () => {
     currentTabIndex + 1 < tabs.length ? tabs[currentTabIndex + 1] : tabs[0]
 
   return {
-    loading,
     tabs,
     previousTab,
     nextTab,
+    currentTabIndex,
     currentTab: currentTabIndex >= 0 ? tabs[currentTabIndex] : null,
   }
 }

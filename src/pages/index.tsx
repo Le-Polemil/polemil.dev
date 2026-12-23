@@ -1,21 +1,23 @@
 import { motion as m } from "framer-motion"
-import { useTranslation } from "react-i18next"
+import { InferGetStaticPropsType } from "next"
 
 import { container, fadeInItem } from "@/animations/pageContainer"
 
 import PageTitle from "@/components/PageTitle"
 import PageTransition from "@/components/PageTransition"
 import Title from "@/components/Title"
+import { getNavigation, getPage } from "@/content"
 import Feat from "@/features/Profile"
 import { AUTHOR, cN } from "@/lib"
 import { type IPageProps } from "@/types"
 
-export default function Profile({ previousRoute }: IPageProps) {
-  const [t] = useTranslation()
-
+export default function Profile({
+  previousRoute,
+  page,
+}: IPageProps & InferGetStaticPropsType<typeof getStaticProps>) {
   return (
     <PageTransition
-      headTitle={t("profile.title") + " ?"}
+      headTitle={page.title + " ?"}
       previousRoute={previousRoute}
       className="page:profile bg-orange-300"
     >
@@ -32,12 +34,12 @@ export default function Profile({ previousRoute }: IPageProps) {
       >
         <PageTitle className="area-[pagetitle] 2xl:area-[overlap/pagetitle]">
           <div className="group flex gap-3">
-            <div>{t("profile.title")}</div>
+            <div>{page.title}</div>
             <div className="group-hover:tilt-shake">?</div>
           </div>
         </PageTitle>
 
-        <Feat.Picture className="area-[photo]" />
+        <Feat.Picture className="area-[photo]" photo={page.photo} />
 
         <m.div
           variants={fadeInItem}
@@ -51,12 +53,26 @@ export default function Profile({ previousRoute }: IPageProps) {
           </Title.h1>
         </m.div>
 
-        <Feat.ContactMe className="area-[mailBtn] 2xl:area-[mailBtn/overlap]" />
+        <Feat.ContactMe
+          className="area-[mailBtn] 2xl:area-[mailBtn/overlap]"
+          text={page.contactLink}
+        />
 
-        <Feat.Digest className="area-[digest]" />
+        <Feat.Digest
+          className="area-[digest]"
+          digest={page.digest}
+          links={page.links}
+        />
 
-        <Feat.Stats className="area-[stats]" />
+        <Feat.Stats className="area-[stats]" stats={page.stats} />
       </m.main>
     </PageTransition>
   )
 }
+
+export const getStaticProps = () => ({
+  props: {
+    navigation: getNavigation(),
+    page: getPage("profile"),
+  },
+})

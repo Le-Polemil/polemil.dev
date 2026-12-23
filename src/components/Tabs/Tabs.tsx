@@ -14,8 +14,7 @@ import Tab from "../Tab"
 export default function Tabs() {
   const pathname = usePathname()
 
-  const { loading, tabs, currentTab, previousTab, nextTab } = useTabs()
-  const currentTabOrder = currentTab?.order
+  const { tabs, currentTabIndex, previousTab, nextTab } = useTabs()
 
   const previousTabUrl = previousTab?.url
   const nextTabUrl = nextTab?.url
@@ -25,8 +24,6 @@ export default function Tabs() {
     onSwipedLeft: () => nextTabUrl && push(nextTabUrl),
     onSwipedRight: () => previousTabUrl && push(previousTabUrl),
   })
-
-  if (loading) return null
 
   return (
     <m.div
@@ -39,10 +36,14 @@ export default function Tabs() {
       )}
       {...swipeHandlers}
     >
-      {tabs.map((tab) => {
-        const { key, order, url, icon, label } = tab
+      {tabs.map((tab, index) => {
+        const { key, url, icon, label } = tab
 
-        const minimalDiff = findMinimalDiff(tabs, currentTabOrder ?? 0, order)
+        const minimalDiff = findMinimalDiff(
+          tabs,
+          Math.max(currentTabIndex, 0),
+          index
+        )
         const absoluteDiff = Math.abs(minimalDiff)
 
         let orderOnMobile
@@ -54,11 +55,11 @@ export default function Tabs() {
           <Tab
             key={key}
             id={key}
-            url={url ?? "/" + key}
-            index={order}
+            url={url}
+            index={index}
             orderOnMobile={orderOnMobile}
             className={cN(
-              currentTabOrder === order
+              currentTabIndex === index
                 ? cN("active", "text-stone-50")
                 : "text-stone-800 hover:text-stone-200"
             )}

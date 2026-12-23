@@ -1,4 +1,4 @@
-import { t } from "i18next"
+import { InferGetStaticPropsType } from "next"
 import dynamic from "next/dynamic"
 import Link from "next/link"
 import { useState } from "react"
@@ -7,62 +7,42 @@ import diplomaAnimation from "@/animations/diploma.json"
 import Button from "@/components/Button"
 import PageTitle from "@/components/PageTitle"
 import PageTransition from "@/components/PageTransition"
+import { getEducations, getJobs, getNavigation, getPage } from "@/content"
 import Feat from "@/features/Timeline"
 import { cN } from "@/lib"
 import { type IPageProps } from "@/types"
 
-const TMP_DATA = [
-  {
-    id: "artprice",
-    title: "Mai 2018",
-    subTitle: "Développeur Full-Stack",
-    children: [
-      "J'intègre Artprice ! Une entreprise de cotation d'art et d'artistes.",
-      "Ils me forment à React et Redux, en parallèle d'un maintient de l'historique en Ruby-on-Rails.",
-    ],
-  },
-  {
-    id: "soluti",
-    title: "Octobre 2019",
-    subTitle: "Développeur Full-Stack",
-    children: [
-      "Je quitte Artprice pour rejoindre une agence Web : Soluti.",
-      "J'y travaille quasi uniquement en binôme avec un dev back Symfony, tant on est complémentaire.",
-    ],
-  },
-  {
-    id: "abbeal",
-    title: "Juin 2021",
-    subTitle: "Ingénieur d'études",
-    children: [
-      "Me voici employé chez Abbeal, une ESN, avec laquelle j'intègre les équipes de Cultura, avant de m'atteler à la refonte de l'app interne.",
-    ],
-  },
-  {
-    id: "freelance",
-    title: "Août 2023",
-    subTitle: "Freelance",
-    length: "h-32 lg:h-52 lg:w-40",
-    children: ["Nouvelle aventure ! Je me lance en freelance."],
-  },
-  {
-    id: "elao",
-    title: "Octobre 2024",
-    subTitle: "Lead développeur front-end",
-    length: "h-56 lg:h-52 lg:w-40",
-    children: ["J’intègre Elao et travaille sur plusieurs apps front (React, Astro) : santé, suivi du temps et usine à sites.",
-    "En parallèle, j’améliore le workflow design→dev grâce aux nouveaux outils IA (MCP Figma, Skills) et rédige des articles sur l’évolution du CSS."],
-  },
-]
+// Room taken on the line, when it differs from TimelineItem's default.
+const LENGTHS: Record<string, string> = {
+  iut: "lg:w-40 h-28",
+  license: "lg:w-12 h-28",
+  freelance: "h-32 lg:h-52 lg:w-40",
+  elao: "h-56 lg:h-52 lg:w-40",
+}
+
+/** "2018-05-14" gives "Mai 2018". */
+function formatMonth(date: string) {
+  const month = new Date(date).toLocaleDateString("fr-FR", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  })
+  return month.charAt(0).toUpperCase() + month.slice(1)
+}
 
 const Lottie = dynamic(() => import("lottie-react"), { ssr: false })
-export default function JobsAndEducations({ previousRoute }: IPageProps) {
-  const [selectedJob, selectJob] = useState("")
+export default function JobsAndEducations({
+  previousRoute,
+  page,
+  educations,
+  jobs,
+}: IPageProps & InferGetStaticPropsType<typeof getStaticProps>) {
   const [activeId, setActiveId] = useState<number | null>(0)
+  const nextId = educations.length + jobs.length
 
   return (
     <PageTransition
-      headTitle="Mes expériences pro"
+      headTitle={page.headTitle}
       previousRoute={previousRoute}
       className="page:timeline bg-indigo-400"
     >
@@ -74,9 +54,9 @@ export default function JobsAndEducations({ previousRoute }: IPageProps) {
           "px-8 lg:px-[8vw] 2xl:px-[5rem] pb-8"
         )}
       >
-        <PageTitle className="area-[pagetitle]" subTitle="Et mes diplômes">
-          Mes expériences
-          <span className="ml-4 mr-2 hidden md:inline">pro</span>
+        <PageTitle className="area-[pagetitle]" subTitle={page.subTitle}>
+          {page.title}
+          <span className="ml-4 mr-2 hidden md:inline">{page.titleSuffix}</span>
           <div className="bounce-in relative ![animation-delay:0.45s]">
             <span className="remove-rounded rounded-[50%] w-1.5 md:w-2 h-1.5 md:h-2 bg-stone-50 inline-block" />
           </div>
@@ -84,78 +64,60 @@ export default function JobsAndEducations({ previousRoute }: IPageProps) {
 
         <div className="area-[timeline] overflow-y-auto lg:flex lg:items-center">
           <Feat.Timeline rgbGradient="129 140 248" beforeLength="h-8 lg:flex-1">
-            <Feat.TimelineItem
-              title="Juillet 2017"
-              subTitle="DUT Informatique"
-              subTitleColor="text-indigo-500"
-              color="text-rose-500"
-              size="w-72 lg:w-52"
-              length="lg:w-40 h-28"
-              active={activeId === 0}
-              onClickOnBar={() => setActiveId(0)}
-              onClose={() => setActiveId(null)}
-              className="!flex-row lg:!flex-col gap-4"
-            >
-              <div className="flex justify-center items-center h-full ">
-                <Lottie
-                  animationData={diplomaAnimation}
-                  className="w-28 md:w-32 lg:w-40 my-auto -ml-8 -mr-6 lg:-my-6 lg:-ml-2"
-                />
-              </div>
-            </Feat.TimelineItem>
-
-            <Feat.TimelineItem
-              title="Mai 2018"
-              subTitle="Licence Générale Informatique"
-              subTitleColor="text-indigo-500"
-              color="text-rose-500"
-              size="w-72 lg:w-52"
-              length="lg:w-12 h-28"
-              active={activeId === 1}
-              onClickOnBar={() => setActiveId(1)}
-              onClose={() => setActiveId(null)}
-              className="!flex-row lg:!flex-col gap-4"
-            >
-              <div className="flex justify-center items-center h-full">
-                <Lottie
-                  animationData={diplomaAnimation}
-                  className="w-28 md:w-32 lg:w-40 my-auto -ml-8 -mr-6 lg:-my-6 lg:-ml-2"
-                />
-              </div>
-            </Feat.TimelineItem>
-
-            {TMP_DATA.map(({ id, children, ...rest }, index) => (
+            {educations.map(({ key, graduation, diploma }, index) => (
               <Feat.TimelineItem
-                key={id}
-                onClick={() => selectJob(id)}
+                key={key}
+                title={graduation}
+                subTitle={diploma}
                 subTitleColor="text-indigo-500"
-                active={activeId === index + 2}
-                onClickOnBar={() => setActiveId(index + 2)}
+                color="text-rose-500"
+                size="w-72 lg:w-52"
+                length={LENGTHS[key]}
+                active={activeId === index}
+                onClickOnBar={() => setActiveId(index)}
                 onClose={() => setActiveId(null)}
-                {...rest}
+                className="!flex-row lg:!flex-col gap-4"
               >
-                {children.map((child, index) => (
-                  <div key={typeof child === "string" ? child : index}>
-                    {child}
-                  </div>
+                <div className="flex justify-center items-center h-full">
+                  <Lottie
+                    animationData={diplomaAnimation}
+                    className="w-28 md:w-32 lg:w-40 my-auto -ml-8 -mr-6 lg:-my-6 lg:-ml-2"
+                  />
+                </div>
+              </Feat.TimelineItem>
+            ))}
+
+            {jobs.map(({ key, title, startLabel, story }, index) => (
+              <Feat.TimelineItem
+                key={key}
+                title={startLabel}
+                subTitle={title}
+                subTitleColor="text-indigo-500"
+                length={LENGTHS[key]}
+                active={activeId === educations.length + index}
+                onClickOnBar={() => setActiveId(educations.length + index)}
+                onClose={() => setActiveId(null)}
+              >
+                {story.map((paragraph) => (
+                  <div key={paragraph}>{paragraph}</div>
                 ))}
               </Feat.TimelineItem>
             ))}
 
             <Feat.TimelineItem
-              title={t("timeline.whats.next")}
+              title={page.next.title}
               color="text-rose-500"
               size="w-80"
               length="relative h-40 lg:flex-1"
-              active={activeId === TMP_DATA.length + 2}
-              onClickOnBar={() => setActiveId(TMP_DATA.length + 2)}
+              active={activeId === nextId}
+              onClickOnBar={() => setActiveId(nextId)}
               onClose={() => setActiveId(null)}
             >
               <div key="hire-me" className="flex justify-center items-center">
                 <Link href="/contact">
                   <Button
                     role="link"
-                    text={t("timeline.hire.me")}
+                    text={page.next.button}
                     icon="north_east"
                   />
                 </Link>
@@ -167,3 +129,16 @@ export default function JobsAndEducations({ previousRoute }: IPageProps) {
     </PageTransition>
   )
 }
+
+export const getStaticProps = () => ({
+  props: {
+    navigation: getNavigation(),
+    page: getPage("timeline"),
+    educations: getEducations(),
+    // Formatted here, so that the browser's language data can't change it.
+    jobs: getJobs().map((job) => ({
+      ...job,
+      startLabel: formatMonth(job.dateStart),
+    })),
+  },
+})

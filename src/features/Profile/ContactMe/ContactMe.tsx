@@ -1,5 +1,4 @@
 import { motion as m } from "framer-motion"
-import { useTranslation } from "react-i18next"
 
 import { fadeInItem } from "@/animations/pageContainer"
 import Title from "@/components/Title"
@@ -10,9 +9,10 @@ import Link from "next/link"
 /**
  * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#ContactMe.dc.html
  */
-export default function ContactMe({ className }: WithClassNameProps) {
-  const [t] = useTranslation()
-
+export default function ContactMe({
+  className,
+  text,
+}: WithClassNameProps & { text: string }) {
   return (
     <m.div
       variants={fadeInItem}
@@ -32,7 +32,7 @@ export default function ContactMe({ className }: WithClassNameProps) {
         </m.span>
         <Title.h2
           className="group-hover:text-stone-50 transition-colors"
-          text={t("contact.me")}
+          text={text}
         />
       </Link>
     </m.div>
