@@ -4,7 +4,7 @@ import useNavigation from "./useNavigation"
 
 const useTabs = () => {
   const currentRoute = usePathname()
-  const tabs = useNavigation()
+  const tabs = useNavigation().filter((item) => item.inTabs !== false)
 
   const currentTabIndex = tabs.findIndex((tab) => tab.url === currentRoute)
   const previousTab =

@@ -1,0 +1,46 @@
+headTitle: Comment je travaille
+label: Comment je travaille
+title:
+  - Je conçois.
+  - L'IA code.
+harness:
+  title: Harnais, rules, skills
+  text: J'outille l'utilisation de l'IA pour les développeurs front.
+expertise:
+  title: "Neuf ans d'expertise front-\u2060end" # \u2060 keeps "front-end" on one line
+  text: Je sais quoi demander à l'IA et je vois quand son code est mauvais.
+tools:
+  title: Mes IA du moment
+  list:
+    - Claude
+    - Codex
+    - Gemini
+diagram: Schéma de ma façon de travailler
+me: Moi
+ai: IA
+# Les étapes, dans l'ordre. `who` : me, ai, ou les deux.
+steps:
+  conception:
+    who: [me]
+    title: Conception
+    text: En atelier avec le client, je comprends son métier et son besoin, puis j'écris le brief.
+  mockup:
+    who: [me, ai]
+    title: Maquette
+    text: Un UX designer, ou moi avec l'IA. Sur Figma ou Claude Design.
+  draft:
+    who: [me]
+    title: Draft
+    text: À partir du brief, je détaille l'UX, l'architecture, les tests et le plan d'attaque.
+  development:
+    who: [ai]
+    title: Intégration et développement
+    text: D'abord dans Storybook, la source de vérité, puis dans l'app.
+  evolution:
+    who: [ai]
+    title: Évolution de l'application
+    text: Toujours à partir des composants Storybook.
+  update:
+    who: [ai]
+    title: Mise à jour des maquettes
+    text: Elles suivent les évolutions de l'app.

@@ -10,7 +10,8 @@ The site is split into distinct, color-coded sections that you navigate through 
 
 - **Profile** — a quick intro with an interactive profile card
 - **Projects** — a carousel of things I've built, with live links and tech breakdowns
-- **Timeline** — my professional journey from agency work to freelance
+- **How I work** (`/how-i-work`) — how I design products with AI, step by step
+- **Experience** (`/timeline`) — my jobs and diplomas, as a spiral of colour blocks
 - **Stack** — technologies, know-how, and soft skills organized in filterable tabs
 - **Hobbies** — a circular carousel of the things I enjoy outside of code (worldbuilding, writing, music, drawing, cooking...)
 - **Contact** — a form to reach me directly
@@ -43,7 +44,7 @@ Edit a file in `content/`, commit, deploy. The pages are generated at build time
 | --- | --- | --- |
 | `content/projects/*.md` | One file per project | Markdown: a description, plus a few fields |
 | `content/hobbies/*.md` | One file per hobby | Markdown |
-| `content/jobs/*.md` | One file per job, the text being the timeline story | Markdown |
+| `content/jobs/*.md` | One file per job: company, dates and missions | Markdown |
 | `content/educations/*.md` | One file per diploma | Markdown |
 | `content/pages/*.yml` | One file per page: titles, labels, links | YAML: short labels, no prose |
 | `content/skills.yml` | Every skill, once | YAML |
@@ -53,10 +54,11 @@ Edit a file in `content/`, commit, deploy. The pages are generated at build time
 | `public/images/` | The images | |
 
 - **Add a project**: create `content/projects/<key>.md` from an existing one. `order` sets its place in the carousel.
-- **Text** is displayed as is: Markdown formatting is not rendered. In a job, a blank line starts a new paragraph.
+- **Text** is displayed as is: Markdown formatting is not rendered. The text of a job is kept but not displayed.
 - **Images** need `width` and `height`. **Links** start with `https://`, or with `/` for a file of `public/`. The build fails otherwise.
-- **`details`** and **`missions`** are optional. They are not displayed yet, nor is the `level` of a skill.
-- **`hidden: true`** keeps a hobby or a menu entry in the files but off the site.
+- **`details`** and **`missions`** are optional. The `missions` of a job are displayed; those of a project are not yet, nor are the `details`, nor the `level` of a skill.
+- **Add a job**: give its file name an area, colours and sizes in `src/features/Experience/experience.module.scss`. The page is one grid, made to fit the screen.
+- **`hidden: true`** keeps a hobby or a menu entry in the files but off the site. **`inTabs: false`** keeps a menu entry out of the tab bar of the older pages.
 - **Translations** go in `<name>.en.md` or `<name>.ru.yml`, with only the fields that differ from French. A field that is not translated is displayed in French. Names of technologies stay in English. In `navigation.yml`, `stack.yml` and `skills.yml`, the languages are side by side in the same file.
 
 To translate the CV itself, add the file to `public/` and set `links.cv` in `profile.en.yml` or `profile.ru.yml`. Until then, every language downloads `/cv.pdf`.

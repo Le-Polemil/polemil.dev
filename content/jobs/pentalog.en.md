@@ -1,9 +1,9 @@
 ---
 title: Full-Stack Developer
-companyDetails: Lyon, France
+companyDetails: Web Agency in Lyon
 missions:
-  - "Working on major projects in tandem: a back-office front-end, a BtoB web application, and an e-commerce site."
-  - Agile (Atlassian Suite, Scrum-master)
+  - "Front-end of a back office, BtoB web application and e-commerce site, working as a pair"
+  - "Agile (Atlassian Suite, Scrum-master)"
 ---
 
 I leave Artprice to join a web agency: Soluti.

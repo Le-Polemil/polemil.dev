@@ -1,7 +1,7 @@
-next:
-  title: Мой следующий проект?
-  button: Нанять меня
 headTitle: Мой опыт работы
-title: Мой опыт
-titleSuffix: работы
-subTitle: И мои дипломы
+title: Опыт работы
+missions: Проекты
+diplomas: Дипломы
+dates:
+  since: "{start} – сейчас"
+  period: "{start} – {end}"

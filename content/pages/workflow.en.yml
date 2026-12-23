@@ -1,0 +1,34 @@
+headTitle: How I work
+label: How I work
+title:
+  - I design.
+  - AI codes.
+harness:
+  title: Harness, rules, skills
+  text: I build the tools that help front-end developers use AI.
+expertise:
+  title: "Nine years of front-\u2060end expertise" # \u2060 keeps "front-end" on one line
+  text: I know what to ask AI for, and I can tell when its code is bad.
+tools:
+  title: My current AIs
+diagram: Diagram of how I work
+me: Me
+ai: AI
+steps:
+  conception:
+    title: Discovery
+    text: In workshops with the client, I learn their business and their needs, then I write the brief.
+  mockup:
+    title: Mockup
+    text: A UX designer, or me with AI. In Figma or Claude Design.
+  draft:
+    text: From the brief, I detail the UX, the architecture, the tests and the plan of attack.
+  development:
+    title: Integration and development
+    text: First in Storybook, the source of truth, then in the app.
+  evolution:
+    title: Evolution of the app
+    text: Always from the Storybook components.
+  update:
+    title: Updating the mockups
+    text: They follow the changes in the app.
