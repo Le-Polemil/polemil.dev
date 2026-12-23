@@ -3,7 +3,7 @@ import { usePathname } from "next/navigation"
 import { useRef } from "react"
 
 import LanguageSwitcher from "@/components/LanguageSwitcher"
-import useNavigation from "@/hooks/useNavigation"
+import useNavigation, { getSection } from "@/hooks/useNavigation"
 import css from "./header.module.scss"
 
 /** Menu of the block pages, in the colours of the page. */
@@ -68,14 +68,14 @@ function Logo() {
 }
 
 function Links() {
-  const pathname = usePathname()
+  const section = getSection(usePathname())
 
   return useNavigation().map(({ key, url, label }) => (
     <Link
       key={key}
       href={url}
       className={css.link}
-      aria-current={url === pathname ? "page" : undefined}
+      aria-current={url === section ? "page" : undefined}
     >
       {label}
     </Link>

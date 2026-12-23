@@ -1,7 +1,5 @@
 import { CSSProperties } from "react"
 
-import { type ContentImage } from "@/content/types"
-
 export interface IPageProps {
   previousRoute: string
   pathname: string
@@ -22,8 +20,3 @@ export interface WithClassNameProps {
   className?: string
 }
 
-export interface ICard {
-  image?: ContentImage
-  title: string
-  description: string
-}

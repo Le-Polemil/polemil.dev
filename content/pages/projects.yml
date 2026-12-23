@@ -1,1 +1,45 @@
 title: Mes projets
+heading: Projets
+labels:
+  more: En savoir plus
+  moreAbout: En savoir plus sur {name}
+  visit: Voir le site
+  code: Code de {name} sur GitHub
+  all: Tous les projets
+  features: Ce qu’on peut y faire
+  company: Entreprise
+  role: Rôle
+  status: Statut
+  dates: Dates
+  skills: Technologies
+  preview: Aperçu du projet
+  previous: Précédent
+  next: Suivant
+  close: Fermer
+
+# Les projets affichés, dans l'ordre, par leur nom de fichier dans content/projects.
+# Un projet absent de ces listes n'apparaît nulle part sur le site.
+clients:
+  title: Projets clients
+  # Écrits en grand. Le premier s'affiche à l'ouverture de la page.
+  large: [unaya, panneaupocket, foodemotion, ansara, sunzil, cultura]
+  small: [miooz, cockpit360, makeorg, cgt, medicofi, artprice]
+personal:
+  title: Projets perso
+  first: gemstone
+  apps:
+    key: zozios
+    large: [penduline, pelican]
+    small: [colibri, parrot, circaetus, manakin]
+  # Les versions de ce site, sur une seule ligne.
+  versions:
+    title: CV Web
+    list:
+      - { key: cv3, label: v3 }
+      - { key: cv2, label: v2 }
+      - { key: cv, label: v1 }
+  medium: [boardgame, bhuumi, muejs]
+  small: [viewtransition, krowns, sandbox]
+articles:
+  title: Articles et meetup
+  list: [cssarticles, meetup]

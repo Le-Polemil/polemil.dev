@@ -1,0 +1,1479 @@
+@use "sass:list";
+@use "sass:math";
+@use "../../styles/blocks" as *;
+
+@include keyframes;
+
+$ink: #292524;
+$light: #fafaf9;
+$petrol: #17506b;
+$sage: #97a58d;
+$beige: #eadbbd;
+
+/// Keyframes of a stain growing from the middle of a block. It keeps the
+/// proportions of the block, then its corners fill in to make a rectangle.
+/// `$phases`, in degrees, place its three sets of bumps.
+@mixin bloom($name, $phases) {
+  $corners: (-1 -1, 1 -1, 1 1, -1 1);
+  $per-side: 14;
+
+  @keyframes #{$name} {
+    @each $step in (0, 10, 20, 32, 45, 60, 75, 88, 100) {
+      $time: $step * 0.01;
+      $size: 1 - math.pow(1 - $time, 2.4);
+      $progress: math.max(0, math.div($time - 0.35, 0.65));
+      $settled: $progress * $progress * (3 - 2 * $progress);
+      $shape: ();
+
+      @for $side from 1 through 4 {
+        $from: list.nth($corners, $side);
+        $to: list.nth($corners, $side % 4 + 1);
+
+        @for $i from 0 to $per-side {
+          $ratio: math.div($i, $per-side);
+          $x: list.nth($from, 1) +
+            (list.nth($to, 1) - list.nth($from, 1)) *
+            $ratio;
+          $y: list.nth($from, 2) +
+            (list.nth($to, 2) - list.nth($from, 2)) *
+            $ratio;
+          $length: math.sqrt($x * $x + $y * $y);
+          $angle: math.atan2($y, $x);
+          $bump: math.sin($angle * 2 + list.nth($phases, 1)) *
+            0.07 +
+            math.sin($angle * 3 + list.nth($phases, 2)) *
+            0.09 +
+            math.sin($angle * 5 + list.nth($phases, 3)) *
+            0.05;
+          $scale: $size * (1 + $bump * (1 - $settled)) * 50%;
+          $round-x: math.div($x, $length);
+          $round-y: math.div($y, $length);
+          $point-x: 50% + ($round-x + ($x - $round-x) * $settled) * $scale;
+          $point-y: 50% + ($round-y + ($y - $round-y) * $settled) * $scale;
+          $shape: list.append(
+            $shape,
+            math.div(math.round($point-x * 10), 10)
+              math.div(math.round($point-y * 10), 10),
+            comma
+          );
+        }
+      }
+
+      #{$step * 1%} {
+        clip-path: polygon(#{$shape});
+      }
+    }
+  }
+}
+
+@include bloom(bloom-showcase, (40deg, 200deg, 310deg));
+@include bloom(bloom-personal, (160deg, 80deg, 20deg));
+@include bloom(bloom-articles, (290deg, 10deg, 130deg));
+
+.root {
+  display: contents;
+}
+
+// ---------------------------------------------------------------- The list
+
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
+  grid-template-areas:
+    "clients-title  clients-title "
+    "featured       featured      "
+    "clients-names  clients-names "
+    "personal-first personal-first"
+    "apps           apps          "
+    "personal-names articles      "
+    "personal-small personal-small";
+  align-content: start;
+
+  // A tablet has room for two columns.
+  @media (min-width: 700px) and (max-width: 1023.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "clients-title  clients-title"
+      "featured       clients-names"
+      "personal-first apps         "
+      "personal-names apps         "
+      "personal-small articles     ";
+  }
+
+  @include desktop {
+    flex: 1;
+    grid-template-rows: 1fr auto;
+    grid-template-columns:
+      minmax(0, 620fr) minmax(0, 460fr)
+      minmax(0, 360fr);
+    grid-template-areas:
+      "clients  showcase personal"
+      "articles showcase personal";
+    align-content: stretch;
+  }
+}
+
+.block {
+  min-width: 0;
+  padding: 1.25rem;
+
+  [data-entering] & {
+    @include motion {
+      @include mobile {
+        @include assemble(left);
+
+        &:nth-child(even) {
+          --slide: 100vw 0;
+        }
+      }
+    }
+  }
+}
+
+.clients,
+.personal {
+  @include mobile {
+    display: contents;
+  }
+
+  // The names spread over the whole height, whatever block they are in.
+  @include desktop {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    .block:not(.apps, .featured),
+    .large,
+    .medium {
+      display: contents;
+    }
+  }
+}
+
+.clients {
+  background: $petrol;
+  color: $light;
+
+  @include desktop {
+    grid-area: clients;
+    padding: u(16px) u(40px) u(18px);
+    background: none;
+  }
+
+  .block:not(.featured) {
+    background: $petrol;
+  }
+}
+
+.personal {
+  background: $sage;
+  color: $ink;
+
+  @include desktop {
+    grid-area: personal;
+    padding: u(16px) u(32px) u(18px);
+  }
+
+  .block:not(.apps) {
+    background: $sage;
+  }
+}
+
+.articles {
+  grid-area: articles;
+  background: $beige;
+  color: $ink;
+
+  @include mobile {
+    display: grid;
+
+    .block {
+      padding: 1.25rem 0.875rem 1.25rem 1rem;
+      background: $beige;
+    }
+
+    .heading {
+      align-items: flex-start;
+    }
+  }
+
+  @include desktop {
+    .block {
+      padding: u(11px) u(40px) u(14px);
+    }
+  }
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: RubikBold;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.3;
+
+  b {
+    font-family: Archivo;
+    font-size: 2.125rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  @include desktop {
+    font-size: u(20px);
+
+    b {
+      font-size: u(38px);
+    }
+  }
+}
+
+.name {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  font-family: Archivo, RubikBold;
+  letter-spacing: -0.02em;
+
+  &:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  small {
+    font-family: RubikBold;
+    font-size: 1.0625rem;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  @include mobile {
+    &:active {
+      opacity: 0.7;
+    }
+  }
+
+  @include desktop {
+    gap: u(10px);
+    min-height: 0;
+    margin-left: u(-10px);
+    padding: 0 u(10px);
+    white-space: nowrap;
+    transition: color 0.12s 0.1s;
+
+    small {
+      font-size: text(18px);
+    }
+
+    &[aria-current] {
+      --gem: #d9a94e;
+      --body: #dbe6f5;
+      color: $light;
+      transition-delay: 0s;
+    }
+
+    // A pointer towards the showcase: the colour is not the only sign.
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: calc(100% + #{u(4px)});
+      width: u(8px);
+      height: u(14px);
+      background: $light;
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+      opacity: 0;
+      translate: u(-8px) -50%;
+      forced-color-adjust: none;
+    }
+
+    .personal &::after {
+      right: calc(100% + #{u(3px)});
+      left: auto;
+      clip-path: polygon(100% 0, 0 50%, 100% 100%);
+      translate: u(8px) -50%;
+    }
+
+    .personal &::after,
+    .articles &::after {
+      background: $ink;
+    }
+
+    &[aria-current]::after {
+      opacity: 1;
+      translate: 0 -50%;
+      transition:
+        translate 0.2s 0.2s,
+        opacity 0.15s 0.2s;
+    }
+  }
+}
+
+.stain {
+  // Room for the bumps of the shape while it moves, see stain.ts.
+  --margin: #{u(12px)};
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--margin) * -1);
+  background: $ink;
+  clip-path: inset(var(--margin));
+  visibility: hidden;
+  pointer-events: none;
+
+  @include mobile {
+    display: none;
+  }
+
+  [aria-current] > & {
+    visibility: visible;
+  }
+}
+
+.icon {
+  flex: none;
+  width: 2.125rem;
+  height: 2.125rem;
+
+  @include desktop {
+    width: u(32px);
+    height: u(32px);
+  }
+}
+
+.large .name {
+  font-size: min(10.2vw, 2.75rem);
+  line-height: 1.3;
+
+  @include desktop {
+    font-size: u(50px);
+    line-height: 1.16;
+  }
+}
+
+.small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+
+  .name {
+    font-family: RubikBold;
+    font-size: 1.1875rem;
+    letter-spacing: 0;
+  }
+
+  @include desktop {
+    gap: 0 u(28px);
+
+    .personal & {
+      gap: 0 u(16px);
+    }
+
+    .name {
+      font-size: text(20px);
+      line-height: 1.7;
+    }
+  }
+}
+
+.medium .name,
+.versions {
+  font-family: Archivo, RubikBold;
+  font-size: min(6.2vw, 2rem);
+  letter-spacing: -0.02em;
+
+  @include desktop {
+    font-size: u(26px);
+    line-height: 1.6;
+  }
+}
+
+.clientsTitle {
+  grid-area: clients-title;
+
+  @include mobile {
+    padding-block: 0.25rem 0.875rem;
+  }
+}
+
+.featured {
+  grid-area: featured;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: $ink;
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+
+  img {
+    flex: 1;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+
+    @media (min-width: 700px) {
+      height: 0;
+      min-height: 16rem;
+      aspect-ratio: auto;
+    }
+  }
+
+  strong {
+    display: block;
+    margin-bottom: 0.625rem;
+    font-family: Archivo, RubikBold;
+    font-size: min(14.5vw, 3.75rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $light;
+    outline-offset: -6px;
+  }
+
+  @include desktop {
+    display: none;
+  }
+}
+
+.featuredText {
+  padding: 1.125rem 1.25rem 1.375rem;
+}
+
+.clientsNames {
+  grid-area: clients-names;
+
+  // Already above, with its picture.
+  @include mobile {
+    .large li:first-child {
+      display: none;
+    }
+
+    .small {
+      margin-top: 0.75rem;
+    }
+  }
+}
+
+.personalFirst {
+  grid-area: personal-first;
+
+  @include mobile {
+    padding-bottom: 0.875rem;
+  }
+}
+
+.first {
+  @include mobile {
+    margin-top: 0.375rem;
+  }
+
+  .name {
+    font-size: 2rem;
+
+    @include desktop {
+      font-size: u(31px);
+      line-height: 1.35;
+    }
+  }
+}
+
+.apps {
+  grid-area: apps;
+
+  @include mobile {
+    --body: #dbe6f5;
+    background: $ink;
+    color: $light;
+  }
+
+  @include desktop {
+    display: block;
+    padding: 0;
+
+    // A bar led by a dot, like the one that ends the logo.
+    &::before,
+    &::after {
+      content: "";
+      display: block;
+      width: u(63px);
+      height: u(8px);
+      margin-left: auto;
+      background:
+        radial-gradient(circle closest-side, currentColor 92%, transparent) 0
+          50% / #{u(5.6px)} #{u(5.6px)} no-repeat,
+        radial-gradient(circle closest-side, currentColor 92%, transparent)
+          #{u(15px)} 50% / 4px 4px no-repeat,
+        linear-gradient(currentColor, currentColor) 100% 50% /
+          calc(#{u(48px)} - 2px) 4px no-repeat;
+    }
+
+    &::before {
+      margin-bottom: u(12px);
+    }
+
+    &::after {
+      margin-top: u(12px);
+    }
+  }
+}
+
+.appsTitle .name {
+  font-size: 1.5rem;
+
+  @include desktop {
+    font-size: u(26px);
+    line-height: 1.4;
+  }
+}
+
+.appsLarge {
+  @include mobile {
+    display: grid;
+    grid-template-columns: 57fr 43fr;
+    margin: 0.5rem 0 0.875rem;
+
+    .name {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.625rem;
+      padding-block: 0.375rem;
+    }
+
+    .icon {
+      width: 4.5rem;
+      height: 4.5rem;
+    }
+  }
+
+  .name {
+    font-size: min(8vw, 2.25rem);
+    line-height: 1.1;
+
+    @include desktop {
+      font-size: u(42px);
+      line-height: 1.22;
+    }
+  }
+
+  .icon {
+    @include desktop {
+      width: u(42px);
+      height: u(42px);
+    }
+  }
+}
+
+.personalNames {
+  grid-area: personal-names;
+
+  @include mobile {
+    padding-right: 0.5rem;
+  }
+}
+
+.versions,
+.versions ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.versions {
+  @include desktop {
+    &,
+    ul {
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+  }
+
+  > span {
+    @include mobile {
+      flex: 1 0 100%;
+    }
+
+    @include desktop {
+      margin-right: u(16px);
+
+      &::after {
+        content: " :";
+      }
+    }
+  }
+
+  .name {
+    min-width: 3rem;
+    font-size: 1.375rem;
+
+    @include desktop {
+      min-width: 0;
+      margin-inline: 0 u(2px);
+      font-size: 1em;
+    }
+  }
+}
+
+.personalSmall {
+  grid-area: personal-small;
+
+  @include mobile {
+    padding-block: 0 1.75rem;
+
+    .small {
+      gap: 0 1.25rem;
+    }
+
+    .name {
+      font-size: 1.125rem;
+    }
+  }
+}
+
+.articlesNames {
+  @include mobile {
+    li {
+      margin-top: 0.75rem;
+    }
+  }
+
+  @include desktop {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 u(28px);
+  }
+
+  .name {
+    font-size: min(5.1vw, 1.625rem);
+    line-height: 1.2;
+
+    @include desktop {
+      font-size: max(0.875rem, #{u(17.6px)});
+      line-height: 1.65;
+    }
+  }
+}
+
+// ------------------------------------------------- A project in short
+
+.showcase {
+  display: none;
+
+  @include desktop {
+    position: relative;
+    display: block;
+    grid-area: showcase;
+    overflow: hidden;
+    background: $ink;
+    color: $light;
+  }
+}
+
+.showcaseProject {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: $ink;
+
+  // The new project slides in, from the side the old one is wiped to.
+  @include motion {
+    .root:not([data-entering]) & {
+      .previewImage {
+        animation: arrive 0.56s cubic-bezier(0.2, 0.75, 0.2, 1);
+      }
+
+      .previewText > * {
+        --rise: #{u(48px)};
+        animation: rise 0.38s cubic-bezier(0.2, 0.75, 0.2, 1) 0.1s backwards;
+      }
+
+      &[data-direction="-1"] {
+        --from: -18%;
+
+        .previewText > * {
+          --rise: #{u(-48px)};
+        }
+      }
+    }
+  }
+}
+
+@keyframes arrive {
+  from {
+    transform: translateY(var(--from, 18%)) scale(1.18);
+  }
+}
+
+.previewImage {
+  flex: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 18.75rem;
+  object-fit: cover;
+  object-position: 50% 0;
+
+  @include desktop {
+    flex: 1 1 u(272px);
+    height: 0;
+    min-height: 0;
+    max-height: u(272px);
+    aspect-ratio: auto;
+  }
+}
+
+.previewText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.125rem 1.25rem 1.375rem;
+  background: $ink;
+
+  h2 {
+    outline: 0;
+    font-size: 2rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+  }
+
+  > p {
+    font-size: 1.125rem;
+    line-height: 1.6875rem;
+  }
+
+  &.withoutImage {
+    h2 {
+      font-size: min(11.5vw, 4rem);
+    }
+
+    > p {
+      font-size: 1.3125rem;
+      line-height: 1.9375rem;
+    }
+  }
+
+  @include mobile {
+    .facts {
+      display: none;
+    }
+  }
+
+  @include desktop {
+    flex: 1 0 auto;
+    gap: u(14px);
+    padding: u(24px) u(32px) u(32px);
+
+    h2 {
+      font-size: u(34px);
+
+      &[data-long="true"] {
+        font-size: u(26px);
+      }
+    }
+
+    &.withoutImage h2 {
+      font-size: u(54px);
+
+      &[data-long="true"] {
+        font-size: u(40px);
+      }
+    }
+
+    > p,
+    &.withoutImage > p {
+      font-size: text(20px);
+      line-height: 1.42;
+    }
+
+    .facts {
+      margin-top: auto;
+    }
+  }
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem 1.75rem;
+
+  dt {
+    font-family: RubikBold;
+    font-size: 0.875rem;
+    color: $beige;
+  }
+
+  dd {
+    font-size: max(0.875rem, #{u(17px)});
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+
+  .previewText & {
+    margin-top: auto;
+    padding-top: 0.375rem;
+
+    @include desktop {
+      margin-top: 0;
+      padding-top: 0;
+    }
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.5rem 0.875rem;
+  background: $light;
+  color: $ink;
+  font-family: Archivo, RubikBold;
+  font-size: 1.0625rem;
+
+  &:hover {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  @include desktop {
+    min-height: max(2.75rem, #{u(48px)});
+    padding: u(8px) u(12px);
+    font-size: text(17px);
+  }
+}
+
+.button,
+.github,
+.back,
+.sheet button,
+.neighbours a,
+.families a,
+.relatives a,
+.articlesList a {
+  &:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+.external {
+  font-size: 1.25rem;
+}
+
+.github {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+
+  svg {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+.articlesList {
+  display: grid;
+  gap: 0.875rem;
+
+  a {
+    display: block;
+    font-family: RubikBold;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    text-decoration: underline 0.09em;
+    text-underline-offset: 0.18em;
+
+    &:hover {
+      text-decoration-thickness: 0.16em;
+    }
+  }
+
+  small {
+    font-size: 0.9375rem;
+  }
+}
+
+// ------------------------------------------------------ Mobile only: the sheet
+
+.sheet {
+  width: 100%;
+  max-width: none;
+  height: min(38.75rem, calc(100dvh - 4.75rem));
+  max-height: none;
+  margin: auto 0 0;
+  overflow: hidden;
+  background: $ink;
+  color: $light;
+  touch-action: pan-y;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+
+    @include motion {
+      --slide: 0 100%;
+      animation: slide 0.34s cubic-bezier(0.2, 0.75, 0.2, 1);
+    }
+  }
+
+  &::backdrop {
+    background: rgb(12 10 9 / 0.6);
+  }
+
+  @include desktop {
+    display: none !important;
+  }
+}
+
+.sheetView {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sheetBar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.625rem 1.25rem calc(0.625rem + env(safe-area-inset-bottom));
+  background: #0c0a09;
+  font-family: RubikBold;
+  font-size: 1.0625rem;
+
+  button {
+    width: 3rem;
+    height: 3rem;
+
+    &:first-child {
+      margin-left: -0.75rem;
+    }
+
+    :global(.material-icons) {
+      font-size: 1.75rem;
+      vertical-align: middle;
+    }
+  }
+
+  > span {
+    min-width: 4rem;
+    text-align: center;
+  }
+
+  .close {
+    width: auto;
+    height: 2.75rem;
+    margin-left: auto;
+    padding: 0 1.125rem;
+    border: 2px solid currentColor;
+  }
+}
+
+// -------------------------------------------------------- The page of a project
+
+.project {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+
+  [data-entering] & {
+    @include motion {
+      > * {
+        animation: rise 0.36s $ease-out calc(0.3s + var(--lag)) backwards;
+      }
+    }
+  }
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 2.75rem;
+  margin-left: 1.25rem;
+  font-family: RubikBold;
+  font-size: 1.0625rem;
+
+  > span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  strong {
+    display: none;
+  }
+
+  &:hover > span {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  @include desktop {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: u(200px);
+    height: u(186px);
+    padding: u(20px) u(14px);
+    background: $ink;
+    color: $light;
+    font-size: text(17px);
+
+    strong {
+      display: block;
+      font-family: Archivo;
+      font-size: u(124px);
+      font-weight: 400;
+      line-height: 0.8;
+      letter-spacing: -0.05em;
+    }
+  }
+}
+
+.projectTitle {
+  width: fit-content;
+  padding: 0.5rem 1.25rem 1.25rem;
+  outline: 0;
+  font-size: min(var(--title-mobile), 6rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+
+  @include desktop {
+    display: flex;
+    align-items: center;
+    min-height: u(186px);
+    max-width: u(1200px);
+    padding: u(12px) 0 0 u(36px);
+    font-size: u(var(--title));
+    line-height: 0.88;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 2.25rem;
+
+  @include mobile {
+    > :not(.projectImage, .neighbours) {
+      margin: 1.5rem 1.25rem 0;
+    }
+  }
+
+  @include desktop {
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-columns: minmax(0, 600fr) minmax(0, 840fr);
+    grid-template-areas:
+      "facts     image     "
+      "links     image     "
+      "relatives text      "
+      "relatives neighbours";
+    margin-top: u(26px);
+    padding: 0;
+
+    .withoutImage & {
+      grid-template-areas:
+        "facts     text      "
+        "links     text      "
+        "relatives text      "
+        "relatives neighbours";
+    }
+  }
+}
+
+.projectImage {
+  width: 100%;
+  height: auto;
+
+  @include desktop {
+    grid-area: image;
+    height: u(496px);
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+}
+
+.projectLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  &:not(:has(a)) {
+    display: none;
+  }
+
+  @include desktop {
+    grid-area: links;
+    padding: 0 u(48px) u(32px) u(40px);
+  }
+}
+
+.text {
+  overflow-wrap: anywhere;
+  max-width: 40em;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+
+  h2 {
+    margin-top: 1.5rem;
+    font-family: RubikBold;
+    font-size: 1.1875rem;
+    font-weight: 400;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  li {
+    position: relative;
+    padding-left: 1.375rem;
+    font-size: 1.0625rem;
+    line-height: 1.625rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.5625rem;
+      left: 0;
+      width: 0.5625rem;
+      height: 0.5625rem;
+      background: currentColor;
+    }
+  }
+
+  @include desktop {
+    grid-area: text;
+    max-width: u(800px);
+    padding: u(56px) u(40px) 0 0;
+    font-size: max(1rem, #{u(24px)});
+    line-height: 1.55;
+
+    h2 {
+      margin-top: u(32px);
+      font-size: max(1rem, #{u(22px)});
+    }
+
+    li {
+      font-size: max(1rem, #{u(20px)});
+      line-height: 1.5;
+    }
+
+    .withoutImage & {
+      padding-top: u(8px);
+    }
+
+    .withoutImage & > p {
+      font-size: u(32px);
+      line-height: 1.45;
+    }
+  }
+}
+
+.projectFacts {
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.125rem 1rem;
+
+    [data-fact="role"],
+    [data-fact="skills"] {
+      grid-column: 1 / -1;
+    }
+  }
+
+  dt {
+    font-family: RubikReg;
+    font-size: 1rem;
+    color: inherit;
+  }
+
+  dd {
+    font-family: RubikBold;
+    font-size: 1.125rem;
+    line-height: 1.625rem;
+  }
+
+  @include desktop {
+    grid-area: facts;
+    padding: u(4px) u(48px) u(28px) u(40px);
+
+    .facts {
+      gap: u(20px) u(24px);
+    }
+
+    dd {
+      font-size: max(1rem, #{u(22px)});
+      line-height: 1.36;
+    }
+  }
+}
+
+.relatives {
+  @include mobile {
+    display: none;
+  }
+
+  grid-area: relatives;
+  padding: u(56px) u(40px);
+
+  h2 {
+    font-family: RubikBold;
+    font-size: max(1.125rem, #{u(24px)});
+    font-weight: 400;
+  }
+
+  b {
+    font-family: Archivo;
+    font-size: 1.6em;
+    font-weight: 400;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: max(1.75rem, #{u(32px)});
+    font-size: max(1rem, #{u(18px)});
+
+    &:hover,
+    &[aria-current] {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    &[aria-current] {
+      font-family: RubikBold;
+    }
+  }
+}
+
+.neighbours {
+  display: grid;
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+
+  @include mobile {
+    margin: 2.25rem 0 -2.25rem;
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    min-height: 8.25rem;
+    padding: 1.125rem 1rem 1.25rem 1.25rem;
+    background: $light;
+    color: $ink;
+
+    & + a {
+      background: $ink;
+      color: $light;
+    }
+
+    &:hover strong {
+      text-decoration: underline 0.08em;
+      text-underline-offset: 0.14em;
+    }
+
+    &:focus-visible {
+      outline-offset: -6px;
+    }
+  }
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 1rem;
+  }
+
+  strong {
+    font-family: Archivo, RubikBold;
+    font-size: min(5.2vw, 1.875rem);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+  }
+
+  @include desktop {
+    grid-area: neighbours;
+    grid-template-columns: 1fr 1fr;
+    margin-top: u(64px);
+
+    a {
+      min-height: u(150px);
+      padding: u(22px) u(28px);
+    }
+
+    strong {
+      font-size: u(34px);
+    }
+  }
+}
+
+.families {
+  display: none;
+
+  @include desktop {
+    display: flex;
+  }
+
+  a {
+    display: flex;
+    flex: 1 1 auto;
+    grid-area: auto;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: row;
+    gap: u(16px);
+    min-height: u(112px);
+    padding: 0 u(40px);
+    font-family: RubikBold;
+    font-size: max(1.125rem, #{u(22px)});
+
+    &:hover {
+      text-decoration: underline 2px;
+      text-underline-offset: 0.2em;
+    }
+
+    &:focus-visible {
+      outline-offset: -6px;
+    }
+  }
+
+  b {
+    font-family: Archivo;
+    font-size: u(68px);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .clients {
+    background: $petrol;
+  }
+}
+
+// ----------------------------------- Entrance of the list, on desktop
+// The showcase opens first, then the names come out of it on both sides while
+// the two other families open. Mobile: see `.block`.
+
+@include motion {
+  @include desktop {
+    [data-entering] .list {
+      --start: calc(0.24s + var(--lag));
+      --names: calc(var(--start) + 0.23s);
+
+      .showcase {
+        animation: bloom-showcase 0.56s linear var(--start) backwards;
+      }
+
+      .previewImage {
+        animation: zoom 0.7s $ease-out var(--start) backwards;
+      }
+
+      .previewText > * {
+        --rise: #{u(24px)};
+        animation: rise 0.36s $ease-out calc(var(--start) + 0.2s) backwards;
+      }
+
+      // The names come from behind the edge of the showcase.
+      .clients {
+        overflow: clip;
+
+        .heading {
+          animation: appear 0.26s var(--names) backwards;
+        }
+
+        li {
+          --slide: #{u(590px)} 0;
+          animation: slide 0.44s $ease-out calc(var(--names) + var(--n) * 30ms)
+            backwards;
+        }
+      }
+
+      .personal {
+        animation: bloom-personal 0.56s linear var(--names) backwards;
+
+        .heading,
+        li,
+        .versions > span {
+          --slide: #{u(-130px)} 0;
+          animation: arrive-side 0.42s $ease-out
+            calc(var(--names) + 0.22s + var(--n, 0) * 18ms) backwards;
+        }
+      }
+
+      .articles {
+        animation: bloom-articles 0.48s linear calc(var(--names) + 0.1s)
+          backwards;
+
+        .block {
+          --slide: #{u(92px)} 0;
+          animation: arrive-side 0.4s $ease-out calc(var(--names) + 0.3s)
+            backwards;
+        }
+      }
+
+      // Last, the stain settles behind the chosen name.
+      [aria-current] .stain {
+        --clip: inset(
+          var(--margin) calc(100% - var(--margin)) var(--margin) var(--margin)
+        );
+        animation: settle 0.3s $ease-out calc(var(--names) + 0.4s) backwards;
+      }
+
+      [aria-current]::after {
+        animation: appear 0.2s calc(var(--names) + 0.6s) backwards;
+      }
+    }
+  }
+}
+
+@keyframes zoom {
+  from {
+    transform: scale(1.18);
+  }
+}
+
+@keyframes settle {
+  from {
+    clip-path: var(--clip);
+  }
+}
+
+@keyframes arrive-side {
+  from {
+    opacity: 0;
+    translate: var(--slide);
+  }
+  30% {
+    opacity: 1;
+  }
+}

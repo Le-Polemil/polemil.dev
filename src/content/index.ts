@@ -105,7 +105,10 @@ function checkLink(link: string | undefined, file: string) {
 }
 
 /** A text is either a string, or one string per language. */
-const text = (value: string | Partial<Record<Locale, string>>, locale: Locale) =>
+const text = (
+  value: string | Partial<Record<Locale, string>>,
+  locale: Locale
+) =>
   typeof value === "string" ? value : (value[locale] ?? value[DEFAULT_LOCALE]!)
 
 function getSkillResolver(locale: Locale) {
@@ -120,10 +123,7 @@ function getSkillResolver(locale: Locale) {
 
 const byOrder = (a: Data, b: Data) => a.order - b.order
 
-export function getPage<Name extends keyof Pages>(
-  name: Name,
-  locale: Locale
-) {
+export function getPage<Name extends keyof Pages>(name: Name, locale: Locale) {
   return read(`pages/${name}`, "yml", locale) as Pages[Name]
 }
 
@@ -133,18 +133,53 @@ export function getNavigation(locale: Locale): NavigationItem[] {
   const items = readBase("navigation.yml") as Data[]
   return items
     .filter((item) => !item.hidden)
-    .map((item) => ({ ...item, label: text(item.label, locale) })) as NavigationItem[]
+    .map((item) => ({
+      ...item,
+      label: text(item.label, locale),
+    })) as NavigationItem[]
 }
 
+/** The keys of content/pages/projects.yml, in the order of the page. */
+function getProjectKeys({ clients, personal, articles }: Pages["projects"]) {
+  const { first, apps, versions, medium, small } = personal
+  return {
+    clients: [...clients.large, ...clients.small],
+    personal: [
+      first,
+      apps.key,
+      ...apps.large,
+      ...apps.small,
+      ...versions.list.map(({ key }) => key),
+      ...medium,
+      ...small,
+    ],
+    articles: articles.list,
+  }
+}
+
+/** Only the projects listed in content/pages/projects.yml, in the same order. */
 export function getProjects(locale: Locale): Project[] {
   const getSkill = getSkillResolver(locale)
-  return readFolder("projects", ["name", "order", "body"], locale)
-    .sort(byOrder)
-    .map(({ body, skills, ...project }) => ({
-      ...project,
-      skills: (skills ?? []).map(getSkill),
-      description: body,
-    })) as Project[]
+  const files = readFolder("projects", ["name", "subTitle", "body"], locale)
+  const families = Object.entries(getProjectKeys(getPage("projects", locale)))
+
+  return families.flatMap(([family, keys]) =>
+    keys.map((key) => {
+      const file = files.find((project) => project.key === key)
+      if (!file) {
+        throw new Error(
+          `content/pages/projects.yml: content/projects/${key}.md does not exist`
+        )
+      }
+      const { body, skills, ...project } = file
+      return {
+        ...project,
+        family,
+        skills: (skills ?? []).map(getSkill),
+        description: body,
+      }
+    })
+  ) as Project[]
 }
 
 export function getHobbies(locale: Locale): Hobby[] {
@@ -208,9 +243,10 @@ export function getStack(locale: Locale): SkillCategory[] {
 }
 
 const plural = (forms: Plural, count: number, locale: Locale) =>
-  (
-    forms[new Intl.PluralRules(locale).select(count)] ?? forms.other
-  ).replace("{count}", String(count))
+  (forms[new Intl.PluralRules(locale).select(count)] ?? forms.other).replace(
+    "{count}",
+    String(count)
+  )
 
 /**
  * The wheel of the Stack page: AI, then the technologies from the most to the
@@ -220,10 +256,7 @@ export function getSkillWheel(locale: Locale): WheelItem[] {
   const { ai, rest, projects: label, more } = getPage("stack", locale)
   const { tools } = getPage("workflow", locale)
   const techs = getStack(locale).find(({ key }) => key === "techs")!
-  // Newest first.
-  const projects = getProjects(locale)
-    .filter((project) => project.isDev)
-    .reverse()
+  const projects = getProjects(locale).filter((project) => project.isDev)
 
   const list = new Intl.ListFormat(locale)
   const summary = (names: string[], max: number) =>

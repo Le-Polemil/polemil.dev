@@ -1,13 +1,11 @@
 ---
-name: CV version site web
+name: CV Web v1
 shortName: CV Web v1
-subTitle: Fonctionnel, multilingue, mais moins élégant.
-order: 2
+subTitle: Mon premier CV en ligne, en français, anglais et russe.
+status: Terminé
 dateInfos: Mai 2023
 link: https://cv.bhuumi.land
 githubLink: https://github.com/Le-Polemil/cv
-isPaused: false
-isDone: true
 isDev: true
 skills:
   - graphql
@@ -23,4 +21,4 @@ image:
 details: "Vous y êtes actuellement ! Fait en React/TS/Tailwind. Evolutions terminées : Récupération des données via Strapi et traduction en anglais et russe."
 ---
 
-Mon premier CV, bien que plus sobre et simple, reste un outil efficace pour présenter mes compétences. Il est disponible en trois langues : français, anglais et russe, assurant une accessibilité internationale. Bien que le design soit moins raffiné, il remplit parfaitement son rôle en communiquant clairement mon parcours professionnel.
+C’est la première version de mon CV en ligne. Elle est plus sobre que les suivantes et existe en français, en anglais et en russe.

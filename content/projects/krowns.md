@@ -1,10 +1,7 @@
 ---
 name: KROWNS
-subTitle: Élégance et artisanat à l'honneur.
-order: 11
-dateInfos: Projet en cours de développement
-isPaused: true
-isDone: false
+subTitle: Une boutique en ligne de couronnes, de broches et de pendentifs.
+status: En pause
 isDev: true
 skills:
   - graphql
@@ -23,4 +20,4 @@ image:
   height: 720
 ---
 
-KROWNS est un e-shop dédié à la vente de couronnes, broches et pendentifs. Initialement axé sur la revente de bijoux, le projet vise également à introduire une catégorie "fait main" pour proposer des créations artisanales personnelles. J'ai déjà designé plusieurs couronnes, intégrant des techniques telles que la sculpture sur bois et le Wire Wrap, pour offrir des pièces uniques. Ces bijoux visent à populariser le port de couronnes esthétiques et modernes, dénuées de toute connotation royale. Avec KROWNS, je souhaite offrir des accessoires uniques qui allient élégance et originalité.
+KROWNS est une boutique en ligne de couronnes, de broches et de pendentifs. Elle commence par la revente, puis proposera mes propres créations. J’ai déjà dessiné plusieurs couronnes, en bois sculpté et en fil de métal (wire wrap). J’aimerais qu’on porte une couronne comme n’importe quel bijou, sans penser à la royauté.

@@ -1,9 +1,9 @@
 import { usePathname } from "next/navigation"
 
-import useNavigation from "./useNavigation"
+import useNavigation, { getSection } from "./useNavigation"
 
 const useTabs = () => {
-  const currentRoute = usePathname()
+  const currentRoute = getSection(usePathname())
   const tabs = useNavigation().filter((item) => item.inTabs !== false)
 
   const currentTabIndex = tabs.findIndex((tab) => tab.url === currentRoute)

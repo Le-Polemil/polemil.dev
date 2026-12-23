@@ -79,40 +79,6 @@
   	"timeline  timeline " 1fr;
 }
 
-.page\:projects {
-  /* prettier-ignore */
-  --base:
-  ".       pagetitle" minmax(4rem, auto)
-  "index   index    " 9rem
-  "desc    image    " 1fr
-  "skills  skills   " minmax(4rem, auto)
-  / 1fr minmax(24rem, 60vh);
-
-  /* prettier-ignore */
-  --md:
-  ".     pagetitle"
-  "index index    " 9rem
-  "desc  image    " 1fr
-  "skills  skills " minmax(6rem, auto)
-  / 1fr minmax(24rem, 60vh);
-
-  @media (orientation: portrait) {
-    /* prettier-ignore */
-    --base:
-  	"index pagetitle" minmax(4rem, auto)
-  	"desc  desc     " 1fr
-  	"image image    " 1fr
-    "skills  skills"  minmax(4rem, auto);
-
-    /* prettier-ignore */
-    --md:
-  	"index pagetitle"
-  	"desc  desc     " auto
-  	"image image    " auto
-    "skills  skills" minmax(6rem, auto);
-  }
-}
-
 .page\:hobbies {
   /* prettier-ignore */
   --base:

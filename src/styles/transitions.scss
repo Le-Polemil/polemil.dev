@@ -156,3 +156,61 @@
     rotate: x 180deg;
   }
 }
+
+// Between the list of projects and a project, see useProjectNavigation.ts.
+::view-transition-group(project-image),
+::view-transition-group(project-title) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+// The picture fills its frame while the frame changes shape.
+::view-transition-old(project-image),
+::view-transition-new(project-image) {
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+::view-transition-group(project-title) {
+  z-index: 1;
+}
+
+[data-projects="next"] {
+  --shift: 4vw;
+}
+
+[data-projects="previous"] {
+  --shift: -4vw;
+}
+
+[data-projects="next"],
+[data-projects="previous"] {
+  &::view-transition-old(project-title) {
+    animation: projectLeaves 0.19s ease-in both;
+  }
+
+  &::view-transition-new(project-title) {
+    animation: projectArrives 0.29s 0.13s ease-out both;
+  }
+
+  &::view-transition-group(project-title) {
+    animation-duration: 1ms;
+  }
+}
+
+@keyframes projectLeaves {
+  to {
+    opacity: 0;
+    translate: calc(var(--shift) * -1) 0;
+  }
+}
+
+@keyframes projectArrives {
+  from {
+    opacity: 0;
+    translate: var(--shift) 0;
+  }
+}
