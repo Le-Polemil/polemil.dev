@@ -20,19 +20,20 @@ export default function Profile({
       headTitle={page.headTitle}
       previousRoute={previousRoute}
       className="page:profile bg-orange-300"
+      paddingHorizontal=""
     >
       <m.main
         variants={container}
         initial="hidden"
         animate="show"
         className={cN(
-          "grid gap-x-6 md:gap-x-10 gap-y-2 sm:gap-y-4 lg:gap-y-8 2xl:gap-y-10",
-          "template-[base] sm:template-[sm] lg:template-[lg] 2xl:template-[2xl]",
-          "px-4 sm:px-8 lg:px-[8vw] 2xl:px-[5rem] pb-8",
-          "h-full overflow-y-auto no-scrollbar"
+          "grid gap-x-4 sm:gap-x-6 lg:gap-x-8",
+          "template-[base] lg:template-[lg]",
+          "px-[--page-px] pb-8",
+          "h-full overflow-x-hidden overflow-y-auto no-scrollbar"
         )}
       >
-        <PageTitle className="area-[pagetitle] 2xl:area-[overlap/pagetitle]">
+        <PageTitle className="area-[pagetitle]">
           <div className="group flex gap-3">
             <div>{page.title}</div>
             <div className="group-hover:tilt-shake">?</div>
@@ -43,7 +44,7 @@ export default function Profile({
 
         <m.div
           variants={fadeInItem}
-          className="area-[name] flex items-end lg:hidden"
+          className="area-[name] flex items-start lg:hidden"
         >
           <Title.h1 className="flex flex-col gap-x-2 whitespace-nowrap">
             {AUTHOR.firstname}
@@ -53,13 +54,17 @@ export default function Profile({
           </Title.h1>
         </m.div>
 
+        <Feat.Languages className="area-[flags] lg:area-[main]" langs={page.langs} />
+
+        <Feat.Ground className="area-[ground]" />
+
         <Feat.ContactMe
-          className="area-[mailBtn] 2xl:area-[mailBtn/overlap]"
+          className="area-[mailBtn] my-4 lg:my-0"
           text={page.contactLink}
         />
 
         <Feat.Digest
-          className="area-[digest]"
+          className="area-[digest] lg:area-[main]"
           digest={page.digest}
           links={page.links}
         />

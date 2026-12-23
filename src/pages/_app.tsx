@@ -23,6 +23,7 @@ import "@/styles/animations.scss"
 import "@/styles/fonts.scss"
 import "@/styles/inputs.scss"
 import "@/styles/pages.scss"
+import "@/styles/profile.scss"
 import "@/styles/transitions.scss"
 import "@fontsource/material-icons-rounded"
 

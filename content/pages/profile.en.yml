@@ -1,12 +1,17 @@
-headTitle: Need a dev?
-title: Need a dev
+headTitle: Need an app?
+title: Need an app
 contactLink: Contact me
 digest:
-  job: Web developer
-  seniority: with solid experience
-  and: and
-  specialised: specialised in
+  role:
+    before: Lead
+    accent: Front-End
+    after: developer at
+  method:
+    before: I design the apps,
+    accent: AI
+    after: writes the code
   expert: Expert in
+  and: and
   degree:
     before: Holder of a
     name: Bachelor's degree
@@ -14,10 +19,11 @@ digest:
 photo:
   me: This is me :)
   dog: And that's Flо́ki !
+  call: Call Flо́ki
 langs:
-  fr: Native
-  en: Confirmed
-  ru: Notions
+  fr: native
+  en: fluent
+  ru: basics
 stacks:
   prefered: My favorite stack
   other: Other techs I know well

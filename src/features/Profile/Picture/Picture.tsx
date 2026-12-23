@@ -1,5 +1,6 @@
 import { motion as m } from "framer-motion"
 import Image from "next/image"
+import { useState } from "react"
 
 import pictureOfMe from "@/../public/picture.jpg"
 import pictureWithoutBg from "@/../public/pictureWithoutBg.png"
@@ -9,72 +10,71 @@ import { type Pages } from "@/content/types"
 import { cN } from "@/lib"
 import { WithClassNameProps } from "@/types"
 
+const PAWS = 14
+
 /**
+ * The photo stands on the ground line, in an arch whose straight sides hide the
+ * edges of the picture. Click it: Flóki goes for a walk along the line.
+ *
  * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Picture.dc.html
  */
 export default function Picture({
   className,
   photo,
 }: WithClassNameProps & { photo: Pages["profile"]["photo"] }) {
+  // Number of the current walk, 0 before the first one.
+  const [walk, setWalk] = useState(0)
+
   return (
     <m.div
       variants={fadeInItem}
-      className={cN(
-        "flex items-end md:items-center lg:justify-end",
-        "mt-auto lg:mb-auto font-rubikBold",
-        className
-      )}
+      className={cN("relative self-end font-rubikBold", className)}
     >
-      <div className="relative group">
-        <Image
-          className={cN(
-            "flex-1 rounded-full aspect-square object-cover overflow-hidden",
-            "group-hover:blur transition-all duration-300 min-w-30 sm:min-w-48"
-          )}
-          style={{ width: "var(--picture-clamp)" }}
-          src={pictureOfMe}
-          alt={photo.dog}
-        />
+      <button
+        type="button"
+        aria-label={photo.call}
+        className="arch group"
+        onClick={() => setWalk(walk + 1)}
+      >
+        <span className="arch-window">
+          <Image
+            className="group-hover:blur-sm transition-all duration-300"
+            src={pictureOfMe}
+            alt=""
+          />
+        </span>
 
-        <div
-          className="inset-0 absolute border-4 border-stone-50 border-dashed rounded-full z-[5] rotate-[-20deg] group-hover:rotate-12"
-          style={{ transition: "all 1s, border-top-color 0.3s" }}
-        />
-        <div
-          className="inset-0 absolute border-4 border-stone-50 group-hover:border-t-[transparent] border-dashed rounded-full z-[7] rotate-[-20deg] group-hover:rotate-12"
-          style={{ transition: "all 1s, border-top-color 0.3s" }}
-        />
+        <svg className="arch-ring" viewBox="0 0 200 250" aria-hidden>
+          <path d="M3 250V100a97 97 0 0 1 194 0V250" />
+        </svg>
 
-        <Image
-          className={cN(
-            "flex-1 rounded-full aspect-square object-cover overflow-hidden",
-            "transition-all duration-300 origin-bottom z-[4] group-hover:scale-110 group-hover:z-[6]",
-            "absolute left-0 top-0 w-full h-full [clip-path:ellipse(43.5%_48%_at_50%_50%)]",
-            "ease-[cubic-bezier(.31,.06,0.2,2)]"
-          )}
-          src={pictureWithoutBg}
-          alt={photo.dog}
-        />
+        <span className="arch-pop">
+          <Image src={pictureWithoutBg} alt={`${photo.me} ${photo.dog}`} />
+        </span>
 
-        <div
-          className={cN(
-            "hidden lg:flex flex-col-reverse group-hover:fade-in z-10 w-auto text-nowrap text-lg",
-            "absolute -top-16 left-0 2xl:right-2/3"
-          )}
-        >
-          <SVG.ZigZagArrow className="ml-10 -rotate-[135deg]" size={30} />
+        <span className="arch-label arch-label-me" aria-hidden>
           <span>{photo.me}</span>
-        </div>
-        <div
-          className={cN(
-            "hidden lg:flex flex-col group-hover:fade-in z-10 w-auto text-nowrap text-lg",
-            "absolute -bottom-16 left-0 2xl:right-2/3"
-          )}
-        >
-          <SVG.ZigZagArrow className="ml-10 rotate-[135deg]" size={30} />
+          <SVG.ZigZagArrow className="rotate-[45deg]" size={30} />
+        </span>
+        <span className="arch-label arch-label-dog" aria-hidden>
           <span>{photo.dog}</span>
-        </div>
-      </div>
+          <SVG.ZigZagArrow className="ml-auto rotate-[45deg]" size={30} />
+        </span>
+      </button>
+
+      {walk > 0 && (
+        <span key={walk} className="walk" aria-hidden>
+          {Array.from({ length: PAWS }, (_, i) => (
+            <span
+              key={i}
+              className="material-icons"
+              style={{ "--i": i } as React.CSSProperties}
+            >
+              pets
+            </span>
+          ))}
+        </span>
+      )}
     </m.div>
   )
 }

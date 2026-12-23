@@ -9,39 +9,38 @@
 }
 
 .page\:profile {
-  --picture-clamp: clamp(7.5rem, 15vw, 18rem);
+  --page-px: 1rem;
+  @media (min-width: 640px) {
+    --page-px: 2rem;
+  }
+  @media (min-width: 1024px) {
+    --page-px: 8vw;
+  }
+  @media (min-width: 1536px) {
+    --page-px: calc(3vw + 5rem);
+  }
+  @media (min-width: 1780px) {
+    --page-px: calc(20vw - 5rem);
+  }
 
   /* prettier-ignore */
   --base:
-  	"pagetitle pagetitle" minmax(2rem, auto)
-  	"photo     .        "
-  	"photo     name     "
+    "pagetitle pagetitle" minmax(3rem, auto)
+    "photo     name     " 1fr
+    "photo     flags    " auto
+    "ground    ground   " auto
     "digest    digest   " auto
     "mailBtn   mailBtn  " auto
-    "stats     stats    " 1fr
+    "stats     stats    " auto
   / auto 1fr;
 
   /* prettier-ignore */
-  --sm:
-    "mailBtn mailBtn pagetitle pagetitle"
-  	"photo   name    name      .        " 1fr
-  	"digest  digest  digest    digest   " minmax(auto, 30vh)
-  	"stats   stats   stats     stats    "
-   / auto auto 1fr;
-
-  /* prettier-ignore */
   --lg:
-    "mailBtn mailBtn      pagetitle pagetitle"
-    "photo   digest digest    digest   " 1fr
-    "stats   stats  stats     stats    "
-    ;
-
-  /* prettier-ignore */
-  --2xl:
-  	"mailBtn overlap pagetitle" minmax(6rem, auto)
-  	"photo   digest .        " 1fr
-  	"stats   stats  stats    "
-  / 1fr minmax(50rem, 1fr)  1fr;
+    "mailBtn mailBtn pagetitle" auto
+    "photo   main    main     " 1fr
+    "ground  ground  ground   " auto
+    "stats   stats   stats    " auto
+  / auto 1fr auto;
 
   .stats {
     /* prettier-ignore */

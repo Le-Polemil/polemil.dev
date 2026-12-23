@@ -1,13 +1,18 @@
-headTitle: Besoin d'un dev ?
-title: Besoin d'un dev
+headTitle: Besoin d'une app ?
+title: Besoin d'une app
 contactLink: Me contacter
 digest:
-  job: Développeur Web
-  seniority: Confirmé
+  role:
+    before: Lead
+    accent: Front-End
+    after: chez
+  company: Elao_
+  method:
+    before: Je conçois les apps,
+    accent: l'IA
+    after: écrit le code
   expert: Expert
   and: et
-  specialised: spécialisé
-  specialty: Front-End
   technos:
     - React
     - Typescript
@@ -18,10 +23,11 @@ digest:
 photo:
   me: Ici c'est moi :)
   dog: Et là c'est Flо́ki !
+  call: Appeler Flо́ki
 langs:
-  fr: Natif
-  en: Confirmé
-  ru: Notions
+  fr: natif
+  en: confirmé
+  ru: notions
 stacks:
   prefered: Ma stack préférée
   other: Mes autres technos phares
