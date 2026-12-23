@@ -18,6 +18,9 @@ interface ICircularCarouselProps {
   onActiveChange?(active: number): void
 }
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#CircularCarousel.dc.html
+ */
 export default function CircularCarousel({
   items,
   className,

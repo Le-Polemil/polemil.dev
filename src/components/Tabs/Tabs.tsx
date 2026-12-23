@@ -8,6 +8,9 @@ import { useRouter } from "next/router"
 import { useSwipeable } from "react-swipeable"
 import Tab from "../Tab"
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Tabs.dc.html
+ */
 export default function Tabs() {
   const pathname = usePathname()
 

@@ -17,6 +17,9 @@ const seeMoreClass = cN(
 
 const DEFAULT_VISIBLE_COUNT = 4
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Techs.dc.html
+ */
 export default function Techs({ className, data }: ITechs) {
   return (
     <div

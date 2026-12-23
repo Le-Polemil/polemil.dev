@@ -10,6 +10,9 @@ interface ITextWithTooltipProps {
   tag: keyof JSX.IntrinsicElements
 }
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#TextWithTooltip.dc.html
+ */
 export default function TextWithTooltip({
   children,
   className,

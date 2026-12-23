@@ -5,6 +5,9 @@ interface IInputText extends InputHTMLAttributes<HTMLInputElement> {
   label?: string
 }
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#InputText.dc.html
+ */
 export default function InputText({
   label = "Label",
   type = "text",

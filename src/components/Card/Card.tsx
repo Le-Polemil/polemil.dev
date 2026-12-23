@@ -10,6 +10,9 @@ interface ICardProps {
   imgContainerClassName?: string
   noOverlay?: boolean
 }
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Card.dc.html
+ */
 export default function Card({
   className,
   imgContainerClassName,

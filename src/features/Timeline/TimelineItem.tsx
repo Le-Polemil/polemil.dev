@@ -23,6 +23,9 @@ interface ITimelineItemProps {
   onClickOnBar?(): void
 }
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#TimelineItem.dc.html
+ */
 export default function TimelineItem({
   title,
   subTitle,

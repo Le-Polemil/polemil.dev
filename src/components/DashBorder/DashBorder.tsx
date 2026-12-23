@@ -12,6 +12,9 @@ interface IDashBorder {
   ry?: string
   rectClassName?: string
 }
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#DashBorder.dc.html
+ */
 export default function DashBorder({
   className,
   style,

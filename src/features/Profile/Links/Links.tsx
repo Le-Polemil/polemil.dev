@@ -7,6 +7,9 @@ import SVG from "@/components/svg"
 import { CV_URL, cN } from "@/lib"
 import { WithClassNameProps } from "@/types"
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Links.dc.html
+ */
 export default function Links({ className }: WithClassNameProps) {
   const ref = useRef<HTMLAnchorElement>(null)
   const [refWidth, setWidth] = useState<number>()

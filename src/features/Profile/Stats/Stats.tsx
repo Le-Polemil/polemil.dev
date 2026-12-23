@@ -4,6 +4,9 @@ import { WithClassNameProps } from "@/types"
 import { motion as m } from "framer-motion"
 import { Stat } from "./Stat"
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Stats.dc.html
+ */
 export default function Stats({ className }: WithClassNameProps) {
   return (
     <m.div

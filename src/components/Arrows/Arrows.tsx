@@ -8,6 +8,9 @@ import { useRouter } from "next/router"
 import { useEffect, useRef, useState } from "react"
 import { appearFromLeft, appearFromRight } from "../../animations/pageContainer"
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Arrows.dc.html
+ */
 export default function Arrows() {
   const [scrollQty, setScrollQty] = useState(0)
   const { previousTab, currentTab, nextTab } = useTabs()
