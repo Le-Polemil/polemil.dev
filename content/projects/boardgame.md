@@ -6,7 +6,6 @@ dateInfos: En cours de conception
 isPaused: false
 isDone: false
 isDev: true
-skills: []
 image:
   src: /images/projects/boardgame.png
   width: 1167

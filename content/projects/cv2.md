@@ -8,7 +8,13 @@ githubLink: https://github.com/Le-Polemil/cv-v2
 isPaused: false
 isDone: false
 isDev: true
-skills: []
+skills:
+  - graphql
+  - techs.next
+  - techs.react
+  - techs.strapi
+  - tailwind
+  - typescript
 image:
   src: /images/projects/cv2.jpg
   alt: Page d'accueil de polemil.dev

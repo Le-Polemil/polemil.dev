@@ -7,7 +7,13 @@ link: https://fr.artprice.com/
 isPaused: false
 isDone: true
 isDev: true
-skills: []
+skills:
+  - angular
+  - techs.react
+  - rubyOnRails
+  - sql
+  - ruby
+  - javascript
 image:
   src: /images/projects/artprice.jpg
   alt: Page d'accueil d'Artprice.com

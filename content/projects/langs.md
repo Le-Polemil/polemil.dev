@@ -6,7 +6,6 @@ dateInfos: 2022 - Aujourd'hui
 isPaused: false
 isDone: false
 isDev: false
-skills: []
 image:
   src: /images/projects/langs.jpg
   alt: Drapeaux

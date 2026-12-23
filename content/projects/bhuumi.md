@@ -7,7 +7,11 @@ link: https://bhuumi.land
 isPaused: true
 isDone: false
 isDev: true
-skills: []
+skills:
+  - graphql
+  - techs.react
+  - techs.strapi
+  - typescript
 image:
   src: /images/projects/bhuumi.jpg
   alt: Page d'accueil de Bhuumi.land (illustrations de la BNF, en attendant d'avoir mon propre landscape)

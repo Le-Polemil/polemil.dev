@@ -7,7 +7,6 @@ link: https://docs.google.com/presentation/d/1NIk0ccGJK8D_y-aYbkXAeu2K3yzSwVOB/e
 isPaused: false
 isDone: true
 isDev: false
-skills: []
 image:
   src: /images/projects/meetup.jpg
   alt: Diapo d'entrée de mon meetup CSS sur des Tips'n'Tricks ainsi que sur l'Atomic CSS
