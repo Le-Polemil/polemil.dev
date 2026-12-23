@@ -11,6 +11,10 @@ skills:
   - typescript
   - vite
   - supabase
+  - node
+  - css
+  - vitest
+  - playwright
 image:
   src: /images/projects/pelican.jpg
   alt: "Pélican : planifiez vos repas de la semaine"

@@ -10,6 +10,9 @@ skills:
   - typescript
   - vite
   - postgre
+  - node
+  - vitest
+  - playwright
 features:
   title: Ce qui est prévu
   list:
