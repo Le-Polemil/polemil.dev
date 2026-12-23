@@ -10,6 +10,15 @@
       "sha256": "2214af58921e1495d9ce886c52a738b2e8ead7246ac29f4f1e50a3cd3f43e3d0",
       "source": "src/components/Arrows/Arrows.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:03Z"
     },
     "Button": {
@@ -21,6 +30,15 @@
       "sha256": "b03094e21007c3aed84b11a388a55253ce8fd7f80f27159919c3786673895e53",
       "source": "src/components/Button/Button.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:03Z"
     },
     "Card": {
@@ -32,18 +50,36 @@
       "sha256": "636b90e215b2ccc1c6f545bdc307cf8b18f7f7a439c718a9ccaa3f1ddd9162ea",
       "source": "src/components/Card/Card.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:04Z"
     },
     "Carousel": {
       "artboard_sha256": "4a22b33b113b3b67943cd3762ae8fd9422073c7712d4484382ff6fb80e7bd3bf",
-      "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+      "commit": "603276426bee8b43fa0687d06db5e225d94bddec",
       "dirty": false,
       "file": "Carousel.dc.html",
-      "section": "Atoms",
+      "section": "Molecules",
       "sha256": "b27f649e58454cc15658dbf6232eb0c789f833532f67361ce0eb8f26c9e646f1",
       "source": "src/features/Projects/Carousel/Carousel.tsx",
       "status": "transcribed",
-      "transcribed_at": "2026-12-22T13:33:06Z"
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
+      "transcribed_at": "2026-12-23T08:41:07Z"
     },
     "CircularCarousel": {
       "artboard_sha256": "2da7461727791bef7962f5e19921f00e7854f6790fce4d18f068ea15ab04536a",
@@ -54,18 +90,36 @@
       "sha256": "5c3ce90131be92f70bf5834348cd2fe1445073027469ffe9b67e35e3cdc0fa46",
       "source": "src/components/CircularCarousel/index.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:04Z"
     },
     "ContactMe": {
       "artboard_sha256": "28b13b7d4c249ba7d68edbf3198d1751bb62d1c9f17358f2fabdf053fb0d382a",
-      "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+      "commit": "603276426bee8b43fa0687d06db5e225d94bddec",
       "dirty": false,
       "file": "ContactMe.dc.html",
-      "section": "Atoms",
+      "section": "Molecules",
       "sha256": "a712aacc0856ce8de3939756e421aed6614f4fea05a089254cfcb1defec17849",
       "source": "src/features/Profile/ContactMe/ContactMe.tsx",
       "status": "transcribed",
-      "transcribed_at": "2026-12-22T13:33:05Z"
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
+      "transcribed_at": "2026-12-23T08:41:07Z"
     },
     "DashBorder": {
       "artboard_sha256": "4e60ab22ecdb9c421eb9ad4be587dfe099f007fa7c64b364510933205d481c50",
@@ -76,40 +130,76 @@
       "sha256": "d6f939da4e3fc2cdd30cec74b02745107d7b17ffecf4ad55f0efac39bc6e27e1",
       "source": "src/components/DashBorder/DashBorder.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:04Z"
     },
     "Details": {
       "artboard_sha256": "3dbc6ceec87c191d80209050907de657dbe3cd9bbc1e885819b3773575653efd",
-      "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+      "commit": "603276426bee8b43fa0687d06db5e225d94bddec",
       "dirty": false,
       "file": "Details.dc.html",
-      "section": "Atoms",
+      "section": "Molecules",
       "sha256": "7f3cead32424f11b9a9c953cdc982ee912c306e8ce810421fe581a2f72d2ac75",
       "source": "src/features/Projects/Details/Details.tsx",
       "status": "transcribed",
-      "transcribed_at": "2026-12-22T13:33:06Z"
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
+      "transcribed_at": "2026-12-23T08:41:07Z"
     },
     "Digest": {
       "artboard_sha256": "8874816503e2633bd9e30e3f83e621a51b9fbefbfa7fdd5c59c8c5d2a36b5d6f",
-      "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+      "commit": "603276426bee8b43fa0687d06db5e225d94bddec",
       "dirty": false,
       "file": "Digest.dc.html",
-      "section": "Atoms",
+      "section": "Organisms",
       "sha256": "a780b6233581ca2e3bbd51edec35015554c218a31ecc80d661b67acb69d555f8",
       "source": "src/features/Profile/Digest/Digest.tsx",
       "status": "transcribed",
-      "transcribed_at": "2026-12-22T13:33:05Z"
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
+      "transcribed_at": "2026-12-23T08:41:08Z"
     },
     "Form": {
       "artboard_sha256": "6a46c66dc07f8cf96289e3aa9e0fb2d134744bf5383db26ccaadfeaaaa7fea61",
-      "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+      "commit": "603276426bee8b43fa0687d06db5e225d94bddec",
       "dirty": false,
       "file": "Form.dc.html",
-      "section": "Atoms",
+      "section": "Organisms",
       "sha256": "e75608d1b4a0aff70c7e278273a8d48e84a6a51f9c159641ea4579ed122c315c",
       "source": "src/features/Contact/Form/Form.tsx",
       "status": "transcribed",
-      "transcribed_at": "2026-12-22T13:33:05Z"
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
+      "transcribed_at": "2026-12-23T08:41:08Z"
     },
     "FranceFlag": {
       "artboard_sha256": "79d33c858d47dda5b65a9b921903a92d2e2e224908b8d6a5966ea9de7f1225ec",
@@ -120,6 +210,15 @@
       "sha256": "8ea3f54640da490e47404764c645ade7f476f122393f4dd30cf31c69f2bb1b9b",
       "source": "src/components/svg/FranceFlag/FranceFlag.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:05Z"
     },
     "Github": {
@@ -131,6 +230,15 @@
       "sha256": "eab53652a316b5112c519a61508ba31938a6814825936ea0c5064e2146b78c1a",
       "source": "src/components/svg/Github/Github.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:05Z"
     },
     "GreatBritainFlag": {
@@ -142,29 +250,56 @@
       "sha256": "19861cbdf099cf2c838991fc82694faa43b0b498d86c38947ad9be2d41aa48f7",
       "source": "src/components/svg/GreatBritainFlag/GreatBritainFlag.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:05Z"
     },
     "InputText": {
       "artboard_sha256": "e1056f71f69cf9ed33716ef9f77e651db9b74b802adb91961902a1e3eb9b43ce",
-      "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+      "commit": "603276426bee8b43fa0687d06db5e225d94bddec",
       "dirty": false,
       "file": "InputText.dc.html",
-      "section": "Atoms",
+      "section": "Molecules",
       "sha256": "ae4d8f5f45c06094af21ce34fdc9ba176398d994ebdedddac3264d0b187a3d77",
       "source": "src/components/inputs/InputText/InputText.tsx",
       "status": "transcribed",
-      "transcribed_at": "2026-12-22T13:33:04Z"
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
+      "transcribed_at": "2026-12-23T08:41:08Z"
     },
     "Languages": {
       "artboard_sha256": "5cfed51d0147504b978c6fc2952b2df8ee9ee7a96f21e0a989cea553269604ea",
-      "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+      "commit": "603276426bee8b43fa0687d06db5e225d94bddec",
       "dirty": false,
       "file": "Languages.dc.html",
-      "section": "Atoms",
+      "section": "Molecules",
       "sha256": "cb059ba89a82fb891768dc02c0a1e31e1c245fbfe7fcaa78389ff9379989e451",
       "source": "src/features/Profile/Languages/Languages.tsx",
       "status": "transcribed",
-      "transcribed_at": "2026-12-22T13:33:05Z"
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
+      "transcribed_at": "2026-12-23T08:41:08Z"
     },
     "Linkedin": {
       "artboard_sha256": "5edc7c963ae59a64dde5418b36070152ec6a79491693f15a22f3a81134ef144b",
@@ -175,6 +310,15 @@
       "sha256": "c2cb10df32f19c6d48e86df65b00876ab732efe7ca6dce062fc146f85d14f7dd",
       "source": "src/components/svg/Linkedin/Linkedin.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:05Z"
     },
     "Links": {
@@ -186,6 +330,15 @@
       "sha256": "1bac95cc98113f37b45ded6d54ba2afbd2602b56595763466038d1064309ca67",
       "source": "src/features/Profile/Links/Links.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:06Z"
     },
     "Logo": {
@@ -197,6 +350,15 @@
       "sha256": "b4e2e041928c620ca60036048f0eaccfe96b9a87fe49a12550980b69f41f8815",
       "source": "src/components/Logo/Logo.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:04Z"
     },
     "Other": {
@@ -208,18 +370,36 @@
       "sha256": "ce00238fd17fb31bda9a9dc2c5ec30d27639366903394328a02426ccf454da0a",
       "source": "src/features/Profile/Stacks/Other.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:06Z"
     },
     "PageTitle": {
       "artboard_sha256": "28ab2927cba9a3aa09c2b42ffcc7b510585edfad33dbea4cafb05dcb97e94e6e",
-      "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+      "commit": "603276426bee8b43fa0687d06db5e225d94bddec",
       "dirty": false,
       "file": "PageTitle.dc.html",
-      "section": "Atoms",
+      "section": "Molecules",
       "sha256": "1f283c4436031f7cb67a4c03f41279e167c90bbbe7d9948289fb00adc197a8a2",
       "source": "src/components/PageTitle/PageTitle.tsx",
       "status": "transcribed",
-      "transcribed_at": "2026-12-22T13:33:04Z"
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
+      "transcribed_at": "2026-12-23T08:41:08Z"
     },
     "PageTransition": {
       "artboard_sha256": "eb790e4e3b084ea53d621f63ddf26b78b30146e1588470c7bca85c7ceb15529a",
@@ -230,29 +410,56 @@
       "sha256": "031d101944042e97900a79d3e907d13d615ca3da0bb5fe722509a1cdd31fb3b8",
       "source": "src/components/PageTransition/PageTransition.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:04Z"
     },
     "Picture": {
       "artboard_sha256": "33d5e76cad85b76edcdbd79bf5c51ba2d685cb6ea834f01f6387b5c81d09b038",
-      "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+      "commit": "603276426bee8b43fa0687d06db5e225d94bddec",
       "dirty": false,
       "file": "Picture.dc.html",
-      "section": "Atoms",
+      "section": "Molecules",
       "sha256": "c04568e5ba85de3db1a3a8f20a53475857a5478ede13260230c51a916a386117",
       "source": "src/features/Profile/Picture/Picture.tsx",
       "status": "transcribed",
-      "transcribed_at": "2026-12-22T13:33:06Z"
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
+      "transcribed_at": "2026-12-23T08:41:08Z"
     },
     "Prefered": {
       "artboard_sha256": "3098ec4ebf53815619d985227f48b3cd59ac0a920e5cb7d8b6488a6165fd71ec",
-      "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+      "commit": "603276426bee8b43fa0687d06db5e225d94bddec",
       "dirty": false,
       "file": "Prefered.dc.html",
-      "section": "Atoms",
+      "section": "Molecules",
       "sha256": "048d21045b2f194c3673164947d9d0148aa60c9ab9924c1d0112568504e96c19",
       "source": "src/features/Profile/Stacks/Prefered.tsx",
       "status": "transcribed",
-      "transcribed_at": "2026-12-22T13:33:06Z"
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
+      "transcribed_at": "2026-12-23T08:41:08Z"
     },
     "RussiaFlag": {
       "artboard_sha256": "f5ec86298f0bf1f4c268e704bd17fc76895edab88468d925e8f46a182c2cceb8",
@@ -263,6 +470,15 @@
       "sha256": "f8e14e769182ba699f56c67bcaef43a61e5cc0de46619646e551cd81e13137ac",
       "source": "src/components/svg/RussiaFlag/RussiaFlag.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:05Z"
     },
     "Stat": {
@@ -274,6 +490,15 @@
       "sha256": "0b08749810f8d785d7c5db74a394a72cee961114fce12433f00412ab53b4ed1b",
       "source": "src/features/Profile/Stats/Stat.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:06Z"
     },
     "Stats": {
@@ -285,6 +510,15 @@
       "sha256": "de966251fcd56be32d600b11da9f189e8c665b851272d1b67406013c427a66e8",
       "source": "src/features/Profile/Stats/Stats.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:06Z"
     },
     "Tab": {
@@ -296,40 +530,76 @@
       "sha256": "3a0b4afa5aca824e0a0f8a58747be8e958a094a05a075f538b8551e6c85beb3a",
       "source": "src/components/Tab/Tab.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:04Z"
     },
     "Tabs": {
       "artboard_sha256": "15a5501603bb9c27f15da0f1a5cb88f9a2ff4924749aa9c0dce672eb16e818ac",
-      "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+      "commit": "603276426bee8b43fa0687d06db5e225d94bddec",
       "dirty": false,
       "file": "Tabs.dc.html",
-      "section": "Atoms",
+      "section": "Molecules",
       "sha256": "2927d7dbe2591c6e7af1d26f7ece9f5920797cba74d41e7fa82f549b79502423",
       "source": "src/components/Tabs/Tabs.tsx",
       "status": "transcribed",
-      "transcribed_at": "2026-12-22T13:33:04Z"
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
+      "transcribed_at": "2026-12-23T08:41:09Z"
     },
     "Techs": {
       "artboard_sha256": "ea307c1d1862a98181cb085dae0fc10d24fc2d8e02a237d22088ee4a2611d91d",
-      "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+      "commit": "603276426bee8b43fa0687d06db5e225d94bddec",
       "dirty": false,
       "file": "Techs.dc.html",
-      "section": "Atoms",
+      "section": "Molecules",
       "sha256": "803ffc37045d3dacbbe9d2d07185084e666fcd27de671b56e1f82327f871bbf3",
       "source": "src/features/Stack/Techs/Techs.tsx",
       "status": "transcribed",
-      "transcribed_at": "2026-12-22T13:33:06Z"
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
+      "transcribed_at": "2026-12-23T08:41:09Z"
     },
     "TextArea": {
       "artboard_sha256": "427cc76f945c076327cdf344be724eff0cd1c946cd5b52cfe59d9f68208481ee",
-      "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+      "commit": "603276426bee8b43fa0687d06db5e225d94bddec",
       "dirty": false,
       "file": "TextArea.dc.html",
-      "section": "Atoms",
+      "section": "Molecules",
       "sha256": "7e77bb1c803204c40d94bb5951c0841b756e366160071d4d483d4ce72f9274fc",
       "source": "src/components/inputs/TextArea/TextArea.tsx",
       "status": "transcribed",
-      "transcribed_at": "2026-12-22T13:33:05Z"
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
+      "transcribed_at": "2026-12-23T08:41:09Z"
     },
     "TextWithTooltip": {
       "artboard_sha256": "6b3e882e22842b7d21f53e47ea7ce80e45f17a731000c543602068097f24c398",
@@ -340,6 +610,15 @@
       "sha256": "c3fa0adc427e86db8b5216b92bb3aca9f2932632bc4f67a181ad8e2b792a53c3",
       "source": "src/components/TextWithTooltip/TextWithTooltip.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:04Z"
     },
     "Timeline": {
@@ -351,18 +630,38 @@
       "sha256": "278723aa100d34b5cbcc4c10cd025683eb28e5078d1dcf821710d2b7b134c751",
       "source": "src/features/Timeline/Timeline.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/features/Timeline/timeline.module.scss": "2de9ec7f9f0d034e0fc0e2f13e8c0bac4c638e81440fa8d58bb8f476b6a0efb7",
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:06Z"
     },
     "TimelineItem": {
       "artboard_sha256": "8b1b052f1320bd02273c1d1ebb3d4074a329b163ad4d779d2dd0030807dd90f9",
-      "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+      "commit": "603276426bee8b43fa0687d06db5e225d94bddec",
       "dirty": false,
       "file": "TimelineItem.dc.html",
-      "section": "Atoms",
+      "section": "Molecules",
       "sha256": "2f21bbec6f61113a9d5e73d9caec99e4fb75ffbf3df6362e2037c04c835a440b",
       "source": "src/features/Timeline/TimelineItem.tsx",
       "status": "transcribed",
-      "transcribed_at": "2026-12-22T13:33:06Z"
+      "styles": {
+        "src/features/Timeline/timeline.module.scss": "2de9ec7f9f0d034e0fc0e2f13e8c0bac4c638e81440fa8d58bb8f476b6a0efb7",
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
+      "transcribed_at": "2026-12-23T08:41:09Z"
     },
     "Title": {
       "artboard_sha256": "87ea583cb8d07aac9c76cb3eb5751434b7654505ac80bd36cbdf1ade4f77ee43",
@@ -373,6 +672,15 @@
       "sha256": "628ac820cd188cdf6ed60ccac4c698f9e655f12206e15c04757ed6f81df94b61",
       "source": "src/components/Title/Title.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:04Z"
     },
     "ZigZagArrow": {
@@ -384,6 +692,15 @@
       "sha256": "4f90db00351f17b1e5c59102b662aedc2f3e752b1a64488b63a11b166c7482fd",
       "source": "src/components/svg/ZigZagArrow/index.tsx",
       "status": "transcribed",
+      "styles": {
+        "src/styles/_globals.scss": "ddd3de0b044fdb9791db48d00a19a4d8cd08cc0ac9d9f2debc69ac2c307f5b0f",
+        "src/styles/animations.scss": "ee68dbfb222304b744b9bc017c0aefe36cd690ac8a597858cc7cc9a77e0309e4",
+        "src/styles/fonts.scss": "3d5d26e34596b4d912350511bd195f2ce4914d19d603712df9ad8fb6a261b1e8",
+        "src/styles/inputs.scss": "774c43871eeb8fcd7679dd498495d5e8203325833e65a207803d759d42081775",
+        "src/styles/pages.scss": "278b5e7cfb95cc3fb820e7fbc23cf57db9805f2e2663ed23b1f846da4a3011dd",
+        "src/styles/transitions.scss": "1ef297a9364ccd9cbc573bbac67ba8b8806bfffea3fcf4f42f4774ae14bc704e",
+        "tailwind.config.ts": "c89fd68e2682a4df8e62436078cb9ab0e1373ab02e2eea4baa4ccf96c949f1e8"
+      },
       "transcribed_at": "2026-12-22T13:33:05Z"
     }
   },
@@ -476,6 +793,27 @@
         "TimelineItem.dc.html"
       ],
       "version": "1797946379-f812"
+    },
+    {
+      "at": "2026-12-23T08:41:09Z",
+      "by": "studio:init",
+      "files": [
+        "Carousel.dc.html",
+        "ContactMe.dc.html",
+        "Details.dc.html",
+        "Digest.dc.html",
+        "Form.dc.html",
+        "InputText.dc.html",
+        "Languages.dc.html",
+        "PageTitle.dc.html",
+        "Picture.dc.html",
+        "Prefered.dc.html",
+        "Tabs.dc.html",
+        "Techs.dc.html",
+        "TextArea.dc.html",
+        "TimelineItem.dc.html"
+      ],
+      "version": "1798015256-a283"
     }
   ],
   "roots": [
