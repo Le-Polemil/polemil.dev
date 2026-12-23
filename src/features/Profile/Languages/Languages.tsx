@@ -1,9 +1,9 @@
 import { motion as m } from "framer-motion"
 import { ReactNode } from "react"
-import { useTranslation } from "react-i18next"
 
 import { fadeInItem } from "@/animations/pageContainer"
 import SVG from "@/components/svg"
+import { type Pages } from "@/content/types"
 import { cN } from "@/lib"
 import { WithClassNameProps } from "@/types"
 
@@ -36,8 +36,10 @@ function Language({ label, language, flag }: ILanguageProps) {
 /**
  * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Languages.dc.html
  */
-export default function Languages({ className }: WithClassNameProps) {
-  const [t] = useTranslation()
+export default function Languages({
+  className,
+  langs,
+}: WithClassNameProps & { langs: Pages["profile"]["langs"] }) {
   const flagClassName = cN(
     "h-[1.6rem] w-[2.4rem] group-hover:h-[2.4rem] group-hover:w-[3.6rem] rounded-lg transition-all",
     "md:h-8 md:w-8 md:group-hover:h-12 md:group-hover:w-24",
@@ -53,7 +55,7 @@ export default function Languages({ className }: WithClassNameProps) {
       )}
     >
       <Language
-        label={t("profile.langs.fr")}
+        label={langs.fr}
         language="Français"
         flag={
           <SVG.flags.France shouldntPreserveRatio className={flagClassName} />
@@ -61,7 +63,7 @@ export default function Languages({ className }: WithClassNameProps) {
       />
 
       <Language
-        label={t("profile.langs.en")}
+        label={langs.en}
         language="Anglais"
         flag={
           <SVG.flags.GreatBritain
@@ -72,7 +74,7 @@ export default function Languages({ className }: WithClassNameProps) {
       />
 
       <Language
-        label={t("profile.langs.ru")}
+        label={langs.ru}
         language="Russe"
         flag={
           <SVG.flags.Russia shouldntPreserveRatio className={flagClassName} />

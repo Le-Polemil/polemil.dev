@@ -1,0 +1,39 @@
+# Le menu, dans l'ordre d'affichage. `hidden: true` retire l'entrée du menu sans l'effacer.
+- key: profile
+  label:
+    fr: Profil
+    en: Profile
+  icon: face
+  url: /
+- key: stack
+  label:
+    fr: Compétences
+    en: Stack
+  icon: lightbulb
+  url: /stack
+- key: timeline
+  label:
+    fr: Exp. Pros
+    en: Jobs
+  icon: work
+  url: /timeline
+- key: projects
+  label:
+    fr: Projets
+    en: Projects
+  icon: construction
+  url: /projects
+- key: educations
+  label:
+    fr: Formations
+    en: Educations
+  icon: school
+  url: /educations
+  hidden: true
+- key: hobbies
+  label:
+    fr: Passions
+    en: Hobbies
+  icon: history_edu
+  url: /hobbies
+  hidden: true

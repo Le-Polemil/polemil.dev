@@ -1,33 +1,26 @@
 import { motion as m } from "framer-motion"
+import { InferGetStaticPropsType } from "next"
 import dynamic from "next/dynamic"
 import { FormEventHandler, useEffect, useState } from "react"
-import { useTranslation } from "react-i18next"
 
 import mailSentAnimation from "@/animations/mailSent.json"
 import Button, { Colors } from "@/components/Button"
 import PageTitle from "@/components/PageTitle"
 import PageTransition from "@/components/PageTransition"
 import Title from "@/components/Title"
+import { getNavigation, getPage } from "@/content"
 import Feat from "@/features/Contact"
 import { AUTHOR, cN } from "@/lib"
-import { CONTACT_ME, type ContactDataType } from "@/queries/contact"
 import { IPageProps } from "@/types"
-import { useMutation } from "@apollo/client"
 import { useRouter } from "next/router"
 import { useLocalStorage } from "usehooks-ts"
 
 const Lottie = dynamic(() => import("lottie-react"), { ssr: false })
 
-const ONLY_WRONG_QUESTIONS = [
-  "Trop pressé.e d'avoir une réponse ?",
-  "Le numéro de contact ne vous plait pas ?",
-  "Le formulaire était carrément sympa ?",
-  "Une envie de spammer la conscience tranquille ?",
-  "On y retourne ?",
-]
-
-export default function Contact({ previousRoute }: IPageProps) {
-  const [t] = useTranslation()
+export default function Contact({
+  previousRoute,
+  page,
+}: IPageProps & InferGetStaticPropsType<typeof getStaticProps>) {
   const [showThanks, setShowThanks] = useState(false)
   const router = useRouter()
   const [lastContactId, saveLastContactId] = useLocalStorage(
@@ -39,37 +32,42 @@ export default function Contact({ previousRoute }: IPageProps) {
     setShowThanks(!!lastContactId)
   }, [lastContactId])
 
-  const [mutate, { data, loading, called }] =
-    useMutation<ContactDataType>(CONTACT_ME)
+  const [id, setId] = useState<string>()
+  const [loading, setLoading] = useState(false)
 
-  const id = data?.createContact?.documentId
-
-  useEffect(() => {
-    if (called && !loading && data) {
-      setShowThanks(true)
-      if (id) saveLastContactId(id)
-    }
-  }, [saveLastContactId, id, called, data, loading])
-
-  const onSubmit: FormEventHandler<HTMLFormElement> = (event) => {
+  const onSubmit: FormEventHandler<HTMLFormElement> = async (event) => {
     event.preventDefault()
-    mutate({
-      variables: {
-        data: {
-          firstname: event.currentTarget.firstname.value,
-          lastname: event.currentTarget.lastname.value,
-          email: event.currentTarget.email.value,
-          phone: event.currentTarget.phone.value,
-          message: event.currentTarget.message.value,
-        },
-      },
-    })
+    const contact = Object.fromEntries(
+      new FormData(event.currentTarget)
+    ) as Record<string, string>
+
+    setLoading(true)
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(contact),
+      })
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+
+      const { id } = await response.json()
+      setId(id)
+      saveLastContactId(id)
+      setShowThanks(true)
+    } catch {
+      // Nothing is lost: the visitor's mail app opens with the message in it.
+      const subject = `Contact de ${contact.firstname} ${contact.lastname}`
+      window.location.href = `mailto:${AUTHOR.email}?subject=${encodeURIComponent(
+        subject
+      )}&body=${encodeURIComponent(contact.message)}`
+    } finally {
+      setLoading(false)
+    }
   }
 
-  // const callApi = () => console.log("TODO: Call API discord server")
   return (
     <PageTransition
-      headTitle={t("contact.me")}
+      headTitle={page.title}
       previousRoute={previousRoute}
       className="page:contact bg-red-400 overflow-hidden"
     >
@@ -85,7 +83,7 @@ export default function Contact({ previousRoute }: IPageProps) {
           className="area-[pagetitle]"
           titleClassName="contact-title before:left-0 before:top-0"
         >
-          {t("contact.me")}
+          {page.title}
         </PageTitle>
 
         <div className="area-[close] flex items-center ">
@@ -113,17 +111,17 @@ export default function Contact({ previousRoute }: IPageProps) {
                 <span className="material-icons">mail</span>
                 <div className="">
                   <span className="font-rubikBold whitespace-nowrap">
-                    {t("contact.email.btn")}
+                    {page.copyEmail}
                   </span>
                 </div>
               </div>
               <span className="tooltip-active:bottom font-rubikReg text-base text-stone-800 ">
-                {t("contact.email.copied")}
+                {page.emailCopied}
               </span>
             </Button>
 
             <Title.h3
-              text={t("common.or")}
+              text={page.or}
               className="area-[or] justify-self-center"
             />
 
@@ -131,6 +129,7 @@ export default function Contact({ previousRoute }: IPageProps) {
               className="area-[form]"
               onSubmit={onSubmit}
               loading={loading}
+              text={page.form}
             />
           </>
         ) : (
@@ -139,7 +138,7 @@ export default function Contact({ previousRoute }: IPageProps) {
               className="pb-6 justify-self-center mt-auto"
               text={`#${parseInt(id ?? "0") < 10 ? "0" : ""}${
                 id ?? "?"
-              } - Merci d'avoir pris contact !`}
+              } - ${page.thanks.message}`}
             />
             <div className="relative md:py-12 md:px-32 -m-4">
               <div className="absolute inset-0 bg-indigo-200 rounded-full blur-2xl"></div>
@@ -153,13 +152,13 @@ export default function Contact({ previousRoute }: IPageProps) {
               <Title.h6
                 className="inline mr-2"
                 text={
-                  ONLY_WRONG_QUESTIONS?.[
-                    Math.floor(Math.random() * ONLY_WRONG_QUESTIONS.length)
+                  page.thanks.questions[
+                    Math.floor(Math.random() * page.thanks.questions.length)
                   ]
                 }
               />
               <Title.h6 className="inline-flex items-center gap-2 text-left">
-                Renvoyez moi un mail
+                {page.thanks.resend}
                 <span className="material-icons text-3xl text-indigo-500">
                   south_west
                 </span>
@@ -170,7 +169,7 @@ export default function Contact({ previousRoute }: IPageProps) {
               <Button
                 type="button"
                 onClick={() => setShowThanks(false)}
-                text="J'ai besoin de renvoyer un mail !"
+                text={page.thanks.resendButton}
               />
             </div>
           </div>
@@ -179,3 +178,10 @@ export default function Contact({ previousRoute }: IPageProps) {
     </PageTransition>
   )
 }
+
+export const getStaticProps = () => ({
+  props: {
+    navigation: getNavigation(),
+    page: getPage("contact"),
+  },
+})

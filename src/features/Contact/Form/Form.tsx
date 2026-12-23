@@ -1,21 +1,26 @@
 import { CSSProperties, FormEventHandler } from "react"
-import { useTranslation } from "react-i18next"
 
 import Button, { Colors } from "@/components/Button"
 import Inputs from "@/components/inputs"
 import Title from "@/components/Title"
+import { type Pages } from "@/content/types"
 import { cN } from "@/lib"
 
 interface IForm {
   loading: boolean
+  text: Pages["contact"]["form"]
   onSubmit: FormEventHandler<HTMLFormElement>
   className?: string
 }
 /**
  * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Form.dc.html
  */
-export default function Form({ className, onSubmit, loading = false }: IForm) {
-  const [t] = useTranslation()
+export default function Form({
+  className,
+  onSubmit,
+  loading = false,
+  text,
+}: IForm) {
   return (
     <form
       className={cN(
@@ -30,30 +35,28 @@ export default function Form({ className, onSubmit, loading = false }: IForm) {
       }
     >
       <Title.h1 className="area-[title] pb-6 justify-self-center">
-        Un petit form
-        <span className="hidden md:inline">ulaire </span>
-        <span className="md:hidden inline">{"' "}</span>
-        rapidos
+        <span className="hidden md:inline">{text.title}</span>
+        <span className="md:hidden inline">{text.titleMobile}</span>
       </Title.h1>
 
       <Inputs.Text
         className="area-[firstname]"
         name="firstname"
-        label="Prénom *"
+        label={`${text.firstname} *`}
         required
       />
 
       <Inputs.Text
         className="area-[lastname]"
         name="lastname"
-        label="Nom *"
+        label={`${text.lastname} *`}
         required
       />
 
       <Inputs.Text
         className="area-[email]"
         name="email"
-        label="E-mail *"
+        label={`${text.email} *`}
         type="email"
         required
       />
@@ -61,14 +64,14 @@ export default function Form({ className, onSubmit, loading = false }: IForm) {
       <Inputs.Text
         className="area-[phone]"
         name="phone"
-        label="N° de téléphone (+33)"
+        label={text.phone}
         pattern="^\+33[1-9][0-9]{8}$"
       />
 
       <Inputs.Area
         className="area-[message] self-stretch"
         name="message"
-        label="Message"
+        label={text.message}
       />
 
       <div className="order-1 lg:order-2 2xl:order-1 flex gap-4 items-center group-hover:text-stone-50 transition-colors"></div>
@@ -83,7 +86,7 @@ export default function Form({ className, onSubmit, loading = false }: IForm) {
         {loading ? (
           <span className="material-icons text-3xl">pending</span>
         ) : (
-          "Envoyer"
+          text.submit
         )}
       </Button>
     </form>

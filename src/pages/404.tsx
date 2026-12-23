@@ -1,19 +1,22 @@
 import PageTitle from "@/components/PageTitle"
 import PageTransition from "@/components/PageTransition"
 import Title from "@/components/Title"
+import { getNavigation, getPage } from "@/content"
 import { cN } from "@/lib"
 import { type IPageProps } from "@/types"
 import { motion as m } from "framer-motion"
+import { InferGetStaticPropsType } from "next"
 import { useRouter } from "next/router"
-import { useTranslation } from "react-i18next"
 
-export default function Error404({ previousRoute }: IPageProps) {
-  const [t] = useTranslation()
+export default function Error404({
+  previousRoute,
+  page,
+}: IPageProps & InferGetStaticPropsType<typeof getStaticProps>) {
   const router = useRouter()
 
   return (
     <PageTransition
-      headTitle="Erreur 404"
+      headTitle={page.title}
       previousRoute={previousRoute}
       className="page:error bg-red-400 overflow-hidden"
     >
@@ -25,7 +28,7 @@ export default function Error404({ previousRoute }: IPageProps) {
           "px-8 lg:px-[8vw] 2xl:px-[5rem] 2xl:pb-24"
         )}
       >
-        <PageTitle className="area-[pagetitle]">Erreur 404</PageTitle>
+        <PageTitle className="area-[pagetitle]">{page.title}</PageTitle>
 
         <div className="area-[close] flex items-center ">
           <button
@@ -47,7 +50,7 @@ export default function Error404({ previousRoute }: IPageProps) {
         >
           <Title.h3
             className="mb-6"
-            text="Il semblerait que vous vous soyez perdu ?"
+            text={page.subTitle}
           />
           <meta
             itemProp="keywords"
@@ -97,3 +100,10 @@ export default function Error404({ previousRoute }: IPageProps) {
     </PageTransition>
   )
 }
+
+export const getStaticProps = () => ({
+  props: {
+    navigation: getNavigation(),
+    page: getPage("404"),
+  },
+})

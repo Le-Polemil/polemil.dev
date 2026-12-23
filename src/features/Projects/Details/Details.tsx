@@ -1,29 +1,19 @@
-import { useQuery } from "@apollo/client"
 import { AnimatePresence, motion as m } from "framer-motion"
-import { useTranslation } from "react-i18next"
 
 import { container, fadeInItemRapid } from "@/animations/pageContainer"
 import Title from "@/components/Title"
+import { type Project } from "@/content/types"
 import { cN } from "@/lib"
-import { GET_PROJECTS, type ProjectsDataType } from "@/queries/projects"
 
 interface IDetails {
-  index: number
+  project?: Project
   className?: string
 }
 
 /**
  * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Details.dc.html
  */
-export default function Details({ className, index }: IDetails) {
-  const { i18n } = useTranslation()
-
-  const { data, loading } = useQuery<ProjectsDataType>(GET_PROJECTS, {
-    variables: { locale: i18n.language },
-  })
-  const projects = data?.projects ?? []
-
-  const project = projects[index]
+export default function Details({ className, project }: IDetails) {
   const { name, description, dateInfos, subTitle } = project ?? {}
 
   return (
@@ -33,7 +23,7 @@ export default function Details({ className, index }: IDetails) {
         initial="hidden"
         animate="show"
         exit="hidden"
-        key={index}
+        key={project?.key}
         className={cN(
           className,
           "min-h-[20vh] overflow-y-auto flex flex-col gap-4 pr-4"
