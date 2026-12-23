@@ -34,10 +34,7 @@ export default function Hobbies({
 
         <CircularCarousel
           className="area-[wheel] justify-self-center"
-          items={hobbies.map(({ key, icon }) => ({
-            key,
-            thumbnailIcon: icon,
-          }))}
+          items={hobbies}
         />
 
         <div className="area-[about] bg-stone-50 m-20 p-12 rounded-xl">
@@ -52,6 +49,10 @@ export const getStaticProps = () => ({
   props: {
     navigation: getNavigation(),
     page: getPage("hobbies"),
-    hobbies: getHobbies(),
+    // Only what the wheel shows: the texts are not displayed yet.
+    hobbies: getHobbies().map(({ key, icon }) => ({
+      key,
+      thumbnailIcon: icon,
+    })),
   },
 })

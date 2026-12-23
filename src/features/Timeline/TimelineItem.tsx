@@ -19,7 +19,6 @@ interface ITimelineItemProps {
   length?: string
   size?: string
   onClose?(): void
-  onClick?(): void
   onClickOnBar?(): void
 }
 
@@ -38,7 +37,6 @@ export default function TimelineItem({
   className = "",
   active = false,
   onClose = () => {},
-  onClick = () => {},
   onClickOnBar = () => {},
 }: ITimelineItemProps) {
   return (
@@ -63,7 +61,6 @@ export default function TimelineItem({
 
       <m.div
         whileTap={{ scale: 0.95 }}
-        onTap={onClick}
         className={cN(
           css.textbubble,
           "absolute whitespace-normal flex-col justify-between",

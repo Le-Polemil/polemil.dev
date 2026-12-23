@@ -20,6 +20,9 @@ const LENGTHS: Record<string, string> = {
   elao: "h-56 lg:h-52 lg:w-40",
 }
 
+/** Key of the last item, next to those of the content files. */
+const NEXT = "next"
+
 /** "2018-05-14" gives "Mai 2018". */
 function formatMonth(date: string) {
   const month = new Date(date).toLocaleDateString("fr-FR", {
@@ -37,8 +40,7 @@ export default function JobsAndEducations({
   educations,
   jobs,
 }: IPageProps & InferGetStaticPropsType<typeof getStaticProps>) {
-  const [activeId, setActiveId] = useState<number | null>(0)
-  const nextId = educations.length + jobs.length
+  const [activeKey, setActiveKey] = useState<string | null>(educations[0].key)
 
   return (
     <PageTransition
@@ -64,7 +66,7 @@ export default function JobsAndEducations({
 
         <div className="area-[timeline] overflow-y-auto lg:flex lg:items-center">
           <Feat.Timeline rgbGradient="129 140 248" beforeLength="h-8 lg:flex-1">
-            {educations.map(({ key, graduation, diploma }, index) => (
+            {educations.map(({ key, graduation, diploma }) => (
               <Feat.TimelineItem
                 key={key}
                 title={graduation}
@@ -73,9 +75,9 @@ export default function JobsAndEducations({
                 color="text-rose-500"
                 size="w-72 lg:w-52"
                 length={LENGTHS[key]}
-                active={activeId === index}
-                onClickOnBar={() => setActiveId(index)}
-                onClose={() => setActiveId(null)}
+                active={activeKey === key}
+                onClickOnBar={() => setActiveKey(key)}
+                onClose={() => setActiveKey(null)}
                 className="!flex-row lg:!flex-col gap-4"
               >
                 <div className="flex justify-center items-center h-full">
@@ -87,16 +89,16 @@ export default function JobsAndEducations({
               </Feat.TimelineItem>
             ))}
 
-            {jobs.map(({ key, title, startLabel, story }, index) => (
+            {jobs.map(({ key, title, startLabel, story }) => (
               <Feat.TimelineItem
                 key={key}
                 title={startLabel}
                 subTitle={title}
                 subTitleColor="text-indigo-500"
                 length={LENGTHS[key]}
-                active={activeId === educations.length + index}
-                onClickOnBar={() => setActiveId(educations.length + index)}
-                onClose={() => setActiveId(null)}
+                active={activeKey === key}
+                onClickOnBar={() => setActiveKey(key)}
+                onClose={() => setActiveKey(null)}
               >
                 {story.map((paragraph) => (
                   <div key={paragraph}>{paragraph}</div>
@@ -109,9 +111,9 @@ export default function JobsAndEducations({
               color="text-rose-500"
               size="w-80"
               length="relative h-40 lg:flex-1"
-              active={activeId === nextId}
-              onClickOnBar={() => setActiveId(nextId)}
-              onClose={() => setActiveId(null)}
+              active={activeKey === NEXT}
+              onClickOnBar={() => setActiveKey(NEXT)}
+              onClose={() => setActiveKey(null)}
             >
               <div key="hire-me" className="flex justify-center items-center">
                 <Link href="/contact">
@@ -136,9 +138,11 @@ export const getStaticProps = () => ({
     page: getPage("timeline"),
     educations: getEducations(),
     // Formatted here, so that the browser's language data can't change it.
-    jobs: getJobs().map((job) => ({
-      ...job,
-      startLabel: formatMonth(job.dateStart),
+    jobs: getJobs().map(({ key, title, story, dateStart }) => ({
+      key,
+      title,
+      story,
+      startLabel: formatMonth(dateStart),
     })),
   },
 })

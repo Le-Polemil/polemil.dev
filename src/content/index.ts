@@ -55,9 +55,14 @@ function readFile(file: string): Data | undefined {
   }
 }
 
+function readBase(file: string): Data {
+  const base = readFile(file)
+  if (!base) throw new Error(`content/${file} does not exist`)
+  return base
+}
+
 function read(name: string, extension: string, locale: Locale): Data {
-  const base = readFile(`${name}.${extension}`)
-  if (!base) throw new Error(`content/${name}.${extension} does not exist`)
+  const base = readBase(`${name}.${extension}`)
   if (locale === DEFAULT_LOCALE) return base
   return merge(base, readFile(`${name}.${locale}.${extension}`) ?? {})
 }
@@ -90,7 +95,7 @@ const text = (value: string | Partial<Record<Locale, string>>, locale: Locale) =
   typeof value === "string" ? value : (value[locale] ?? value.fr!)
 
 function getSkillResolver(locale: Locale) {
-  const skills = read("skills", "yml", DEFAULT_LOCALE)
+  const skills = readBase("skills.yml")
   return (key: string): Skill => {
     if (!skills[key]) {
       throw new Error(`The skill "${key}" is not in content/skills.yml`)
@@ -109,7 +114,7 @@ export function getPage<Name extends keyof Pages>(
 }
 
 export function getNavigation(locale = DEFAULT_LOCALE): NavigationItem[] {
-  const items = readFile("navigation.yml") as unknown as Data[]
+  const items = readBase("navigation.yml") as Data[]
   return items
     .filter((item) => !item.hidden)
     .map((item) => ({ ...item, label: text(item.label, locale) })) as NavigationItem[]
@@ -119,11 +124,10 @@ export function getProjects(locale = DEFAULT_LOCALE): Project[] {
   const getSkill = getSkillResolver(locale)
   return readFolder("projects", ["name", "order", "body"], locale)
     .sort(byOrder)
-    .map(({ body, details, skills, ...project }) => ({
+    .map(({ body, skills, ...project }) => ({
       ...project,
       skills: (skills ?? []).map(getSkill),
       description: body,
-      details: details ?? body,
     })) as Project[]
 }
 
@@ -141,9 +145,8 @@ export function getHobbies(locale = DEFAULT_LOCALE): Hobby[] {
 export function getJobs(locale = DEFAULT_LOCALE): Job[] {
   return readFolder("jobs", ["title", "company", "dateStart"], locale)
     .sort((a, b) => a.dateStart.localeCompare(b.dateStart))
-    .map(({ body, missions, ...job }) => ({
+    .map(({ body, ...job }) => ({
       ...job,
-      missions: missions ?? [],
       story: (body ?? "").split(/\n\s*\n/).filter(Boolean),
     })) as Job[]
 }
@@ -159,7 +162,7 @@ export function getEducations(locale = DEFAULT_LOCALE): Education[] {
 
 export function getStack(locale = DEFAULT_LOCALE): SkillCategory[] {
   const getSkill = getSkillResolver(locale)
-  const categories = readFile("stack.yml") as unknown as Data[]
+  const categories = readBase("stack.yml") as Data[]
   return categories.map((category) => ({
     key: category.key,
     name: text(category.name, locale),

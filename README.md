@@ -53,7 +53,7 @@ Edit a file in `content/`, commit, deploy. The pages are generated at build time
 - **Add a project**: create `content/projects/<key>.md` from an existing one. `order` sets its place in the carousel.
 - **Text** is displayed as is: Markdown formatting is not rendered. In a job, a blank line starts a new paragraph.
 - **Images** need `width` and `height` to be displayed.
-- **`details`** is optional and equals the description when absent. `details`, `missions` and the `level` of a skill are not displayed yet.
+- **`details`** and **`missions`** are optional. They are not displayed yet, nor is the `level` of a skill.
 - **`hidden: true`** keeps a hobby or a menu entry in the files but off the site.
 - **Translations** go in `<name>.en.md` or `<name>.ru.yml`, with only the fields that differ from French. The site displays French only for now.
 
