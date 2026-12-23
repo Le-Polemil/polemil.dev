@@ -1,6 +1,13 @@
 ---
-subTitle: Mood-aware calendar to spot what drains your mental health.
-dateInfos: In development
+subTitle: A calendar to spot the activities that weigh on your mood.
+summary: A journal to write down your activities and the energy they cost you. A colour calendar and a weekly review show which ones wear you out and which ones do you good.
+status: In progress
+features:
+  list:
+    - You record each moment of the day, with its length, its quality and the energy it took.
+    - The calendar gives each day a colour, from the darkest to the brightest.
+    - The weekly review shows the three best activities, and the one that took the most energy.
+    - Professionals, such as psychologists and yoga teachers, offer videos, audio and articles.
 ---
 
-Personal project: a calendar app where you log daily activities and their impact — positive or negative — on your mood. Over time the tool surfaces which activities drain your energy or affect your mental health, and which lift you up. Built on React/Vite + Supabase with a CLI.
+In Unaya, you write down the day's activities and their effect on your mood. Over time, the app shows which ones wear you out and which ones do you good. It is built with React, Vite and Supabase, along with a command line tool.

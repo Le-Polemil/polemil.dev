@@ -1,8 +1,9 @@
 ---
-subTitle: Website factory for PanneauPocket municipalities.
-dateInfos: In active development
+subTitle: A tool that creates the websites of the towns that use PanneauPocket.
+summary: A tool that creates a website for each town subscribed to PanneauPocket, the mobile app that sends residents the news and alerts of their town.
+status: In progress
 image:
   alt: PanneauPocket banner
 ---
 
-Client project (Elao): a website factory for municipalities using PanneauPocket. Headless Strapi centralizes content (pages, menus, themes) and an Astro static-site generator ships fast websites per municipality.
+PanneauPocket is a mobile app that sends residents the news and alerts of their town. This Elao project adds a website for each subscribed town. Pages, menus and themes are managed in Strapi, then Astro generates one static site per town.

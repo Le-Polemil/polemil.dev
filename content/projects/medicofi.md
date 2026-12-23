@@ -1,11 +1,10 @@
 ---
 name: Medicofi
-subTitle: Numérisation de la location et vente de tire-laits
-order: 6
+subTitle: Trois applications pour la location et la vente de tire-laits.
+summary: "Trois applications pour la location et la vente de tire-laits : une pour l’équipe interne, une pour les conseillères à domicile et une pour les mamans."
+status: Terminé
 dateInfos: Octobre 2019 - Décembre 2020
 link: https://tire-lait-express.fr/
-isPaused: false
-isDone: true
 isDev: true
 skills:
   - graphql
@@ -18,6 +17,11 @@ image:
   alt: Page d'accueil de Medicofi
   width: 1280
   height: 720
+features:
+  list:
+    - L’application interne numérise les démarches administratives, y compris celles qui contiennent des données médicales.
+    - La deuxième sert aux conseillères qui se déplacent chez les futures et jeunes mamans.
+    - La troisième permet aux mamans de commander en ligne leur tire-lait et ses accessoires.
 ---
 
-Le projet Medicofi s'est articulé autour de trois sous-projets majeurs pour améliorer les services aux mamans : d'abord, une application interne destinée à numériser toutes les démarches administratives, y compris celles contenant des données médicales sensibles. Ensuite, une application web pour les conseillères intervenant à domicile, facilitant leur travail auprès des futures ou jeunes mamans. Enfin, une application dédiée aux mamans elles-mêmes, leur permettant de commander en ligne tire-laits et accessoires, offrant ainsi une expérience fluide et pratique.
+Medicofi réunit trois applications autour de la location et de la vente de tire-laits.

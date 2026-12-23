@@ -9,7 +9,7 @@ My personal portfolio — a colorful, animated, interactive website built to sho
 The site is split into distinct, color-coded sections that you navigate through like pages of a book:
 
 - **Profile** — a quick intro with an interactive profile card
-- **Projects** — a carousel of things I've built, with live links and tech breakdowns
+- **Projects** — client work, personal projects and articles around a showcase, and one page per project (`/projects/<key>`)
 - **How I work** (`/how-i-work`) — how I design products with AI, step by step
 - **Experience** (`/timeline`) — my jobs and diplomas, as a spiral of colour blocks
 - **Stack** — a wheel of technologies, from the most to the least used in the projects
@@ -47,16 +47,17 @@ Edit a file in `content/`, commit, deploy. The pages are generated at build time
 | `content/jobs/*.md` | One file per job: company, dates and missions | Markdown |
 | `content/educations/*.md` | One file per diploma | Markdown |
 | `content/pages/*.yml` | One file per page: titles, labels, links | YAML: short labels, no prose |
+| `content/pages/projects.yml` | Also the projects on display, by family and in order | YAML |
 | `content/skills.yml` | Every skill, once | YAML |
 | `content/stack.yml` | The skills by family, pointing to `skills.yml`. The wheel of the Stack page shows those of `techs` | YAML |
 | `content/site.yml` | Texts for search engines and link previews | YAML |
 | `content/navigation.yml` | The menu, in display order | YAML |
 | `public/images/` | The images | |
 
-- **Add a project**: create `content/projects/<key>.md` from an existing one. `order` sets its place in the carousel.
+- **Add a project**: create `content/projects/<key>.md` from an existing one. Then add `<key>` to a list of `content/pages/projects.yml`: the list sets its family, its place and the size of its name. A project in no list is not displayed, and the build fails if a listed key has no file.
 - **Text** is displayed as is: Markdown formatting is not rendered. The text of a job is kept but not displayed.
 - **Images** need `width` and `height`. **Links** start with `https://`, or with `/` for a file of `public/`. The build fails otherwise.
-- **The wheel of the Stack page** is built from the `skills` of the projects with `isDev: true`: a skill turns up as soon as a project lists it. `shortName`, on a project or a skill, is the name written there.
+- **The wheel of the Stack page** is built from the `skills` of the projects with `isDev: true`: a skill turns up as soon as a displayed project lists it. It follows the order of `projects.yml`. `shortName`, on a project or a skill, is the name written there.
 - **`details`** and **`missions`** are optional. The `missions` of a job are displayed; those of a project are not yet, nor are the `details`, nor the `level` of a skill.
 - **Add a job**: give its file name an area, colours and sizes in `src/features/Experience/experience.module.scss`. The page is one grid, made to fit the screen.
 - **`hidden: true`** keeps a hobby or a menu entry in the files but off the site. **`inTabs: false`** keeps a menu entry out of the tab bar of the older pages.

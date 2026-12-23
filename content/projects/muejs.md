@@ -1,11 +1,9 @@
 ---
 name: MueJS
-subTitle: Une lib basée sur l'architecture Atomic CSS
-order: 10
-dateInfos: "1er commit : Juin 2018 - Dernière version : 15 Août 2021"
-link: https://github.com/mue-js
-isPaused: true
-isDone: false
+subTitle: Une librairie CSS et React fondée sur l’Atomic CSS, commencée en 2018.
+status: En pause
+dateInfos: Juin 2018 - Août 2021
+githubLink: https://github.com/mue-js
 isDev: true
 skills:
   - css
@@ -19,4 +17,4 @@ image:
 details: Librairie Atomic SCSS (à la Tailwind) + Framework React
 ---
 
-MueJS est une bibliothèque UI que j'ai commencée en 2018, visant à appliquer les principes de l'Atomic Design en CSS. J'ai également créé une lib de composants UX en React, utilisant la lib SASS. Ce projet personnel visait à populariser une approche structurée du design, similaire à ce que Tailwind CSS propose aujourd'hui. Bien que Tailwind CSS se soit popularisé peu après et ait surpassé mon approche (notamment sur l'optimisation du CSS généré), je suis tout de même fier du travail accompli, ayant démarré MueJS avec une vision novatrice pour l'époque, avec seulement un mois d'expérience pro. Le projet a été maintenu jusqu'en 2021, l'utilisant dans mes chacun de mes autres projets perso, et évoluant à mon rythme libre avant que je ne découvre Tailwind CSS, qui offrait une solution plus raffinée et plus largement adoptée.
+J’ai commencé MueJS en juin 2018, avec un mois d’expérience professionnelle. C’est une librairie de classes CSS atomiques, avec des composants React et Sass. Tailwind CSS est devenu populaire peu après, avec une meilleure optimisation du CSS généré. J’ai utilisé et maintenu MueJS dans mes projets jusqu’en 2021, puis je suis passé à Tailwind. J’en reste fier.

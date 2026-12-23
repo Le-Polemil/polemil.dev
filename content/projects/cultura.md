@@ -1,12 +1,12 @@
 ---
-name: Refonte de l'app interne chez Cultura
+name: Cultura
 shortName: Cultura
-subTitle: Optimisation de l'outil des magasiniers.
-order: 4
+note: app interne
+subTitle: L’application interne des magasiniers de Cultura.
+summary: L’application interne des magasiniers de Cultura, pour gérer le stock, l’étiquetage et les retours. J’ai conduit sa refonte pour le web et le mobile.
+company: Abbeal
 dateInfos: Octobre 2021 - Janvier 2023
 link: https://www.cultura.com/
-isPaused: false
-isDone: false
 isDev: true
 skills:
   - apiRest
@@ -19,6 +19,11 @@ image:
   alt: Devanture d'un magasin Cultura
   width: 1280
   height: 720
+features:
+  list:
+    - Gérer le stock du magasin.
+    - Étiqueter les produits.
+    - Traiter les retours.
 ---
 
-Au sein de Cultura, j'ai conduit la refonte de leur application interne destinée aux magasiniers, en passant d'une version Android native à une solution basée sur React et React-Native. Ce projet a permis d'améliorer l'efficacité, la performance et l'expérience utilisateur, en offrant une application plus moderne et polyvalente pour les équipes en magasin, ainsi qu'un support web et mobile simultanément.
+J’ai conduit la refonte de l’application interne des magasiniers de Cultura. Elle existait seulement en version Android native. Nous l’avons réécrite en React et React Native, et elle fonctionne maintenant sur le web et sur mobile.

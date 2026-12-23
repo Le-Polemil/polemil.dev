@@ -1,8 +1,15 @@
 ---
-subTitle: Digitising the rental and sale of breast pumps
+subTitle: Three apps to rent and sell breast pumps.
+summary: "Three apps to rent and sell breast pumps: one for the internal team, one for home advisers and one for mothers."
+status: Finished
 dateInfos: October 2019 - December 2020
 image:
-  alt: Medicofi home page
+  alt: Home page of Medicofi
+features:
+  list:
+    - The internal app digitises paperwork, including documents that hold medical data.
+    - The second one is for advisers who visit mothers and mothers-to-be at home.
+    - The third one lets mothers order their breast pump and its accessories online.
 ---
 
-The Medicofi project was built around three major sub-projects to improve services for mothers. First, an internal application to digitise all the administrative procedures, including those containing sensitive medical data. Then, a web application for the advisers who visit homes, making their work with expectant and new mothers easier. Finally, an application for the mothers themselves, letting them order breast pumps and accessories online, for a smooth and practical experience.
+Medicofi brings together three apps for renting and selling breast pumps.

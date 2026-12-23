@@ -1,6 +1,6 @@
 ---
-subTitle: Tech demo of the View Transition API in React + Vite.
-dateInfos: Demo complete
+subTitle: A demo of the browser's View Transition API, in React.
+status: Finished
 ---
 
-Small demo exploring the capabilities of the browser's View Transition API in a React SPA. Smooth route animations with no third-party library — pure native web APIs.
+This demo tests the browser's View Transition API in a React app. Page changes are animated without any library.

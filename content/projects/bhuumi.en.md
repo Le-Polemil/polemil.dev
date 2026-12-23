@@ -1,9 +1,9 @@
 ---
-name: A showcase site for novels
-dateInfos: Not started yet
-subTitle: A fantasy world where animals, humans, elves and others clash and make pacts.
+subTitle: The site of my fantasy saga, “Bhūmi, les terres perdues”.
+status: In progress
+dateInfos: Since March 2026
 image:
-  alt: Bhuumi.land home page (illustrations from the BNF, until I have my own landscape)
+  alt: "Home page of Bhūmi: a hero and his puma facing a sea of clouds"
 ---
 
-Bhuumi.land is a website I designed to share my own stories, a kind of showcase for my short stories and novels. An immersive space for lovers of fiction. The project is temporarily on hold because I am focusing on writing my books, especially the first one, "Makō". Once the first books are finished, this website will let me talk with readers about the world I have created.
+Bhuumi.land is the site of my fantasy saga, “Bhūmi, les terres perdues” (the lost lands). I have been rewriting it since March 2026. Its home page is an animated scene, with a hero and his puma on the edge of a cliff. I will present my novels and short stories there, and talk with readers. I am currently writing the first novel, “Makō”.

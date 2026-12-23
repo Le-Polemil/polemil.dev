@@ -1,1 +1,26 @@
 title: Мои проекты
+heading: Проекты
+labels:
+  more: Подробнее
+  moreAbout: Подробнее о проекте {name}
+  visit: Открыть сайт
+  code: Код {name} на GitHub
+  all: Все проекты
+  features: Что можно делать
+  company: Компания
+  role: Роль
+  status: Статус
+  dates: Даты
+  skills: Технологии
+  preview: О проекте
+  previous: Предыдущий
+  next: Следующий
+  close: Закрыть
+clients:
+  title: Для клиентов
+personal:
+  title: Личные проекты
+  versions:
+    title: Web CV
+articles:
+  title: Статьи и meetup
