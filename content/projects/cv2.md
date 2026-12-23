@@ -1,13 +1,11 @@
 ---
-name: cV2 - Refonte du CV
+name: CV Web v2
 shortName: CV Web v2
-subTitle: Un nouveau souffle pour mon premier CV.
-order: 1
+subTitle: La deuxième version de mon CV, avec un nouveau design et des animations.
+status: En cours
 dateInfos: Août 2024 - Aujourd'hui
 link: https://polemil.dev
 githubLink: https://github.com/Le-Polemil/cv-v2
-isPaused: false
-isDone: false
 isDev: true
 skills:
   - graphql
@@ -24,4 +22,4 @@ image:
   height: 720
 ---
 
-J'ai entièrement repensé et redessiné mon premier CV en lui donnant une allure moderne, élégante et interactive. Cette refonte met en valeur mes compétences grâce à un design soigné et des animations subtiles qui captivent l'attention, tout en offrant une navigation fluide et agréable.
+J’ai redessiné mon premier CV en entier et j’y ai ajouté des animations. Le site est fait avec Next.js, et ses contenus viennent de Strapi.

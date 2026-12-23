@@ -1,1 +1,26 @@
 title: My projects
+heading: Projects
+labels:
+  more: Read more
+  moreAbout: Read more about {name}
+  visit: Visit the site
+  code: Code of {name} on GitHub
+  all: All projects
+  features: What you can do with it
+  company: Company
+  role: Role
+  status: Status
+  dates: Dates
+  skills: Technologies
+  preview: Project preview
+  previous: Previous
+  next: Next
+  close: Close
+clients:
+  title: Client projects
+personal:
+  title: Personal projects
+  versions:
+    title: Web CV
+articles:
+  title: Articles and meetup

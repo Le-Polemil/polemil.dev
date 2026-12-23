@@ -1,0 +1,20 @@
+{
+  "slug": "projects",
+  "at": "2026-12-23T10:15:00Z",
+  "mode": "headless",
+  "brief": "Rework the Projets page",
+  "design_system": {"title": "polemil.dev Design System", "url": "https://claude.ai/artifact/LiUBRvr3sZKXQ6qwNbbXKE"},
+  "topics": {
+    "audience": {"value": ["Recruteur ou employeur qui survole le site comme un CV, puis développeur qui vérifie le niveau technique"], "source": "brief"},
+    "platforms": {"value": ["Mobile et desktop"], "source": "brief"},
+    "system": {"value": ["Explorer tout polemil.dev Design System"], "source": "brief"},
+    "screens": {"value": ["Projects", "Projet"], "source": "brief", "routes": ["/projects", null]},
+    "tasks": {"value": ["Voir combien de projets existent et lesquels comptent", "Retrouver un projet précis ou un type de projet sans passer par tous les autres", "Ouvrir un projet et comprendre le rôle, les dates, le statut et les technologies", "Aller voir le site en ligne ou le code"], "source": "brief"},
+    "hard_part": {"value": ["27 projets très différents dans une seule liste, montrés un par un sans total"], "source": "brief"},
+    "typography": {"value": ["familles du système"], "source": "default"},
+    "tone": {"value": [], "source": "default"},
+    "loved": {"value": [], "source": "default"},
+    "hated": {"value": [], "source": "default"},
+    "density": {"value": ["Équilibré"], "source": "default"}
+  }
+}

@@ -1,9 +1,16 @@
 ---
 name: Make.org consultations
-subTitle: A platform of projects to change society.
+subTitle: Large-scale online citizen consultations.
+summary: "The consultations module of Make.org: large-scale online citizen consultations. I designed and developed it on my own, from back end to front end."
+role: Design and development of the module, from back end to front end, on my own
+status: Finished
 dateInfos: June 2021 - August 2021
 image:
   alt: Consultations on Make.org
+features:
+  list:
+    - Citizens answer polls.
+    - They also take part in discussions.
 ---
 
-I designed the consultations module of Make.org, a platform where users can take part in surveys and discussions aimed at improving society. This project, carried out from back-end to front-end in complete autonomy, created an interactive and engaging space that encourages citizen participation. Working with many technologies I was discovering at the time (Next, TypeScript, Strapi, i18n), with no colleague to guide me, was a fascinating challenge: truly stimulating, though exhausting in the long run.
+Make.org's consultations are large-scale online citizen consultations. I designed and developed this module on my own, from back end to front end. I was discovering Next, TypeScript, Strapi and i18n at the same time, without a colleague to guide me: it was stimulating, and tiring in the long run.

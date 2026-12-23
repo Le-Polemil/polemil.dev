@@ -1,0 +1,143 @@
+{
+  "canvas": "https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1",
+  "chosen": "melange-1-3",
+  "comments": null,
+  "page_id": "projects",
+  "pistes": [
+    {
+      "created": "2026-12-23",
+      "files": [
+        "ProjectsP1ProjectsDesktop.dc.html",
+        "ProjectsP1ProjectsMobile.dc.html",
+        "ProjectsP1ProjetDesktop.dc.html",
+        "ProjectsP1ProjetMobile.dc.html",
+        "ProjectsP1Tabs.dc.html"
+      ],
+      "key": "piste-1-vitrine-a-sommaire",
+      "n": 1,
+      "name": "Vitrine à sommaire",
+      "source": "suggest"
+    },
+    {
+      "created": "2026-12-23",
+      "files": [
+        "ProjectsP2ProjectsDesktop.dc.html",
+        "ProjectsP2ProjectsMobile.dc.html",
+        "ProjectsP2ProjetDesktop.dc.html",
+        "ProjectsP2ProjetMobile.dc.html",
+        "ProjectsP2Tabs.dc.html"
+      ],
+      "key": "piste-2-registre",
+      "n": 2,
+      "name": "Registre",
+      "source": "suggest"
+    },
+    {
+      "created": "2026-12-23",
+      "files": [
+        "ProjectsP3ProjectsDesktop.dc.html",
+        "ProjectsP3ProjectsMobile.dc.html",
+        "ProjectsP3ProjetDesktop.dc.html",
+        "ProjectsP3ProjetMobile.dc.html",
+        "ProjectsP3Tabs.dc.html"
+      ],
+      "key": "piste-3-quatre-territoires",
+      "n": 3,
+      "name": "Quatre territoires",
+      "source": "suggest"
+    },
+    {
+      "created": "2026-12-23",
+      "files": [
+        "ProjectsP4ProjectsDesktop.dc.html",
+        "ProjectsP4ProjectsMobile.dc.html",
+        "ProjectsP4ProjetDesktop.dc.html",
+        "ProjectsP4ProjetMobile.dc.html",
+        "ProjectsP4Tabs.dc.html"
+      ],
+      "key": "piste-4-mur-d-images",
+      "n": 4,
+      "name": "Mur d'images",
+      "source": "suggest"
+    },
+    {
+      "created": "2026-12-23",
+      "files": [
+        "ProjectsP5ProjectsDesktop.dc.html",
+        "ProjectsP5ProjectsMobile.dc.html",
+        "ProjectsP5ProjetDesktop.dc.html",
+        "ProjectsP5ProjetMobile.dc.html"
+      ],
+      "key": "piste-5-version-lisible",
+      "n": 5,
+      "name": "Quatre territoires, version lisible",
+      "source": "manual"
+    }
+  ],
+  "prototype": null,
+  "publishes": [
+    {
+      "at": "2026-12-23T10:23:23Z",
+      "by": "suggest",
+      "files": [
+        "ProjectsP1ProjectsDesktop.dc.html",
+        "ProjectsP1ProjectsMobile.dc.html",
+        "ProjectsP1ProjetDesktop.dc.html",
+        "ProjectsP1ProjetMobile.dc.html",
+        "ProjectsP1Tabs.dc.html"
+      ],
+      "version": "1798021337-6201"
+    },
+    {
+      "at": "2026-12-23T10:23:23Z",
+      "by": "suggest",
+      "files": [
+        "ProjectsP2ProjectsDesktop.dc.html",
+        "ProjectsP2ProjectsMobile.dc.html",
+        "ProjectsP2ProjetDesktop.dc.html",
+        "ProjectsP2ProjetMobile.dc.html",
+        "ProjectsP2Tabs.dc.html"
+      ],
+      "version": "1798021354-9b6d"
+    },
+    {
+      "at": "2026-12-23T10:23:24Z",
+      "by": "suggest",
+      "files": [
+        "ProjectsP3ProjectsDesktop.dc.html",
+        "ProjectsP3ProjectsMobile.dc.html",
+        "ProjectsP3ProjetDesktop.dc.html",
+        "ProjectsP3ProjetMobile.dc.html",
+        "ProjectsP3Tabs.dc.html"
+      ],
+      "version": "1798021364-91e5"
+    },
+    {
+      "at": "2026-12-23T10:23:24Z",
+      "by": "suggest",
+      "files": [
+        "ProjectsP4ProjectsDesktop.dc.html",
+        "ProjectsP4ProjectsMobile.dc.html",
+        "ProjectsP4ProjetDesktop.dc.html",
+        "ProjectsP4ProjetMobile.dc.html",
+        "ProjectsP4Tabs.dc.html"
+      ],
+      "version": "1798021379-12f9"
+    },
+    {
+      "at": "2026-12-23T10:43:55Z",
+      "by": "manual",
+      "files": [
+        "ProjectsP5ProjectsDesktop.dc.html",
+        "ProjectsP5ProjectsMobile.dc.html",
+        "ProjectsP5ProjetDesktop.dc.html",
+        "ProjectsP5ProjetMobile.dc.html"
+      ],
+      "version": "1798022635-6266"
+    }
+  ],
+  "reviews": [],
+  "schema": 1,
+  "slug": "projects",
+  "title": "projects"
+}

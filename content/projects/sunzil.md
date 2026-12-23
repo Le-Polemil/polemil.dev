@@ -1,12 +1,11 @@
 ---
 name: Sunzil Solae
 shortName: Solae
-subTitle: Simulateur et générateur de devis photovoltaïques pour les DOM-TOM.
-order: 30
-dateInfos: En staging
+subTitle: Un simulateur d’installations photovoltaïques qui génère les devis, pour les DOM-TOM.
+summary: Un simulateur d’installations photovoltaïques pour l’outre-mer. Le commercial part de son rendez-vous, simule le projet, puis génère le devis et les documents du client.
+company: Elao
+status: En cours
 link: https://www.sunzil.com/
-isPaused: false
-isDone: false
 isDev: true
 skills:
   - techs.react
@@ -23,7 +22,12 @@ image:
   src: /images/projects/sunzil.png
   width: 1090
   height: 715
+features:
+  list:
+    - Les rendez-vous arrivent du logiciel commercial de Sunzil, et les devis y sont rattachés.
+    - La simulation tient compte du territoire, par exemple La Réunion ou la Nouvelle-Calédonie.
+    - Solae génère une présentation du projet pour le client, et préremplit les attestations et les mandats.
 details: Symfony / GraphQL / React / Apollo
 ---
 
-Application client (Elao) pour Sunzil. Solae permet de simuler une installation photovoltaïque dans les DOM-TOM puis de générer un devis structuré, en couvrant les spécificités réglementaires et fiscales locales. Front React, API GraphQL en Symfony.
+Sunzil installe des panneaux solaires en outre-mer. Elao développe pour eux Solae, qui sert aux commerciaux à simuler une installation et à préparer le devis, selon les règles de chaque territoire.

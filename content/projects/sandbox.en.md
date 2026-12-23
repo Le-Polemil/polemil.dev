@@ -1,8 +1,7 @@
 ---
-name: Portfolio
-dateInfos: Occasionally
+subTitle: My former portfolio, where I test CSS effects.
+status: On hold
 details: React JS / personal sandbox
-subTitle: A playground for CSS experiments.
 ---
 
-SandBox is my old portfolio, dedicated to CSS tests and experiments. It includes various demos, such as the scroll-snap property for smooth scrolling, a neon text effect turned into a logo, a dynamic card display for a TCG, and pure CSS 3D animations using the perspective property, which let you view and open virtual books. SandBox reflects my creative and technical exploration of what CSS can do.
+SandBox is my former portfolio, dedicated to CSS experiments. It has a scroll-snap page, a neon text that turns into a logo, animated playing cards and 3D books that open, made with CSS only.

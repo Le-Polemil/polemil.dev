@@ -34,21 +34,33 @@ export interface Skill {
   link?: string
 }
 
+export type ProjectFamily = "clients" | "personal" | "articles"
+
 export interface Project {
   key: string
+  /** The list of content/pages/projects.yml the project is in. */
+  family: ProjectFamily
   name: string
   /** For the lists of projects, when the name is a sentence. */
   shortName?: string
-  subTitle?: string
-  order: number
+  /** Written in small next to the name. */
+  note?: string
+  subTitle: string
+  /** For the preview. Without it, `subTitle` or `description` is displayed. */
+  summary?: string
+  company?: string
+  role?: string
+  status?: string
   dateInfos?: string
   link?: string
+  /** Replaces "Voir le site". */
+  linkLabel?: string
   githubLink?: string
-  isPaused: boolean
-  isDone: boolean
   isDev: boolean
   skills: Skill[]
   image?: ContentImage
+  articles?: Array<{ title: string; date: string; link: string }>
+  features?: { title?: string; list: string[] }
   description: string
   details?: string
 }
@@ -141,7 +153,40 @@ export interface Pages {
       { count: number; text: string; href: string }
     >
   }
-  projects: { title: string }
+  projects: {
+    title: string
+    heading: string
+    /** `{name}` stands for the name of a project. */
+    labels: Record<
+      | "more"
+      | "moreAbout"
+      | "visit"
+      | "code"
+      | "all"
+      | "features"
+      | "company"
+      | "role"
+      | "status"
+      | "dates"
+      | "skills"
+      | "preview"
+      | "previous"
+      | "next"
+      | "close",
+      string
+    >
+    /** The projects to display, in order, by key. */
+    clients: { title: string; large: string[]; small: string[] }
+    personal: {
+      title: string
+      first: string
+      apps: { key: string; large: string[]; small: string[] }
+      versions: { title: string; list: Array<{ key: string; label: string }> }
+      medium: string[]
+      small: string[]
+    }
+    articles: { title: string; list: string[] }
+  }
   stack: {
     title: string
     heading: string

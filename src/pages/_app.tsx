@@ -31,6 +31,7 @@ import "@fontsource/material-icons-rounded"
 import "@/components/BlocksPage/blocksPage.module.scss"
 import "@/components/Header/header.module.scss"
 import "@/features/Experience/experience.module.scss"
+import "@/features/Projects/projects.module.scss"
 import "@/features/Stack/stack.module.scss"
 import "@/features/Workflow/workflow.module.scss"
 
@@ -48,7 +49,8 @@ type AppPropsWithHeader = AppProps<AppPageProps> & {
 function MyApp({ Component, pageProps, router }: AppPropsWithHeader) {
   const previousRoute = usePreviousRoute()
   const { site, navigation = [] } = pageProps
-  const { pathname, locale = DEFAULT_LOCALE } = router
+  const { pathname, asPath, locale = DEFAULT_LOCALE } = router
+  const path = asPath.split(/[?#]/)[0]
 
   return (
     <NavigationContext.Provider value={navigation}>
@@ -65,7 +67,7 @@ function MyApp({ Component, pageProps, router }: AppPropsWithHeader) {
               key={lang}
               rel="alternate"
               hrefLang={lang}
-              href={getUrl(lang, pathname)}
+              href={getUrl(lang, path)}
             />
           ))}
 
@@ -80,7 +82,7 @@ function MyApp({ Component, pageProps, router }: AppPropsWithHeader) {
         <meta property="og:title" content={site?.title} />
         <meta property="og:description" content={site?.description} />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={getUrl(locale, pathname)} />
+        <meta property="og:url" content={getUrl(locale, path)} />
 
         {/* Twitter Card (pour un meilleur affichage sur Twitter) */}
         <meta name="twitter:image" content={THUMBNAIL_URL} />

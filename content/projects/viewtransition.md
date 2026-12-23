@@ -1,11 +1,8 @@
 ---
 name: View Transition
-subTitle: Démo technique de la View Transition API en React + Vite.
-order: 25
-dateInfos: Démo terminée
+subTitle: Une démo de la View Transition API du navigateur, en React.
+status: Terminé
 githubLink: https://github.com/Le-Polemil/view-transition
-isPaused: false
-isDone: true
 isDev: true
 skills:
   - techs.react
@@ -15,4 +12,4 @@ skills:
 details: React 19 / Vite / TypeScript / Tailwind
 ---
 
-Petit projet de démonstration explorant les capacités de la nouvelle View Transition API du navigateur dans une SPA React. Animations de routes fluides, sans librairie tierce, uniquement sur APIs natives.
+Cette démo teste la View Transition API du navigateur dans une application React. Les changements de page sont animés sans aucune librairie.

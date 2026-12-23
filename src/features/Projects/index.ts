@@ -1,8 +1,3 @@
-import Carousel from "./Carousel"
-import Details from "./Details"
+import Projects from "./Projects"
 
-const Projects = {
-  Details,
-  Carousel,
-}
 export default Projects

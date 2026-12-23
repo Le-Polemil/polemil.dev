@@ -1,8 +1,8 @@
 ---
-name: CSS Articles
-subTitle: An ongoing article series on modern CSS features for the Elao blog.
-dateInfos: Ongoing series
+name: CSS articles
+subTitle: Articles on what is new in CSS, for Elao's blog.
+status: In progress
 details: CSS / Tech watch / Articles
 ---
 
-Tech article series I write for the Elao blog around modern CSS features. Three articles published so far, more in the pipeline. The work combines active tech watch, POC experimentation, and clear write-ups for a front-end developer audience.
+I write articles on what is new in CSS for Elao's blog, aimed at front-end developers. Three are published, in French, and others are on the way. I test each feature in a small demo before writing about it.

@@ -1,12 +1,11 @@
 ---
-name: Panneau Pocket — SAG
+name: Panneau Pocket
 shortName: Panneau Pocket
-subTitle: Usine à sites web pour les collectivités PanneauPocket.
-order: 29
-dateInfos: Développement en cours
+subTitle: Un outil qui crée les sites web des collectivités qui utilisent PanneauPocket.
+summary: Un outil qui crée un site web pour chaque collectivité abonnée à PanneauPocket, l’application mobile qui envoie aux habitants les informations et les alertes de leur commune.
+company: Elao
+status: En cours
 link: https://www.panneaupocket.com/
-isPaused: false
-isDone: false
 isDev: true
 skills:
   - astro
@@ -19,4 +18,4 @@ image:
 details: Strapi / Astro / Docker / SSG
 ---
 
-Projet client (Elao) : usine à sites pour les collectivités utilisant PanneauPocket. Un Strapi headless centralise les contenus (pages, menus, thèmes) et un générateur Astro produit des sites statiques performants pour chaque collectivité.
+PanneauPocket est une application mobile qui envoie aux habitants les informations et les alertes de leur commune. Ce projet d’Elao crée en plus un site web pour chaque collectivité abonnée. Les pages, les menus et les thèmes sont gérés dans Strapi, puis Astro génère un site statique par collectivité.
