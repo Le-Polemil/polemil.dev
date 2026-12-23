@@ -1,0 +1,95 @@
+{
+  "canvas": "https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1",
+  "chosen": null,
+  "comments": null,
+  "page_id": "profile",
+  "pistes": [
+    {
+      "created": "2026-12-23",
+      "files": [
+        "ProfileP1ProfileDesktop.dc.html",
+        "ProfileP1ProfileMobile.dc.html"
+      ],
+      "key": "piste-1-le-portrait",
+      "n": 1,
+      "name": "Le portrait",
+      "source": "suggest"
+    },
+    {
+      "created": "2026-12-23",
+      "files": [
+        "ProfileP2ProfileDesktop.dc.html",
+        "ProfileP2ProfileMobile.dc.html"
+      ],
+      "key": "piste-2-la-phrase",
+      "n": 2,
+      "name": "La phrase",
+      "source": "suggest"
+    },
+    {
+      "created": "2026-12-23",
+      "files": [
+        "ProfileP3ProfileDesktop.dc.html",
+        "ProfileP3ProfileMobile.dc.html"
+      ],
+      "key": "piste-3-les-trois-portes",
+      "n": 3,
+      "name": "Les trois portes",
+      "source": "suggest"
+    },
+    {
+      "created": "2026-12-23",
+      "files": [
+        "ProfileP4ProfileDesktop.dc.html",
+        "ProfileP4ProfileMobile.dc.html"
+      ],
+      "key": "piste-4-la-fiche",
+      "n": 4,
+      "name": "La fiche",
+      "source": "suggest"
+    }
+  ],
+  "prototype": null,
+  "publishes": [
+    {
+      "at": "2026-12-23T20:41:13Z",
+      "by": "suggest",
+      "files": [
+        "ProfileP1ProfileDesktop.dc.html",
+        "ProfileP1ProfileMobile.dc.html"
+      ],
+      "version": "1798058441-7062"
+    },
+    {
+      "at": "2026-12-23T20:41:13Z",
+      "by": "suggest",
+      "files": [
+        "ProfileP2ProfileDesktop.dc.html",
+        "ProfileP2ProfileMobile.dc.html"
+      ],
+      "version": "1798058446-28cd"
+    },
+    {
+      "at": "2026-12-23T20:41:13Z",
+      "by": "suggest",
+      "files": [
+        "ProfileP3ProfileDesktop.dc.html",
+        "ProfileP3ProfileMobile.dc.html"
+      ],
+      "version": "1798058451-8a3f"
+    },
+    {
+      "at": "2026-12-23T20:41:13Z",
+      "by": "suggest",
+      "files": [
+        "ProfileP4ProfileDesktop.dc.html",
+        "ProfileP4ProfileMobile.dc.html"
+      ],
+      "version": "1798058455-3256"
+    }
+  ],
+  "reviews": [],
+  "schema": 1,
+  "slug": "profile",
+  "title": "Profil"
+}
