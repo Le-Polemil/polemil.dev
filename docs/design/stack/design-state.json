@@ -1,0 +1,74 @@
+{
+  "canvas": "https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1",
+  "chosen": null,
+  "comments": null,
+  "page_id": "stack",
+  "pistes": [
+    {
+      "created": "2026-12-23",
+      "files": [
+        "StackP1StackDesktop.dc.html",
+        "StackP1StackMobile.dc.html"
+      ],
+      "key": "piste-1-la-taille-dit-l-usage",
+      "n": 1,
+      "name": "La taille dit l'usage",
+      "source": "suggest"
+    },
+    {
+      "created": "2026-12-23",
+      "files": [
+        "StackP2StackDesktop.dc.html",
+        "StackP2StackMobile.dc.html"
+      ],
+      "key": "piste-2-l-index-et-ses-preuves",
+      "n": 2,
+      "name": "L'index et ses preuves",
+      "source": "suggest"
+    },
+    {
+      "created": "2026-12-23",
+      "files": [
+        "StackP3StackDesktop.dc.html",
+        "StackP3StackMobile.dc.html"
+      ],
+      "key": "piste-3-ce-qu-on-peut-me-confier",
+      "n": 3,
+      "name": "Ce qu'on peut me confier",
+      "source": "suggest"
+    },
+    {
+      "created": "2026-12-23",
+      "files": [
+        "StackP4StackDesktop.dc.html",
+        "StackP4StackMobile.dc.html"
+      ],
+      "key": "piste-4-de-2018-a-l-ia",
+      "n": 4,
+      "name": "De 2018 à l'IA",
+      "source": "suggest"
+    }
+  ],
+  "prototype": null,
+  "publishes": [
+    {
+      "at": "2026-12-23T20:45:11Z",
+      "by": "suggest",
+      "files": [
+        "StackP1StackDesktop.dc.html",
+        "StackP1StackMobile.dc.html",
+        "StackP2StackDesktop.dc.html",
+        "StackP2StackMobile.dc.html",
+        "StackP3StackDesktop.dc.html",
+        "StackP3StackMobile.dc.html",
+        "StackP4StackDesktop.dc.html",
+        "StackP4StackMobile.dc.html"
+      ],
+      "version": "1798058697-feda"
+    }
+  ],
+  "reviews": [],
+  "schema": 1,
+  "slug": "stack",
+  "title": "Compétences"
+}

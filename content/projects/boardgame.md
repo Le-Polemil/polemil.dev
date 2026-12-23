@@ -6,6 +6,14 @@ dateInfos: En cours de conception
 isPaused: false
 isDone: false
 isDev: true
+skills:
+  - techs.react
+  - typescript
+  - astro
+  - css
+  - supabase
+  - vitest
+  - playwright
 image:
   src: /images/projects/boardgame.png
   width: 1167

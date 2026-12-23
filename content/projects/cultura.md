@@ -1,5 +1,6 @@
 ---
 name: Refonte de l'app interne chez Cultura
+shortName: Cultura
 subTitle: Optimisation de l'outil des magasiniers.
 order: 4
 dateInfos: Octobre 2021 - Janvier 2023

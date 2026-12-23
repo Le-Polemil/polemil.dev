@@ -13,10 +13,12 @@ import {
   type Locale,
   type NavigationItem,
   type Pages,
+  type Plural,
   type Project,
   type Skill,
   type SkillCategory,
   type Site,
+  type WheelItem,
 } from "./types"
 
 type Data = Record<string, any>
@@ -203,4 +205,73 @@ export function getStack(locale: Locale): SkillCategory[] {
       skills: subCategory.skills.map(getSkill),
     })),
   }))
+}
+
+const plural = (forms: Plural, count: number, locale: Locale) =>
+  (
+    forms[new Intl.PluralRules(locale).select(count)] ?? forms.other
+  ).replace("{count}", String(count))
+
+/**
+ * The wheel of the Stack page: AI, then the technologies from the most to the
+ * least used in the projects, then those that no project names.
+ */
+export function getSkillWheel(locale: Locale): WheelItem[] {
+  const { ai, rest, projects: label, more } = getPage("stack", locale)
+  const { tools } = getPage("workflow", locale)
+  const techs = getStack(locale).find(({ key }) => key === "techs")!
+  // Newest first.
+  const projects = getProjects(locale)
+    .filter((project) => project.isDev)
+    .reverse()
+
+  const list = new Intl.ListFormat(locale)
+  const summary = (names: string[], max: number) =>
+    names.length <= max + 1
+      ? list.format(names)
+      : `${names.slice(0, max).join(", ")} ${plural(more, names.length - max, locale)}`
+
+  const skills = techs.subCategories
+    .flatMap((subCategory) => subCategory.skills)
+    .map(({ key, name, shortName = name }) => ({
+      key,
+      name: shortName,
+      projects: projects
+        .filter((project) => project.skills.some((skill) => skill.key === key))
+        .map((project) => project.shortName ?? project.name),
+    }))
+  const others = skills
+    .filter((skill) => !skill.projects.length)
+    .map((skill) => skill.name)
+    .sort((a, b) => a.localeCompare(b, locale))
+
+  return [
+    {
+      key: "ai",
+      name: ai.name,
+      hub: { text: ai.text },
+      proof: tools.list.join(", "),
+      shortProof: tools.list.join(", "),
+    },
+    ...skills
+      .filter((skill) => skill.projects.length)
+      .sort((a, b) => b.projects.length - a.projects.length)
+      .map(({ key, name, projects: names }) => ({
+        key,
+        name,
+        hub: {
+          count: names.length,
+          label: plural(label, names.length, locale),
+        },
+        proof: summary(names, 3),
+        shortProof: summary(names, 2),
+      })),
+    {
+      key: "rest",
+      name: rest.name,
+      hub: { count: others.length, label: rest.label },
+      proof: others.join(", "),
+      shortProof: others.join(", "),
+    },
+  ]
 }

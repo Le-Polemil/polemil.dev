@@ -101,15 +101,6 @@ body {
   }
 }
 
-input.see-more:checked ~ .hidden {
-  display: flex;
-}
-
-input.see-more,
-input.see-more:checked ~ .see-more-label {
-  display: none;
-}
-
 .stat {
   .count.has-link {
     &:after {

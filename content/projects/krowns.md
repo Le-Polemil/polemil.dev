@@ -11,6 +11,11 @@ skills:
   - techs.react
   - techs.strapi
   - typescript
+  - astro
+  - tailwind
+  - supabase
+  - vitest
+  - playwright
 image:
   src: /images/projects/krowns.jpg
   alt: Photo du détail d'un produit sur mon futur e-shop de broche et pendentif sculpté à la main dans du bois
