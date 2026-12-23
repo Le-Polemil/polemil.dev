@@ -3,14 +3,14 @@ import TextWithTooltip from "@/components/TextWithTooltip"
 import { cN } from "@/lib"
 import { WithClassNameProps } from "@/types"
 import { motion as m } from "framer-motion"
-import { useTranslation } from "react-i18next"
 
 /**
  * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Prefered.dc.html
  */
-export default function Prefered({ className }: WithClassNameProps) {
-  const [t] = useTranslation()
-
+export default function Prefered({
+  className,
+  title,
+}: WithClassNameProps & { title: string }) {
   return (
     <>
       <m.section
@@ -30,7 +30,7 @@ export default function Prefered({ className }: WithClassNameProps) {
           )}
         >
           <h4 className="flex-1 whitespace-nowrap text-ellipsis overflow-hidden">
-            {t("profile.stack.prefered")}
+            {title}
           </h4>
           <span
             className={cN(

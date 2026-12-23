@@ -1,13 +1,25 @@
 import { fadeInItem } from "@/animations/pageContainer"
+import { type Pages } from "@/content/types"
 import { cN } from "@/lib"
 import { WithClassNameProps } from "@/types"
 import { motion as m } from "framer-motion"
 import { Stat } from "./Stat"
 
+const AREAS = ["area-[s1]", "area-[s2]", "area-[s3]", "area-[s4]"]
+
+const COUNT_COLORS: Record<string, string> = {
+  "/timeline": "after:!text-indigo-400",
+  "/projects": "after:!text-purplish-600",
+  "/stack": "after:!text-blue-500",
+}
+
 /**
  * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Stats.dc.html
  */
-export default function Stats({ className }: WithClassNameProps) {
+export default function Stats({
+  className,
+  stats,
+}: WithClassNameProps & { stats: Pages["profile"]["stats"] }) {
   return (
     <m.div
       variants={fadeInItem}
@@ -17,34 +29,15 @@ export default function Stats({ className }: WithClassNameProps) {
         className
       )}
     >
-      <Stat
-        href="/timeline"
-        countClassName="after:!text-indigo-400"
-        count={8}
-        text="ans d'expérience"
-        className="area-[s1]"
-      />
-      <Stat
-        href="/projects"
-        countClassName="after:!text-purplish-600"
-        count={20}
-        text="projets web"
-        className="area-[s2]"
-      />
-      <Stat
-        href="/stack"
-        countClassName="after:!text-blue-500"
-        count={23}
-        text="technos domptées"
-        className="area-[s3]"
-      />
-      <Stat
-        href="https://docs.google.com/document/d/10EXKfruj-3s_1H7w2wt2i6PjiXV682pkp-26OHBYKUg/edit?usp=sharing"
-        target="_blank"
-        count={6342}
-        text="mots"
-        className="area-[s4]"
-      />
+      {stats.map((stat, index) => (
+        <Stat
+          key={stat.text}
+          {...stat}
+          target={stat.href.startsWith("http") ? "_blank" : undefined}
+          countClassName={COUNT_COLORS[stat.href]}
+          className={AREAS[index]}
+        />
+      ))}
     </m.div>
   )
 }

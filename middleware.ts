@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server"
 
-// Bump this whenever the persisted client cache shape changes (Apollo cache,
-// i18next localstorage, etc.). On the first request from a visitor whose
-// cookie doesn't match, we send Clear-Site-Data: "storage" + set the cookie.
-// Subsequent requests skip this header.
-const CACHE_VERSION = "v2-bo2"
+// Bump this whenever the data kept in the browser changes shape. "v3-files"
+// drops the Apollo and i18next caches left by the versions that used a CMS.
+// On the first request from a visitor whose cookie doesn't match, we send
+// Clear-Site-Data: "storage" + set the cookie. Later requests skip this header.
+const CACHE_VERSION = "v3-files"
 const COOKIE_NAME = "cache-version"
 
 export function middleware(req: NextRequest) {

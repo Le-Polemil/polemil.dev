@@ -11,13 +11,7 @@ RUN corepack enable
 COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 
-# Inlinées dans le bundle client : doivent être là au BUILD
-# (« Build Variable » dans Coolify).
-ARG NEXT_PUBLIC_BO_URL
-ARG NEXT_PUBLIC_GRAPHQL_URL
-ENV NEXT_PUBLIC_BO_URL=$NEXT_PUBLIC_BO_URL \
-    NEXT_PUBLIC_GRAPHQL_URL=$NEXT_PUBLIC_GRAPHQL_URL \
-    NEXT_TELEMETRY_DISABLED=1
+ENV NEXT_TELEMETRY_DISABLED=1
 
 COPY . .
 RUN pnpm build

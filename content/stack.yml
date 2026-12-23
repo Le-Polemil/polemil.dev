@@ -1,0 +1,118 @@
+# Les onglets de la page Compétences. `skills` liste des clés de skills.yml, dans l'ordre d'affichage.
+- key: techs
+  name:
+    fr: Technologies
+    en: IT
+  subCategories:
+    - name:
+        fr: Langages
+        en: Languages
+      skills:
+        - typescript
+        - javascript
+        - css
+        - html
+        - php
+        - ruby
+        - c++
+        - dart
+    - name: Frameworks
+      skills:
+        - techs.react
+        - techs.next
+        - techs.reactNative
+        - vue
+        - svelte
+        - flutter
+        - astro
+    - name:
+        fr: Librairies UI
+        en: UI Libs
+      skills:
+        - tailwind
+        - materialUI
+        - fluentUI
+        - bootstrap
+    - name: APIs
+      skills:
+        - apiRest
+        - graphql
+    - name:
+        fr: Serveurs applicatifs / Web
+        en: Application / Web servers
+      skills:
+        - techs.strapi
+        - koa
+        - symfony
+        - sharepoint
+        - node
+        - express
+        - discordjs
+    - name:
+        fr: Bases de données
+        en: Databases
+      skills:
+        - sql
+        - mongodb
+        - postgre
+    - name: Tests
+      skills:
+        - cypress
+        - jest
+        - mocha
+        - factoryGirl
+    - name:
+        fr: Autres
+        en: Others
+      skills:
+        - webpack
+        - vite
+        - versioning.github
+        - versioning.gitlab
+        - versioning.bitbucket
+        - jenkins
+    - name:
+        fr: Méthodologies
+        en: Methodologies
+      skills:
+        - method.scrum
+        - method.kanban
+- key: knowHow
+  name:
+    fr: Savoir-faire
+    en: Know How
+  subCategories:
+    - name: Je sais...
+      skills:
+        - knowHow.develop.backoffice
+        - knowHow.develop.internApp
+        - knowHow.develop.dashboard
+        - knowHow.develop.showcaseWebsite
+        - knowHow.develop.eshop
+        - knowHow.develop.mobileApp
+    - name:
+        fr: Savoir-faire
+        en: Know How
+      skills:
+        - knowHow.maintainAndEvolveProject
+        - knowHow.masteriseLogicLayer
+- key: softSkills
+  name:
+    fr: Savoir-être
+    en: Soft Skills
+  subCategories:
+    - name:
+        fr: Savoir-être
+        en: Soft Skills
+      skills:
+        - softSkills.groupWork
+        - softSkills.communication
+        - softSkills.adaptNeeds
+        - softSkills.steppingBack
+    - name: Je sais...
+      skills:
+        - softSkills.creative
+        - softSkills.rigorousAndPrecise
+        - softSkills.drivingForce
+        - softSkills.versatile
+        - softSkills.autonomous

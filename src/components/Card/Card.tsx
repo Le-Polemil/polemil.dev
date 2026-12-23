@@ -30,10 +30,10 @@ export default function Card({
       }}
     >
       <div className={cN("area-[img/overlap]", imgContainerClassName)}>
-        {image?.url && image.width && image.height && (
+        {image?.src && image.width && image.height && (
           <Image
-            src={image.url}
-            alt={image.alternativeText ?? image.name ?? ""}
+            src={image.src}
+            alt={image.alt ?? ""}
             className="object-cover rounded-lg w-full h-full"
             width={image.width}
             height={image.height}

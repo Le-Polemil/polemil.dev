@@ -1,12 +1,12 @@
 import { container, fadeInItemRapid } from "@/animations/pageContainer"
 import Title from "@/components/Title"
+import { type SkillCategory } from "@/content/types"
 import { cN } from "@/lib"
-import { type SkillCategoryType } from "@/queries/stack"
 import { AnimatePresence, motion as m } from "framer-motion"
 import { Fragment } from "react"
 
 interface ITechs {
-  data: SkillCategoryType | undefined
+  data: SkillCategory | undefined
   className?: string
 }
 
@@ -29,21 +29,21 @@ export default function Techs({ className, data }: ITechs) {
       )}
     >
       {data?.subCategories.map((subCategory) => (
-        <AnimatePresence key={subCategory.id}>
+        <AnimatePresence key={subCategory.name}>
           <m.div
             variants={container}
             initial="hidden"
             animate="show"
             exit="hidden"
-            key={subCategory.id}
+            key={subCategory.name}
           >
             <Title.h3 className="mb-4" text={subCategory.name} />
 
             <div className="flex flex-wrap gap-4">
               {subCategory.skills.map((skill, index, arr) => (
-                <Fragment key={skill.documentId}>
+                <Fragment key={skill.key}>
                   <m.span
-                    key={skill.documentId}
+                    key={skill.key}
                     variants={fadeInItemRapid}
                     className={cN(
                       "group relative whitespace-nowrap",

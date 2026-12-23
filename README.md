@@ -23,8 +23,7 @@ Every page has its own personality — background color, layout, and animations.
 - **Tailwind CSS** + **SCSS** for styling
 - **Framer Motion** for page transitions and micro-interactions
 - **Lottie** for playful illustrated animations
-- **Apollo Client** + **GraphQL** to fetch content from a custom backend
-- **i18next** for internationalization (FR / EN / RU) with localStorage caching (stale-while-revalidate)
+- **Markdown** and **YAML** files for the content, read at build time
 - **React Slick** + **React Swipeable** for carousels and touch gestures
 
 ## Highlights
@@ -33,13 +32,34 @@ Every page has its own personality — background color, layout, and animations.
 - Swipe navigation on mobile
 - Hover effects everywhere — bubble bursts, tilt-shake, rotating borders, floating icons
 - Fully responsive with a mobile-first approach
-- Content served from a custom GraphQL API at `graphql.polemil.dev`
+- No back office: every text and image lives in this repository
 
-## i18n caching
+## Editing the content
 
-Translations are fetched from the API and cached in the browser's localStorage via `i18next-chained-backend` + `i18next-localstorage-backend`. On subsequent visits, cached translations are served instantly while the app revalidates in the background after 24 hours.
+Edit a file in `content/`, commit, deploy. The pages are generated at build time, and the build fails if a required field, an image or a skill is missing.
 
-To clear the cache manually, remove `i18next_res_*` keys from localStorage in DevTools.
+| Path | Content | Format |
+| --- | --- | --- |
+| `content/projects/*.md` | One file per project | Markdown: a description, plus a few fields |
+| `content/hobbies/*.md` | One file per hobby | Markdown |
+| `content/jobs/*.md` | One file per job, the text being the timeline story | Markdown |
+| `content/educations/*.md` | One file per diploma | Markdown |
+| `content/pages/*.yml` | One file per page: titles, labels, links | YAML: short labels, no prose |
+| `content/skills.yml` | Every skill, once | YAML |
+| `content/stack.yml` | The tabs of the Stack page, pointing to `skills.yml` | YAML |
+| `content/navigation.yml` | The menu, in display order | YAML |
+| `public/images/` | The images | |
+
+- **Add a project**: create `content/projects/<key>.md` from an existing one. `order` sets its place in the carousel.
+- **Text** is displayed as is: Markdown formatting is not rendered. In a job, a blank line starts a new paragraph.
+- **Images** need `width` and `height` to be displayed.
+- **`details`** is optional and equals the description when absent. `details`, `missions` and the `level` of a skill are not displayed yet.
+- **`hidden: true`** keeps a hobby or a menu entry in the files but off the site.
+- **Translations** go in `<name>.en.md` or `<name>.ru.yml`, with only the fields that differ from French. The site displays French only for now.
+
+## Contact form
+
+`/api/contact` forwards messages to a Discord webhook. Set its address in the `CONTACT_WEBHOOK_URL` environment variable of the server. Without it, or if Discord fails, the visitor's mail app opens with the message already written.
 
 ## Running locally
 

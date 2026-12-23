@@ -1,0 +1,44 @@
+title: Besoin d'un dev
+contactLink: Me contacter
+digest:
+  job: Développeur Web
+  seniority: Confirmé
+  expert: Expert
+  and: et
+  specialised: spécialisé
+  specialty: Front-End
+  technos:
+    - React
+    - Typescript
+  degree:
+    before: Diplômé d'un
+    name: BAC+3
+    after: en informatique
+photo:
+  me: Ici c'est moi :)
+  dog: Et là c'est Flо́ki !
+langs:
+  fr: Natif
+  en: Confirmé
+  ru: Notions
+stacks:
+  prefered: Ma stack préférée
+  other: Mes autres technos phares
+links:
+  cvLabel: Télécharger mon CV
+  cv: /cv.pdf
+  linkedin: https://www.linkedin.com/in/paul-emile-moreau/
+  github: https://github.com/Le-Polemil
+stats:
+  - count: 8
+    text: ans d'expérience
+    href: /timeline
+  - count: 20
+    text: projets web
+    href: /projects
+  - count: 23
+    text: technos domptées
+    href: /stack
+  - count: 6342
+    text: mots
+    href: https://docs.google.com/document/d/10EXKfruj-3s_1H7w2wt2i6PjiXV682pkp-26OHBYKUg/edit?usp=sharing

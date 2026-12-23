@@ -1,13 +1,20 @@
+import { InferGetStaticPropsType } from "next"
+
 import CircularCarousel from "@/components/CircularCarousel"
 import PageTitle from "@/components/PageTitle"
 import PageTransition from "@/components/PageTransition"
+import { getHobbies, getNavigation, getPage } from "@/content"
 import { cN } from "@/lib"
 import { type IPageProps } from "@/types"
 
-export default function Hobbies({ previousRoute }: IPageProps) {
+export default function Hobbies({
+  previousRoute,
+  page,
+  hobbies,
+}: IPageProps & InferGetStaticPropsType<typeof getStaticProps>) {
   return (
     <PageTransition
-      headTitle="Mes passions"
+      headTitle={page.title}
       previousRoute={previousRoute}
       className="page:hobbies bg-greenish-400 pt-8 px-8 pb-32 lg:pb-16 lg:pt-52 lg:px-[8vw] overflow-hidden"
     >
@@ -20,28 +27,31 @@ export default function Hobbies({ previousRoute }: IPageProps) {
       >
         <PageTitle
           className="area-[pagetitle]"
-          subTitle="En dehors du développement"
+          subTitle={page.subTitle}
         >
-          Mes passions
+          {page.title}
         </PageTitle>
 
         <CircularCarousel
           className="area-[wheel] justify-self-center"
-          items={[
-            { key: "worldbuilding", thumbnailIcon: "public" },
-            { key: "write", thumbnailIcon: "history_edu" },
-            { key: "mao", thumbnailIcon: "music_note" },
-            { key: "draw", thumbnailIcon: "draw" },
-            { key: "piano", thumbnailIcon: "piano" },
-            { key: "cooking", thumbnailIcon: "outdoor_grill" },
-            { key: "dog", thumbnailIcon: "pets" },
-          ]}
+          items={hobbies.map(({ key, icon }) => ({
+            key,
+            thumbnailIcon: icon,
+          }))}
         />
 
         <div className="area-[about] bg-stone-50 m-20 p-12 rounded-xl">
-          Détail du hobby actif
+          {page.detailPlaceholder}
         </div>
       </main>
     </PageTransition>
   )
 }
+
+export const getStaticProps = () => ({
+  props: {
+    navigation: getNavigation(),
+    page: getPage("hobbies"),
+    hobbies: getHobbies(),
+  },
+})

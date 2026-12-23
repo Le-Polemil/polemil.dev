@@ -1,0 +1,23 @@
+title: Me contacter
+copyEmail: Copier mon email
+emailCopied: C'est copié !
+or: ou
+form:
+  title: Un petit formulaire rapidos
+  titleMobile: Un petit form' rapidos
+  firstname: Prénom
+  lastname: Nom
+  email: E-mail
+  phone: N° de téléphone (+33)
+  message: Message
+  submit: Envoyer
+thanks:
+  message: Merci d'avoir pris contact !
+  questions:
+    - Trop pressé.e d'avoir une réponse ?
+    - Le numéro de contact ne vous plait pas ?
+    - Le formulaire était carrément sympa ?
+    - Une envie de spammer la conscience tranquille ?
+    - On y retourne ?
+  resend: Renvoyez moi un mail
+  resendButton: J'ai besoin de renvoyer un mail !

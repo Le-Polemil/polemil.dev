@@ -1,35 +1,24 @@
-import { useQuery } from "@apollo/client"
+import { InferGetStaticPropsType } from "next"
 import { useState } from "react"
-import { useTranslation } from "react-i18next"
 
 import Button, { Colors } from "@/components/Button"
 import PageTitle from "@/components/PageTitle"
 import PageTransition from "@/components/PageTransition"
+import { getNavigation, getPage, getStack } from "@/content"
 import Feat from "@/features/Stack"
 import { cN } from "@/lib"
-import { GET_SKILLS, type SkillCategoriesDataType } from "@/queries/stack"
 import { IPageProps } from "@/types"
 
-const TECHS = "techs",
-  KNOW_HOW = "knowHow",
-  SOFT_SKILLS = "softSkills"
-const CATEGORIES = [TECHS, KNOW_HOW, SOFT_SKILLS] as const
-
-export default function Stack({ previousRoute }: IPageProps) {
-  const { i18n } = useTranslation()
-  const [tab, setTab] = useState<(typeof CATEGORIES)[number]>(TECHS)
-
-  const { data, loading } = useQuery<SkillCategoriesDataType>(GET_SKILLS, {
-    variables: { locale: i18n.language },
-  })
-  const techs = data?.techs?.[0]
-  const knowHow = data?.knowHow?.[0]
-  const softSkills = data?.softSkills?.[0]
-  const categoryByKey = { techs, knowHow, softSkills }
+export default function Stack({
+  previousRoute,
+  page,
+  categories,
+}: IPageProps & InferGetStaticPropsType<typeof getStaticProps>) {
+  const [tab, setTab] = useState(categories[0].key)
 
   return (
     <PageTransition
-      headTitle="Mes compétences"
+      headTitle={page.title}
       previousRoute={previousRoute}
       className="page:stack bg-blue-500 overflow-hidden"
     >
@@ -43,26 +32,26 @@ export default function Stack({ previousRoute }: IPageProps) {
       >
         <PageTitle className="area-[pagetitle] max-w-full overflow-hidden">
           <span className="hover:[letter-spacing:0.3rem] transition-all">
-            Mes compétences
+            {page.title}
           </span>
         </PageTitle>
 
         <div className="area-[tabs] flex lg:flex-col items-stretch justify-center gap-2 sm:gap-4 md:gap-8 pt-0 pb-0 lg:py-auto overflow-hidden">
-          {CATEGORIES.map((category) => (
+          {categories.map(({ key, name }) => (
             <Button
-              key={category}
+              key={key}
               color={Colors.BLACK}
               className={cN(
-                tab === category &&
+                tab === key &&
                   " !bg-stone-50  after:!border-stone-200 text-stone-800 hover:text-stone-800",
                 "flex-1 lg:flex-initial text-sm"
               )}
               padding="px-3 py-2 md:px-6 md:py-4 lg:px-16 lg:py-6"
               borderless
-              id={category}
-              onClick={() => setTab(category)}
+              id={key}
+              onClick={() => setTab(key)}
             >
-              {categoryByKey[category]?.name ?? category}
+              {name}
             </Button>
           ))}
         </div>
@@ -70,7 +59,7 @@ export default function Stack({ previousRoute }: IPageProps) {
         <section className="area-[details] flex flex-col overflow-hidden border-4 border-dashed rounded-lg">
           <div className="w-full h-full">
             <div className="flex flex-wrap gap-4 h-full overflow-x-hidden">
-              <Feat.Techs key={tab} data={categoryByKey[tab]} />
+              <Feat.Techs key={tab} data={categories.find(({ key }) => key === tab)} />
             </div>
           </div>
         </section>
@@ -78,3 +67,11 @@ export default function Stack({ previousRoute }: IPageProps) {
     </PageTransition>
   )
 }
+
+export const getStaticProps = () => ({
+  props: {
+    navigation: getNavigation(),
+    page: getPage("stack"),
+    categories: getStack(),
+  },
+})

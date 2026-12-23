@@ -1,0 +1,262 @@
+# Toutes les compétences, une seule fois. La clé sert de référence dans stack.yml et dans `skills:` des projets.
+# level : willing_to_learn, beginner, experienced, confident, expert (non affiché pour l'instant).
+angular:
+  name: Angular
+  level: confident
+apiRest:
+  name: API Rest
+  level: confident
+c++:
+  name: C++
+  level: experienced
+css:
+  name: CSS 3 (SASS, Stylus)
+  level: expert
+  link: https://developer.mozilla.org/fr/docs/Web/CSS
+express:
+  name: Express
+  level: confident
+figma:
+  name: Figma
+  level: confident
+graphql:
+  name: GraphQL
+  level: confident
+  link: https://graphql.org/
+html:
+  name: HTML5
+  level: confident
+jenkins:
+  name: Jenkins
+  level: confident
+jest:
+  name: Jest
+  level: confident
+koa:
+  name: Koa (Strapi)
+  level: confident
+materialUI:
+  name:
+    fr: Material UI 4/5
+    en: Material UI 4/5 (with sx)
+  level: confident
+  link: https://mui.com/material-ui/
+mocha:
+  name: Mocha
+  level: confident
+mongodb:
+  name: MongoDB (Mongoose)
+  level: confident
+techs.next:
+  name: Next JS
+  level: confident
+  link: https://nextjs.org/
+node:
+  name: Node JS
+  level: confident
+techs.react:
+  name: React JS
+  level: expert
+  link: https://fr.react.dev/
+techs.reactNative:
+  name: React-Native
+  level: experienced
+  link: https://reactnative.dev/
+rubyOnRails:
+  name: Ruby-On-Rails
+  level: confident
+  link: https://rubyonrails.org/
+sql:
+  name: SQL (MariaDB / MySQL)
+  level: confident
+techs.strapi:
+  name: Strapi
+  level: confident
+  link: https://strapi.io/
+svelte:
+  name: Svelte
+  level: confident
+symfony:
+  name: Symfony
+  level: confident
+  link: https://symfony.com/
+tailwind:
+  name: TailwindCSS
+  level: confident
+  link: https://tailwindcss.com/
+typescript:
+  name: TypeScript
+  level: confident
+  link: https://www.typescriptlang.org/
+ux_ui:
+  name: UX / UI
+  level: confident
+vite:
+  name: Vite JS
+  level: confident
+vue:
+  name: Vue 2
+  level: confident
+webpack:
+  name: Webpack
+  level: confident
+zeplin:
+  name: Zeplin
+  level: confident
+os.linux:
+  name: Ubuntu
+  level: confident
+os.mac:
+  name: MacOS
+  level: confident
+os.windows:
+  name: Windows
+  level: confident
+versioning.gitlab:
+  name: Gitlab
+  level: confident
+versioning.github:
+  name: Github
+  level: confident
+versioning.bitbucket:
+  name: Bitbucket
+  level: confident
+method.kanban:
+  name: KANBAN
+  level: confident
+method.scrum:
+  name: SCRUM
+  level: confident
+cypress:
+  name: Cypress
+  level: confident
+php:
+  name: PHP
+  level: confident
+ruby:
+  name: Ruby
+  level: confident
+discordjs:
+  name: Discord JS (bots)
+  level: confident
+dart:
+  name: Dart
+  level: willing_to_learn
+flutter:
+  name: Flutter
+  level: confident
+fluentUI:
+  name: Fluent UI
+  level: experienced
+bootstrap:
+  name: Bootstrap
+  level: confident
+postgre:
+  name: PostgreSQL
+  level: beginner
+factoryGirl:
+  name: FactoryGirl
+  level: experienced
+sharepoint:
+  name: SharePoint
+  level: experienced
+softSkills.groupWork:
+  name:
+    fr: Travailler en équipe de tout taille
+    en: Working in teams of all sizes
+    ru: Работа в командах любого размера
+  level: expert
+softSkills.communication:
+  name:
+    fr: Communiquer avec mes collègues
+    en: Communicate with colleagues
+    ru: Общение с коллегами
+  level: confident
+softSkills.adaptNeeds:
+  name:
+    fr: M'adapter au besoin
+    en: Adapt to your needs
+    ru: Адаптация под ваши задачи
+  level: expert
+softSkills.steppingBack:
+  name:
+    fr: Prendre du recul
+    en: Stepping back
+    ru: Способность смотреть со стороны
+  level: confident
+softSkills.creative:
+  name:
+    fr: Être créatif et inventif
+    en: To be creative and inventive
+    ru: Быть креативным и изобретательным
+  level: expert
+softSkills.rigorousAndPrecise:
+  name:
+    fr: Être rigoureux et précis
+    en: To be rigorous and precise
+    ru: Точность и аккуратность
+  level: confident
+softSkills.drivingForce:
+  name:
+    fr: Être force de proposition
+    en: To be a driving force
+    ru: Быть движущей силой
+  level: confident
+softSkills.versatile:
+  name:
+    fr: Être versatile
+    en: To be versatile
+    ru: Быть универсальным
+  level: expert
+softSkills.autonomous:
+  name:
+    fr: Être autonome
+    en: To be autonomous
+    ru: Быть самостоятельным
+  level: experienced
+knowHow.masteriseLogicLayer:
+  name:
+    fr: Maitriser la couche métier d'un projet
+    ru: Владеть бизнес-логикой проекта
+  level: expert
+knowHow.maintainAndEvolveProject:
+  name:
+    fr: Maintenir et faire évoluer un projet
+    ru: Поддерживать и развивать проект
+  level: confident
+knowHow.develop.mobileApp:
+  name:
+    fr: Développer une app mobile
+    ru: Разработать мобильное приложение
+  level: experienced
+knowHow.develop.internApp:
+  name:
+    fr: Développer une app interne
+    ru: Разработать внутреннее приложение
+  level: expert
+knowHow.develop.dashboard:
+  name:
+    fr: Développer un dashboard
+    ru: Разработать дашборд
+  level: experienced
+knowHow.develop.backoffice:
+  name:
+    fr: Développer un backoffice
+    ru: Разработать админ-панель
+  level: expert
+knowHow.develop.eshop:
+  name:
+    fr: Développer un site marchand
+    ru: Разработать интернет-магазин
+  level: confident
+knowHow.develop.showcaseWebsite:
+  name:
+    fr: Développer un site vitrine
+    ru: Разработать сайт-визитку
+  level: confident
+javascript:
+  name: JavaScript
+  level: expert
+astro:
+  name: Astro
+  level: confident

@@ -1,33 +1,30 @@
-import { useQuery } from "@apollo/client"
 import { motion as m } from "framer-motion"
+import { InferGetStaticPropsType } from "next"
 import { CSSProperties, useState } from "react"
-import { useTranslation } from "react-i18next"
 
 import { container, fadeInItem } from "@/animations/pageContainer"
 import PageTitle from "@/components/PageTitle"
 import PageTransition from "@/components/PageTransition"
-import { BO_URL, cN } from "@/lib"
-import { GET_PROJECTS, ProjectsDataType } from "@/queries/projects"
+import { getNavigation, getPage, getProjects } from "@/content"
+import { cN } from "@/lib"
 import { type IPageProps } from "@/types"
 
 import Title from "@/components/Title"
 import Feat from "@/features/Projects"
 
-export default function Projects({ previousRoute }: IPageProps) {
-  const { i18n } = useTranslation()
+export default function Projects({
+  previousRoute,
+  page,
+  projects,
+}: IPageProps & InferGetStaticPropsType<typeof getStaticProps>) {
   const [index, setIndex] = useState(0)
-
-  const { data, loading } = useQuery<ProjectsDataType>(GET_PROJECTS, {
-    variables: { locale: i18n.language },
-  })
-  const projects = data?.projects ?? []
 
   const current = projects[index]
   const { name, subTitle, skills, link, githubLink } = current ?? {}
 
   return (
     <PageTransition
-      headTitle="Mes projets"
+      headTitle={page.title}
       previousRoute={previousRoute}
       className="page:projects bg-purplish-600 overflow-hidden h-full"
     >
@@ -47,7 +44,7 @@ export default function Projects({ previousRoute }: IPageProps) {
           className="area-[pagetitle] !self-start -mb-12"
           titleClassName="bubbles"
         >
-          Mes projets
+          {page.title}
         </PageTitle>
 
         <m.div variants={fadeInItem} className="area-[index] self-end">
@@ -60,21 +57,19 @@ export default function Projects({ previousRoute }: IPageProps) {
           <Title.h3 className="portrait:hidden" text={subTitle ?? ""} />
         </m.div>
 
-        <Feat.Details className="area-[desc]" index={index} />
+        <Feat.Details className="area-[desc]" project={current} />
 
         <Feat.Carousel
           className="area-[image]"
           cards={projects.map((project) => ({
             title: project.name,
-            description: project.description ?? "",
-            image: project.image
-              ? { ...project.image, url: BO_URL + project.image.url }
-              : undefined,
+            description: project.description,
+            image: project.image,
           }))}
           index={index}
           setIndex={setIndex}
-          link={link ?? undefined}
-          githubLink={githubLink ?? undefined}
+          link={link}
+          githubLink={githubLink}
         />
 
         {!!skills?.length && (
@@ -88,7 +83,7 @@ export default function Projects({ previousRoute }: IPageProps) {
             >
               {skills.map((skill, idx, arr) => (
                 <div
-                  key={skill.documentId}
+                  key={skill.key}
                   className="inline-block text-lg md:text-2xl lg:text-3xl whitespace-nowrap min-w-28 md:min-w-44"
                   style={
                     {
@@ -107,3 +102,11 @@ export default function Projects({ previousRoute }: IPageProps) {
     </PageTransition>
   )
 }
+
+export const getStaticProps = () => ({
+  props: {
+    navigation: getNavigation(),
+    page: getPage("projects"),
+    projects: getProjects(),
+  },
+})

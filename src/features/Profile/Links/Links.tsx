@@ -4,13 +4,17 @@ import { useEffect, useRef, useState } from "react"
 import { delayedContainer, fadeInItem } from "@/animations/pageContainer"
 import DashBorder from "@/components/DashBorder/DashBorder"
 import SVG from "@/components/svg"
-import { CV_URL, cN } from "@/lib"
+import { type Pages } from "@/content/types"
+import { cN } from "@/lib"
 import { WithClassNameProps } from "@/types"
 
 /**
  * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Links.dc.html
  */
-export default function Links({ className }: WithClassNameProps) {
+export default function Links({
+  className,
+  links,
+}: WithClassNameProps & { links: Pages["profile"]["links"] }) {
   const ref = useRef<HTMLAnchorElement>(null)
   const [refWidth, setWidth] = useState<number>()
   const [refHeight, setHeight] = useState<number>()
@@ -39,7 +43,7 @@ export default function Links({ className }: WithClassNameProps) {
       <m.a
         ref={ref}
         variants={fadeInItem}
-        href={CV_URL}
+        href={links.cv}
         rel="nofollow noopener noreferrer"
         target="_blank"
         className={cN(
@@ -63,13 +67,13 @@ export default function Links({ className }: WithClassNameProps) {
             </span>
           </m.span>
         </div>
-        <span className="whitespace-nowrap">Télécharger mon CV</span>
+        <span className="whitespace-nowrap">{links.cvLabel}</span>
       </m.a>
 
       <div className="order-1 sm:order-2 flex gap-x-16 gap-y-6 justify-between md:justify-start w-full md:w-auto">
         <m.a
           variants={fadeInItem}
-          href="https://www.linkedin.com/in/paul-emile-moreau/"
+          href={links.linkedin}
           target="_blank"
           className="group flex gap-2 hover:gap-4 md:gap-4 items-center hover:text-stone-50 transition-color"
         >
@@ -83,7 +87,7 @@ export default function Links({ className }: WithClassNameProps) {
         </m.a>
         <m.a
           variants={fadeInItem}
-          href="https://github.com/Le-Polemil"
+          href={links.github}
           target="_blank"
           className="group flex gap-2 hover:gap-4 md:gap-4 items-center hover:text-stone-50 transition-all"
         >
