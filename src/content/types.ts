@@ -135,16 +135,15 @@ export interface Pages {
     title: string
     contactLink: string
     digest: {
-      job: string
-      seniority: string
+      role: { before: string; accent: string; after: string }
+      company: string
+      method: { before: string; accent: string; after: string }
       expert: string
       and: string
-      specialised: string
-      specialty: string
       technos: [string, string]
       degree: { before: string; name: string; after: string }
     }
-    photo: { me: string; dog: string }
+    photo: { me: string; dog: string; call: string }
     langs: { fr: string; en: string; ru: string }
     stacks: { prefered: string; other: string }
     links: { cvLabel: string; cv: string; linkedin: string; github: string }

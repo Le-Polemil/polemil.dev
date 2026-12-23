@@ -36,8 +36,8 @@ export default function Links({
       animate="show"
       className={cN(
         className,
-        "flex flex-col sm:flex-row xl:flex-nowrap gap-x-16 gap-y-6",
-        "font-rubikBold text-base lg:text-xl xl:text-2xl"
+        "flex flex-col sm:flex-row lg:flex-wrap min-[1200px]:flex-nowrap gap-x-6 min-[1400px]:gap-x-8 gap-y-6 lg:gap-y-2",
+        "font-rubikBold text-base min-[1400px]:text-xl"
       )}
     >
       <m.a
@@ -70,7 +70,7 @@ export default function Links({
         <span className="whitespace-nowrap">{links.cvLabel}</span>
       </m.a>
 
-      <div className="order-1 sm:order-2 flex gap-x-16 gap-y-6 justify-between md:justify-start w-full md:w-auto">
+      <div className="order-1 sm:order-2 flex gap-x-6 min-[1400px]:gap-x-8 gap-y-6 justify-between md:justify-start w-full md:w-auto">
         <m.a
           variants={fadeInItem}
           href={links.linkedin}
