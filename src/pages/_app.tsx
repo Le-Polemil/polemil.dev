@@ -7,7 +7,13 @@ import Link from "next/link"
 import { stay } from "@/animations/pageContainer"
 import { PAGE_ANIM_MS } from "@/constants"
 import { DEFAULT_LOCALE, LOCALES } from "@/content/locales"
-import { type Locale, type NavigationItem, type Site } from "@/content/types"
+import {
+  type EasterEggsTexts,
+  type Locale,
+  type NavigationItem,
+  type Site,
+} from "@/content/types"
+import EasterEggs, { Counter } from "@/features/EasterEggs"
 import { NavigationContext } from "@/hooks/useNavigation"
 import usePreviousRoute from "@/hooks/usePreviousRoute"
 import { AUTHOR, cN, SITE_URL, THUMBNAIL_URL } from "@/lib"
@@ -30,13 +36,18 @@ import "@fontsource/material-icons-rounded"
 // is still visible under the next one. Loaded here, they stay.
 import "@/components/BlocksPage/blocksPage.module.scss"
 import "@/components/Header/header.module.scss"
+import "@/features/EasterEggs/easterEggs.module.scss"
 import "@/features/Experience/experience.module.scss"
 import "@/features/Projects/projects.module.scss"
 import "@/features/Stack/stack.module.scss"
 import "@/features/Workflow/workflow.module.scss"
 
 // Optional: Next.js renders its own error page without them.
-type AppPageProps = IPageProps & { navigation?: NavigationItem[]; site?: Site }
+type AppPageProps = IPageProps & {
+  navigation?: NavigationItem[]
+  site?: Site
+  easterEggs?: EasterEggsTexts
+}
 
 const getUrl = (locale: string, pathname: string) =>
   SITE_URL + (locale === DEFAULT_LOCALE ? "" : `/${locale}`) + pathname
@@ -48,7 +59,7 @@ type AppPropsWithHeader = AppProps<AppPageProps> & {
 
 function MyApp({ Component, pageProps, router }: AppPropsWithHeader) {
   const previousRoute = usePreviousRoute()
-  const { site, navigation = [] } = pageProps
+  const { site, navigation = [], easterEggs } = pageProps
   const { pathname, asPath, locale = DEFAULT_LOCALE } = router
   const path = asPath.split(/[?#]/)[0]
 
@@ -91,79 +102,83 @@ function MyApp({ Component, pageProps, router }: AppPropsWithHeader) {
         <meta name="twitter:description" content={site?.description} />
       </Head>
 
-      <div
-        className={cN(
-          "relative text-stone-800 font-rubikReg h-screen overflow-hidden",
-          "py-6 lg:py-12 px-8 lg:px-[8vw] 2xl:px-[calc(5rem_+_3vw)] 3xl:px-[8vw]"
-        )}
-      >
-        <AnimatePresence initial={false}>
-          {!Component.hasOwnHeader && (
-            <m.div
-              key="tabs"
-              className="contents"
-              // Arriving from a page with its own header: wait until it is covered.
-              initial={{ visibility: "hidden" }}
-              animate={{
-                visibility: "visible",
-                transition: { delay: PAGE_ANIM_MS / 1000, duration: 0 },
-              }}
-              exit={stay}
-            >
-              <div className="flex justify-between lg:hidden sticky z-30">
-                <Logo />
-
-                <LanguageSwitcher className="ml-auto mr-4" />
-
-                <AnimatePresence initial={false}>
-                  {router.pathname !== "/contact" && (
-                    <m.span
-                      key="email"
-                      className="group"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1, transition: { duration: 0.25 } }}
-                      exit={{
-                        opacity: 0,
-                        transition: { delay: 0.45, duration: 0.15 },
-                      }}
-                    >
-                      <div className="flex items-center justify-center relative h-full w-full">
-                        <Link href="/contact">
-                          <span
-                            className={cN(
-                              "nav-email relative w-10 h-10 text-4xl",
-                              "group-hover:rotate-[30deg] group-hover:translate-y-3 transition-all duration-500"
-                            )}
-                          >
-                            <span className="material-icons z-10">mail</span>
-                          </span>
-                        </Link>
-                      </div>
-                    </m.span>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              <div className="flex items-center gap-x-12 lg:w-full absolute left-0 right-0 bottom-0 lg:sticky z-30 mb-4 md:mb-2 lg:mb-0">
-                <Logo className="hidden lg:flex" />
-                <div className="flex-1">
-                  <Tabs />
-                </div>
-                <LanguageSwitcher className="hidden lg:flex text-lg" />
-              </div>
-            </m.div>
+      <EasterEggs texts={easterEggs}>
+        <div
+          className={cN(
+            "relative text-stone-800 font-rubikReg h-screen overflow-hidden",
+            "py-6 lg:py-12 px-8 lg:px-[8vw] 2xl:px-[calc(5rem_+_3vw)] 3xl:px-[8vw]"
           )}
-        </AnimatePresence>
+        >
+          <AnimatePresence initial={false}>
+            {!Component.hasOwnHeader && (
+              <m.div
+                key="tabs"
+                className="contents"
+                // Arriving from a page with its own header: wait until it is covered.
+                initial={{ visibility: "hidden" }}
+                animate={{
+                  visibility: "visible",
+                  transition: { delay: PAGE_ANIM_MS / 1000, duration: 0 },
+                }}
+                exit={stay}
+              >
+                <div className="flex justify-between lg:hidden sticky z-30">
+                  <Logo />
 
-        <AnimatePresence initial={false}>
-          <Component
-            {...pageProps}
-            previousRoute={previousRoute}
-            key={router.pathname}
-          />
-        </AnimatePresence>
-        <Arrows withButtons={!Component.hasOwnHeader} />
-      </div>
+                  <Counter className="ml-auto -mr-1 max-lg:flex-col max-lg:!gap-0 max-lg:!text-xs" />
+                  <LanguageSwitcher className="ml-auto mr-4 [button+&]:ml-0 [button+&]:mr-1" />
+
+                  <AnimatePresence initial={false}>
+                    {router.pathname !== "/contact" && (
+                      <m.span
+                        key="email"
+                        className="group"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1, transition: { duration: 0.25 } }}
+                        exit={{
+                          opacity: 0,
+                          transition: { delay: 0.45, duration: 0.15 },
+                        }}
+                      >
+                        <div className="flex items-center justify-center relative h-full w-full">
+                          <Link href="/contact">
+                            <span
+                              className={cN(
+                                "nav-email relative w-10 h-10 text-4xl",
+                                "group-hover:rotate-[30deg] group-hover:translate-y-3 transition-all duration-500"
+                              )}
+                            >
+                              <span className="material-icons z-10">mail</span>
+                            </span>
+                          </Link>
+                        </div>
+                      </m.span>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                <div className="flex items-center gap-x-12 lg:w-full absolute left-0 right-0 bottom-0 lg:sticky z-30 mb-4 md:mb-2 lg:mb-0">
+                  <Logo className="hidden lg:flex" />
+                  <div className="flex-1">
+                    <Tabs />
+                  </div>
+                  <Counter className="hidden lg:flex" />
+                  <LanguageSwitcher className="hidden lg:flex text-lg" />
+                </div>
+              </m.div>
+            )}
+          </AnimatePresence>
+
+          <AnimatePresence initial={false}>
+            <Component
+              {...pageProps}
+              previousRoute={previousRoute}
+              key={router.pathname}
+            />
+          </AnimatePresence>
+          <Arrows withButtons={!Component.hasOwnHeader} />
+        </div>
+      </EasterEggs>
     </NavigationContext.Provider>
   )
 }

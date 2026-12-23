@@ -1,0 +1,33 @@
+# Les chiens cachés du site. `hint` : l'indice, `title` : ce qui s'affiche une fois le chien trouvé.
+counter: "Chiens trouvés : {found} sur {total}"
+title: Chiens trouvés
+intro: Certains gestes font sortir un chien de sa cachette. Cliquez dessus pour l'attraper.
+done: Vous les avez tous trouvés. Bon chien !
+catch: Attraper le chien
+restart: Tout recommencer
+close: Fermer
+eggs:
+  ball:
+    title: La baballe
+    hint: Le logo se termine par une balle.
+  languages:
+    title: Le polyglotte
+    hint: Il comprend les trois langues du site.
+  wheel:
+    title: Le tournis
+    hint: Faites tourner la roue des compétences d'un bout à l'autre, très vite.
+  steps:
+    title: Le bien dressé
+    hint: Il suit ma façon de travailler, étape par étape, du doigt.
+  cap:
+    title: Le diplômé
+    hint: À la remise des diplômes, on lance sa toque.
+  versions:
+    title: Le nostalgique
+    hint: Regardez ce site grandir, version après version.
+  bark:
+    title: Le bavard
+    hint: Écrivez-moi dans sa langue.
+  lost:
+    title: Le sauveteur
+    hint: Perdez-vous, puis aidez celui qui est encore plus perdu.

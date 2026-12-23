@@ -128,6 +128,29 @@ export interface WorkflowStep {
   text: string
 }
 
+/** The hidden dogs, see features/EasterEggs/eggs.ts. */
+export type EggKey =
+  | "ball"
+  | "languages"
+  | "wheel"
+  | "steps"
+  | "cap"
+  | "versions"
+  | "bark"
+  | "lost"
+
+export interface EasterEggsTexts {
+  /** `{found}` and `{total}` stand for numbers. */
+  counter: string
+  title: string
+  intro: string
+  done: string
+  catch: string
+  restart: string
+  close: string
+  eggs: Record<EggKey, { title: string; hint: string }>
+}
+
 /** One entry per file of content/pages. */
 export interface Pages {
   profile: {

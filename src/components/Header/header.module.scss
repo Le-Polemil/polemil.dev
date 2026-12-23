@@ -34,6 +34,23 @@
   }
 }
 
+.dot {
+  position: relative;
+
+  // Large enough for a finger.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 -1rem 0 -0.125rem;
+  }
+}
+
+.counter {
+  @include mobile {
+    margin: 0 0.75rem 0 auto;
+  }
+}
+
 .nav {
   display: flex;
   gap: u(32px);

@@ -336,6 +336,7 @@
 
 .diplomasTitle {
   position: relative;
+  align-self: flex-start; // leaves the cap clickable
   font-size: 2.25rem;
   line-height: 1.1;
 
