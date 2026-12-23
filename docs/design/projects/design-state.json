@@ -59,6 +59,19 @@
       "n": 4,
       "name": "Mur d'images",
       "source": "suggest"
+    },
+    {
+      "created": "2026-12-23",
+      "files": [
+        "ProjectsP5ProjectsDesktop.dc.html",
+        "ProjectsP5ProjectsMobile.dc.html",
+        "ProjectsP5ProjetDesktop.dc.html",
+        "ProjectsP5ProjetMobile.dc.html"
+      ],
+      "key": "piste-5-version-lisible",
+      "n": 5,
+      "name": "Quatre territoires, version lisible",
+      "source": "manual"
     }
   ],
   "prototype": null,
@@ -110,6 +123,17 @@
         "ProjectsP4Tabs.dc.html"
       ],
       "version": "1798021379-12f9"
+    },
+    {
+      "at": "2026-12-23T10:43:55Z",
+      "by": "manual",
+      "files": [
+        "ProjectsP5ProjectsDesktop.dc.html",
+        "ProjectsP5ProjectsMobile.dc.html",
+        "ProjectsP5ProjetDesktop.dc.html",
+        "ProjectsP5ProjetMobile.dc.html"
+      ],
+      "version": "1798022635-6266"
     }
   ],
   "reviews": [],

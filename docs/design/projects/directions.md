@@ -180,3 +180,19 @@ Axes différents par paire : 1/2 : 3, 1/3 : 4, 1/4 : 3, 2/3 : 3, 2/4 : 4, 3/4 : 
 - Projects → `ProjectsP4ProjectsMobile.dc.html`, 390 de large, « Piste 4 — mobile — /projects — Mur d'images · Projects »
 - Projet → `ProjectsP4ProjetDesktop.dc.html`, 1440 de large, « Piste 4 — desktop — Mur d'images · Projet »
 - Projet → `ProjectsP4ProjetMobile.dc.html`, 390 de large, « Piste 4 — mobile — Mur d'images · Projet »
+
+## Piste 5 — Quatre territoires, version lisible
+
+**Source** — variante de la piste 3, 2026-12-23
+**Logique** — garde les quatre aplats et les noms géants de la piste 3, et dit en une ligne ce qu'est chaque projet.
+**Ce qui change** — une ligne de texte sous chaque nom ; les anciens clients en plus petit, avec leurs dates ; des lignes plus espacées ; le bloc « 27 projets » remonte en haut de page ; plus d'icônes d'agrandissement.
+**Compromis** — la page défile (1444 px de haut à 1440) : les 27 noms ne tiennent plus dans le premier écran.
+**Contenu** — UNAYA passe dans les projets perso (10 clients, 10 perso).
+
+### Écrans
+
+- Tabs → repris de la piste 3, `ProjectsP3Tabs.dc.html`
+- Projects → `ProjectsP5ProjectsDesktop.dc.html`, 1440 de large
+- Projects → `ProjectsP5ProjectsMobile.dc.html`, 390 de large
+- Projet → `ProjectsP5ProjetDesktop.dc.html`, 1440 de large
+- Projet → `ProjectsP5ProjetMobile.dc.html`, 390 de large
