@@ -1,13 +1,19 @@
+headTitle: Need a dev?
 title: Need a dev
 contactLink: Contact me
 digest:
   job: Web developer
-  seniority: Confirmed
-  expert: Expert
+  seniority: with solid experience
   and: and
+  specialised: specialised in
+  expert: Expert in
+  degree:
+    before: Holder of a
+    name: Bachelor's degree
+    after: in computer science
 photo:
   me: This is me :)
-  dog: And there it's Flо́ki !
+  dog: And that's Flо́ki !
 langs:
   fr: Native
   en: Confirmed
@@ -15,3 +21,14 @@ langs:
 stacks:
   prefered: My favorite stack
   other: Other techs I know well
+links:
+  cvLabel: Download my CV
+stats:
+  experience:
+    text: years' experience
+  projects:
+    text: web projects
+  technos:
+    text: technologies mastered
+  words:
+    text: words

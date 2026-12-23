@@ -4,7 +4,8 @@ import { useState } from "react"
 import Button, { Colors } from "@/components/Button"
 import PageTitle from "@/components/PageTitle"
 import PageTransition from "@/components/PageTransition"
-import { getNavigation, getPage, getStack } from "@/content"
+import { getStack } from "@/content"
+import { staticProps } from "@/content/staticProps"
 import Feat from "@/features/Stack"
 import { cN } from "@/lib"
 import { IPageProps } from "@/types"
@@ -68,10 +69,6 @@ export default function Stack({
   )
 }
 
-export const getStaticProps = () => ({
-  props: {
-    navigation: getNavigation(),
-    page: getPage("stack"),
-    categories: getStack(),
-  },
-})
+export const getStaticProps = staticProps("stack", (locale) => ({
+  categories: getStack(locale),
+}))

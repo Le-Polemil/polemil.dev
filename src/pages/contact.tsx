@@ -8,7 +8,7 @@ import Button, { Colors } from "@/components/Button"
 import PageTitle from "@/components/PageTitle"
 import PageTransition from "@/components/PageTransition"
 import Title from "@/components/Title"
-import { getNavigation, getPage } from "@/content"
+import { staticProps } from "@/content/staticProps"
 import Feat from "@/features/Contact"
 import { AUTHOR, cN } from "@/lib"
 import { IPageProps } from "@/types"
@@ -195,9 +195,4 @@ export default function Contact({
   )
 }
 
-export const getStaticProps = () => ({
-  props: {
-    navigation: getNavigation(),
-    page: getPage("contact"),
-  },
-})
+export const getStaticProps = staticProps("contact")

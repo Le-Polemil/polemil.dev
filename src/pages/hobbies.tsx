@@ -3,7 +3,8 @@ import { InferGetStaticPropsType } from "next"
 import CircularCarousel from "@/components/CircularCarousel"
 import PageTitle from "@/components/PageTitle"
 import PageTransition from "@/components/PageTransition"
-import { getHobbies, getNavigation, getPage } from "@/content"
+import { getHobbies } from "@/content"
+import { staticProps } from "@/content/staticProps"
 import { cN } from "@/lib"
 import { type IPageProps } from "@/types"
 
@@ -45,14 +46,10 @@ export default function Hobbies({
   )
 }
 
-export const getStaticProps = () => ({
-  props: {
-    navigation: getNavigation(),
-    page: getPage("hobbies"),
-    // Only what the wheel shows: the texts are not displayed yet.
-    hobbies: getHobbies().map(({ key, icon }) => ({
-      key,
-      thumbnailIcon: icon,
-    })),
-  },
-})
+export const getStaticProps = staticProps("hobbies", (locale) => ({
+  // Only what the wheel shows: the texts are not displayed yet.
+  hobbies: getHobbies(locale).map(({ key, icon }) => ({
+    key,
+    thumbnailIcon: icon,
+  })),
+}))
