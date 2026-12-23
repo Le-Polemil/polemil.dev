@@ -18,6 +18,9 @@ interface ICarousel {
   githubLink?: string
 }
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Carousel.dc.html
+ */
 export default function Carousel({
   className,
   cards,

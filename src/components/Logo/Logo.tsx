@@ -2,6 +2,9 @@ import { cN } from "@/lib"
 import { WithClassNameProps } from "@/types"
 import Link from "next/link"
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Logo.dc.html
+ */
 export default function Logo({ className = "" }: WithClassNameProps) {
   return (
     <Link className={className} href="/">

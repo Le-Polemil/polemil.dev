@@ -15,6 +15,9 @@ interface IStat {
   animateFrom?: number
 }
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Stat.dc.html
+ */
 export function Stat({
   counterAnimDuration = 1.5,
   animateFrom = 0,

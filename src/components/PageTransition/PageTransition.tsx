@@ -14,6 +14,9 @@ interface IPageTransition {
   paddingHorizontal?: string
 }
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#PageTransition.dc.html
+ */
 export default function PageTransition({
   children,
   className,
