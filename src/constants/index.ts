@@ -7,6 +7,9 @@ export const EDUCATIONS = "educations"
 
 export const PAGE_ANIM_MS = 400
 
+/** Time for any page to cover the previous one, block pages on mobile included. */
+export const BLOCKS_ANIM_MS = 1000
+
 /** Shared by the contact form and its API. */
 export const CONTACT_MAX_LENGTHS = {
   firstname: 100,

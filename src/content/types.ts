@@ -21,6 +21,8 @@ export interface NavigationItem {
   label: string
   icon: string
   url: string
+  /** False for an entry shown only in the header of the block pages. */
+  inTabs?: boolean
 }
 
 export interface Skill {
@@ -58,16 +60,15 @@ export interface Hobby {
 
 export interface Job {
   key: string
-  title: string
+  /** Missing when the company name says it all, as for freelance work. */
+  title?: string
   company: string
   companyDetails?: string
   dateStart: string
-  /** Month and year of `dateStart`, in the language of the page. */
-  startLabel: string
   dateEnd?: string
-  missions?: string[]
-  /** One entry per paragraph of the file. */
-  story: string[]
+  /** "Juin 2021 à janvier 2023", in the language of the page. */
+  period: string
+  missions: string[]
 }
 
 export interface Education {
@@ -75,8 +76,6 @@ export interface Education {
   name: string
   diploma: string
   graduation: string
-  /** Month and year of `graduation`, in the language of the page. */
-  graduationLabel: string
   grade: string
   school: string
   city: string
@@ -88,6 +87,12 @@ export interface SkillCategory {
   key: string
   name: string
   subCategories: Array<{ name: string; skills: Skill[] }>
+}
+
+export interface WorkflowStep {
+  who: Array<"me" | "ai">
+  title: string
+  text: string
 }
 
 /** One entry per file of content/pages. */
@@ -120,9 +125,23 @@ export interface Pages {
   timeline: {
     headTitle: string
     title: string
-    titleSuffix: string
-    subTitle: string
-    next: { title: string; button: string }
+    missions: string
+    diplomas: string
+    /** `{start}` and `{end}` stand for a month and a year. */
+    dates: { since: string; period: string }
+  }
+  workflow: {
+    headTitle: string
+    label: string
+    /** One entry per line. */
+    title: string[]
+    harness: { title: string; text: string }
+    expertise: { title: string; text: string }
+    tools: { title: string; list: string[] }
+    diagram: string
+    me: string
+    ai: string
+    steps: Record<string, WorkflowStep>
   }
   hobbies: { title: string; subTitle: string; detailPlaceholder: string }
   contact: {

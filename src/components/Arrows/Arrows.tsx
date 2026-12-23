@@ -9,9 +9,11 @@ import { useEffect, useRef, useState } from "react"
 import { appearFromLeft, appearFromRight } from "../../animations/pageContainer"
 
 /**
+ * The left and right keys always change page, with or without the buttons.
+ *
  * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Arrows.dc.html
  */
-export default function Arrows() {
+export default function Arrows({ withButtons = true }) {
   const [scrollQty, setScrollQty] = useState(0)
   const { previousTab, currentTabIndex, nextTab } = useTabs()
   const { push } = useRouter()
@@ -39,7 +41,7 @@ export default function Arrows() {
     }
   }, [push, previousTabUrl, nextTabUrl])
 
-  if (currentTabIndex === -1) return null
+  if (!withButtons || currentTabIndex === -1) return null
 
   return (
     <>

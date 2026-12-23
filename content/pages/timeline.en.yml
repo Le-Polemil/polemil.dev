@@ -1,7 +1,7 @@
-next:
-  title: My next project?
-  button: Hire me
 headTitle: My work experience
-title: My experience
-titleSuffix: at work
-subTitle: And my degrees
+title: Experience
+missions: Key projects
+diplomas: Degrees
+dates:
+  since: since {start}
+  period: "{start} to {end}"

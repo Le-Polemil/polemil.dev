@@ -1,8 +1,11 @@
 import { AnimatePresence, motion as m } from "framer-motion"
+import { type NextPage } from "next"
 import { AppProps } from "next/app"
 import Head from "next/head"
 import Link from "next/link"
 
+import { stay } from "@/animations/pageContainer"
+import { PAGE_ANIM_MS } from "@/constants"
 import { DEFAULT_LOCALE, LOCALES } from "@/content/locales"
 import { type Locale, type NavigationItem, type Site } from "@/content/types"
 import { NavigationContext } from "@/hooks/useNavigation"
@@ -23,13 +26,25 @@ import "@/styles/pages.scss"
 import "@/styles/transitions.scss"
 import "@fontsource/material-icons-rounded"
 
+// Next.js removes the styles of a page as soon as you leave it, while the page
+// is still visible under the next one. Loaded here, they stay.
+import "@/components/BlocksPage/blocksPage.module.scss"
+import "@/components/Header/header.module.scss"
+import "@/features/Experience/experience.module.scss"
+import "@/features/Workflow/workflow.module.scss"
+
 // Optional: Next.js renders its own error page without them.
 type AppPageProps = IPageProps & { navigation?: NavigationItem[]; site?: Site }
 
 const getUrl = (locale: string, pathname: string) =>
   SITE_URL + (locale === DEFAULT_LOCALE ? "" : `/${locale}`) + pathname
 
-function MyApp({ Component, pageProps, router }: AppProps<AppPageProps>) {
+type AppPropsWithHeader = AppProps<AppPageProps> & {
+  /** Set on the pages that draw the menu themselves, with BlocksPage. */
+  Component: NextPage<AppPageProps> & { hasOwnHeader?: boolean }
+}
+
+function MyApp({ Component, pageProps, router }: AppPropsWithHeader) {
   const previousRoute = usePreviousRoute()
   const { site, navigation = [] } = pageProps
   const { pathname, locale = DEFAULT_LOCALE } = router
@@ -79,47 +94,64 @@ function MyApp({ Component, pageProps, router }: AppProps<AppPageProps>) {
           "py-6 lg:py-12 px-8 lg:px-[8vw] 2xl:px-[calc(5rem_+_3vw)] 3xl:px-[8vw]"
         )}
       >
-        <div className="flex justify-between lg:hidden sticky z-30">
-          <Logo />
+        <AnimatePresence initial={false}>
+          {!Component.hasOwnHeader && (
+            <m.div
+              key="tabs"
+              className="contents"
+              // Arriving from a page with its own header: wait until it is covered.
+              initial={{ visibility: "hidden" }}
+              animate={{
+                visibility: "visible",
+                transition: { delay: PAGE_ANIM_MS / 1000, duration: 0 },
+              }}
+              exit={stay}
+            >
+              <div className="flex justify-between lg:hidden sticky z-30">
+                <Logo />
 
-          <LanguageSwitcher className="ml-auto mr-4" />
+                <LanguageSwitcher className="ml-auto mr-4" />
 
-          <AnimatePresence initial={false}>
-            {router.pathname !== "/contact" && (
-              <m.span
-                key="email"
-                className="group"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1, transition: { duration: 0.25 } }}
-                exit={{
-                  opacity: 0,
-                  transition: { delay: 0.45, duration: 0.15 },
-                }}
-              >
-                <div className="flex items-center justify-center relative h-full w-full">
-                  <Link href="/contact">
-                    <span
-                      className={cN(
-                        "nav-email relative w-10 h-10 text-4xl",
-                        "group-hover:rotate-[30deg] group-hover:translate-y-3 transition-all duration-500"
-                      )}
+                <AnimatePresence initial={false}>
+                  {router.pathname !== "/contact" && (
+                    <m.span
+                      key="email"
+                      className="group"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1, transition: { duration: 0.25 } }}
+                      exit={{
+                        opacity: 0,
+                        transition: { delay: 0.45, duration: 0.15 },
+                      }}
                     >
-                      <span className="material-icons z-10">mail</span>
-                    </span>
-                  </Link>
-                </div>
-              </m.span>
-            )}
-          </AnimatePresence>
-        </div>
+                      <div className="flex items-center justify-center relative h-full w-full">
+                        <Link href="/contact">
+                          <span
+                            className={cN(
+                              "nav-email relative w-10 h-10 text-4xl",
+                              "group-hover:rotate-[30deg] group-hover:translate-y-3 transition-all duration-500"
+                            )}
+                          >
+                            <span className="material-icons z-10">mail</span>
+                          </span>
+                        </Link>
+                      </div>
+                    </m.span>
+                  )}
+                </AnimatePresence>
+              </div>
 
-        <div className="flex items-center gap-x-12 lg:w-full absolute left-0 right-0 bottom-0 lg:sticky z-30 mb-4 md:mb-2 lg:mb-0">
-          <Logo className="hidden lg:flex" />
-          <div className="flex-1">
-            <Tabs />
-          </div>
-          <LanguageSwitcher className="hidden lg:flex text-lg" />
-        </div>
+              <div className="flex items-center gap-x-12 lg:w-full absolute left-0 right-0 bottom-0 lg:sticky z-30 mb-4 md:mb-2 lg:mb-0">
+                <Logo className="hidden lg:flex" />
+                <div className="flex-1">
+                  <Tabs />
+                </div>
+                <LanguageSwitcher className="hidden lg:flex text-lg" />
+              </div>
+            </m.div>
+          )}
+        </AnimatePresence>
+
         <AnimatePresence initial={false}>
           <Component
             {...pageProps}
@@ -127,7 +159,7 @@ function MyApp({ Component, pageProps, router }: AppProps<AppPageProps>) {
             key={router.pathname}
           />
         </AnimatePresence>
-        <Arrows />
+        <Arrows withButtons={!Component.hasOwnHeader} />
       </div>
     </NavigationContext.Provider>
   )
