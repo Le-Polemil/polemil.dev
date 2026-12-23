@@ -1,0 +1,81 @@
+// Shared by the pages made of flat colour blocks. Holds no rule of its own:
+// `@use` it from a CSS module.
+
+@use "sass:math";
+@use "sass:meta";
+
+/// A length of the 1440 x 780 mockup, scaled so that the page fits the window.
+/// Also takes a custom property, holding the number of pixels without the unit.
+@function u($length) {
+  @if meta.type-of($length) == number {
+    $length: math.div($length, 1px);
+  }
+  @return calc(#{$length} * var(--u));
+}
+
+/// Same, for running text: never below 14px.
+@function text($length) {
+  @return max(0.875rem, #{u($length)});
+}
+
+@mixin desktop {
+  @media (min-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: 1023.98px) {
+    @content;
+  }
+}
+
+/// Every entrance animation goes through this one: without it, the page fades in.
+@mixin motion {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+/// CSS modules rename keyframes, so each module needs its own.
+@mixin keyframes {
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  // The content of a block, once the block is there.
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 var(--rise, 14px);
+    }
+  }
+
+  // Set --clip to the side the element grows from.
+  @keyframes unroll {
+    from {
+      clip-path: var(--clip);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  // Set --slide to the place the element comes from.
+  @keyframes slide {
+    from {
+      translate: var(--slide);
+    }
+  }
+}
+
+/// On mobile, blocks slide in from the edges and lock together.
+/// Expects `--i`, the place of the block in the sequence.
+@mixin assemble($from: left) {
+  --slide: #{if($from == left, -100vw, 100vw)} 0;
+  animation: slide 0.62s $ease-out calc(var(--i) * 70ms) backwards;
+}
