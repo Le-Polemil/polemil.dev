@@ -217,41 +217,49 @@ softSkills.autonomous:
 knowHow.masteriseLogicLayer:
   name:
     fr: Maitriser la couche métier d'un projet
+    en: Master a project's business layer
     ru: Владеть бизнес-логикой проекта
   level: expert
 knowHow.maintainAndEvolveProject:
   name:
     fr: Maintenir et faire évoluer un projet
+    en: Maintain and evolve a project
     ru: Поддерживать и развивать проект
   level: confident
 knowHow.develop.mobileApp:
   name:
     fr: Développer une app mobile
+    en: Develop a mobile app
     ru: Разработать мобильное приложение
   level: experienced
 knowHow.develop.internApp:
   name:
     fr: Développer une app interne
+    en: Develop an internal app
     ru: Разработать внутреннее приложение
   level: expert
 knowHow.develop.dashboard:
   name:
     fr: Développer un dashboard
-    ru: Разработать дашборд
+    en: Develop a dashboard
+    ru: Разработать dashboard
   level: experienced
 knowHow.develop.backoffice:
   name:
     fr: Développer un backoffice
-    ru: Разработать админ-панель
+    en: Develop a backoffice
+    ru: Разработать backoffice
   level: expert
 knowHow.develop.eshop:
   name:
     fr: Développer un site marchand
+    en: Develop an e-commerce site
     ru: Разработать интернет-магазин
   level: confident
 knowHow.develop.showcaseWebsite:
   name:
     fr: Développer un site vitrine
+    en: Develop a showcase website
     ru: Разработать сайт-визитку
   level: confident
 javascript:

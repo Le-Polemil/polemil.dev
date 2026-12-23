@@ -7,7 +7,8 @@ link: https://www.panneaupocket.com/
 isPaused: false
 isDone: false
 isDev: true
-skills: []
+skills:
+  - astro
 image:
   src: /images/projects/panneaupocket.webp
   alt: Bannière panneau pocket

@@ -6,7 +6,11 @@ dateInfos: Projet en cours de développement
 isPaused: true
 isDone: false
 isDev: true
-skills: []
+skills:
+  - graphql
+  - techs.react
+  - techs.strapi
+  - typescript
 image:
   src: /images/projects/krowns.jpg
   alt: Photo du détail d'un produit sur mon futur e-shop de broche et pendentif sculpté à la main dans du bois

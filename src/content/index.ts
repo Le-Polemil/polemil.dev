@@ -4,6 +4,7 @@ import fs from "fs"
 import path from "path"
 import { parse } from "yaml"
 
+import { DEFAULT_LOCALE } from "./locales"
 import {
   type ContentImage,
   type Education,
@@ -15,13 +16,10 @@ import {
   type Project,
   type Skill,
   type SkillCategory,
+  type Site,
 } from "./types"
 
 type Data = Record<string, any>
-
-// The site only displays French for now. The other languages are in the files
-// (`<name>.en.md`, `<name>.ru.yml`) and fall back to French field by field.
-const DEFAULT_LOCALE: Locale = "fr"
 
 const ROOT = path.join(process.cwd(), "content")
 const FRONT_MATTER = /^---\r?\n([\s\S]*?)^---\r?\n?([\s\S]*)$/m
@@ -55,9 +53,15 @@ function readFile(file: string): Data | undefined {
   }
 }
 
+function readBase(file: string): Data {
+  const base = readFile(file)
+  if (!base) throw new Error(`content/${file} does not exist`)
+  return base
+}
+
+/** `<name>.en.md` or `<name>.ru.yml` replaces the French fields it holds. */
 function read(name: string, extension: string, locale: Locale): Data {
-  const base = readFile(`${name}.${extension}`)
-  if (!base) throw new Error(`content/${name}.${extension} does not exist`)
+  const base = readBase(`${name}.${extension}`)
   if (locale === DEFAULT_LOCALE) return base
   return merge(base, readFile(`${name}.${locale}.${extension}`) ?? {})
 }
@@ -75,22 +79,35 @@ function readFolder(folder: string, required: string[], locale: Locale) {
         }
       }
       checkImage(data.image, `content/${folder}/${file}`)
+      checkLink(data.link, `content/${folder}/${file}`)
+      checkLink(data.githubLink, `content/${folder}/${file}`)
       return data
     })
 }
 
 function checkImage(image: ContentImage | undefined, file: string) {
-  if (image && !fs.existsSync(path.join(process.cwd(), "public", image.src))) {
+  if (!image) return
+  if (!fs.existsSync(path.join(process.cwd(), "public", image.src))) {
     throw new Error(`${file}: the image public${image.src} does not exist`)
+  }
+  if (!image.width || !image.height) {
+    throw new Error(`${file}: the image needs a "width" and a "height"`)
+  }
+}
+
+/** Without a protocol, the browser would look for the page on this site. */
+function checkLink(link: string | undefined, file: string) {
+  if (link && !/^(https?:\/\/|\/)/.test(link)) {
+    throw new Error(`${file}: the link "${link}" must start with https://`)
   }
 }
 
 /** A text is either a string, or one string per language. */
 const text = (value: string | Partial<Record<Locale, string>>, locale: Locale) =>
-  typeof value === "string" ? value : (value[locale] ?? value.fr!)
+  typeof value === "string" ? value : (value[locale] ?? value[DEFAULT_LOCALE]!)
 
 function getSkillResolver(locale: Locale) {
-  const skills = read("skills", "yml", DEFAULT_LOCALE)
+  const skills = readBase("skills.yml")
   return (key: string): Skill => {
     if (!skills[key]) {
       throw new Error(`The skill "${key}" is not in content/skills.yml`)
@@ -103,31 +120,32 @@ const byOrder = (a: Data, b: Data) => a.order - b.order
 
 export function getPage<Name extends keyof Pages>(
   name: Name,
-  locale = DEFAULT_LOCALE
+  locale: Locale
 ) {
   return read(`pages/${name}`, "yml", locale) as Pages[Name]
 }
 
-export function getNavigation(locale = DEFAULT_LOCALE): NavigationItem[] {
-  const items = readFile("navigation.yml") as unknown as Data[]
+export const getSite = (locale: Locale) => read("site", "yml", locale) as Site
+
+export function getNavigation(locale: Locale): NavigationItem[] {
+  const items = readBase("navigation.yml") as Data[]
   return items
     .filter((item) => !item.hidden)
     .map((item) => ({ ...item, label: text(item.label, locale) })) as NavigationItem[]
 }
 
-export function getProjects(locale = DEFAULT_LOCALE): Project[] {
+export function getProjects(locale: Locale): Project[] {
   const getSkill = getSkillResolver(locale)
   return readFolder("projects", ["name", "order", "body"], locale)
     .sort(byOrder)
-    .map(({ body, details, skills, ...project }) => ({
+    .map(({ body, skills, ...project }) => ({
       ...project,
       skills: (skills ?? []).map(getSkill),
       description: body,
-      details: details ?? body,
     })) as Project[]
 }
 
-export function getHobbies(locale = DEFAULT_LOCALE): Hobby[] {
+export function getHobbies(locale: Locale): Hobby[] {
   return readFolder("hobbies", ["order", "icon"], locale)
     .filter((hobby) => !hobby.hidden)
     .sort(byOrder)
@@ -137,29 +155,43 @@ export function getHobbies(locale = DEFAULT_LOCALE): Hobby[] {
     })) as Hobby[]
 }
 
+/** "2018-05-14" gives "Mai 2018", "May 2018" or "Май 2018". */
+function formatMonth(date: string, locale: Locale) {
+  const month = new Date(date).toLocaleDateString(locale, {
+    month: "long",
+    timeZone: "UTC",
+  })
+  return `${month.charAt(0).toUpperCase()}${month.slice(1)} ${date.slice(0, 4)}`
+}
+
 /** Oldest first, as the timeline shows them. */
-export function getJobs(locale = DEFAULT_LOCALE): Job[] {
+export function getJobs(locale: Locale): Job[] {
   return readFolder("jobs", ["title", "company", "dateStart"], locale)
     .sort((a, b) => a.dateStart.localeCompare(b.dateStart))
-    .map(({ body, missions, ...job }) => ({
+    .map(({ body, ...job }) => ({
       ...job,
-      missions: missions ?? [],
+      startLabel: formatMonth(job.dateStart, locale),
       story: (body ?? "").split(/\n\s*\n/).filter(Boolean),
     })) as Job[]
 }
 
 /** Oldest first, as the timeline shows them. */
-export function getEducations(locale = DEFAULT_LOCALE): Education[] {
+export function getEducations(locale: Locale): Education[] {
   return readFolder(
     "educations",
     ["name", "diploma", "graduation", "yearStart"],
     locale
-  ).sort((a, b) => a.yearStart - b.yearStart) as Education[]
+  )
+    .sort((a, b) => a.yearStart - b.yearStart)
+    .map((education) => ({
+      ...education,
+      graduationLabel: formatMonth(education.graduation, locale),
+    })) as Education[]
 }
 
-export function getStack(locale = DEFAULT_LOCALE): SkillCategory[] {
+export function getStack(locale: Locale): SkillCategory[] {
   const getSkill = getSkillResolver(locale)
-  const categories = readFile("stack.yml") as unknown as Data[]
+  const categories = readBase("stack.yml") as Data[]
   return categories.map((category) => ({
     key: category.key,
     name: text(category.name, locale),

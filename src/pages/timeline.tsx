@@ -7,7 +7,8 @@ import diplomaAnimation from "@/animations/diploma.json"
 import Button from "@/components/Button"
 import PageTitle from "@/components/PageTitle"
 import PageTransition from "@/components/PageTransition"
-import { getEducations, getJobs, getNavigation, getPage } from "@/content"
+import { getEducations, getJobs } from "@/content"
+import { staticProps } from "@/content/staticProps"
 import Feat from "@/features/Timeline"
 import { cN } from "@/lib"
 import { type IPageProps } from "@/types"
@@ -20,15 +21,8 @@ const LENGTHS: Record<string, string> = {
   elao: "h-56 lg:h-52 lg:w-40",
 }
 
-/** "2018-05-14" gives "Mai 2018". */
-function formatMonth(date: string) {
-  const month = new Date(date).toLocaleDateString("fr-FR", {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  })
-  return month.charAt(0).toUpperCase() + month.slice(1)
-}
+/** Key of the last item, next to those of the content files. */
+const NEXT = "next"
 
 const Lottie = dynamic(() => import("lottie-react"), { ssr: false })
 export default function JobsAndEducations({
@@ -37,8 +31,7 @@ export default function JobsAndEducations({
   educations,
   jobs,
 }: IPageProps & InferGetStaticPropsType<typeof getStaticProps>) {
-  const [activeId, setActiveId] = useState<number | null>(0)
-  const nextId = educations.length + jobs.length
+  const [activeKey, setActiveKey] = useState<string | null>(educations[0].key)
 
   return (
     <PageTransition
@@ -64,18 +57,18 @@ export default function JobsAndEducations({
 
         <div className="area-[timeline] overflow-y-auto lg:flex lg:items-center">
           <Feat.Timeline rgbGradient="129 140 248" beforeLength="h-8 lg:flex-1">
-            {educations.map(({ key, graduation, diploma }, index) => (
+            {educations.map(({ key, graduationLabel, diploma }) => (
               <Feat.TimelineItem
                 key={key}
-                title={graduation}
+                title={graduationLabel}
                 subTitle={diploma}
                 subTitleColor="text-indigo-500"
                 color="text-rose-500"
                 size="w-72 lg:w-52"
                 length={LENGTHS[key]}
-                active={activeId === index}
-                onClickOnBar={() => setActiveId(index)}
-                onClose={() => setActiveId(null)}
+                active={activeKey === key}
+                onClickOnBar={() => setActiveKey(key)}
+                onClose={() => setActiveKey(null)}
                 className="!flex-row lg:!flex-col gap-4"
               >
                 <div className="flex justify-center items-center h-full">
@@ -87,16 +80,16 @@ export default function JobsAndEducations({
               </Feat.TimelineItem>
             ))}
 
-            {jobs.map(({ key, title, startLabel, story }, index) => (
+            {jobs.map(({ key, title, startLabel, story }) => (
               <Feat.TimelineItem
                 key={key}
                 title={startLabel}
                 subTitle={title}
                 subTitleColor="text-indigo-500"
                 length={LENGTHS[key]}
-                active={activeId === educations.length + index}
-                onClickOnBar={() => setActiveId(educations.length + index)}
-                onClose={() => setActiveId(null)}
+                active={activeKey === key}
+                onClickOnBar={() => setActiveKey(key)}
+                onClose={() => setActiveKey(null)}
               >
                 {story.map((paragraph) => (
                   <div key={paragraph}>{paragraph}</div>
@@ -109,9 +102,9 @@ export default function JobsAndEducations({
               color="text-rose-500"
               size="w-80"
               length="relative h-40 lg:flex-1"
-              active={activeId === nextId}
-              onClickOnBar={() => setActiveId(nextId)}
-              onClose={() => setActiveId(null)}
+              active={activeKey === NEXT}
+              onClickOnBar={() => setActiveKey(NEXT)}
+              onClose={() => setActiveKey(null)}
             >
               <div key="hire-me" className="flex justify-center items-center">
                 <Link href="/contact">
@@ -130,15 +123,12 @@ export default function JobsAndEducations({
   )
 }
 
-export const getStaticProps = () => ({
-  props: {
-    navigation: getNavigation(),
-    page: getPage("timeline"),
-    educations: getEducations(),
-    // Formatted here, so that the browser's language data can't change it.
-    jobs: getJobs().map((job) => ({
-      ...job,
-      startLabel: formatMonth(job.dateStart),
-    })),
-  },
-})
+export const getStaticProps = staticProps("timeline", (locale) => ({
+  educations: getEducations(locale),
+  jobs: getJobs(locale).map(({ key, title, story, startLabel }) => ({
+    key,
+    title,
+    story,
+    startLabel,
+  })),
+}))

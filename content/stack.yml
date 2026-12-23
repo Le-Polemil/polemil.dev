@@ -3,10 +3,12 @@
   name:
     fr: Technologies
     en: IT
+    ru: Технологии
   subCategories:
     - name:
         fr: Langages
         en: Languages
+        ru: Языки
       skills:
         - typescript
         - javascript
@@ -28,6 +30,7 @@
     - name:
         fr: Librairies UI
         en: UI Libs
+        ru: UI-библиотеки
       skills:
         - tailwind
         - materialUI
@@ -40,6 +43,7 @@
     - name:
         fr: Serveurs applicatifs / Web
         en: Application / Web servers
+        ru: Application / Web серверы
       skills:
         - techs.strapi
         - koa
@@ -51,6 +55,7 @@
     - name:
         fr: Bases de données
         en: Databases
+        ru: Базы данных
       skills:
         - sql
         - mongodb
@@ -64,6 +69,7 @@
     - name:
         fr: Autres
         en: Others
+        ru: Другое
       skills:
         - webpack
         - vite
@@ -74,6 +80,7 @@
     - name:
         fr: Méthodologies
         en: Methodologies
+        ru: Методологии
       skills:
         - method.scrum
         - method.kanban
@@ -81,8 +88,12 @@
   name:
     fr: Savoir-faire
     en: Know How
+    ru: Умения
   subCategories:
-    - name: Je sais...
+    - name:
+        fr: Je sais...
+        en: I can...
+        ru: Я умею...
       skills:
         - knowHow.develop.backoffice
         - knowHow.develop.internApp
@@ -93,6 +104,7 @@
     - name:
         fr: Savoir-faire
         en: Know How
+        ru: Умения
       skills:
         - knowHow.maintainAndEvolveProject
         - knowHow.masteriseLogicLayer
@@ -100,16 +112,21 @@
   name:
     fr: Savoir-être
     en: Soft Skills
+    ru: Soft skills
   subCategories:
     - name:
         fr: Savoir-être
         en: Soft Skills
+        ru: Soft skills
       skills:
         - softSkills.groupWork
         - softSkills.communication
         - softSkills.adaptNeeds
         - softSkills.steppingBack
-    - name: Je sais...
+    - name:
+        fr: Je sais...
+        en: I can...
+        ru: Я умею...
       skills:
         - softSkills.creative
         - softSkills.rigorousAndPrecise

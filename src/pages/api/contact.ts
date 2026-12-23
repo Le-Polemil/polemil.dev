@@ -1,14 +1,28 @@
 import type { NextApiRequest, NextApiResponse } from "next"
 import { randomInt } from "crypto"
 
-const MAX_LENGTHS = {
-  firstname: 100,
-  lastname: 100,
-  email: 200,
-  phone: 30,
-  message: 4000, // a Discord embed description holds 4096 characters
+import { CONTACT_MAX_LENGTHS } from "@/constants"
+
+type Field = keyof typeof CONTACT_MAX_LENGTHS
+
+const EMAIL = /^[^\s@<>()[\]]+@[^\s@<>()[\]]+\.[^\s@<>()[\]]+$/
+
+// For all visitors together, so that a script can't flood the channel. The
+// count lives in memory: it restarts with the server.
+const WINDOW_MS = 10 * 60 * 1000
+const MAX_PER_WINDOW = 10
+let recentSends: number[] = []
+
+function isRateLimited() {
+  const now = Date.now()
+  recentSends = recentSends.filter((time) => now - time < WINDOW_MS)
+  if (recentSends.length >= MAX_PER_WINDOW) return true
+  recentSends.push(now)
+  return false
 }
-type Field = keyof typeof MAX_LENGTHS
+
+/** Breaks `[text](url)`, which Discord would show as a link hiding its target. */
+const withoutMaskedLinks = (text: string) => text.replace(/\]\(/g, "]\\(")
 
 /** Forwards the contact form to the Discord webhook set in CONTACT_WEBHOOK_URL. */
 export default async function handler(
@@ -21,17 +35,22 @@ export default async function handler(
   }
 
   const contact = {} as Record<Field, string>
-  for (const field of Object.keys(MAX_LENGTHS) as Field[]) {
+  for (const field of Object.keys(CONTACT_MAX_LENGTHS) as Field[]) {
     const value = req.body?.[field] ?? ""
-    if (typeof value !== "string" || value.length > MAX_LENGTHS[field]) {
+    if (typeof value !== "string" || value.length > CONTACT_MAX_LENGTHS[field]) {
       return res.status(400).json({ error: field })
     }
     contact[field] = value.trim()
   }
   const { firstname, lastname, email, phone, message } = contact
-  if (!firstname || !lastname || !/^\S+@\S+$/.test(email)) {
+  if (!firstname || !lastname || !EMAIL.test(email)) {
     return res.status(400).json({ error: "required" })
   }
+
+  const id = String(randomInt(1000, 10000))
+
+  // Hidden field of the form: only a bot fills it. It gets the usual answer.
+  if (req.body.website) return res.status(201).json({ id })
 
   const webhookUrl = process.env.CONTACT_WEBHOOK_URL
   if (!webhookUrl) {
@@ -39,7 +58,8 @@ export default async function handler(
     return res.status(503).json({ error: "unavailable" })
   }
 
-  const id = String(randomInt(1000, 10000))
+  if (isRateLimited()) return res.status(429).json({ error: "rate" })
+
   try {
     const response = await fetch(webhookUrl, {
       method: "POST",
@@ -50,10 +70,12 @@ export default async function handler(
         embeds: [
           {
             title: `Contact #${id} : ${firstname} ${lastname}`,
-            description: message,
+            description: withoutMaskedLinks(message),
             fields: [
               { name: "E-mail", value: email },
-              ...(phone ? [{ name: "Téléphone", value: phone }] : []),
+              ...(phone
+                ? [{ name: "Téléphone", value: withoutMaskedLinks(phone) }]
+                : []),
             ],
           },
         ],

@@ -6,16 +6,12 @@ import {
   appearFromRight,
   appearFromTop,
 } from "@/animations/pageContainer"
-import { usePathname } from "next/navigation"
 
-import useNavigation from "./useNavigation"
+import useTabs from "./useTabs"
 
 const useAnimatePageProps = (previousRoute: string) => {
   const isNotMobile = useMediaQuery("(min-width: 768px)")
-  const tabs = useNavigation()
-  const currentRoute = usePathname()
-
-  const currentTabIndex = tabs.findIndex((tab) => tab.url === currentRoute)
+  const { tabs, currentTabIndex } = useTabs()
   const previousTabIndex = tabs.findIndex((tab) => tab.url === previousRoute)
 
   if (currentTabIndex === -1) return appearFromBottom

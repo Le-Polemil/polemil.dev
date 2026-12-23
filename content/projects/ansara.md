@@ -6,7 +6,6 @@ dateInfos: Développement en cours
 isPaused: false
 isDone: false
 isDev: true
-skills: []
 image:
   src: /images/projects/ansara.png
   width: 1076

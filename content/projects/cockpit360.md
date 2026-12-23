@@ -6,7 +6,6 @@ dateInfos: Développement en cours
 isPaused: false
 isDone: false
 isDev: true
-skills: []
 details: React / Vite / GraphQL Yoga / Turborepo / pnpm
 ---
 

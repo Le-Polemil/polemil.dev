@@ -3,7 +3,8 @@ import { InferGetStaticPropsType } from "next"
 import CircularCarousel from "@/components/CircularCarousel"
 import PageTitle from "@/components/PageTitle"
 import PageTransition from "@/components/PageTransition"
-import { getHobbies, getNavigation, getPage } from "@/content"
+import { getHobbies } from "@/content"
+import { staticProps } from "@/content/staticProps"
 import { cN } from "@/lib"
 import { type IPageProps } from "@/types"
 
@@ -34,10 +35,7 @@ export default function Hobbies({
 
         <CircularCarousel
           className="area-[wheel] justify-self-center"
-          items={hobbies.map(({ key, icon }) => ({
-            key,
-            thumbnailIcon: icon,
-          }))}
+          items={hobbies}
         />
 
         <div className="area-[about] bg-stone-50 m-20 p-12 rounded-xl">
@@ -48,10 +46,10 @@ export default function Hobbies({
   )
 }
 
-export const getStaticProps = () => ({
-  props: {
-    navigation: getNavigation(),
-    page: getPage("hobbies"),
-    hobbies: getHobbies(),
-  },
-})
+export const getStaticProps = staticProps("hobbies", (locale) => ({
+  // Only what the wheel shows: the texts are not displayed yet.
+  hobbies: getHobbies(locale).map(({ key, icon }) => ({
+    key,
+    thumbnailIcon: icon,
+  })),
+}))

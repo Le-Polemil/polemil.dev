@@ -1,10 +1,19 @@
-export type Locale = "fr" | "en" | "ru"
+import { type LOCALES } from "./locales"
+
+export type Locale = (typeof LOCALES)[number]
+
+/** Texts for search engines and link previews. */
+export interface Site {
+  title: string
+  description: string
+  keywords: string
+}
 
 export interface ContentImage {
   src: string
   alt?: string
-  width?: number
-  height?: number
+  width: number
+  height: number
 }
 
 export interface NavigationItem {
@@ -12,7 +21,6 @@ export interface NavigationItem {
   label: string
   icon: string
   url: string
-  hidden?: boolean
 }
 
 export interface Skill {
@@ -36,7 +44,7 @@ export interface Project {
   skills: Skill[]
   image?: ContentImage
   description: string
-  details: string
+  details?: string
 }
 
 export interface Hobby {
@@ -44,7 +52,6 @@ export interface Hobby {
   name?: string
   order: number
   icon: string
-  hidden?: boolean
   image?: ContentImage
   description: string
 }
@@ -55,8 +62,10 @@ export interface Job {
   company: string
   companyDetails?: string
   dateStart: string
+  /** Month and year of `dateStart`, in the language of the page. */
+  startLabel: string
   dateEnd?: string
-  missions: string[]
+  missions?: string[]
   /** One entry per paragraph of the file. */
   story: string[]
 }
@@ -66,6 +75,8 @@ export interface Education {
   name: string
   diploma: string
   graduation: string
+  /** Month and year of `graduation`, in the language of the page. */
+  graduationLabel: string
   grade: string
   school: string
   city: string
@@ -82,6 +93,7 @@ export interface SkillCategory {
 /** One entry per file of content/pages. */
 export interface Pages {
   profile: {
+    headTitle: string
     title: string
     contactLink: string
     digest: {
@@ -98,7 +110,10 @@ export interface Pages {
     langs: { fr: string; en: string; ru: string }
     stacks: { prefered: string; other: string }
     links: { cvLabel: string; cv: string; linkedin: string; github: string }
-    stats: Array<{ count: number; text: string; href: string }>
+    stats: Record<
+      "experience" | "projects" | "technos" | "words",
+      { count: number; text: string; href: string }
+    >
   }
   projects: { title: string }
   stack: { title: string }
@@ -114,6 +129,8 @@ export interface Pages {
     title: string
     copyEmail: string
     emailCopied: string
+    mailSubject: string
+    error: string
     or: string
     form: {
       title: string

@@ -5,12 +5,22 @@ import { WithClassNameProps } from "@/types"
 import { motion as m } from "framer-motion"
 import { Stat } from "./Stat"
 
-const AREAS = ["area-[s1]", "area-[s2]", "area-[s3]", "area-[s4]"]
+type Stats = Pages["profile"]["stats"]
 
-const COUNT_COLORS: Record<string, string> = {
-  "/timeline": "after:!text-indigo-400",
-  "/projects": "after:!text-purplish-600",
-  "/stack": "after:!text-blue-500",
+const STYLES: Record<
+  keyof Stats,
+  { className: string; countClassName?: string }
+> = {
+  experience: {
+    className: "area-[s1]",
+    countClassName: "after:!text-indigo-400",
+  },
+  projects: {
+    className: "area-[s2]",
+    countClassName: "after:!text-purplish-600",
+  },
+  technos: { className: "area-[s3]", countClassName: "after:!text-blue-500" },
+  words: { className: "area-[s4]" },
 }
 
 /**
@@ -19,7 +29,7 @@ const COUNT_COLORS: Record<string, string> = {
 export default function Stats({
   className,
   stats,
-}: WithClassNameProps & { stats: Pages["profile"]["stats"] }) {
+}: WithClassNameProps & { stats: Stats }) {
   return (
     <m.div
       variants={fadeInItem}
@@ -29,13 +39,12 @@ export default function Stats({
         className
       )}
     >
-      {stats.map((stat, index) => (
+      {(Object.keys(STYLES) as Array<keyof Stats>).map((key) => (
         <Stat
-          key={stat.text}
-          {...stat}
-          target={stat.href.startsWith("http") ? "_blank" : undefined}
-          countClassName={COUNT_COLORS[stat.href]}
-          className={AREAS[index]}
+          key={key}
+          {...stats[key]}
+          {...STYLES[key]}
+          target={stats[key].href.startsWith("http") ? "_blank" : undefined}
         />
       ))}
     </m.div>

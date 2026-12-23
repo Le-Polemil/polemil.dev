@@ -7,7 +7,6 @@ githubLink: https://github.com/Le-Polemil/view-transition
 isPaused: false
 isDone: true
 isDev: true
-skills: []
 details: React 19 / Vite / TypeScript / Tailwind
 ---
 
