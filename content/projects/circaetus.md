@@ -7,6 +7,7 @@ dateInfos: Depuis septembre 2026
 isDev: true
 skills:
   - javascript
+  - playwright
 image:
   src: /images/projects/circaetus.jpg
   alt: Tableau de bord de Circaetus
