@@ -80,13 +80,26 @@ function readFolder(folder: string, required: string[], locale: Locale) {
         }
       }
       checkImage(data.image, `content/${folder}/${file}`)
+      checkLink(data.link, `content/${folder}/${file}`)
+      checkLink(data.githubLink, `content/${folder}/${file}`)
       return data
     })
 }
 
 function checkImage(image: ContentImage | undefined, file: string) {
-  if (image && !fs.existsSync(path.join(process.cwd(), "public", image.src))) {
+  if (!image) return
+  if (!fs.existsSync(path.join(process.cwd(), "public", image.src))) {
     throw new Error(`${file}: the image public${image.src} does not exist`)
+  }
+  if (!image.width || !image.height) {
+    throw new Error(`${file}: the image needs a "width" and a "height"`)
+  }
+}
+
+/** Without a protocol, the browser would look for the page on this site. */
+function checkLink(link: string | undefined, file: string) {
+  if (link && !/^(https?:\/\/|\/)/.test(link)) {
+    throw new Error(`${file}: the link "${link}" must start with https://`)
   }
 }
 

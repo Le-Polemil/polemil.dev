@@ -52,14 +52,16 @@ Edit a file in `content/`, commit, deploy. The pages are generated at build time
 
 - **Add a project**: create `content/projects/<key>.md` from an existing one. `order` sets its place in the carousel.
 - **Text** is displayed as is: Markdown formatting is not rendered. In a job, a blank line starts a new paragraph.
-- **Images** need `width` and `height` to be displayed.
+- **Images** need `width` and `height`. **Links** start with `https://`, or with `/` for a file of `public/`. The build fails otherwise.
 - **`details`** and **`missions`** are optional. They are not displayed yet, nor is the `level` of a skill.
 - **`hidden: true`** keeps a hobby or a menu entry in the files but off the site.
 - **Translations** go in `<name>.en.md` or `<name>.ru.yml`, with only the fields that differ from French. The site displays French only for now.
 
 ## Contact form
 
-`/api/contact` forwards messages to a Discord webhook. Set its address in the `CONTACT_WEBHOOK_URL` environment variable of the server. Without it, or if Discord fails, the visitor's mail app opens with the message already written.
+`/api/contact` forwards messages to a Discord webhook. Set its address in the `CONTACT_WEBHOOK_URL` environment variable of the server. The address is a secret: keep it out of the repository, which is public. Without it, or if Discord fails, the page says so and the visitor's mail app opens with the message already written.
+
+To keep spam out, a hidden field traps bots and the server forwards at most 10 messages every 10 minutes.
 
 ## Running locally
 

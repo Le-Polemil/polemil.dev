@@ -6,7 +6,6 @@ dateInfos: Oct. 2019
 isPaused: true
 isDone: false
 isDev: false
-skills: []
 image:
   src: /images/projects/tcg.jpg
   alt: Illustrations de cartes réalisées par mon frère

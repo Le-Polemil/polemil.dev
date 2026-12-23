@@ -3,8 +3,8 @@ export type Locale = "fr" | "en" | "ru"
 export interface ContentImage {
   src: string
   alt?: string
-  width?: number
-  height?: number
+  width: number
+  height: number
 }
 
 export interface NavigationItem {
@@ -112,6 +112,8 @@ export interface Pages {
     title: string
     copyEmail: string
     emailCopied: string
+    mailSubject: string
+    error: string
     or: string
     form: {
       title: string

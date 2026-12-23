@@ -3,6 +3,7 @@ import { CSSProperties, FormEventHandler } from "react"
 import Button, { Colors } from "@/components/Button"
 import Inputs from "@/components/inputs"
 import Title from "@/components/Title"
+import { CONTACT_MAX_LENGTHS } from "@/constants"
 import { type Pages } from "@/content/types"
 import { cN } from "@/lib"
 
@@ -42,6 +43,7 @@ export default function Form({
       <Inputs.Text
         className="area-[firstname]"
         name="firstname"
+        maxLength={CONTACT_MAX_LENGTHS.firstname}
         label={`${text.firstname} *`}
         required
       />
@@ -49,6 +51,7 @@ export default function Form({
       <Inputs.Text
         className="area-[lastname]"
         name="lastname"
+        maxLength={CONTACT_MAX_LENGTHS.lastname}
         label={`${text.lastname} *`}
         required
       />
@@ -56,6 +59,7 @@ export default function Form({
       <Inputs.Text
         className="area-[email]"
         name="email"
+        maxLength={CONTACT_MAX_LENGTHS.email}
         label={`${text.email} *`}
         type="email"
         required
@@ -64,14 +68,26 @@ export default function Form({
       <Inputs.Text
         className="area-[phone]"
         name="phone"
+        maxLength={CONTACT_MAX_LENGTHS.phone}
         label={text.phone}
-        pattern="^\+33[1-9][0-9]{8}$"
+        type="tel"
+        pattern="\+?[0-9 \(\).\-]{6,30}"
       />
 
       <Inputs.Area
         className="area-[message] self-stretch"
         name="message"
+        maxLength={CONTACT_MAX_LENGTHS.message}
         label={text.message}
+      />
+
+      {/* Trap for bots: the API drops the messages that fill it. */}
+      <input
+        className="hidden"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden
       />
 
       <div className="order-1 lg:order-2 2xl:order-1 flex gap-4 items-center group-hover:text-stone-50 transition-colors"></div>

@@ -7,7 +7,12 @@ link: https://tire-lait-express.fr/
 isPaused: false
 isDone: true
 isDev: true
-skills: []
+skills:
+  - graphql
+  - techs.react
+  - symfony
+  - php
+  - javascript
 image:
   src: /images/projects/medicofi.jpg
   alt: Page d'accueil de Medicofi

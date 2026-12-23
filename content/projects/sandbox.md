@@ -8,7 +8,10 @@ githubLink: https://github.com/Le-Polemil/portfolio
 isPaused: true
 isDone: false
 isDev: true
-skills: []
+skills:
+  - css
+  - techs.react
+  - javascript
 image:
   src: /images/projects/sandbox.jpg
   alt: Sandbox / Porfolio 3D Tests

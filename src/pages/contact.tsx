@@ -33,6 +33,8 @@ export default function Contact({
   }, [lastContactId])
 
   const [loading, setLoading] = useState(false)
+  /** Set when the message could not be sent: a mail that already contains it. */
+  const [mailto, setMailto] = useState<string>()
 
   const onSubmit: FormEventHandler<HTMLFormElement> = async (event) => {
     event.preventDefault()
@@ -41,6 +43,7 @@ export default function Contact({
     ) as Record<string, string>
 
     setLoading(true)
+    setMailto(undefined)
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -53,11 +56,16 @@ export default function Contact({
       saveLastContactId(id)
       setShowThanks(true)
     } catch {
-      // Nothing is lost: the visitor's mail app opens with the message in it.
-      const subject = `Contact de ${contact.firstname} ${contact.lastname}`
-      window.location.href = `mailto:${AUTHOR.email}?subject=${encodeURIComponent(
+      // Nothing is lost: the visitor's mail app opens with the message in it,
+      // and the page says so to those who have no mail app.
+      const { firstname, lastname, email, phone, message } = contact
+      const subject = `${page.mailSubject} ${firstname} ${lastname}`
+      const body = [message, "", email, phone].join("\n").trim()
+      const url = `mailto:${AUTHOR.email}?subject=${encodeURIComponent(
         subject
-      )}&body=${encodeURIComponent(contact.message)}`
+      )}&body=${encodeURIComponent(body)}`
+      setMailto(url)
+      window.location.href = url
     } finally {
       setLoading(false)
     }
@@ -123,12 +131,24 @@ export default function Contact({
               className="area-[or] justify-self-center"
             />
 
-            <Feat.Form
-              className="area-[form]"
-              onSubmit={onSubmit}
-              loading={loading}
-              text={page.form}
-            />
+            <div className="area-[form] flex flex-col gap-4">
+              {mailto && (
+                <p
+                  role="alert"
+                  className="bg-stone-50 md:mx-20 p-4 rounded-xl text-center"
+                >
+                  {page.error}{" "}
+                  <a className="font-bold underline" href={mailto}>
+                    {AUTHOR.email}
+                  </a>
+                </p>
+              )}
+              <Feat.Form
+                onSubmit={onSubmit}
+                loading={loading}
+                text={page.form}
+              />
+            </div>
           </>
         ) : (
           <div className="area-[form] flex flex-col gap-4 items-center bg-stone-50 md:mx-20 my-auto p-12 rounded-xl">

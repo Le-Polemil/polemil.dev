@@ -6,7 +6,12 @@ dateInfos: Décembre 2020 - Mars 2021
 isPaused: false
 isDone: true
 isDev: true
-skills: []
+skills:
+  - graphql
+  - techs.react
+  - symfony
+  - php
+  - javascript
 image:
   src: /images/projects/cgt.jpg
   alt: Logo de la CGT
