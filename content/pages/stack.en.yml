@@ -2,9 +2,6 @@ title: My skills
 heading: My skills, from the most used to the least used
 previous: Previous skill
 next: Next skill
-ai:
-  name: AI
-  text: I write the brief, it writes the code, I review it.
 rest:
   name: The rest
   label: others
