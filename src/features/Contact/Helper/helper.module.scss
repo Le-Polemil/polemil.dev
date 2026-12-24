@@ -1,7 +1,4 @@
 @use "../../../styles/blocks" as *;
-@use "../../../styles/polemil";
-
-@include polemil.keyframes;
 
 $ink: #292524;
 $paper: #fafaf9;
@@ -14,6 +11,7 @@ $page: #f87171;
   flex-direction: column;
 }
 
+// The place he moves in, from its top left corner.
 .strip {
   z-index: 11;
   pointer-events: none;
@@ -30,35 +28,31 @@ $page: #f87171;
       padding-inline: 5rem;
     }
   }
-  // In the margin of the page, on the right of the card.
   @include desktop {
     position: absolute;
-    top: 0;
-    // The card has the same margin, and the arrow touches its edge.
-    left: calc(100% - 5rem - 1.75rem);
+    inset: 0;
   }
 }
 
 .polemil {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
   color: $paper;
   font-size: 0.875rem;
   line-height: 1.35;
 
-  @include desktop {
-    translate: 0 var(--top, 4rem);
-
-    @include motion {
-      transition: translate 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-  }
-
   > svg {
+    position: relative;
+    z-index: 1;
     display: block;
+    overflow: visible;
     fill: $ink;
     stroke: $paper;
     stroke-width: 1.5;
     stroke-linejoin: round;
+    transform-origin: 10px 10px;
   }
   > span {
     position: absolute;
@@ -70,10 +64,24 @@ $page: #f87171;
     font-family: RubikBold;
     line-height: 1.2;
     white-space: nowrap;
+    transition: opacity 0.2s;
   }
 
-  // Once the page has slid in.
-  @include polemil.pop(0.55s);
+  // His name comes once the balloon has burst.
+  &[data-state="away"] {
+    visibility: hidden;
+  }
+  &:not([data-state="here"]) > span {
+    opacity: 0;
+  }
+  &[data-grabbing="true"] {
+    > svg {
+      scale: 0.85;
+    }
+    > p {
+      opacity: 0;
+    }
+  }
 }
 
 .said {
@@ -91,14 +99,20 @@ $page: #f87171;
   }
 
   @include mobile {
-    top: 0;
+    top: -4px;
     left: 6.75rem;
-    max-width: calc(100% - 6.75rem);
+    width: max-content;
+    max-width: min(20rem, 100vw - 11.5rem);
   }
   @include desktop {
     top: 50px;
-    left: 0;
+    left: -8px;
     width: max-content;
     max-width: 11.25rem;
+
+    &[data-above="true"] {
+      top: auto;
+      bottom: calc(100% + 8px);
+    }
   }
 }

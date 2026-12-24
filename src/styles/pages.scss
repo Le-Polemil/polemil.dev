@@ -52,11 +52,26 @@
     	"title     title    " auto
     	"infos     infos    " auto
     	"firstname lastname " auto
+    	"reach     reach    " auto
     	"email     email    " auto
     	"phone     phone    " auto
     	"message   message  " 1fr
     	"submit    submit   " auto
       /1fr       1fr     ;
+
+    // The two ways to answer, side by side.
+    /* prettier-ignore */
+    @media (min-width: 1024px) {
+      --form:
+      	"title     title    " auto
+      	"infos     infos    " auto
+      	"firstname lastname " auto
+      	"reach     reach    " auto
+      	"email     phone    " auto
+      	"message   message  " 1fr
+      	"submit    submit   " auto
+        /1fr       1fr     ;
+    }
   }
 }
 

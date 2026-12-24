@@ -12,9 +12,10 @@ import {
 } from "./colors"
 import { confetti } from "./confetti"
 import { el } from "./dom"
+import { popArrow } from "@/lib/popArrow"
 import { type Block, type CareerJob } from "./items"
 import { BASE, LAYOUTS, type Mode, type Place } from "./layouts"
-import { noise, tone } from "./sound"
+import { noise, tone } from "@/lib/sound"
 
 /*
  * The home page: a CV to rearrange like a mockup, on a board made of blocks.
@@ -2194,7 +2195,7 @@ export default function createCanvas(
     }
     requestAnimationFrame(f)
   }
-  // He pops out of nothing: a drop spreads, shrinks and turns into him.
+  // He pops out of nothing: a balloon swells, bursts, and lets the arrow out.
   async function born(x: number, y: number) {
     px = x
     py = y
@@ -2202,11 +2203,13 @@ export default function createCanvas(
     him.classList.remove("unborn", "born")
     void him.offsetWidth
     him.classList.add("born")
-    tone(260, 880, 0.16, 0.12)
-    setTimeout(() => {
-      if (!dead) noise(0.05, 1500, 0.14)
-    }, 330)
-    await wait(800)
+    await popArrow(him.querySelector("svg")!, {
+      onBreath: () => noise(0.13, 700, 0.06),
+      onBurst: () => {
+        noise(0.07, 1800, 0.5)
+        tone(520, 90, 0.09, 0.2, "triangle")
+      },
+    })
     him.classList.remove("born")
   }
   function beside(b: DOMRect): Point {

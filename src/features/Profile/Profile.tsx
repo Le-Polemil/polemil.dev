@@ -6,7 +6,7 @@ import { type Job, type Pages } from "@/content/types"
 import { AUTHOR } from "@/lib"
 import createCanvas from "./canvas/canvas"
 import { getBlocks, getCareerJobs } from "./canvas/items"
-import { setSound } from "./canvas/sound"
+import { setSound } from "@/lib/sound"
 import css from "./profile.module.scss"
 
 interface IProfileProps {

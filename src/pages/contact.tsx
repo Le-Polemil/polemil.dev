@@ -98,6 +98,7 @@ export default function Contact({
         <div className="area-[close] flex items-center ">
           <button
             onClick={router.back}
+            data-helper="close"
             className={cN(
               "material-icons text-4xl lg:text-5xl 2xl:text-6xl text-stone-50",
               "masked-border before:border-blue-500"
@@ -113,6 +114,7 @@ export default function Contact({
               type="button"
               borderless
               color={Colors.BLUE}
+              data-helper="copy"
               className="area-[copyBtn] justify-self-center group tooltiped overflow-visible w-full mt-4 mb-4 max-w-80"
               onClick={() => navigator.clipboard.writeText(AUTHOR.email)}
             >
@@ -159,8 +161,7 @@ export default function Contact({
           <div className="area-[form] flex flex-col">
             <Feat.Helper
               lines={page.said}
-              hasWritten={hasJustWritten}
-              isBack={!hasJustWritten}
+              welcome={hasJustWritten ? "sent" : "again"}
             >
               <div className="flex flex-col gap-4 items-center bg-stone-50 md:mx-20 my-auto p-12 rounded-xl">
                 <Title.h1
