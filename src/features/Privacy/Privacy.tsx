@@ -2,7 +2,7 @@ import { type CSSProperties, useEffect, useState } from "react"
 
 import { type Pages } from "@/content/types"
 import { AUTHOR, cN } from "@/lib"
-import { hasRefused, isRefusedByBrowser, setRefused } from "@/lib/visitCount"
+import { hasRefused, isRefusedByBrowser, setRefused } from "@/lib/visits"
 import css from "./privacy.module.scss"
 
 type Status = "counted" | "refused" | "byBrowser"

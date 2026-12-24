@@ -4,7 +4,7 @@ title: ["Vos", "données"]
 link: Ce que je fais de vos données
 count:
   title: Je compte les visites
-  text: "Chaque jour, je regarde des totaux : le nombre de visites, les pages vues, le site d’où l’on vient, la langue, et si c’est un téléphone ou un ordinateur. Aucun cookie de suivi, aucun identifiant. Votre adresse IP n’est ni lue ni conservée par ce compteur."
+  text: "Je regarde les pages vues, le temps passé, les liens suivis, le site d’où l’on vient, le pays, la langue, le navigateur et le type d’appareil. Aucun cookie de suivi. La fin de votre adresse IP est retirée avant d’être enregistrée. Ces chiffres restent sur mon serveur, ne servent qu’à améliorer ce site, et leur détail est effacé au bout de 25 mois au plus."
   counted: Vos visites sont comptées.
   refused: Vos visites ne sont pas comptées.
   byBrowser: "Votre navigateur demande à ne pas être suivi : vos visites ne sont pas comptées."

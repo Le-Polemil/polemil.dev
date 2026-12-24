@@ -3,7 +3,7 @@ title: ["Your", "data"]
 link: What I do with your data
 count:
   title: I count visits
-  text: "Every day, I look at totals: the number of visits, the pages seen, the site people come from, the language, and whether it is a phone or a computer. No tracking cookie, no identifier. This counter neither reads nor keeps your IP address."
+  text: "I look at the pages seen, the time spent, the links followed, the site people come from, the country, the language, the browser and the type of device. No tracking cookie. The end of your IP address is removed before it is saved. These figures stay on my server, only serve to improve this site, and their detail is erased after 25 months at most."
   counted: Your visits are counted.
   refused: Your visits are not counted.
   byBrowser: "Your browser asks not to be tracked: your visits are not counted."

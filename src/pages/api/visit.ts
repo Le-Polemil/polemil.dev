@@ -1,32 +1,18 @@
 import type { NextApiRequest, NextApiResponse } from "next"
 
-import { LOCALES } from "@/content/locales"
-
-/** Only totals, never one visitor's path: nothing here can single someone out. */
-interface Day {
-  date: string
-  visits: number
-  devices: Record<string, number>
-  languages: Record<string, number>
-  sources: Record<string, number>
-  pages: Record<string, number>
-  /** The Discord message that shows these totals, once posted. */
-  messageId?: string
-  timer?: NodeJS.Timeout
-}
-
-/** Wait between two updates of the message, so that it is not a live feed. */
-const UPDATE_MS = 5 * 60 * 1000
-const MAX_PER_MINUTE = 120
-/** Beyond this many different names in a list, the next ones count as "autres". */
-const MAX_NAMES = 60
-const MAX_LINES = 15
+import { type Visit, VISIT_EVENTS } from "@/constants"
+import { DEFAULT_LOCALE, LOCALES } from "@/content/locales"
+import { type Locale } from "@/content/types"
+import { SITE_URL } from "@/lib"
 
 const PATH = /^\/[a-z0-9/-]{0,80}$/
 const HOST = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/
-const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|curl|wget/i
+const VIEW = /^[a-z0-9]{6}$/
+const MAX_LINK = 200
 
-let day: Day | undefined
+// For all visitors together, so that a script can't fill the database. The
+// count lives in memory: it restarts with the server.
+const MAX_PER_MINUTE = 300
 let minute = { start: 0, count: 0 }
 
 function isRateLimited() {
@@ -35,100 +21,60 @@ function isRateLimited() {
   return ++minute.count > MAX_PER_MINUTE
 }
 
-/** "2026-12-24", in France. */
-const getDate = () =>
-  new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" })
-
-function add(totals: Record<string, number>, name: string) {
-  const isKnown = name in totals || Object.keys(totals).length < MAX_NAMES
-  const key = isKnown ? name : "autres"
-  totals[key] = (totals[key] ?? 0) + 1
+/** Drops the end of the address: enough left for a country, not for a home. */
+function getShortIp(req: NextApiRequest) {
+  const forwarded = String(req.headers["x-forwarded-for"] ?? "")
+  // The proxy of the server adds the last one: the others can be made up.
+  const ip = (forwarded.split(",").pop() || req.socket.remoteAddress || "")
+    .trim()
+    .replace(/^::ffff:/, "")
+  if (/^\d+\.\d+\.\d+\.\d+$/.test(ip)) return ip.replace(/\d+$/, "0")
+  if (!ip.includes(":")) return undefined
+  const [start] = ip.split("::")
+  return `${start.split(":").slice(0, 3).join(":")}::`
 }
 
-const byCount = (totals: Record<string, number>) =>
-  Object.entries(totals).sort(([, a], [, b]) => b - a)
-
-const inLines = (totals: Record<string, number>) =>
-  byCount(totals)
-    .slice(0, MAX_LINES)
-    .map(([name, count]) => `${count} × \`${name}\``)
-    .join("\n") || "-"
-
-const inOneLine = (totals: Record<string, number>) =>
-  byCount(totals)
-    .map(([name, count]) => `${name} ${count}`)
-    .join(", ") || "-"
-
-function getMessage({ date, visits, devices, languages, sources, pages }: Day) {
-  const title = new Date(date).toLocaleDateString("fr", {
-    dateStyle: "full",
-    timeZone: "UTC",
-  })
-  return {
-    allowed_mentions: { parse: [] },
-    embeds: [
-      {
-        title: `${title} : ${visits} visite${visits > 1 ? "s" : ""}`,
-        fields: [
-          { name: "Pages vues", value: inLines(pages) },
-          { name: "Venus de", value: inLines(sources) },
-          { name: "Appareils", value: inOneLine(devices), inline: true },
-          { name: "Langues", value: inOneLine(languages), inline: true },
-        ],
-      },
-    ],
-  }
-}
-
-/** Posts the message of the day, then edits that same message. */
-async function publish(target: Day) {
-  clearTimeout(target.timer)
-  target.timer = undefined
-
-  const send = (messageId?: string) => {
-    const url = new URL(process.env.VISITS_WEBHOOK_URL!)
-    if (messageId) url.pathname += `/messages/${messageId}`
-    else url.searchParams.set("wait", "true") // answers with the message
-    return fetch(url, {
-      method: messageId ? "PATCH" : "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: AbortSignal.timeout(10_000),
-      body: JSON.stringify(getMessage(target)),
-    })
-  }
-
+/** A link without what follows "?" or "#", which can name someone. */
+function getCleanLink(link: unknown) {
+  if (typeof link !== "string") return undefined
   try {
-    let response = await send(target.messageId)
-    // Someone deleted the message: start another one.
-    if (response.status === 404 && target.messageId) response = await send()
-    if (!response.ok) throw new Error(`HTTP ${response.status}`)
-    target.messageId = (await response.json()).id
-  } catch (error) {
-    // The totals are kept: the next update sends them again.
-    console.error("Visits webhook failed:", (error as Error).message)
+    const { protocol, origin, pathname } = new URL(link)
+    if (!/^https?:$/.test(protocol)) return undefined
+    return (origin + pathname).slice(0, MAX_LINK)
+  } catch {
+    return undefined
   }
 }
 
-function getToday() {
-  const date = getDate()
-  if (day?.date !== date) {
-    if (day?.timer) void publish(day)
-    day = {
-      date,
-      visits: 0,
-      devices: {},
-      languages: {},
-      sources: {},
-      pages: {},
+/** What Matomo needs for this kind of visit, or nothing if it makes no sense. */
+function getAction({
+  type,
+  source,
+  link,
+  event,
+}: Partial<Visit>): Record<string, string> | undefined {
+  switch (type) {
+    case "page":
+      if (!source) return {}
+      return HOST.test(source) ? { urlref: `https://${source}/` } : undefined
+    case "ping":
+      return { ping: "1" }
+    case "link": {
+      const url = getCleanLink(link)
+      return url ? { link: url, url } : undefined
     }
+    case "event":
+      return event && VISIT_EVENTS.includes(event)
+        ? { e_c: "Site", e_a: event }
+        : undefined
   }
-  return day
 }
 
 /**
- * Counts a page view in the totals of the day, shown in the Discord channel of
- * VISITS_WEBHOOK_URL. The IP address is never read, and the user agent only
- * tells phones from computers and bots: neither is kept.
+ * Passes what a visitor does on to Matomo, on the same server. Going through
+ * here keeps the browser away from Matomo, and lets nothing in but what is
+ * listed above: no full IP address, no page the visitor comes from, only its
+ * site.
  */
 export default function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== "POST") {
@@ -136,35 +82,48 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
     return res.status(405).end()
   }
 
-  const { path, locale, isNew, source } = req.body ?? {}
-  if (
-    typeof path !== "string" ||
-    !PATH.test(path) ||
-    !LOCALES.includes(locale) ||
-    (source && (typeof source !== "string" || !HOST.test(source)))
-  ) {
-    return res.status(400).end()
-  }
+  const visit = (req.body ?? {}) as Partial<Visit>
+  const { path, locale, view } = visit
+  const isValid =
+    typeof path === "string" &&
+    PATH.test(path) &&
+    LOCALES.includes(locale as Locale) &&
+    typeof view === "string" &&
+    VIEW.test(view)
+  const action = isValid && getAction(visit)
+  if (!action) return res.status(400).end()
 
-  const userAgent = req.headers["user-agent"] ?? ""
-  if (
-    !process.env.VISITS_WEBHOOK_URL ||
-    !userAgent ||
-    BOT.test(userAgent) ||
-    isRateLimited()
-  ) {
+  const { MATOMO_URL, MATOMO_SITE_ID, MATOMO_TOKEN } = process.env
+  if (!MATOMO_URL || !MATOMO_SITE_ID || !MATOMO_TOKEN || isRateLimited()) {
     return res.status(204).end()
   }
 
-  const today = getToday()
-  add(today.pages, path)
-  if (isNew === true) {
-    today.visits++
-    add(today.devices, /mobi|android/i.test(userAgent) ? "mobile" : "ordinateur")
-    add(today.languages, locale)
-    add(today.sources, source ? source.slice(0, 60) : "accès direct")
-  }
-  today.timer ??= setTimeout(() => void publish(today), UPDATE_MS)
+  const ip = getShortIp(req)
+  const language = String(req.headers["accept-language"] ?? "")
+  const prefix = locale === DEFAULT_LOCALE ? "" : `/${locale}`
+
+  // Not awaited: the visitor never waits for the statistics.
+  fetch(new URL("/matomo.php", MATOMO_URL), {
+    method: "POST",
+    signal: AbortSignal.timeout(5000),
+    body: new URLSearchParams({
+      idsite: MATOMO_SITE_ID,
+      rec: "1",
+      apiv: "1",
+      send_image: "0",
+      token_auth: MATOMO_TOKEN, // needed to give the address of the visitor
+      url: SITE_URL + prefix + path,
+      pv_id: view!,
+      ua: String(req.headers["user-agent"] ?? ""),
+      lang: language.split(/[,;]/)[0],
+      ...(ip && { cip: ip }),
+      ...action,
+    }),
+  })
+    .then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    })
+    .catch((error: Error) => console.error("Matomo failed:", error.message))
 
   return res.status(204).end()
 }
