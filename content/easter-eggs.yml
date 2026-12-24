@@ -31,3 +31,6 @@ eggs:
   lost:
     title: Flóki le sauveteur
     hint: Perdez-vous, puis aidez celui qui est encore plus perdu.
+  letter:
+    title: Flóki le facteur
+    hint: "Il ne porte que le vrai courrier : envoyez-moi un message."

@@ -138,6 +138,7 @@ export type EggKey =
   | "versions"
   | "bark"
   | "lost"
+  | "letter"
 
 export interface EasterEggsTexts {
   /** `{found}` and `{total}` stand for numbers. */

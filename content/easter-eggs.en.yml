@@ -30,3 +30,6 @@ eggs:
   lost:
     title: Flóki the rescuer
     hint: Get lost, then help someone even more lost than you.
+  letter:
+    title: Flóki the postman
+    hint: "He only carries real mail: send me a message."

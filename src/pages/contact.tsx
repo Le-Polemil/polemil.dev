@@ -10,6 +10,7 @@ import PageTransition from "@/components/PageTransition"
 import Title from "@/components/Title"
 import { staticProps } from "@/content/staticProps"
 import Feat from "@/features/Contact"
+import { useEasterEggs } from "@/features/EasterEggs"
 import { AUTHOR, cN } from "@/lib"
 import { IPageProps } from "@/types"
 import { useRouter } from "next/router"
@@ -25,6 +26,7 @@ export default function Contact({
   /** Otherwise the thanks are those of an earlier visit. */
   const [hasJustWritten, setHasJustWritten] = useState(false)
   const router = useRouter()
+  const { reveal } = useEasterEggs()
   const [lastContactId, saveLastContactId] = useLocalStorage(
     "lastContactId",
     ""
@@ -58,6 +60,7 @@ export default function Contact({
       saveLastContactId(id)
       setHasJustWritten(true)
       setShowThanks(true)
+      reveal("letter")
     } catch {
       // Nothing is lost: the visitor's mail app opens with the message in it,
       // and the page says so to those who have no mail app.
@@ -163,7 +166,10 @@ export default function Contact({
               lines={page.said}
               welcome={hasJustWritten ? "sent" : "again"}
             >
-              <div className="flex flex-col gap-4 items-center bg-stone-50 md:mx-20 my-auto p-12 rounded-xl">
+              <div
+                data-egg="letter"
+                className="flex flex-col gap-4 items-center bg-stone-50 md:mx-20 my-auto p-12 rounded-xl"
+              >
                 <Title.h1
                   className="pb-6 justify-self-center mt-auto"
                   text={`#${lastContactId} - ${page.thanks.message}`}
