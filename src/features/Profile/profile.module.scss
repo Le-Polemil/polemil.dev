@@ -1,0 +1,1011 @@
+@use "../../styles/blocks" as *;
+
+@include keyframes;
+
+$ink: #292524;
+$paper: #fafaf9;
+$coral: #e9594f;
+$indigo: #312e81;
+$petrol: #17506b;
+
+@mixin fine-pointer {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
+.main {
+  --header: 5.5rem;
+
+  position: relative;
+  flex: none;
+  // The toolbar stays above the bar of mobile browsers.
+  height: calc(100dvh - var(--header));
+  min-height: 24rem;
+  overflow: hidden;
+  background: #e7e5e4 radial-gradient(#a8a29e 1px, transparent 1.4px) 0 0 / 22px
+    22px;
+  color: $ink;
+  font-family: RubikReg;
+  line-height: 1.35;
+
+  // With the same movement as the background of the page.
+  @include desktop {
+    --header: #{u(72px)};
+
+    @include motion {
+      animation: unroll 0.38s cubic-bezier(0.65, 0, 0.35, 1) backwards;
+    }
+  }
+  @include mobile {
+    @include motion {
+      --i: 0;
+      @include assemble;
+    }
+  }
+}
+
+.actions {
+  position: absolute;
+  top: 0;
+  right: 0.5rem;
+  z-index: 5;
+  display: flex;
+
+  button,
+  a {
+    display: flex;
+    align-items: center;
+    height: 2.125rem;
+    padding: 0 0.75rem;
+    font-family: RubikBold;
+    font-size: 0.875rem;
+    white-space: nowrap;
+
+    &:hover {
+      text-decoration: underline 2px;
+      text-underline-offset: 0.3em;
+    }
+    &:focus-visible {
+      outline: 3px solid $indigo;
+      outline-offset: -3px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    right: 0;
+    left: 0;
+    justify-content: space-between;
+
+    button,
+    a {
+      height: 2.75rem;
+    }
+  }
+}
+
+.dialog {
+  width: min(56rem, calc(100vw - 2rem));
+  max-height: 85dvh;
+  margin: auto;
+  border-radius: 1.5rem;
+  background: $paper;
+  color: $ink;
+
+  &::backdrop {
+    background: rgb(41 37 36 / 60%);
+  }
+}
+
+.sheet {
+  padding: 1.75rem;
+}
+
+.sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1.5rem;
+
+  h2 {
+    margin-bottom: 0.625rem;
+    font-size: 1.375rem;
+    line-height: 1.2;
+  }
+
+  li {
+    margin-bottom: 0.5rem;
+  }
+
+  strong {
+    font-family: RubikBold;
+    font-weight: 400;
+  }
+}
+
+.close {
+  min-height: 2.75rem;
+  margin-top: 1.25rem;
+  padding: 0 1.125rem;
+  border-radius: 99px;
+  background: $ink;
+  color: $paper;
+  font-family: RubikBold;
+
+  &:focus-visible {
+    outline: 3px solid $indigo;
+    outline-offset: 3px;
+  }
+}
+
+// Everything below is drawn by canvas/canvas.ts, with plain class names.
+.canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+
+  @include fine-pointer {
+    // The visitor has a cursor of their own, drawn like his.
+    &,
+    * {
+      cursor: none !important;
+    }
+    :global(.it[contenteditable="true"]) {
+      cursor: text !important;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  b {
+    font-weight: 400;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  :global {
+    .off {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    // ---------- the page and its blocks ----------
+    .board {
+      position: absolute;
+      top: 34px;
+      right: 0;
+      left: 0;
+      margin: auto;
+      background: var(--sheet);
+      box-shadow: 0 8px 40px rgb(41 37 36 / 13%);
+      transition: background 0.25s;
+
+      &.aim {
+        outline: 4px dashed $indigo;
+        outline-offset: 4px;
+      }
+    }
+
+    .name-tag {
+      position: absolute;
+      top: -25px;
+      left: 0;
+      font-size: 14px;
+    }
+
+    .it {
+      position: absolute;
+      width: max-content;
+      outline: 0;
+      line-height: 1;
+      rotate: var(--r);
+      cursor: grab;
+      touch-action: none;
+      transition:
+        scale 0.18s,
+        filter 0.18s;
+
+      &:focus-visible {
+        outline: 3px solid $indigo;
+        outline-offset: 5px;
+      }
+      &.up {
+        scale: 1.03;
+        filter: drop-shadow(0 10px 12px rgb(41 37 36 / 33%));
+        cursor: grabbing;
+      }
+      &.wait {
+        visibility: hidden;
+      }
+      &.go {
+        transition:
+          left 0.45s,
+          top 0.45s,
+          font-size 0.45s;
+      }
+      &.aim {
+        outline: 3px dashed $indigo;
+        outline-offset: 5px;
+      }
+      &[contenteditable="true"] {
+        outline: 2px dashed $indigo;
+        outline-offset: 6px;
+        cursor: text;
+        user-select: text;
+      }
+
+      b,
+      span {
+        display: block;
+      }
+    }
+
+    .name {
+      font-family: Archivo, RubikBold;
+      line-height: 1.02;
+
+      b + b {
+        color: var(--ink2);
+      }
+    }
+
+    .job {
+      font-family: RubikBold;
+      line-height: 1.18;
+    }
+
+    .picture img {
+      display: block;
+      width: 16em;
+      max-width: none;
+      height: 20em;
+      border-radius: 8em 8em 0 0;
+      object-fit: cover;
+      object-position: 50% 100%;
+      pointer-events: none;
+    }
+
+    .tile,
+    .career {
+      width: 11.4em;
+      padding: 0.9em 1em;
+      border-radius: 0.5em;
+
+      b {
+        margin-bottom: 0.25em;
+        font-family: Archivo, RubikBold;
+        font-size: 1.75em;
+      }
+      // The font picked by the visitor also applies to the title.
+      &[style*="font-family: R"] b {
+        font-family: RubikBold;
+      }
+      &[style*="font-family: B"] b {
+        font-family: Bukhari, RubikBold;
+      }
+    }
+
+    .career {
+      width: 16em;
+
+      b {
+        white-space: nowrap;
+      }
+      span {
+        height: 2.1em;
+        overflow: hidden;
+      }
+      // One segment per job, as long as the job lasted.
+      em {
+        display: flex;
+        align-items: stretch;
+        height: 2.1em;
+        margin-top: 0.45em;
+        padding: 0 0.3em;
+        border-radius: 0.4em;
+        background: $paper;
+        font-style: normal;
+      }
+      button {
+        display: flex;
+        align-items: center;
+        padding: 0 0.1em;
+
+        &::before {
+          content: "";
+          flex: 1;
+          height: 0.75em;
+          border-radius: 0.2em;
+          background: var(--job);
+          transition: height 0.18s;
+        }
+        &:hover::before {
+          height: 1.15em;
+        }
+        &[aria-pressed="true"]::before {
+          height: 1.6em;
+        }
+        &:focus-visible {
+          outline: 2px solid $ink;
+          outline-offset: -2px;
+        }
+      }
+    }
+
+    .note {
+      padding: 1.1em 1em;
+      box-shadow: 0 0.3em 0.8em rgb(41 37 36 / 15%);
+      font-family: RubikBold;
+      line-height: 1.3;
+    }
+
+    .cta {
+      padding: 0.7em 1.3em;
+      border-radius: 9em;
+      font-family: RubikBold;
+
+      &:not(.go) {
+        transition:
+          scale 0.18s,
+          filter 0.18s,
+          box-shadow 0.18s;
+      }
+      &:hover,
+      &:focus-visible {
+        outline: 0;
+        box-shadow:
+          0 0 0 0.16em $paper,
+          0 0 0 0.3em $indigo;
+      }
+    }
+
+    // The pen stroke he draws around the contact button.
+    .pen {
+      position: absolute;
+      overflow: visible;
+      opacity: 0;
+      fill: none;
+      stroke-width: 5;
+      stroke-linecap: round;
+      pointer-events: none;
+      transition: opacity 0.4s;
+
+      &.on {
+        opacity: 1;
+      }
+      path {
+        stroke-dasharray: 1 1;
+      }
+    }
+
+    // ---------- selection ----------
+    .over {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .frame {
+      --line: #{$indigo};
+
+      position: absolute;
+      outline: 2px solid var(--line);
+
+      u {
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        border: 2px solid var(--line);
+        background: $paper;
+        pointer-events: auto;
+        touch-action: none;
+
+        // Easier to grab than it looks.
+        &::after {
+          content: "";
+          position: absolute;
+          inset: -14px;
+        }
+      }
+      .nw,
+      .ne {
+        top: -7px;
+      }
+      .sw,
+      .se {
+        bottom: -7px;
+      }
+      .nw,
+      .sw {
+        left: -7px;
+      }
+      .ne,
+      .se {
+        right: -7px;
+      }
+
+      // Its size, under it.
+      i {
+        position: absolute;
+        top: calc(100% + 12px);
+        left: 50%;
+        padding: 3px 7px;
+        border-radius: 5px;
+        background: var(--line);
+        color: $paper;
+        font-family: RubikBold;
+        font-size: 13px;
+        font-style: normal;
+        white-space: nowrap;
+        transform: translateX(-50%);
+      }
+
+      .turn {
+        position: absolute;
+        top: -42px;
+        left: 50%;
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        margin-left: -14px;
+        border-radius: 50%;
+        background: var(--line);
+        color: $paper;
+        pointer-events: auto;
+        touch-action: none;
+        transition: scale 0.15s;
+
+        &::after {
+          content: "";
+          position: absolute;
+          inset: -9px;
+        }
+        &:hover {
+          scale: 1.18;
+        }
+      }
+      // From the frame to the handle that turns it.
+      &:not(.his)::before {
+        content: "";
+        position: absolute;
+        top: -15px;
+        left: calc(50% - 1px);
+        width: 2px;
+        height: 13px;
+        background: var(--line);
+      }
+
+      &.under {
+        .turn {
+          top: auto;
+          bottom: -68px;
+        }
+        &::before {
+          display: none;
+        }
+      }
+      &.his {
+        --line: #{$coral};
+
+        u {
+          pointer-events: none;
+        }
+        i {
+          color: #1c1917;
+        }
+      }
+    }
+
+    // Alignment guides.
+    .gx,
+    .gy {
+      position: absolute;
+      background: $coral;
+    }
+    .gx {
+      top: 0;
+      bottom: 0;
+      width: 1px;
+    }
+    .gy {
+      right: 0;
+      left: 0;
+      height: 1px;
+    }
+
+    // The edge to pull, to change the width of the page.
+    .grip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      width: 44px;
+      height: 88px;
+      margin: -44px 0 0 -8px;
+      outline: 0;
+      touch-action: none;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 16px;
+        left: 14px;
+        width: 8px;
+        height: 56px;
+        border-radius: 9px;
+        background: $indigo;
+        transition: scale 0.2s;
+      }
+      &:hover::before,
+      &:focus-visible::before,
+      &[data-on]::before {
+        scale: 1.5 1.2;
+      }
+      &:focus-visible {
+        border-radius: 9px;
+        outline: 2px solid $indigo;
+      }
+    }
+
+    // ---------- the two cursors ----------
+    .cur {
+      position: absolute;
+      top: 0;
+      left: 0;
+
+      > svg {
+        display: block;
+      }
+      > span {
+        position: absolute;
+        top: 19px;
+        left: 19px;
+        padding: 4px 9px;
+        border-radius: 3px 12px 12px;
+        background: var(--c);
+        color: $paper;
+        font-family: RubikBold;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+    }
+
+    .you {
+      z-index: 6;
+      margin: -2px 0 0 -3px;
+      pointer-events: none;
+
+      > span {
+        transform-origin: 0 0;
+        transition:
+          opacity 0.15s,
+          scale 0.15s;
+      }
+      &.bare > span {
+        opacity: 0;
+        scale: 0.4;
+      }
+    }
+
+    .pol {
+      z-index: 3;
+
+      > svg,
+      > span {
+        z-index: 1;
+        pointer-events: auto;
+        touch-action: none;
+      }
+      > svg {
+        position: relative;
+      }
+      > span {
+        color: #1c1917;
+        transition:
+          scale 0.15s,
+          opacity 0.2s;
+      }
+      &.caught > span {
+        scale: 1.12;
+      }
+      &.rush > span {
+        scale: 1.15 0.9;
+      }
+    }
+
+    .said {
+      position: absolute;
+      top: 50px;
+      left: 19px;
+      width: max-content;
+      max-width: 210px;
+      padding: 9px 13px;
+      border-radius: 14px;
+      background: $paper;
+      box-shadow: 0 4px 16px rgb(41 37 36 / 19%);
+      font-family: RubikBold;
+      transition: opacity 0.25s;
+
+      &.above {
+        top: auto;
+        bottom: calc(100% + 6px);
+      }
+    }
+
+    // ---------- toolbar ----------
+    .tools {
+      position: absolute;
+      right: 0;
+      bottom: clamp(10px, 2.4vh, 22px);
+      left: 0;
+      z-index: 4;
+      display: flex;
+      gap: 6px;
+      padding: 12px 10px 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      // Centred, but never cut on the left.
+      &::before,
+      &::after {
+        content: "";
+        margin: auto;
+      }
+
+      button {
+        flex: none;
+        min-height: 44px;
+        padding: 0 14px;
+        border-radius: 99px;
+        background: $paper;
+        font-family: RubikBold;
+        font-size: 15px;
+        line-height: 1;
+        white-space: nowrap;
+        transition:
+          background 0.2s,
+          color 0.2s,
+          transform 0.2s;
+
+        &:disabled {
+          opacity: 0.45;
+        }
+        &:not(.sw):hover:not(:disabled) {
+          background: $ink;
+          color: $paper;
+          transform: translateY(-2px);
+        }
+        &:focus-visible {
+          outline: 3px solid $indigo;
+          outline-offset: -3px;
+        }
+      }
+
+      .sw {
+        width: 36px;
+        min-height: 36px;
+        margin: 4px 0;
+        padding: 0;
+        border: 3px solid $paper;
+        box-shadow: 0 0 0 1px rgb(41 37 36 / 19%);
+        touch-action: none;
+        transition: scale 0.18s;
+
+        &:hover {
+          scale: 1.22;
+        }
+        &:focus-visible {
+          outline-offset: 2px;
+        }
+      }
+
+      // .n without a selection, .s with one, .t while rewinding.
+      &[data-on="1"] .n,
+      &:not([data-on="1"]) .s,
+      .t {
+        display: none;
+      }
+
+      input {
+        width: min(520px, 46vw);
+        min-height: 44px;
+        accent-color: $indigo;
+      }
+    }
+
+    // A colour pulled out of the toolbar.
+    .blob {
+      position: absolute;
+      top: -19px;
+      left: -19px;
+      z-index: 5;
+      width: 38px;
+      height: 38px;
+      border: 3px solid $paper;
+      border-radius: 50%;
+      box-shadow: 0 6px 16px rgb(41 37 36 / 33%);
+      pointer-events: none;
+
+      &.gone {
+        opacity: 0;
+        scale: 0.2;
+        transition:
+          opacity 0.18s,
+          scale 0.18s;
+      }
+    }
+
+    .hint {
+      position: absolute;
+      bottom: clamp(66px, 11vh, 88px);
+      left: 50%;
+      width: max-content;
+      max-width: calc(100% - 24px);
+      padding: 9px 18px;
+      border-radius: 22px;
+      background: $paper;
+      font-family: RubikBold;
+      text-align: center;
+      pointer-events: none;
+      transform: translateX(-50%);
+      transition: opacity 0.3s;
+    }
+
+    // ---------- cards beside the selected block ----------
+    .pc {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 4;
+      display: grid;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: $ink;
+      box-shadow: 0 8px 28px rgb(41 37 36 / 33%);
+      color: #e7e5e4;
+
+      button:hover,
+      button:focus-visible {
+        background: $paper;
+        color: $ink;
+      }
+
+      &[data-kind="code"] {
+        font:
+          15px/1.2 ui-monospace,
+          Menlo,
+          Consolas,
+          monospace;
+        white-space: pre;
+
+        b {
+          color: #f9a8b4;
+        }
+        small {
+          margin-bottom: 4px;
+          color: #d6d3d1;
+          font-size: 13px;
+        }
+        button {
+          min-height: 28px;
+          padding: 0 6px;
+          border-radius: 6px;
+
+          &:not(:hover, :focus-visible) {
+            color: #f6c453;
+          }
+        }
+        .num {
+          text-decoration: underline dotted;
+          text-underline-offset: 4px;
+          touch-action: none;
+
+          &:not(:hover, :focus-visible) {
+            color: #fdba74;
+          }
+        }
+      }
+
+      &[data-kind="ask"] {
+        gap: 6px;
+
+        p {
+          margin-left: 2px;
+          color: #d6d3d1;
+          font-size: 14px;
+        }
+        button {
+          min-height: 44px;
+          padding: 0 14px;
+          border-radius: 99px;
+          font-family: RubikBold;
+          font-size: 15px;
+          text-align: left;
+          white-space: nowrap;
+
+          &:not(:hover, :focus-visible) {
+            background: #44403c;
+            color: $paper;
+          }
+        }
+      }
+    }
+
+    // The request left on a block, as a comment.
+    .pin {
+      position: absolute;
+      top: 0;
+      left: 0;
+      min-width: 32px;
+      height: 32px;
+      border-radius: 16px 16px 16px 3px;
+      background: $indigo;
+      box-shadow: 0 3px 10px rgb(41 37 36 / 33%);
+      color: $paper;
+      font-family: RubikBold;
+      font-size: 16px;
+      line-height: 32px;
+      text-align: center;
+
+      &.ok {
+        background: $petrol;
+      }
+      &.no {
+        background: $ink;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .board {
+        top: 52px;
+      }
+      .name-tag {
+        display: none;
+      }
+      .hint {
+        bottom: 112px;
+      }
+
+      // Colours on the first line, actions on the second.
+      .tools {
+        flex-wrap: wrap;
+        gap: 4px;
+        justify-content: center;
+        padding: 0 6px;
+        overflow: visible;
+
+        &::before {
+          display: none;
+        }
+        &::after {
+          order: 1;
+          flex-basis: 100%;
+          height: 0;
+          margin: 0;
+        }
+        button:not(.sw) {
+          order: 2;
+          padding: 0 8px;
+          font-size: 13.5px;
+        }
+        input {
+          order: 2;
+          width: 44vw;
+        }
+      }
+
+      .pc[data-kind="code"] {
+        grid-template-columns: auto auto;
+        column-gap: 4px;
+        font-size: 14px;
+      }
+      .pc[data-kind="ask"] {
+        grid-template-columns: 1fr 1fr;
+
+        p {
+          grid-column: 1 / -1;
+        }
+      }
+    }
+  }
+
+  // Out of `:global`, or the keyframes are not found.
+  :global(.it.pop) {
+    animation: pop 0.35s;
+  }
+  // Before he pops out, then while he does.
+  :global(.pol.unborn) {
+    visibility: hidden;
+  }
+  :global(.pol.born) {
+    pointer-events: none;
+
+    // His name comes once the balloon has burst.
+    > :global(span) {
+      opacity: 0;
+    }
+  }
+  // Startled when the visitor reaches the contact button, delighted when they click it.
+  :global(.pol.gasp) {
+    animation: gasp 0.5s;
+  }
+  :global(.pol.joy) {
+    animation: joy 0.36s 2;
+  }
+
+  // The page is narrower than a tablet.
+  &:global(.tall) :global {
+    .tile {
+      width: 10.2em;
+    }
+    .career {
+      width: 22.3em;
+    }
+    .tile b,
+    .career b {
+      font-size: 1.4em;
+    }
+  }
+
+  // Rewinding.
+  &:global(.past) :global {
+    .board {
+      filter: saturate(0.75);
+    }
+    .grip,
+    .tools .n,
+    .tools .sw {
+      display: none;
+    }
+    .tools .t {
+      display: block;
+    }
+  }
+}
+
+@keyframes pop {
+  0% {
+    scale: 0;
+  }
+  70% {
+    scale: 1.12;
+  }
+}
+
+@keyframes gasp {
+  25%,
+  45% {
+    translate: 0 -13px;
+  }
+  60% {
+    translate: -3px 0;
+  }
+  72% {
+    translate: 3px 0;
+  }
+  86% {
+    translate: -2px 0;
+  }
+}
+
+@keyframes joy {
+  30% {
+    translate: 0 -26px;
+    rotate: -12deg;
+  }
+  65% {
+    translate: 0 -20px;
+    rotate: 12deg;
+  }
+}
