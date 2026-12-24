@@ -25,6 +25,35 @@
   }
 }
 
+// The same frames for a head, which keeps some of its faces longer.
+@keyframes faces {
+  0% {
+    background-position-x: 0%;
+  }
+  20% {
+    background-position-x: calc(100% / 7);
+  }
+  28% {
+    background-position-x: calc(200% / 7);
+  }
+  36% {
+    background-position-x: calc(300% / 7);
+  }
+  60% {
+    background-position-x: calc(400% / 7);
+  }
+  68% {
+    background-position-x: calc(500% / 7);
+  }
+  76% {
+    background-position-x: calc(600% / 7);
+  }
+  92%,
+  100% {
+    background-position-x: 100%;
+  }
+}
+
 // Goes with the frames: up on the hind legs, down on the front ones.
 @keyframes rock {
   0%,
@@ -109,6 +138,20 @@
     animation:
       frames 0.56s steps(8) infinite,
       rock 0.56s ease-in-out infinite;
+  }
+}
+
+.loop {
+  display: block;
+  height: 100%;
+  background-size: 800% 100%;
+
+  @include motion {
+    animation: frames 0.8s steps(8) infinite;
+
+    [data-pose="head"] & {
+      animation: faces 2.4s step-end infinite;
+    }
   }
 }
 

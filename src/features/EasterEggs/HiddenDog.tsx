@@ -3,7 +3,7 @@ import { useState } from "react"
 import { useIsomorphicLayoutEffect } from "usehooks-ts"
 
 import css from "./easterEggs.module.scss"
-import { type Egg, findAnchor, getPicture, PAWS } from "./eggs"
+import { type Egg, findAnchor, getLoop, getPicture, PAWS } from "./eggs"
 
 interface IHiddenDogProps {
   egg: Egg
@@ -89,6 +89,11 @@ export default function HiddenDog({ egg, label, onCatch }: IHiddenDogProps) {
         >
           {egg.gallops && !hasArrived ? (
             <span className={css.gallop} />
+          ) : egg.loops ? (
+            <span
+              className={css.loop}
+              style={{ backgroundImage: `url(${getLoop(egg.key)})` }}
+            />
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
             <img

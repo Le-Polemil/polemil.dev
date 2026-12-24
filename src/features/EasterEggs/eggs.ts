@@ -13,6 +13,8 @@ export interface Egg {
   anchor?: string
   /** Runs with public/images/dogs/gallop.webp, 8 frames of Flóki, then sits. */
   gallops?: boolean
+  /** Moves with public/images/dogs/<key>-loop.webp, 8 square frames in a line. */
+  loops?: boolean
 }
 
 /**
@@ -25,9 +27,9 @@ export const EGGS: Egg[] = [
   { key: "ball", pose: "run", gallops: true },
   { key: "languages", pose: "head" },
   { key: "wheel", pose: "run" },
-  { key: "steps", pose: "sit", anchor: "steps" },
+  { key: "steps", pose: "sit", anchor: "steps", loops: true },
   { key: "cap", pose: "sit", anchor: "cap" },
-  { key: "versions", pose: "head", anchor: "versions" },
+  { key: "versions", pose: "head", anchor: "versions", loops: true },
   { key: "bark", pose: "head", anchor: "bark" },
   { key: "lost", pose: "sit", anchor: "lost" },
 ]
@@ -36,6 +38,8 @@ export const EGGS: Egg[] = [
 export const PAWS = 44 / 320
 
 export const getPicture = (key: EggKey) => `/images/dogs/${key}.webp`
+
+export const getLoop = (key: EggKey) => `/images/dogs/${key}-loop.webp`
 
 /** The element is there twice when a menu repeats it: takes the visible one. */
 export const findAnchor = (name?: string) =>
