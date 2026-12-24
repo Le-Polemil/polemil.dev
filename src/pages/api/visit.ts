@@ -24,8 +24,10 @@ function isRateLimited() {
 /** Drops the end of the address: enough left for a country, not for a home. */
 function getShortIp(req: NextApiRequest) {
   const forwarded = String(req.headers["x-forwarded-for"] ?? "")
-  // The proxy of the server adds the last one: the others can be made up.
-  const ip = (forwarded.split(",").pop() || req.socket.remoteAddress || "")
+  // The site is behind Cloudflare: the last address forwarded is its own.
+  const ip = String(
+    req.headers["cf-connecting-ip"] ?? forwarded.split(",").pop()
+  )
     .trim()
     .replace(/^::ffff:/, "")
   if (/^\d+\.\d+\.\d+\.\d+$/.test(ip)) return ip.replace(/\d+$/, "0")
