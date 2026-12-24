@@ -17,6 +17,7 @@ const MARGIN = 8
 /** A dog out of its hiding place, waiting to be clicked. */
 export default function HiddenDog({ egg, label, onCatch }: IHiddenDogProps) {
   const [box, setBox] = useState<{ left: number; top: number; size: number }>()
+  const [hasArrived, setHasArrived] = useState(false)
   const isRunning = egg.pose === "run"
   const hasPaws = egg.pose === "head"
 
@@ -73,6 +74,7 @@ export default function HiddenDog({ egg, label, onCatch }: IHiddenDogProps) {
           onClick={onCatch}
           initial={hidden}
           animate={{ x: 0, y: 0 }}
+          onAnimationComplete={() => setHasArrived(true)}
           exit={{
             y: [0, -size * 0.4, -size * 0.3],
             scale: [1, 1.15, 0.4],
@@ -81,12 +83,20 @@ export default function HiddenDog({ egg, label, onCatch }: IHiddenDogProps) {
           }}
           transition={
             isRunning
-              ? { duration: 1.1, delay: 0.3, ease: "easeOut" }
+              ? { duration: 1.4, delay: 0.3, ease: "easeOut" }
               : { type: "spring", stiffness: 260, damping: 18 }
           }
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={getPicture(egg.key)} alt="" draggable={false} />
+          {egg.gallops && !hasArrived ? (
+            <span className={css.gallop} />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={getPicture(egg.gallops ? "lost" : egg.key)}
+              alt=""
+              draggable={false}
+            />
+          )}
         </m.button>
       </m.div>
     </>
