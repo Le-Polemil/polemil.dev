@@ -6,6 +6,8 @@ import { CONTACT_MAX_LENGTHS } from "@/constants"
 type Field = keyof typeof CONTACT_MAX_LENGTHS
 
 const EMAIL = /^[^\s@<>()[\]]+@[^\s@<>()[\]]+\.[^\s@<>()[\]]+$/
+/** Same as the pattern of the form. */
+const PHONE = /^\+?[0-9 ().-]{6,30}$/
 
 // For all visitors together, so that a script can't flood the channel. The
 // count lives in memory: it restarts with the server.
@@ -37,13 +39,23 @@ export default async function handler(
   const contact = {} as Record<Field, string>
   for (const field of Object.keys(CONTACT_MAX_LENGTHS) as Field[]) {
     const value = req.body?.[field] ?? ""
-    if (typeof value !== "string" || value.length > CONTACT_MAX_LENGTHS[field]) {
+    if (
+      typeof value !== "string" ||
+      value.length > CONTACT_MAX_LENGTHS[field]
+    ) {
       return res.status(400).json({ error: field })
     }
     contact[field] = value.trim()
   }
   const { firstname, lastname, email, phone, message } = contact
-  if (!firstname || !lastname || !EMAIL.test(email)) {
+  // An e-mail or a phone number: one of the two is enough to answer.
+  if (
+    !firstname ||
+    !lastname ||
+    !(email || phone) ||
+    (email && !EMAIL.test(email)) ||
+    (phone && !PHONE.test(phone))
+  ) {
     return res.status(400).json({ error: "required" })
   }
 
@@ -72,7 +84,7 @@ export default async function handler(
             title: `Contact #${id} : ${firstname} ${lastname}`,
             description: withoutMaskedLinks(message),
             fields: [
-              { name: "E-mail", value: email },
+              ...(email ? [{ name: "E-mail", value: email }] : []),
               ...(phone
                 ? [{ name: "Téléphone", value: withoutMaskedLinks(phone) }]
                 : []),

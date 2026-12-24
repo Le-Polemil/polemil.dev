@@ -9,6 +9,7 @@ form:
   titleMobile: A quick form
   firstname: First name
   lastname: Last name
+  reach: "An e-mail or a phone number, as you prefer:"
   phone: Phone number
   submit: Send
 thanks:
@@ -21,3 +22,118 @@ thanks:
     - Shall we go again?
   resend: Send me another message
   resendButton: I need to send another message!
+# What Polémil, the cursor, says beside the form. He takes the sentences in turn.
+said:
+  welcome:
+    [
+      "Take your time, I’m not touching anything.",
+      "This page is all yours.",
+      "I’m right here if you need me.",
+      "Go ahead, I read everything.",
+    ]
+  email:
+    [
+      "That’s the address I’ll reply to.",
+      "I’ll reply there.",
+      "One you actually check, if possible.",
+    ]
+  # {name}: the first name already typed.
+  emailTo:
+    [
+      "Nice to meet you, {name}. I’ll reply there.",
+      "Got it, {name}. And your address?",
+      "Hello {name}! Where do I reply?",
+    ]
+  badEmail:
+    [
+      "Something is missing in that address, no?",
+      "That address looks odd to me.",
+      "Could you check the address?",
+    ]
+  # A slip in a well-known address. {name}: the address probably meant.
+  typo: ["Did you mean {name}?", "Wouldn’t it be {name}?"]
+  phone:
+    [
+      "A number is enough, if you prefer.",
+      "With a number, e-mail becomes optional.",
+    ]
+  phoneToo:
+    [
+      "The number is a bonus, if you like.",
+      "I already have your e-mail, that’s enough.",
+    ]
+  phoneOnly:
+    ["A number works very well for me.", "Noted. No need for an e-mail, then."]
+  badPhone: ["That number looks odd to me.", "Could you check the number?"]
+  message:
+    [
+      "Tell me what you’re looking for, even in one sentence.",
+      "Two lines are fine.",
+      "Tell me about it.",
+    ]
+  # Depending on what the message says.
+  short:
+    [
+      "A job, a project, a question?",
+      "Could you tell me a bit more?",
+      "What is it about?",
+    ]
+  job: ["A job? Tell me which team.", "A job, all right. Starting when?"]
+  project:
+    [
+      "A project? Tell me how far along you are.",
+      "A project, all right. Starting from scratch?",
+    ]
+  when:
+    ["If you have a date in mind, tell me too.", "When would that be, roughly?"]
+  long:
+    [
+      "That’s clear, you can send it.",
+      "I have everything I need.",
+      "Very good. The button is just below.",
+    ]
+  erased: ["Starting over? Take your time.", "It was good, though."]
+  # He makes the message box bigger or smaller.
+  grow:
+    [
+      "Let me make some room.",
+      "There, easier to read.",
+      "Go on, I’m making it bigger.",
+    ]
+  shrink: ["I’ll tighten it a little.", "There, less empty space."]
+  # The mouse is on a button.
+  ready: ["All good, go ahead.", "Just one click left."]
+  notYet:
+    ["Wait, something is still missing.", "Not just yet, look over there."]
+  copy:
+    [
+      "That works too, if you prefer your own mailbox.",
+      "It’s the right address, I do check it.",
+    ]
+  leave: ["Leaving already?", "Another time, then?"]
+  missing:
+    firstname: ["Your first name is missing.", "Just your first name, there."]
+    lastname: ["And your last name?", "Your last name is missing."]
+    email:
+      [
+        "I need an e-mail or a number to reply.",
+        "An e-mail or a number, your choice.",
+      ]
+  sent:
+    [
+      "Thank you! I’ll reply soon.",
+      "Got it, thank you!",
+      "Off it goes. Thank you!",
+    ]
+  failed:
+    [
+      "Ouch, it wasn’t sent. Your message isn’t lost.",
+      "Something got stuck. There’s still e-mail.",
+    ]
+  # The visitor comes back after writing.
+  again:
+    [
+      "I did get your message.",
+      "You already wrote, thank you!",
+      "Did you want to add something?",
+    ]

@@ -8,7 +8,7 @@ My personal portfolio — a colorful, animated, interactive website built to sho
 
 The site is split into distinct, color-coded sections that you navigate through like pages of a book:
 
-- **Profile** — a quick intro with an interactive profile card
+- **Profile** — the home page: a CV to rearrange like a mockup, while a second cursor keeps tidying it up
 - **Projects** — client work, personal projects and articles around a showcase, and one page per project (`/projects/<key>`)
 - **How I work** (`/how-i-work`) — how I design products with AI, step by step
 - **Experience** (`/timeline`) — my jobs and diplomas, as a spiral of colour blocks
@@ -59,11 +59,9 @@ Edit a file in `content/`, commit, deploy. The pages are generated at build time
 - **Images** need `width` and `height`. **Links** start with `https://`, or with `/` for a file of `public/`. The build fails otherwise.
 - **The wheel of the Stack page** is built from the `skills` of the projects with `isDev: true`: a skill turns up as soon as a displayed project lists it. It follows the order of `projects.yml`. `shortName`, on a project or a skill, is the name written there.
 - **`details`** and **`missions`** are optional. The `missions` of a job are displayed; those of a project are not yet, nor are the `details`, nor the `level` of a skill.
-- **Add a job**: give its file name an area, colours and sizes in `src/features/Experience/experience.module.scss`. The page is one grid, made to fit the screen.
+- **Add a job**: give its file name an area, colours and sizes in `src/features/Experience/experience.module.scss`. The page is one grid, made to fit the screen. For the career block of the home page, give it a text in `content/pages/profile.yml` and a colour in `src/features/Profile/canvas/items.ts`.
 - **`hidden: true`** keeps a hobby or a menu entry in the files but off the site. **`inTabs: false`** keeps a menu entry out of the tab bar of the older pages.
 - **Translations** go in `<name>.en.md` or `<name>.ru.yml`, with only the fields that differ from French. A field that is not translated is displayed in French. Names of technologies stay in English. In `navigation.yml`, `stack.yml` and `skills.yml`, the languages are side by side in the same file.
-
-To translate the CV itself, add the file to `public/` and set `links.cv` in `profile.en.yml` or `profile.ru.yml`. Until then, every language downloads `/cv.pdf`.
 
 The languages are listed in `src/content/locales.js`. Visitors arriving on the home page get their browser's language, or the last one they picked in the header.
 
