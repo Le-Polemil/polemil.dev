@@ -15,6 +15,7 @@ The site is split into distinct, color-coded sections that you navigate through 
 - **Stack** — a wheel of technologies, from the most to the least used in the projects
 - **Hobbies** — a circular carousel of the things I enjoy outside of code (worldbuilding, writing, music, drawing, cooking...)
 - **Contact** — a form to reach me directly
+- **Privacy** (`/privacy`, linked from Contact) — what is counted, and a button to refuse it
 
 Every page has its own personality — background color, layout, and animations.
 
@@ -70,6 +71,14 @@ The languages are listed in `src/content/locales.js`. Visitors arriving on the h
 `/api/contact` forwards messages to a Discord webhook. Set its address in the `CONTACT_WEBHOOK_URL` environment variable of the server. The address is a secret: keep it out of the repository, which is public. Without it, or if Discord fails, the page says so and the visitor's mail app opens with the message already written.
 
 To keep spam out, a hidden field traps bots and the server forwards at most 10 messages every 10 minutes.
+
+## Visit counter
+
+Each page seen adds one to the totals of the day: visits, pages, sites people come from, languages, phones or computers. `/api/visit` shows them in one Discord message per day, updated at most every 5 minutes. Set the address of its webhook in the `VISITS_WEBHOOK_URL` environment variable of the server, separate from the contact one. Without it, nothing is counted.
+
+It is made to need no consent banner, so keep it that way: no IP address, no cookie or identifier, no time of a visit, no link between two pages seen by the same person. The price is that a visitor who comes back counts as a new visit. Visitors can refuse on `/privacy`; Do Not Track and Global Privacy Control are respected, and bots that say so are ignored.
+
+The totals live in memory: after a restart, a second message starts for the same day, and up to 5 minutes of visits are lost.
 
 ## Running locally
 

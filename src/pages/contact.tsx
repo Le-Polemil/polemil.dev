@@ -8,10 +8,12 @@ import Button, { Colors } from "@/components/Button"
 import PageTitle from "@/components/PageTitle"
 import PageTransition from "@/components/PageTransition"
 import Title from "@/components/Title"
+import { getPage } from "@/content"
 import { staticProps } from "@/content/staticProps"
 import Feat from "@/features/Contact"
 import { AUTHOR, cN } from "@/lib"
 import { IPageProps } from "@/types"
+import Link from "next/link"
 import { useRouter } from "next/router"
 import { useLocalStorage } from "usehooks-ts"
 
@@ -20,6 +22,7 @@ const Lottie = dynamic(() => import("lottie-react"), { ssr: false })
 export default function Contact({
   previousRoute,
   page,
+  privacyLink,
 }: IPageProps & InferGetStaticPropsType<typeof getStaticProps>) {
   const [showThanks, setShowThanks] = useState(false)
   /** Otherwise the thanks are those of an earlier visit. */
@@ -155,6 +158,12 @@ export default function Contact({
                   text={page.form}
                 />
               </Feat.Helper>
+              <Link
+                href="/privacy"
+                className="self-center py-2 font-bold underline"
+              >
+                {privacyLink}
+              </Link>
             </div>
           </>
         ) : (
@@ -209,4 +218,6 @@ export default function Contact({
   )
 }
 
-export const getStaticProps = staticProps("contact")
+export const getStaticProps = staticProps("contact", (locale) => ({
+  privacyLink: getPage("privacy", locale).link,
+}))
