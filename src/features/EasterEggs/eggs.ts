@@ -1,11 +1,9 @@
 import { type EggKey } from "@/content/types"
 
-type Dog = "floki" | "second"
 type Pose = "head" | "sit" | "run"
 
 export interface Egg {
   key: EggKey
-  dog: Dog
   pose: Pose
   /**
    * The dog comes out from behind the top edge of the element that has this
@@ -18,21 +16,24 @@ export interface Egg {
 /**
  * The hidden dogs. To add one: a line here, its texts in
  * content/easter-eggs.yml, its key in EggKey, and a call to `reveal(key)`
- * where the visitor does the right thing.
+ * where the visitor does the right thing. Its picture is a square of 320 px in
+ * public/images/dogs, named after the key, with the dog at the bottom.
  */
 export const EGGS: Egg[] = [
-  { key: "ball", dog: "floki", pose: "run" },
-  { key: "languages", dog: "second", pose: "head" },
-  { key: "wheel", dog: "second", pose: "run" },
-  { key: "steps", dog: "floki", pose: "sit", anchor: "steps" },
-  { key: "cap", dog: "second", pose: "sit", anchor: "cap" },
-  { key: "versions", dog: "floki", pose: "head", anchor: "versions" },
-  { key: "bark", dog: "second", pose: "head", anchor: "bark" },
-  { key: "lost", dog: "floki", pose: "sit", anchor: "lost" },
+  { key: "ball", pose: "run" },
+  { key: "languages", pose: "head" },
+  { key: "wheel", pose: "run" },
+  { key: "steps", pose: "sit", anchor: "steps" },
+  { key: "cap", pose: "sit", anchor: "cap" },
+  { key: "versions", pose: "head", anchor: "versions" },
+  { key: "bark", pose: "head", anchor: "bark" },
+  { key: "lost", pose: "sit", anchor: "lost" },
 ]
 
-export const getPicture = ({ dog, pose }: Egg) =>
-  `/images/dogs/${dog}-${pose}.svg`
+/** In the pictures of heads, the paws hang below the wall by this much. */
+export const PAWS = 44 / 320
+
+export const getPicture = (key: EggKey) => `/images/dogs/${key}.webp`
 
 /** The element is there twice when a menu repeats it: takes the visible one. */
 export const findAnchor = (name?: string) =>

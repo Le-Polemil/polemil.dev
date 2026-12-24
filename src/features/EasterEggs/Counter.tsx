@@ -9,8 +9,6 @@ export default function Counter({ className }: WithClassNameProps) {
   const { found, texts, openCollection } = useEasterEggs()
   if (!found.length || !texts) return null
 
-  const [first] = EGGS.filter(({ key }) => key === found[0])
-
   return (
     <button
       type="button"
@@ -22,7 +20,7 @@ export default function Counter({ className }: WithClassNameProps) {
       onClick={openCollection}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={getPicture({ ...first, pose: "head" })} alt="" />
+      <img src={getPicture("versions")} alt="" />
       {/* The key replays the animation each time a dog is caught. */}
       <span key={found.length}>
         {found.length}/{EGGS.length}

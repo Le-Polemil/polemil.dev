@@ -3,7 +3,7 @@ import { useState } from "react"
 import { useIsomorphicLayoutEffect } from "usehooks-ts"
 
 import css from "./easterEggs.module.scss"
-import { type Egg, findAnchor, getPicture } from "./eggs"
+import { type Egg, findAnchor, getPicture, PAWS } from "./eggs"
 
 interface IHiddenDogProps {
   egg: Egg
@@ -18,11 +18,12 @@ const MARGIN = 8
 export default function HiddenDog({ egg, label, onCatch }: IHiddenDogProps) {
   const [box, setBox] = useState<{ left: number; top: number; size: number }>()
   const isRunning = egg.pose === "run"
+  const hasPaws = egg.pose === "head"
 
   useIsomorphicLayoutEffect(() => {
     const place = () => {
       const { innerWidth, innerHeight } = window
-      const size = Math.min(180, Math.max(110, innerHeight * 0.17))
+      const size = Math.min(200, Math.max(120, innerHeight * 0.2))
       const anchor = findAnchor(egg.anchor)?.getBoundingClientRect()
       const centre = anchor ? anchor.left + anchor.width / 2 : innerWidth / 2
       // The line the dog stands on, or hides behind.
@@ -34,7 +35,10 @@ export default function HiddenDog({ egg, label, onCatch }: IHiddenDogProps) {
           MARGIN,
           Math.min(innerWidth - size - MARGIN, centre - size / 2)
         ),
-        top: Math.max(MARGIN, Math.min(innerHeight, line) - size),
+        // The paws of a head hang in front of what it hides behind.
+        top:
+          Math.max(MARGIN, Math.min(innerHeight, line) - size) +
+          (hasPaws ? size * PAWS : 0),
       })
     }
 
@@ -46,7 +50,7 @@ export default function HiddenDog({ egg, label, onCatch }: IHiddenDogProps) {
       window.removeEventListener("resize", place)
       window.removeEventListener("scroll", place, { capture: true })
     }
-  }, [egg.anchor])
+  }, [egg.anchor, hasPaws])
 
   if (!box) return null
   const { size, left, top } = box
@@ -57,7 +61,7 @@ export default function HiddenDog({ egg, label, onCatch }: IHiddenDogProps) {
       {egg.key === "ball" && <Ball left={left + size} floor={top + size} />}
       <m.div
         className={css.hidingPlace}
-        data-running={isRunning || undefined}
+        data-pose={egg.pose}
         style={{ left, top, width: size, height: size }}
         // Out of its box, the dog can jump of joy.
         exit={{ overflow: "visible", transition: { duration: 0 } }}
@@ -82,7 +86,7 @@ export default function HiddenDog({ egg, label, onCatch }: IHiddenDogProps) {
           }
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={getPicture(egg)} alt="" draggable={false} />
+          <img src={getPicture(egg.key)} alt="" draggable={false} />
         </m.button>
       </m.div>
     </>
