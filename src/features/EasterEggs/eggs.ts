@@ -16,7 +16,7 @@ export interface Egg {
 /**
  * The hidden dogs. To add one: a line here, its texts in
  * content/easter-eggs.yml, its key in EggKey, and a call to `reveal(key)`
- * where the visitor does the right thing. Its picture is a square of 320 px in
+ * where the visitor does the right thing. Its picture is a square of 480 px in
  * public/images/dogs, named after the key, with the dog at the bottom.
  */
 export const EGGS: Egg[] = [
