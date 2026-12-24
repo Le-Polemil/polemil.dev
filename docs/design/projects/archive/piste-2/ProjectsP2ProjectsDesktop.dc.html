@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Piste 2 — desktop — /projects — Registre · Projects</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="ds/polemil-dev/fonts.css">
+<style>
+body{margin:0;background:var(--color-beige-300)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid #292524;outline-offset:3px}
+.row:hover .nom,.row:focus-visible .nom{color:var(--color-purplish-800);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.act:hover{background:#292524!important;color:#fafaf9!important}
+.lien:hover{color:var(--color-purplish-800);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.choix:hover{background:#292524!important;color:#fafaf9!important}
+</style>
+</helmet>
+<div data-route="/projects" style="box-sizing: border-box; min-height: 900px; padding-bottom: 40px; background: var(--color-beige-300); color: #292524; font-family: var(--font-rubikreg); font-size: 16px; line-height: 24px">
+<header style="box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 48px; height: 88px; padding: 0 64px">
+<dc-import name="Logo" bare="{{ true }}" device="desktop" href-home="Profile.dc.html" hint-size="190px,48px"></dc-import>
+<dc-import name="ProjectsP2Tabs" bare="{{ true }}" device="desktop" hint-size="820px,48px"></dc-import>
+</header>
+<main>
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; padding: 24px 64px 40px">
+<h1 style="margin: 0 0 0 -8px; font-family: var(--font-archivo); font-weight: 400; font-size: 144px; line-height: 128px; letter-spacing: -5px; white-space: nowrap">27 projets</h1>
+<div role="group" aria-label="Familles de projets" style="display: flex; flex-direction: column; flex: 0 0 340px">
+<sc-for list="{{ choices }}" as="c" hint-placeholder-count="5"><button type="button" class="choix" aria-pressed="{{ c.on }}" style="display: flex; align-items: baseline; gap: 10px; box-sizing: border-box; width: 100%; min-height: 36px; margin: 0; padding: 6px 10px; border: 0; background: {{ c.bg }}; color: {{ c.color }}; font-family: {{ c.font }}; font-size: 18px; line-height: 24px; text-align: left; cursor: pointer"><span>{{ c.name }}</span><span aria-hidden="true" style="flex: 1 1 0%; border-bottom: 2px dotted currentColor"></span><span style="font-family: var(--font-rubikbold)">{{ c.count }}</span></button></sc-for>
+</div>
+</div>
+<sc-for list="{{ families }}" as="fam" hint-placeholder-count="4">
+<section style="display: grid; grid-template-columns: 160px minmax(0, 1fr); column-gap: 16px; margin: 0 64px 24px; padding: 8px 0 0; border-top: 2px solid #292524">
+<h2 style="margin: 0; padding-top: 11px; font-family: var(--font-rubikbold); font-size: 20px; line-height: 24px; font-weight: 400">{{ fam.name }}<span style="display: block; margin-top: 8px; font-family: var(--font-archivo); font-size: 64px; line-height: 56px; color: var(--color-purplish-800)">{{ fam.count }}</span></h2>
+<ul style="margin: 0; padding: 0; list-style: none">
+<sc-for list="{{ fam.rows }}" as="row" hint-placeholder-count="5">
+<li>
+<a class="row" href="ProjectsP2ProjetDesktop.dc.html" style="position: relative; display: grid; grid-template-columns: minmax(0, 444fr) minmax(0, 284fr) minmax(0, 240fr) 84px 20px; column-gap: 16px; align-items: baseline; box-sizing: border-box; min-height: {{ row.height }}; padding: 8px 0">
+<sc-if value="{{ row.prev }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: -176px; top: 14px; display: flex; align-items: center; gap: 8px; color: var(--color-khaki-900)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" style="display: block; flex: none"><path d="M10 17V4M4.5 9.5L10 4L15.5 9.5"></path></svg>Précédent</span></sc-if>
+<sc-if value="{{ row.next }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: -176px; top: 14px; display: flex; align-items: center; gap: 8px; color: var(--color-khaki-900)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" style="display: block; flex: none"><path d="M10 3V16M4.5 10.5L10 16L15.5 10.5"></path></svg>Suivant</span></sc-if>
+<span style="grid-column: {{ row.span }}; display: flex; align-items: baseline; gap: 10px; min-width: 0"><span class="nom" style="font-family: var(--font-rubikbold); font-size: {{ row.size }}; line-height: {{ row.line }}">{{ row.name }}</span><span aria-hidden="true" style="flex: 1 1 0%; min-width: 16px; border-bottom: 2px dotted var(--color-khaki-800)"></span></span>
+<sc-if value="{{ row.techs }}" hint-placeholder-val="{{ true }}"><span style="line-height: 22px; color: var(--color-khaki-900)">{{ row.techs }}</span></sc-if>
+<span style="line-height: 22px">{{ row.dates }}</span>
+<span style="font-family: var(--font-rubikbold); line-height: 22px">{{ row.status }}</span>
+<span style="align-self: start; padding-top: {{ row.plus }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" style="display: block; flex: none"><path d="M10 3V17M3 10H17"></path></svg></span>
+</a>
+</li>
+</sc-for>
+</ul>
+</section>
+</sc-for>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"vue":{"editor":"enum","options":["tous","horscode"],"default":"tous"},"$preview":{"width":1440,"height":2140}}'>
+const ROWS = [{"key":"miooz","name":"Miooz (Musique & Music)","fam":"Projets clients","techs":"Symfony, React, SSR, API","dates":"En production","status":"Terminé"},
+{"key":"panneaupocket","name":"Panneau Pocket — SAG","fam":"Projets clients","techs":"Astro","dates":"Développement en cours","status":"En cours"},
+{"key":"ansara","name":"Ansara","fam":"Projets clients","techs":"Symfony, GraphQL, FrankenPHP, React, Apollo, MUI Joy","dates":"Développement en cours","status":"En cours"},
+{"key":"sunzil","name":"Sunzil Solae","fam":"Projets clients","techs":"Symfony, GraphQL, React, Apollo","dates":"En staging","status":"En cours"},
+{"key":"cockpit360","name":"Cockpit 360","fam":"Projets clients","techs":"React, Vite, GraphQL Yoga, Turborepo, pnpm","dates":"Développement en cours","status":"En cours"},
+{"key":"unaya","name":"UNAYA","fam":"Projets clients","techs":"React, Vite, Supabase, CLI, Monorepo","dates":"En développement","status":"En cours"},
+{"key":"cultura","name":"Refonte de l'app interne chez Cultura","fam":"Projets clients","techs":"API Rest, Material UI 4/5, React JS, React-Native, TypeScript","dates":"Octobre 2021 - Janvier 2023","status":"[STATUT]"},
+{"key":"makeorg","name":"Concertations Make.org","fam":"Projets clients","techs":"GraphQL, Next JS, React JS, Strapi, TypeScript","dates":"Juin 2021 - Aout 2021","status":"Terminé"},
+{"key":"cgt","name":"Sondages internes CGT","fam":"Projets clients","techs":"GraphQL, React JS, Symfony, PHP, JavaScript","dates":"Décembre 2020 - Mars 2021","status":"Terminé"},
+{"key":"medicofi","name":"Medicofi","fam":"Projets clients","techs":"GraphQL, React JS, Symfony, PHP, JavaScript","dates":"Octobre 2019 - Décembre 2020","status":"Terminé"},
+{"key":"artprice","name":"Artprice","fam":"Projets clients","techs":"Angular, React JS, Ruby-On-Rails, SQL (MariaDB / MySQL), Ruby, JavaScript","dates":"Mai 2018 - Octobre 2019","status":"Terminé"},
+{"key":"cv2","name":"cV2 - Refonte du CV","fam":"Projets perso","techs":"GraphQL, Next JS, React JS, Strapi, TailwindCSS, TypeScript","dates":"Août 2024 - Aujourd'hui","status":"En cours"},
+{"key":"viewtransition","name":"View Transition","fam":"Projets perso","techs":"React 19, Vite, TypeScript, Tailwind","dates":"Démo terminée","status":"Terminé"},
+{"key":"colibri","name":"Colibri","fam":"Projets perso","techs":"React, Vite, Supabase, Figma","dates":"En développement","status":"En cours"},
+{"key":"boardgame","name":"Boardgame","fam":"Projets perso","techs":"TypeScript, Supabase, pnpm monorepo","dates":"En cours de conception","status":"En cours"},
+{"key":"bhuumi","name":"Bhuumi.land","fam":"Projets perso","techs":"GraphQL, React JS, Strapi, TypeScript","dates":"Pas encore commencé","status":"En pause"},
+{"key":"krowns","name":"KROWNS","fam":"Projets perso","techs":"GraphQL, React JS, Strapi, TypeScript","dates":"Projet en cours de développement","status":"En pause"},
+{"key":"muejs","name":"MueJS","fam":"Projets perso","techs":"CSS 3 (SASS, Stylus), React JS, TailwindCSS","dates":"1er commit : Juin 2018 - Dernière version : 15 Août 2021","status":"En pause"},
+{"key":"sandbox","name":"SandBox","fam":"Projets perso","techs":"CSS 3 (SASS, Stylus), React JS, JavaScript","dates":"Occasionnellement","status":"En pause"},
+{"key":"cv","name":"CV version site web","fam":"Projets perso","techs":"GraphQL, React JS, Strapi, TailwindCSS, TypeScript","dates":"Mai 2023","status":"Terminé"},
+{"key":"cssarticles","name":"Articles CSS","fam":"Articles et meetup","techs":"CSS","dates":"Série en cours","status":"En cours"},
+{"key":"meetup","name":"Meetup bonnes pratiques CSS","fam":"Articles et meetup","techs":"","dates":"Fev. 2020 - Mars 2020","status":"Terminé"},
+{"key":"books","name":"Ecriture de romans fantasy","fam":"Hors code","techs":"","dates":"Mars 2023 - Aujourd'hui","status":"En cours"},
+{"key":"drawing","name":"Dessin et Chara Design","fam":"Hors code","techs":"","dates":"Depuis mes 6 ans","status":"En cours"},
+{"key":"mao","name":"MAO - Composition musicale orchestrale","fam":"Hors code","techs":"","dates":"Occasionnellement","status":"En pause"},
+{"key":"langs","name":"Devenir trilingue","fam":"Hors code","techs":"","dates":"2022 - Aujourd'hui","status":"En cours"},
+{"key":"tcg","name":"Jeu de cartes à collectionner (TCG)","fam":"Hors code","techs":"","dates":"Oct. 2019","status":"En pause"}];
+const RECENT = ["miooz","panneaupocket","ansara","sunzil","cockpit360"];
+const FAMILIES = ["Projets clients","Projets perso","Articles et meetup","Hors code"];
+const deco = (r, extra) => {
+  const big = RECENT.includes(r.key) || (extra && extra.big);
+  return Object.assign({}, r, { height: big ? '56px' : '48px', size: big ? '32px' : '22px', line: big ? '40px' : '32px', plus: big ? '10px' : '6px', span: r.techs ? 'span 1' : 'span 2' }, extra);
+};
+class Component extends DCLogic {
+  renderVals() {
+    const only = this.props.vue === 'horscode' ? 'Hors code' : null;
+    const count = (f) => ROWS.filter((r) => r.fam === f).length;
+    const choice = (name, n, on) => ({ name, count: n, on, bg: on ? 'var(--color-purplish-800)' : 'transparent', color: on ? '#fafaf9' : '#292524', font: on ? 'var(--font-rubikbold)' : 'var(--font-rubikreg)' });
+    return {
+      choices: [choice('Tous', ROWS.length, !only)].concat(FAMILIES.map((f) => choice(f, count(f), only === f))),
+      families: FAMILIES.filter((f) => !only || f === only).map((f) => ({ name: f, count: count(f), rows: ROWS.filter((r) => r.fam === f).map((r) => deco(r, only ? { big: true } : null)) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

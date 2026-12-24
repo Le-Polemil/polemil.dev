@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>TimelineP3JobsAndEducationsDesktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="ds/polemil-dev/fonts.css">
+<style>body{margin:0}
+.tl-focus:focus-visible{outline:3px solid #292524;outline-offset:2px}
+.tl-dash{opacity:0}
+.tl-row[data-open="false"]:hover .tl-dash{opacity:1}
+</style>
+</helmet>
+<div data-route="/timeline" style="position: relative; box-sizing: border-box; width: 1440px; padding: 48px 115px 34px; background: #818cf8; color: #292524; font-family: var(--font-rubikreg); font-weight: 400">
+<dc-import name="TimelineP3Header" bare="{{ true }}" part="top" device="desktop" hint-size="100%,56px"></dc-import>
+<main style="display: grid; grid-template-columns: 488px minmax(0, 1fr); grid-template-rows: auto auto 1fr; margin-top: 28px">
+<h1 style="grid-column: 1; grid-row: 1; margin: 0; padding: 4px 24px 20px 0; font-family: var(--font-archivo); font-weight: 400; font-size: 48px; line-height: 52px">Mes expériences pro<span aria-hidden="true" style="display: inline-block; width: 8px; height: 8px; margin-left: 6px; background: #fafaf9"></span></h1>
+<div role="tablist" aria-orientation="vertical" aria-label="Mes expériences pro" style="grid-column: 1; grid-row: 2; display: flex; flex-direction: column; margin-left: -24px">
+<sc-for list="{{ jobs }}" as="job" hint-placeholder-count="5">
+<button type="button" role="tab" class="tl-focus tl-row" id="{{ job.tabId }}" data-open="{{ job.openText }}" aria-selected="{{ job.selected }}" aria-controls="{{ job.panelId }}" tabindex="{{ job.tab }}" onClick="{{ job.pick }}" onKeyDown="{{ job.keys }}" style="{{ job.row }}">
+<span aria-hidden="true" style="{{ job.rule }}"></span>
+<span class="tl-dash" aria-hidden="true" style="position: absolute; top: 4px; right: 12px; bottom: 4px; left: 4px; pointer-events: none"><dc-import name="DashBorder" bare="{{ true }}" weight="4" hint-size="100%,100%"></dc-import></span>
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px">
+<span style="font-family: var(--font-archivo); font-weight: 400; font-size: 28px; line-height: 34px">{{ job.company }}</span>
+<span style="font-family: var(--font-rubikbold); font-weight: 400; font-size: 18px; line-height: 26px"><sc-if value="{{ job.length }}" hint-placeholder-val="{{ true }}">{{ job.length }}</sc-if><sc-if value="{{ job.missingLength }}" hint-placeholder-val="{{ false }}"><span style="padding: 0 6px; border: 2px dashed currentColor; white-space: nowrap">{{ job.missingLength }}</span></sc-if></span>
+</span>
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px">
+<span style="font-size: 18px; line-height: 26px">{{ job.role }}</span>
+<span style="font-size: 16px; line-height: 24px">{{ job.dates }}<sc-if value="{{ job.missingEnd }}" hint-placeholder-val="{{ false }}"> <span style="padding: 0 6px; border: 2px dashed currentColor; white-space: nowrap">{{ job.missingEnd }}</span></sc-if></span>
+</span>
+<span aria-hidden="true" style="{{ job.chevron }}">chevron_right</span>
+</button>
+</sc-for>
+</div>
+<div style="grid-column: 2; grid-row: 1 / 4; box-sizing: border-box; display: flex; flex-direction: column; background: #fafaf9; border-style: solid; border-width: 0 8px 8px 0; border-color: #d6d3d1">
+<div style="flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr)">
+<section role="tabpanel" class="tl-focus" id="fiche-elao" aria-labelledby="ligne-elao" tabindex="0" style="{{ panels.elao }}">
+<header style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: var(--font-archivo); font-weight: 400; font-size: 60px; line-height: 62px; overflow-wrap: break-word">Lead développeur <span style="white-space: nowrap">front-end</span></h2>
+<p style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin: 0"><span style="display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: var(--font-rubikbold); font-weight: 400; font-size: 24px; line-height: 32px; color: #4338ca">Elao_</span><span style="font-size: 18px; line-height: 28px">Agence Web à Lyon</span></span><span style="font-family: var(--font-rubikbold); font-weight: 400; font-size: 20px; line-height: 28px">Depuis octobre 2024</span></p>
+</header>
+<ul style="display: flex; flex-direction: column; gap: 20px; list-style: none; margin: 0; padding: 0; font-family: var(--font-rubikreg); font-weight: 400; font-size: 18px; line-height: 26px">
+<li><p style="margin: 0; font-family: var(--font-rubikbold); font-weight: 400; font-size: 20px; line-height: 28px">Front-end sur divers projets :</p>
+<ul style="display: flex; flex-direction: column; gap: 4px; list-style: disc; margin: 4px 0 0; padding: 0 0 0 22px">
+<li>App React/Symfony pour les rendez-vous médicaux pour les allophones</li>
+<li>App React/Supabase de suivi du temps pour déterminer la répartition et l'impact des activités quotidiennes sur le bien-être de l'utilisateur</li>
+<li>App Astro/React/Strapi de création de sites pour les mairies</li>
+</ul></li>
+<li><p style="margin: 0; font-family: var(--font-rubikbold); font-weight: 400; font-size: 20px; line-height: 28px">Travail sur le workflow :</p>
+<ol style="list-style: none; margin: 4px 0 0; padding: 0">
+<li style="display: inline; white-space: nowrap">Maquette Figma<span aria-hidden="true" style="font-family: 'Material Icons Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'; text-transform: none; letter-spacing: normal; display: inline-block; margin: 0 6px; vertical-align: -4px; font-size: 20px; color: #4338ca">arrow_forward</span></li>
+<li style="display: inline; white-space: nowrap">Handoff<span aria-hidden="true" style="font-family: 'Material Icons Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'; text-transform: none; letter-spacing: normal; display: inline-block; margin: 0 6px; vertical-align: -4px; font-size: 20px; color: #4338ca">arrow_forward</span></li>
+<li style="display: inline; white-space: nowrap">Développement<span aria-hidden="true" style="font-family: 'Material Icons Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'; text-transform: none; letter-spacing: normal; display: inline-block; margin: 0 6px; vertical-align: -4px; font-size: 20px; color: #4338ca">arrow_forward</span></li>
+<li style="display: inline; white-space: nowrap">Evolutions dans le code<span aria-hidden="true" style="font-family: 'Material Icons Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'; text-transform: none; letter-spacing: normal; display: inline-block; margin: 0 6px; vertical-align: -4px; font-size: 20px; color: #4338ca">arrow_forward</span></li>
+<li style="display: inline; white-space: nowrap">Remontée des évolutions dans le Figma.</li>
+</ol>
+<p style="margin: 0; max-width: 64ch; margin: 4px 0 0">En utilisant les skills et MCPs IA, et en ayant la plus grande rigueur possible</p></li>
+<li><p style="margin: 0; font-family: var(--font-rubikbold); font-weight: 400; font-size: 20px; line-height: 28px">Divers articles de blog sur l'évolution du CSS dans le développement moderne</p></li>
+</ul>
+</section>
+<section role="tabpanel" class="tl-focus" id="fiche-freelance" aria-labelledby="ligne-freelance" tabindex="0" style="{{ panels.freelance }}">
+<header style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: var(--font-archivo); font-weight: 400; font-size: 60px; line-height: 62px; overflow-wrap: break-word">Freelance</h2>
+<p style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin: 0"><span style="display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: var(--font-rubikbold); font-weight: 400; font-size: 24px; line-height: 32px; color: #4338ca">Polémil</span></span><span style="font-family: var(--font-rubikbold); font-weight: 400; font-size: 20px; line-height: 28px">Août 2023 à <span style="padding: 0 6px; border: 2px dashed currentColor; white-space: nowrap">[date de fin]</span></span></p>
+</header>
+<p style="margin: 0; max-width: 30em; font-family: var(--font-rubikreg); font-weight: 400; font-size: 48px; line-height: 58px">Nouvelle aventure ! Je me lance en freelance.</p>
+
+</section>
+<section role="tabpanel" class="tl-focus" id="fiche-abbeal" aria-labelledby="ligne-abbeal" tabindex="0" style="{{ panels.abbeal }}">
+<header style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: var(--font-archivo); font-weight: 400; font-size: 60px; line-height: 62px; overflow-wrap: break-word">Ingénieur d'études</h2>
+<p style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin: 0"><span style="display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: var(--font-rubikbold); font-weight: 400; font-size: 24px; line-height: 32px; color: #4338ca">Abbeal</span><span style="font-size: 18px; line-height: 28px">ESN de Paris</span></span><span style="font-family: var(--font-rubikbold); font-weight: 400; font-size: 20px; line-height: 28px">Juin 2021 à janvier 2023</span></p>
+</header>
+<p style="margin: 0; max-width: 30em; font-family: var(--font-rubikreg); font-weight: 400; font-size: 24px; line-height: 34px">Me voici employé chez Abbeal, une ESN, avec laquelle j'intègre les équipes de Cultura, avant de m'atteler à la refonte de l'app interne.</p>
+<ul style="display: flex; flex-direction: column; gap: 20px; list-style: none; margin: 0; padding: 0; font-family: var(--font-rubikreg); font-weight: 400; font-size: 18px; line-height: 26px">
+<li><p style="margin: 0; font-family: var(--font-rubikbold); font-weight: 400; font-size: 20px; line-height: 28px">16 mois avec Cultura :</p>
+<p style="margin: 0; max-width: 64ch; margin: 4px 0 0">Refonte des applications internes en TypeScript / React / React-Native / IndexedDB / Full Remote</p></li>
+<li><p style="margin: 0; font-family: var(--font-rubikbold); font-weight: 400; font-size: 20px; line-height: 28px">3 mois avec Clint/Make.org :</p>
+<p style="margin: 0; max-width: 64ch; margin: 4px 0 0">Mise en place des consultations : Full-Stack / TypeScript / React / Strapi / Next / en Autonomie / Full Remote</p></li>
+</ul>
+</section>
+<section role="tabpanel" class="tl-focus" id="fiche-pentalog" aria-labelledby="ligne-pentalog" tabindex="0" style="{{ panels.pentalog }}">
+<header style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: var(--font-archivo); font-weight: 400; font-size: 60px; line-height: 62px; overflow-wrap: break-word">Développeur <span style="white-space: nowrap">Full-Stack</span></h2>
+<p style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin: 0"><span style="display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: var(--font-rubikbold); font-weight: 400; font-size: 24px; line-height: 32px; color: #4338ca">Pentalog/Soluti</span><span style="font-size: 18px; line-height: 28px">Lyon</span></span><span style="font-family: var(--font-rubikbold); font-weight: 400; font-size: 20px; line-height: 28px">Octobre 2019 à juin 2021</span></p>
+</header>
+<p style="margin: 0; max-width: 30em; font-family: var(--font-rubikreg); font-weight: 400; font-size: 24px; line-height: 34px">Je quitte Artprice pour rejoindre une agence Web : Soluti. J'y travaille quasi uniquement en binôme avec un dev back Symfony, tant on est complémentaire.</p>
+<ul style="display: flex; flex-direction: column; gap: 8px; list-style: disc; margin: 0; padding: 0 0 0 22px; font-family: var(--font-rubikreg); font-weight: 400; font-size: 18px; line-height: 26px">
+<li style="max-width: 60ch">Réalisation de plusieurs projets conséquents en binome : front-end d'un back-office, application web BtoB, et site marchand.</li>
+<li style="max-width: 60ch">Agile (Suite Atlassian, Scrum-master)</li>
+</ul>
+</section>
+<section role="tabpanel" class="tl-focus" id="fiche-artprice" aria-labelledby="ligne-artprice" tabindex="0" style="{{ panels.artprice }}">
+<header style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: var(--font-archivo); font-weight: 400; font-size: 60px; line-height: 62px; overflow-wrap: break-word">Développeur <span style="white-space: nowrap">Full-Stack</span></h2>
+<p style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin: 0"><span style="display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: var(--font-rubikbold); font-weight: 400; font-size: 24px; line-height: 32px; color: #4338ca">Artprice</span><span style="font-size: 18px; line-height: 28px">St-Romain-au-Mont-d'Or</span></span><span style="font-family: var(--font-rubikbold); font-weight: 400; font-size: 20px; line-height: 28px">Mai 2018 à octobre 2019</span></p>
+</header>
+<p style="margin: 0; max-width: 30em; font-family: var(--font-rubikreg); font-weight: 400; font-size: 24px; line-height: 34px">J'intègre Artprice ! Une entreprise de cotation d'art et d'artistes. Ils me forment à React et Redux, en parallèle du maintien de l'historique en Ruby-on-Rails.</p>
+<ul style="display: flex; flex-direction: column; gap: 8px; list-style: disc; margin: 0; padding: 0 0 0 22px; font-family: var(--font-rubikreg); font-weight: 400; font-size: 18px; line-height: 26px">
+<li style="max-width: 60ch">Site de référencement de vente aux enchères d'art</li>
+<li style="max-width: 60ch">Migration en ReactJS du site marchand</li>
+<li style="max-width: 60ch">Gestion d'évènements (backoffice, site marchand)</li>
+</ul>
+</section>
+</div>
+<dc-import name="TimelineP3Button" bare="{{ true }}" tone="dark" text="M'embaucher" wide="{{ true }}" hint-size="100%,52px"></dc-import>
+</div>
+<section aria-labelledby="diplomes" style="grid-column: 1; grid-row: 3; align-self: end; padding: 24px 52px 0 0">
+<h2 id="diplomes" style="margin: 0 0 8px; font-family: var(--font-archivo); font-weight: 400; font-size: 28px; line-height: 34px">Diplômes</h2>
+<ul style="display: flex; flex-direction: column; gap: 10px; list-style: none; margin: 0; padding: 0">
+<li style="display: flex; flex-direction: column">
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><span style="font-family: var(--font-rubikbold); font-weight: 400; font-size: 18px; line-height: 26px">Licence Générale Informatique</span><span style="font-family: var(--font-rubikbold); font-weight: 400; font-size: 18px; line-height: 26px">Bac +3</span></span>
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: 16px; line-height: 24px"><span>UCBL, Lyon</span><span>2017 à 2018</span></span>
+</li>
+<li style="display: flex; flex-direction: column">
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px"><span style="font-family: var(--font-rubikbold); font-weight: 400; font-size: 18px; line-height: 26px">DUT Informatique</span><span style="font-family: var(--font-rubikbold); font-weight: 400; font-size: 18px; line-height: 26px">Bac +2</span></span>
+<span style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: 16px; line-height: 24px"><span>UCBL, Bourg-en-Bresse</span><span>2015 à 2017</span></span>
+</li>
+</ul>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"openJob": {"editor": "enum", "options": ["elao", "freelance", "abbeal", "pentalog", "artprice"], "default": "elao"}, "$preview": {"width": 1440, "height": 900}}'>
+const JOBS = [
+  { id: 'elao', company: 'Elao_', role: 'Lead développeur front-end', dates: 'Depuis octobre 2024', length: '2 ans 1 mois' },
+  { id: 'freelance', company: 'Polémil', role: 'Freelance', dates: 'Août 2023 à', missingEnd: '[date de fin]', missingLength: '[durée]' },
+  { id: 'abbeal', company: 'Abbeal', role: "Ingénieur d'études", dates: 'Juin 2021 à janvier 2023', length: '1 an 7 mois' },
+  { id: 'pentalog', company: 'Pentalog/Soluti', role: 'Développeur Full-Stack', dates: 'Octobre 2019 à juin 2021', length: '1 an 7 mois' },
+  { id: 'artprice', company: 'Artprice', role: 'Développeur Full-Stack', dates: 'Mai 2018 à octobre 2019', length: '1 an 5 mois' }
+];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: undefined };
+  }
+  componentDidUpdate(prev) {
+    if (prev && prev.openJob !== this.props.openJob) this.setState({ open: undefined });
+  }
+  openTab(id, tab) {
+    this.setState({ open: id });
+    if (tab) tab.focus();
+  }
+  renderVals() {
+    const open = this.state.open ?? this.props.openJob ?? 'elao';
+    const at = JOBS.findIndex((j) => j.id === open);
+    const last = JOBS.length - 1;
+    const panels = {};
+    JOBS.forEach((j) => {
+      panels[j.id] = { gridColumn: 1, gridRow: 1, boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '28px', padding: '36px 40px 32px', outlineOffset: '-8px', visibility: j.id === open ? 'visible' : 'hidden' };
+    });
+    const jobs = JOBS.map((j, i) => {
+      const on = i === at;
+      return Object.assign({}, j, {
+        tabId: 'ligne-' + j.id, panelId: 'fiche-' + j.id, selected: on ? 'true' : 'false', openText: on ? 'true' : 'false', tab: on ? 0 : -1,
+        pick: () => this.openTab(j.id),
+        keys: (e) => {
+          const to = { ArrowDown: i === last ? 0 : i + 1, ArrowUp: i === 0 ? last : i - 1, Home: 0, End: last }[e.key];
+          if (to === undefined) return;
+          e.preventDefault();
+          this.openTab(JOBS[to].id, e.currentTarget.parentElement.querySelectorAll('[role="tab"]')[to]);
+        },
+        row: { position: 'relative', boxSizing: 'border-box', display: 'block', width: '100%', height: '86px', margin: 0, padding: '10px 52px 8px 24px', borderStyle: 'solid', borderWidth: '0 0 8px', borderColor: on ? '#d6d3d1' : 'transparent', background: on ? '#fafaf9' : 'transparent', backgroundClip: 'border-box', color: '#292524', fontFamily: 'var(--font-rubikreg)', fontWeight: 400, textAlign: 'left', cursor: 'pointer', outlineOffset: '-6px' },
+        rule: { position: 'absolute', top: '-5px', left: '24px', right: '24px', height: '2px', background: '#292524', display: i === 0 || on || i === at + 1 ? 'none' : 'block' },
+        chevron: { position: 'absolute', top: '25px', right: '20px', display: on ? 'none' : 'block', fontFamily: "'Material Icons Rounded'", fontWeight: 400, fontSize: '28px', lineHeight: 1, whiteSpace: 'nowrap', fontFeatureSettings: "'liga'" }
+      });
+    });
+    return { jobs, panels };
+  }
+}
+</script>
+</body>
+</html>

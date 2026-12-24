@@ -1,0 +1,205 @@
+{
+  "archived": [
+    {
+      "at": "2026-12-24T09:05:00Z",
+      "files": [
+        "TimelineP1Button.dc.html",
+        "TimelineP1Header.dc.html",
+        "TimelineP1JobsAndEducationsDesktop.dc.html",
+        "TimelineP1JobsAndEducationsMobile.dc.html"
+      ],
+      "group": "piste-1",
+      "path": "docs/design/timeline/archive/piste-1/",
+      "reason": "rejected"
+    },
+    {
+      "at": "2026-12-24T09:05:00Z",
+      "files": [
+        "TimelineP2Button.dc.html",
+        "TimelineP2Header.dc.html",
+        "TimelineP2JobsAndEducationsDesktop.dc.html",
+        "TimelineP2JobsAndEducationsMobile.dc.html"
+      ],
+      "group": "piste-2",
+      "path": "docs/design/timeline/archive/piste-2/",
+      "reason": "rejected"
+    },
+    {
+      "at": "2026-12-24T09:05:00Z",
+      "files": [
+        "TimelineP3Button.dc.html",
+        "TimelineP3Header.dc.html",
+        "TimelineP3JobsAndEducationsDesktop.dc.html",
+        "TimelineP3JobsAndEducationsMobile.dc.html"
+      ],
+      "group": "piste-3",
+      "path": "docs/design/timeline/archive/piste-3/",
+      "reason": "rejected"
+    },
+    {
+      "at": "2026-12-24T09:05:00Z",
+      "files": [
+        "TimelineP4Button.dc.html",
+        "TimelineP4Header.dc.html",
+        "TimelineP4JobsAndEducationsDesktop.dc.html",
+        "TimelineP4JobsAndEducationsMobile.dc.html"
+      ],
+      "group": "piste-4",
+      "path": "docs/design/timeline/archive/piste-4/",
+      "reason": "rejected"
+    },
+    {
+      "at": "2026-12-24T09:05:00Z",
+      "files": [
+        "TimelineP5Bascule.dc.html"
+      ],
+      "group": "piste-5",
+      "path": "docs/design/timeline/archive/piste-5/",
+      "reason": "rejected"
+    },
+    {
+      "at": "2026-12-24T09:05:00Z",
+      "files": [
+        "MethodeExperience.dc.html",
+        "MethodeExperienceMobile.dc.html",
+        "MethodeTravail.dc.html",
+        "MethodeTravailMobile.dc.html",
+        "TimelineP6Territoires.dc.html"
+      ],
+      "group": "piste-6",
+      "path": "docs/design/timeline/archive/piste-6/",
+      "reason": "rejected"
+    },
+    {
+      "at": "2026-12-24T09:05:00Z",
+      "files": [
+        "TimelineP7Plan.dc.html"
+      ],
+      "group": "piste-7",
+      "path": "docs/design/timeline/archive/piste-7/",
+      "reason": "rejected"
+    }
+  ],
+  "canvas": "https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1",
+  "chosen": {
+    "artboards": {
+      "BlocsExperience.dc.html": "f7b2f2fc0c8384f95f82390cb96b27446f2b88f0468d52d12380a7dbe86ee21a",
+      "BlocsExperienceMobile.dc.html": "287b17cdb369bd1c519a0865d0a93037b5ff2bbcbfcb714782ab9992daaccba8",
+      "BlocsTravail.dc.html": "e89b0d0616ba496535ca47b2136c6e216253b80e8e025df638ec1cf3bff0cb43",
+      "BlocsTravailMobile.dc.html": "d770d40829c7b6cc44c5a10cce00c0e4873b3a5cb68f5a3a58357cfee3e66970"
+    },
+    "at": "2026-12-23T21:17:02Z",
+    "canvas_version": "1798102934-60bd",
+    "key": "piste-8-blocs-emboites",
+    "n": 8
+  },
+  "comments": null,
+  "page_id": "timeline",
+  "pistes": [
+    {
+      "created": "2026-12-23",
+      "files": [
+        "TimelineP1Button.dc.html",
+        "TimelineP1Header.dc.html",
+        "TimelineP1JobsAndEducationsDesktop.dc.html",
+        "TimelineP1JobsAndEducationsMobile.dc.html"
+      ],
+      "key": "piste-1-le-poste-en-grand",
+      "n": 1,
+      "name": "Le poste en grand",
+      "source": "suggest"
+    },
+    {
+      "created": "2026-12-23",
+      "files": [
+        "TimelineP2Button.dc.html",
+        "TimelineP2Header.dc.html",
+        "TimelineP2JobsAndEducationsDesktop.dc.html",
+        "TimelineP2JobsAndEducationsMobile.dc.html"
+      ],
+      "key": "piste-2-la-frise-a-l-echelle",
+      "n": 2,
+      "name": "La frise à l'échelle",
+      "source": "suggest"
+    },
+    {
+      "created": "2026-12-23",
+      "files": [
+        "TimelineP3Button.dc.html",
+        "TimelineP3Header.dc.html",
+        "TimelineP3JobsAndEducationsDesktop.dc.html",
+        "TimelineP3JobsAndEducationsMobile.dc.html"
+      ],
+      "key": "piste-3-le-sommaire",
+      "n": 3,
+      "name": "Le sommaire",
+      "source": "suggest"
+    },
+    {
+      "created": "2026-12-23",
+      "files": [
+        "TimelineP4Button.dc.html",
+        "TimelineP4Header.dc.html",
+        "TimelineP4JobsAndEducationsDesktop.dc.html",
+        "TimelineP4JobsAndEducationsMobile.dc.html"
+      ],
+      "key": "piste-4-la-fiche-cv",
+      "n": 4,
+      "name": "La fiche CV",
+      "source": "suggest"
+    },
+    {
+      "created": "2026-12-23",
+      "files": [
+        "TimelineP5Bascule.dc.html"
+      ],
+      "key": "piste-5-la-bascule",
+      "n": 5,
+      "name": "La bascule",
+      "source": "user"
+    },
+    {
+      "created": "2026-12-23",
+      "files": [
+        "MethodeExperience.dc.html",
+        "MethodeExperienceMobile.dc.html",
+        "MethodeTravail.dc.html",
+        "MethodeTravailMobile.dc.html",
+        "TimelineP6Territoires.dc.html"
+      ],
+      "key": "piste-6-les-territoires",
+      "n": 6,
+      "name": "Les territoires",
+      "source": "user"
+    },
+    {
+      "created": "2026-12-23",
+      "files": [
+        "TimelineP7Plan.dc.html"
+      ],
+      "key": "piste-7-le-plan",
+      "n": 7,
+      "name": "Le plan",
+      "source": "user"
+    },
+    {
+      "created": "2026-12-23",
+      "files": [
+        "BlocsExperience.dc.html",
+        "BlocsExperienceMobile.dc.html",
+        "BlocsTravail.dc.html",
+        "BlocsTravailMobile.dc.html"
+      ],
+      "key": "piste-8-blocs-emboites",
+      "n": 8,
+      "name": "Blocs emboîtés",
+      "source": "user"
+    }
+  ],
+  "prototype": null,
+  "publishes": [],
+  "reviews": [],
+  "schema": 1,
+  "slug": "timeline",
+  "title": "Exp. Pros"
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Piste 1 — desktop — Vitrine à sommaire · Projet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="ds/polemil-dev/fonts.css">
+<style>body{margin:0;background:var(--color-purplish-800)}
+a{color:inherit}a:hover{color:inherit}
+h1,h2,h3,p,ul,dl,dd,dt{margin:0;padding:0}ul{list-style:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--color-beige-300)!important;outline-offset:3px}
+.plate a:focus-visible,.plate button:focus-visible{outline-color:#292524!important}
+.nom:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.fam:hover .lib{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.lien:hover{text-decoration:underline!important;text-decoration-thickness:2px;text-underline-offset:4px}
+.bouton:hover{background:#f5f5f4!important;color:#292524!important}.bouton:hover span:first-child{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mi{font-family:"Material Icons Rounded";font-style:normal;font-weight:400;line-height:1;white-space:nowrap;font-feature-settings:"liga"}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.logo a{padding:4px 0}</style>
+</helmet>
+<div style="box-sizing: border-box; width: 1440px; min-height: 900px; padding: 32px 115px 56px; background: var(--color-purplish-800); color: #fafaf9; font-family: var(--font-rubikreg); font-size: 16px; line-height: 24px">
+<dc-import name="ProjectsP1Tabs" bare="{{ true }}" device="desktop" href-home="Profile.dc.html" href-stack="Stack.dc.html" href-timeline="JobsAndEducations.dc.html" href-projects="ProjectsP1ProjectsDesktop.dc.html" hint-size="1210px,56px"></dc-import>
+<nav aria-label="Autres projets" style="display: flex; align-items: center; gap: 20px; margin-top: 28px">
+<a class="lien" href="ProjectsP1ProjetDesktop.dc.html" style="display: flex; align-items: center; gap: 8px; flex: none; min-height: 44px; font-size: 18px; line-height: 24px; text-decoration: none"><span class="mi" aria-hidden="true" style="flex: none; font-size: 28px">chevron_left</span><span class="sr">Précédent : </span><span>{{ p.precedent }}</span></a>
+<i aria-hidden="true" style="flex: 1 1 0%; border-top: 4px dashed #fafaf9"></i>
+<a class="lien" href="ProjectsP1ProjectsDesktop.dc.html" style="display: flex; align-items: center; gap: 8px; flex: none; min-height: 44px; font-size: 18px; line-height: 24px; text-decoration: none; font-family: var(--font-rubikbold); color: var(--color-beige-300)">Tous les projets</a>
+<i aria-hidden="true" style="flex: 1 1 0%; border-top: 4px dashed #fafaf9"></i>
+<a class="lien" href="ProjectsP1ProjetDesktop.dc.html" style="display: flex; align-items: center; gap: 8px; flex: none; min-height: 44px; font-size: 18px; line-height: 24px; text-decoration: none"><span class="sr">Suivant : </span><span>{{ p.suivant }}</span><span class="mi" aria-hidden="true" style="flex: none; font-size: 28px">chevron_right</span></a>
+</nav>
+<main style="margin-top: 36px">
+<div style="display: flex; align-items: center; gap: 28px; min-height: 68px">
+<span aria-hidden="true" style="flex: none; font-family: var(--font-bukhari); font-size: 68px; line-height: 68px">{{ p.numero }}</span>
+<h1 style="flex: 1 1 0%; min-width: 0; font-family: var(--font-archivo); font-weight: 400; font-size: 56px; line-height: 60px">{{ p.nom }}</h1>
+<sc-if value="{{ aLien }}" hint-placeholder-val="{{ true }}"><div style="flex: none"><a class="bouton" href="{{ p.site }}" target="_blank" rel="noopener" style="box-sizing: border-box; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 20px; background: #fafaf9; box-shadow: inset -4px -4px 0 #d6d3d1; color: #292524; font-family: var(--font-archivo); font-weight: 400; font-size: 20px; line-height: 28px; white-space: nowrap; text-decoration: none"><span>Voir le site</span><span class="mi" aria-hidden="true" style="display: inline-block; font-size: 24px; font-weight: 700">north_east</span></a></div></sc-if>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 48px; margin-top: 32px">
+<dl style="border-top: 2px solid var(--color-purplish-400)">
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); padding: 12px 0; border-bottom: 2px solid var(--color-purplish-400); font-size: 20px; line-height: 28px"><dt style="font-family: var(--font-rubikbold); font-size: 16px; color: var(--color-beige-300)">Cadre</dt><dd>{{ p.cadre }}</dd></div>
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); padding: 12px 0; border-bottom: 2px solid var(--color-purplish-400); font-size: 20px; line-height: 28px"><dt style="font-family: var(--font-rubikbold); font-size: 16px; color: var(--color-beige-300)">Rôle</dt><dd>{{ p.role }}</dd></div>
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); padding: 12px 0; border-bottom: 2px solid var(--color-purplish-400); font-size: 20px; line-height: 28px"><dt style="font-family: var(--font-rubikbold); font-size: 16px; color: var(--color-beige-300)">Dates</dt><dd>{{ p.dates }}</dd></div>
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); padding: 12px 0; border-bottom: 2px solid var(--color-purplish-400); font-size: 20px; line-height: 28px"><dt style="font-family: var(--font-rubikbold); font-size: 16px; color: var(--color-beige-300)">Statut</dt><dd>{{ p.statut }}</dd></div>
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); padding: 12px 0; border-bottom: 2px solid var(--color-purplish-400); font-size: 20px; line-height: 28px"><dt style="font-family: var(--font-rubikbold); font-size: 16px; color: var(--color-beige-300)">Technologies</dt><dd><ul style="display: flex; flex-wrap: wrap; gap: 0 24px"><sc-for list="{{ techs }}" as="t" hint-placeholder-count="5"><li style="white-space: nowrap">{{ t.nom }}</li></sc-for></ul></dd></div>
+</dl>
+<div style="box-sizing: border-box; padding: 12px; border: 4px dashed #fafaf9; border-radius: 8px; background: var(--color-beige-300); background-clip: padding-box; color: #292524">
+<sc-if value="{{ avecImage }}" hint-placeholder-val="{{ true }}"><img src="{{ p.image }}" alt="{{ p.alt }}" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover"></sc-if>
+<sc-if value="{{ sansImage }}" hint-placeholder-val="{{ false }}"><p style="padding: 20px 24px 24px; font-size: 26px; line-height: 40px">{{ p.texte }}</p></sc-if>
+</div>
+</div>
+<sc-if value="{{ avecImage }}" hint-placeholder-val="{{ true }}"><p style="margin-top: 40px; columns: 2; column-gap: 48px; font-size: 20px; line-height: 32px">{{ p.texte }}</p></sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"projet": {"editor": "enum", "options": ["makeorg", "cockpit360"], "default": "makeorg"}, "$preview": {"width": 1440, "height": 900}}'>
+const PROJETS = {
+  "makeorg": {
+    "numero": "08.",
+    "nom": "Concertations Make.org",
+    "cadre": "Abbeal",
+    "role": "Conception du module de concertations, du back-end au front-end, en totale autonomie",
+    "dates": "Juin 2021 - Aout 2021",
+    "statut": "Terminé",
+    "techs": [
+      "GraphQL",
+      "Next JS",
+      "React JS",
+      "Strapi",
+      "TypeScript"
+    ],
+    "site": "https://make.org/FR/browse/consultations/page/1",
+    "image": "assets/projects/makeorg.jpg",
+    "alt": "Concertations sur Make.org",
+    "texte": "J'ai conçu le module de concertations de Make.org, une plateforme où les utilisateurs peuvent participer à des sondages et discussions visant à améliorer la société. Ce projet, réalisé du back-end au front-end en totale autonomie, a permis de créer un espace interactif et engageant pour favoriser la participation citoyenne. La passionnante difficulté d'avoir à faire à de nombreuses technologies que je découvrais à ce moment là (Next, TypeScript, Strapi, i18n), et ce,  sans collègue pour me guider, était vraiment stimulante bien qu'éreintante sur la durée.",
+    "precedent": "Refonte de l'app interne chez Cultura",
+    "suivant": "Sondages internes CGT"
+  },
+  "cockpit360": {
+    "numero": "05.",
+    "nom": "Cockpit 360",
+    "cadre": "Elao",
+    "role": "[RÔLE]",
+    "dates": "Développement en cours",
+    "statut": "En cours",
+    "techs": [
+      "React",
+      "Vite",
+      "GraphQL Yoga",
+      "Turborepo",
+      "pnpm"
+    ],
+    "site": "",
+    "image": "",
+    "alt": "Cockpit 360",
+    "texte": "Plateforme client développée chez Elao. Monorepo Turborepo regroupant un client React/Vite, un serveur GraphQL Yoga et des packages partagés. Objectif : centraliser pilotage, données et reporting d'une organisation dans une UI unique.",
+    "precedent": "Sunzil Solae",
+    "suivant": "UNAYA"
+  }
+};
+class Component extends DCLogic {
+  renderVals() {
+    const p = PROJETS[this.props.projet ?? 'makeorg'] || PROJETS.makeorg;
+    return {
+      p: p, techs: p.techs.map((t) => ({ nom: t })), aLien: !!p.site, avecImage: !!p.image, sansImage: !p.image
+    };
+  }
+}
+</script>
+</body>
+</html>
