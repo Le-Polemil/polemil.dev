@@ -8,7 +8,7 @@ close: Close
 eggs:
   ball:
     title: Flóki the ball chaser
-    hint: The logo ends with a ball.
+    hint: Tease the dot of the logo until it gives up.
   languages:
     title: Grishka the polyglot
     hint: She understands the three languages of the site.

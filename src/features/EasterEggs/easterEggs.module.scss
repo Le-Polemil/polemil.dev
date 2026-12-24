@@ -25,6 +25,21 @@
   }
 }
 
+// Goes with the frames: up on the hind legs, down on the front ones.
+@keyframes rock {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  40% {
+    translate: 0 -5%;
+    rotate: -7deg;
+  }
+  80% {
+    rotate: 7deg;
+  }
+}
+
 @keyframes tilt {
   0%,
   60%,
@@ -91,7 +106,9 @@
   background: url("/images/dogs/gallop.webp") 0 0 / 800% 100%;
 
   @include motion {
-    animation: frames 0.56s steps(8) infinite;
+    animation:
+      frames 0.56s steps(8) infinite,
+      rock 0.56s ease-in-out infinite;
   }
 }
 

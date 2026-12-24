@@ -9,7 +9,7 @@ close: Fermer
 eggs:
   ball:
     title: Flóki et la baballe
-    hint: Le logo se termine par une balle.
+    hint: Taquinez le point du logo, jusqu'à ce qu'il lâche.
   languages:
     title: Grishka la polyglotte
     hint: Elle comprend les trois langues du site.
