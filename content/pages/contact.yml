@@ -10,7 +10,8 @@ form:
   firstname: Prénom
   lastname: Nom
   email: E-mail
-  phone: N° de téléphone (+33)
+  reach: "Un e-mail ou un numéro, comme vous préférez :"
+  phone: Téléphone
   message: Message
   submit: Envoyer
 thanks:
@@ -51,29 +52,48 @@ said:
       "Cette adresse me paraît bizarre.",
       "Vous pouvez vérifier l’adresse ?",
     ]
+  # Une faute de frappe dans une adresse connue. {name} : l’adresse probable.
+  typo: ["Vous vouliez dire {name} ?", "Ce ne serait pas plutôt {name} ?"]
   phone:
     [
-      "Seulement si vous préférez qu’on s’appelle.",
-      "Le téléphone, c’est facultatif.",
+      "Un numéro suffit, si vous préférez.",
+      "Avec un numéro, l’e-mail devient facultatif.",
     ]
+  phoneToo:
+    [
+      "Le numéro, c’est en plus, si vous voulez.",
+      "J’ai déjà votre e-mail, ça me suffit.",
+    ]
+  phoneOnly:
+    ["Un numéro, ça me va très bien.", "Noté. Pas besoin d’e-mail, alors."]
+  badPhone: ["Ce numéro me paraît bizarre.", "Vous pouvez vérifier le numéro ?"]
   message:
     [
       "Dites-moi ce que vous cherchez, même en une phrase.",
       "Même deux lignes, ça me va.",
       "Racontez-moi.",
     ]
-  # Le message est vide ou très court, puis court, puis assez long.
+  # Selon ce qui est écrit dans le message.
   short:
     [
       "Un poste, un projet, une question ?",
       "Vous pouvez m’en dire un peu plus ?",
       "C’est à quel sujet ?",
     ]
-  medium:
+  job:
+    [
+      "Un poste ? Dites-moi dans quelle équipe.",
+      "Un poste, d’accord. C’est pour quand ?",
+    ]
+  project:
+    [
+      "Un projet ? Dites-moi où vous en êtes.",
+      "Un projet, d’accord. Il part de zéro ?",
+    ]
+  when:
     [
       "Si vous avez une date en tête, dites-la aussi.",
-      "C’est un bon début.",
-      "Un lien peut aider, si vous en avez un.",
+      "C’est pour quand, à peu près ?",
     ]
   long:
     [
@@ -81,15 +101,35 @@ said:
       "J’ai tout ce qu’il me faut.",
       "Très bien. Le bouton est juste en dessous.",
     ]
+  erased: ["Vous recommencez ? Prenez votre temps.", "C’était bien, pourtant."]
+  # Il agrandit ou resserre la case du message.
+  grow:
+    [
+      "Je vous fais un peu de place.",
+      "Voilà, vous y verrez mieux.",
+      "Continuez, j’agrandis.",
+    ]
+  shrink: ["Je resserre un peu.", "Voilà, moins de vide."]
+  # La souris est sur un bouton.
+  ready: ["Tout est bon, allez-y.", "Il n’y a plus qu’à cliquer."]
+  notYet:
+    [
+      "Attendez, il manque encore quelque chose.",
+      "Pas tout de suite, regardez là.",
+    ]
+  copy:
+    [
+      "Ça marche aussi, si vous préférez votre messagerie.",
+      "L’adresse est la bonne, je la relève.",
+    ]
+  leave: ["Vous partez déjà ?", "Une autre fois, alors ?"]
   missing:
     firstname: ["Il manque votre prénom.", "Juste votre prénom, là."]
     lastname: ["Et votre nom ?", "Il manque votre nom."]
     email:
-      ["Sans adresse, je ne pourrai pas répondre.", "Il me faut votre adresse."]
-    phone:
       [
-        "Ce numéro me paraît bizarre.",
-        "Vous pouvez aussi laisser le téléphone vide.",
+        "Il me faut un e-mail ou un numéro, pour vous répondre.",
+        "Un e-mail ou un numéro, au choix.",
       ]
   sent:
     [

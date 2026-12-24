@@ -200,19 +200,34 @@ export type ContactLines = Record<
   /** Same, once the first name is known: it replaces `{name}`. */
   | "emailTo"
   | "badEmail"
+  /** `{name}` stands for the address probably meant. */
+  | "typo"
   | "phone"
+  /** The e-mail is already there. */
+  | "phoneToo"
+  /** There is a number and no e-mail. */
+  | "phoneOnly"
+  | "badPhone"
   | "message"
-  /** The message, by length. */
   | "short"
-  | "medium"
+  | "job"
+  | "project"
+  | "when"
   | "long"
+  | "erased"
+  | "grow"
+  | "shrink"
+  | "ready"
+  | "notYet"
+  | "copy"
+  | "leave"
   | "sent"
   | "failed"
   /** The visitor comes back after writing. */
   | "again",
   string[]
 > & {
-  missing: Record<"firstname" | "lastname" | "email" | "phone", string[]>
+  missing: Record<"firstname" | "lastname" | "email", string[]>
 }
 
 /** One entry per file of content/pages. */
@@ -352,6 +367,8 @@ export interface Pages {
       firstname: string
       lastname: string
       email: string
+      /** Tells that one of the two is enough. */
+      reach: string
       phone: string
       message: string
       submit: string

@@ -1,8 +1,6 @@
 @use "../../styles/blocks" as *;
-@use "../../styles/polemil";
 
 @include keyframes;
-@include polemil.keyframes;
 
 $ink: #292524;
 $paper: #fafaf9;
@@ -614,7 +612,9 @@ $petrol: #17506b;
       }
       > span {
         color: #1c1917;
-        transition: scale 0.15s;
+        transition:
+          scale 0.15s,
+          opacity 0.2s;
       }
       &.caught > span {
         scale: 1.12;
@@ -930,7 +930,11 @@ $petrol: #17506b;
   }
   :global(.pol.born) {
     pointer-events: none;
-    @include polemil.pop;
+
+    // His name comes once the balloon has burst.
+    > :global(span) {
+      opacity: 0;
+    }
   }
   // Startled when the visitor reaches the contact button, delighted when they click it.
   :global(.pol.gasp) {
