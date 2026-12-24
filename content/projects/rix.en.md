@@ -1,14 +1,14 @@
 ---
-subTitle: The website and blog of Rix, a hosting company.
-summary: The website and blog of Rix, whose services include sovereign hosting and health data hosting. I build its components and integrate them into the pages.
+subTitle: The website and blog of Rix, a managed cloud services company.
+summary: The website and blog of Rix, which hosts and runs web applications for its customers. I work on the components and their integration into the pages.
 role: Components and page integration
 status: In progress
 dateInfos: Since September 2026
 features:
   list:
-    - You browse the offers and services, such as sovereign hosting or health data hosting.
+    - You browse the services, such as sovereign hosting or health data hosting.
     - You read customer stories and blog articles.
     - You look through the job offers and contact the team.
 ---
 
-On its website, Rix presents its hosting services, its customer stories, its blog and its job offers. I build the components of the site and integrate them into the pages, which are generated with Symfony.
+Rix hosts and runs web applications for its customers. Its website presents its services, its customer stories, its blog and its job offers. On this Elao project, I work on the components and their integration into the pages, which are generated with Symfony.
