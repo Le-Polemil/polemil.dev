@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Piste 1 — desktop — /projects — Vitrine à sommaire · Projects</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="ds/polemil-dev/fonts.css">
+<style>body{margin:0;background:var(--color-purplish-800)}
+a{color:inherit}a:hover{color:inherit}
+h1,h2,h3,p,ul,dl,dd,dt{margin:0;padding:0}ul{list-style:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--color-beige-300)!important;outline-offset:3px}
+.plate a:focus-visible,.plate button:focus-visible{outline-color:#292524!important}
+.nom:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.fam:hover .lib{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.lien:hover{text-decoration:underline!important;text-decoration-thickness:2px;text-underline-offset:4px}
+.bouton:hover{background:#1c1917!important;color:#fafaf9!important}.bouton:hover span:first-child{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.mi{font-family:"Material Icons Rounded";font-style:normal;font-weight:400;line-height:1;white-space:nowrap;font-feature-settings:"liga"}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.logo a{padding:4px 0}</style>
+</helmet>
+<div data-route="/projects" style="box-sizing: border-box; width: 1440px; min-height: 900px; padding: 32px 115px 40px; background: var(--color-purplish-800); color: #fafaf9; font-family: var(--font-rubikreg); font-size: 16px; line-height: 24px">
+<dc-import name="ProjectsP1Tabs" bare="{{ true }}" device="desktop" href-home="Profile.dc.html" href-stack="Stack.dc.html" href-timeline="JobsAndEducations.dc.html" href-projects="ProjectsP1ProjectsDesktop.dc.html" hint-size="1210px,56px"></dc-import>
+<main style="display: grid; grid-template-columns: 290px minmax(0, 1fr) 290px; column-gap: 24px; margin-top: 32px">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h1 style="display: flex; align-items: flex-end; gap: 18px; height: 100px; padding-left: 6px; font-weight: 400"><span style="font-family: var(--font-bukhari); font-size: 100px; line-height: 100px">27</span> <span style="font-family: var(--font-archivo); font-size: 38px; line-height: 56px">projets</span></h1>
+<sc-for list="{{ gauche }}" as="f" hint-placeholder-count="2">
+<section style="display: flex; flex-direction: column; gap: 6px">
+<h2><button type="button" class="fam" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}" style="box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; width: 100%; height: 44px; padding: 0 10px; border: 0; border-bottom: 2px solid var(--color-purplish-400); background: {{ f.bg }}; color: {{ f.fg }}; font-family: var(--font-archivo); font-weight: 400; font-size: 19px; line-height: 24px; text-align: left; cursor: pointer"><span class="lib">{{ f.nom }}</span><span style="font-family: var(--font-bukhari); font-size: 28px; line-height: 32px">{{ f.total }}</span></button></h2>
+<sc-if value="{{ f.ouvert }}" hint-placeholder-val="{{ true }}">
+<ul style="display: flex; flex-direction: column">
+<sc-for list="{{ f.projets }}" as="p" hint-placeholder-count="9">
+<li style="display: flex; align-items: center"><a class="nom" href="ProjectsP1ProjetDesktop.dc.html" aria-current="{{ p.cur }}" onMouseEnter="{{ p.voir }}" onFocus="{{ p.voir }}" style="box-sizing: border-box; display: block; max-width: 100%; padding: 4px 10px; background: {{ p.bg }}; color: {{ p.fg }}; font-size: 17px; line-height: 24px; text-decoration: none"><span>{{ p.nom }}</span></a><sc-if value="{{ p.on }}" hint-placeholder-val="{{ false }}"><i aria-hidden="true" style="flex: 1 1 0%; margin-right: -24px; border-top: 4px dashed #fafaf9"></i></sc-if></li>
+</sc-for>
+</ul>
+</sc-if>
+</section>
+</sc-for>
+</div>
+<article class="plate" style="box-sizing: border-box; display: flex; flex-direction: column; min-width: 0; min-height: 736px; border: 4px dashed #fafaf9; border-radius: 8px; background: var(--color-beige-300); background-clip: padding-box; color: #292524">
+<sc-if value="{{ v.avecImage }}" hint-placeholder-val="{{ true }}"><img src="{{ v.image }}" alt="{{ v.alt }}" style="display: block; width: 100%; aspect-ratio: 960 / 520; object-fit: cover; border-radius: 4px 4px 0 0"></sc-if>
+<div style="flex: 1 1 auto; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px; padding: 28px 32px 32px">
+<h2 style="font-family: var(--font-archivo); font-weight: 400; font-size: {{ v.corps }}; line-height: 1.08; text-wrap: balance"><a class="lien" href="ProjectsP1ProjetDesktop.dc.html" style="text-decoration: none">{{ v.nom }}</a></h2>
+<sc-if value="{{ v.sansImage }}" hint-placeholder-val="{{ false }}"><p style="font-size: 20px; line-height: 32px">{{ v.texte }}</p></sc-if>
+<dl style="display: flex; flex-direction: column; gap: 14px; margin-top: auto">
+<div style="display: flex; flex-wrap: wrap; gap: 14px 40px">
+<sc-if value="{{ v.aCadre }}" hint-placeholder-val="{{ true }}"><div><dt style="font-family: var(--font-rubikbold); font-size: 14px; line-height: 20px; color: var(--color-purplish-800)">Cadre</dt><dd style="font-size: 18px; line-height: 26px">{{ v.cadre }}</dd></div></sc-if>
+<div><dt style="font-family: var(--font-rubikbold); font-size: 14px; line-height: 20px; color: var(--color-purplish-800)">Statut</dt><dd style="font-size: 18px; line-height: 26px">{{ v.statut }}</dd></div>
+<div><dt style="font-family: var(--font-rubikbold); font-size: 14px; line-height: 20px; color: var(--color-purplish-800)">Dates</dt><dd style="font-size: 18px; line-height: 26px">{{ v.dates }}</dd></div>
+</div>
+<sc-if value="{{ v.aTechs }}" hint-placeholder-val="{{ true }}"><div><dt style="font-family: var(--font-rubikbold); font-size: 14px; line-height: 20px; color: var(--color-purplish-800)">Technologies</dt><dd style="font-size: 18px; line-height: 26px">{{ v.techs }}</dd></div></sc-if>
+</dl>
+<div><a class="bouton" href="ProjectsP1ProjetDesktop.dc.html" style="box-sizing: border-box; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 20px; background: #292524; box-shadow: inset -4px -4px 0 #0c0a09; color: #e7e5e4; font-family: var(--font-archivo); font-weight: 400; font-size: 20px; line-height: 28px; white-space: nowrap; text-decoration: none"><span>Ouvrir le projet</span></a></div>
+</div>
+</article>
+<div style="display: flex; flex-direction: column; gap: 20px; padding-top: {{ decal }}">
+<sc-for list="{{ droite }}" as="f" hint-placeholder-count="2">
+<section style="display: flex; flex-direction: column; gap: 6px">
+<h2><button type="button" class="fam" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}" style="box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; width: 100%; height: 44px; padding: 0 10px; border: 0; border-bottom: 2px solid var(--color-purplish-400); background: {{ f.bg }}; color: {{ f.fg }}; font-family: var(--font-archivo); font-weight: 400; font-size: 19px; line-height: 24px; text-align: left; cursor: pointer"><span class="lib">{{ f.nom }}</span><span style="font-family: var(--font-bukhari); font-size: 28px; line-height: 32px">{{ f.total }}</span></button></h2>
+<sc-if value="{{ f.ouvert }}" hint-placeholder-val="{{ true }}">
+<ul style="display: flex; flex-direction: column">
+<sc-for list="{{ f.projets }}" as="p" hint-placeholder-count="9">
+<li style="display: flex; align-items: center"><sc-if value="{{ p.on }}" hint-placeholder-val="{{ false }}"><i aria-hidden="true" style="flex: none; width: 24px; margin-left: -24px; border-top: 4px dashed #fafaf9"></i></sc-if><a class="nom" href="ProjectsP1ProjetDesktop.dc.html" aria-current="{{ p.cur }}" onMouseEnter="{{ p.voir }}" onFocus="{{ p.voir }}" style="box-sizing: border-box; display: block; max-width: 100%; padding: 4px 10px; background: {{ p.bg }}; color: {{ p.fg }}; font-size: 17px; line-height: 24px; text-decoration: none"><span>{{ p.nom }}</span></a></li>
+</sc-for>
+</ul>
+</sc-if>
+</section>
+</sc-for>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"vue": {"editor": "enum", "options": ["tous", "sansimage"], "default": "tous"}, "$preview": {"width": 1440, "height": 900}}'>
+const PROJETS = [
+  {"key": "miooz", "nom": "Miooz (Musique & Music)", "famille": "Projets clients", "cadre": "Elao", "dates": "En production", "statut": "Terminé", "techs": "Symfony, React, SSR, API", "image": "assets/projects/miooz.jpg", "alt": "Miooz (Musique & Music)", "texte": ""},
+  {"key": "panneaupocket", "nom": "Panneau Pocket — SAG", "famille": "Projets clients", "cadre": "Elao", "dates": "Développement en cours", "statut": "En cours", "techs": "Astro", "image": "assets/projects/panneaupocket.jpg", "alt": "Bannière panneau pocket", "texte": ""},
+  {"key": "ansara", "nom": "Ansara", "famille": "Projets clients", "cadre": "Elao", "dates": "Développement en cours", "statut": "En cours", "techs": "Symfony, GraphQL, FrankenPHP, React, Apollo, MUI Joy", "image": "assets/projects/ansara.jpg", "alt": "Ansara", "texte": ""},
+  {"key": "sunzil", "nom": "Sunzil Solae", "famille": "Projets clients", "cadre": "Elao", "dates": "En staging", "statut": "En cours", "techs": "Symfony, GraphQL, React, Apollo", "image": "assets/projects/sunzil.jpg", "alt": "Sunzil Solae", "texte": ""},
+  {"key": "cockpit360", "nom": "Cockpit 360", "famille": "Projets clients", "cadre": "Elao", "dates": "Développement en cours", "statut": "En cours", "techs": "React, Vite, GraphQL Yoga, Turborepo, pnpm", "image": "", "alt": "Cockpit 360", "texte": "Plateforme client développée chez Elao. Monorepo Turborepo regroupant un client React/Vite, un serveur GraphQL Yoga et des packages partagés. Objectif : centraliser pilotage, données et reporting d'une organisation dans une UI unique."},
+  {"key": "unaya", "nom": "UNAYA", "famille": "Projets clients", "cadre": "[CADRE]", "dates": "En développement", "statut": "En cours", "techs": "React, Vite, Supabase, CLI, Monorepo", "image": "assets/projects/unaya.jpg", "alt": "UNAYA", "texte": ""},
+  {"key": "cultura", "nom": "Refonte de l'app interne chez Cultura", "famille": "Projets clients", "cadre": "Abbeal", "dates": "Octobre 2021 - Janvier 2023", "statut": "[STATUT]", "techs": "API Rest, Material UI 4/5, React JS, React-Native, TypeScript", "image": "assets/projects/cultura.jpg", "alt": "Devanture d'un magasin Cultura", "texte": ""},
+  {"key": "makeorg", "nom": "Concertations Make.org", "famille": "Projets clients", "cadre": "Abbeal", "dates": "Juin 2021 - Aout 2021", "statut": "Terminé", "techs": "GraphQL, Next JS, React JS, Strapi, TypeScript", "image": "assets/projects/makeorg.jpg", "alt": "Concertations sur Make.org", "texte": ""},
+  {"key": "cgt", "nom": "Sondages internes CGT", "famille": "Projets clients", "cadre": "[CADRE]", "dates": "Décembre 2020 - Mars 2021", "statut": "Terminé", "techs": "GraphQL, React JS, Symfony, PHP, JavaScript", "image": "assets/projects/cgt.jpg", "alt": "Logo de la CGT", "texte": ""},
+  {"key": "medicofi", "nom": "Medicofi", "famille": "Projets clients", "cadre": "[CADRE]", "dates": "Octobre 2019 - Décembre 2020", "statut": "Terminé", "techs": "GraphQL, React JS, Symfony, PHP, JavaScript", "image": "assets/projects/medicofi.jpg", "alt": "Page d'accueil de Medicofi", "texte": ""},
+  {"key": "artprice", "nom": "Artprice", "famille": "Projets clients", "cadre": "Artprice", "dates": "Mai 2018 - Octobre 2019", "statut": "Terminé", "techs": "Angular, React JS, Ruby-On-Rails, SQL (MariaDB / MySQL), Ruby, JavaScript", "image": "assets/projects/artprice.jpg", "alt": "Page d'accueil d'Artprice.com", "texte": ""},
+  {"key": "cv2", "nom": "cV2 - Refonte du CV", "famille": "Projets perso", "cadre": "", "dates": "Août 2024 - Aujourd'hui", "statut": "En cours", "techs": "GraphQL, Next JS, React JS, Strapi, TailwindCSS, TypeScript", "image": "assets/projects/cv2.jpg", "alt": "Page d'accueil de polemil.dev", "texte": ""},
+  {"key": "viewtransition", "nom": "View Transition", "famille": "Projets perso", "cadre": "", "dates": "Démo terminée", "statut": "Terminé", "techs": "React 19, Vite, TypeScript, Tailwind", "image": "", "alt": "View Transition", "texte": "Petit projet de démonstration explorant les capacités de la nouvelle View Transition API du navigateur dans une SPA React. Animations de routes fluides, sans librairie tierce, uniquement sur APIs natives."},
+  {"key": "colibri", "nom": "Colibri", "famille": "Projets perso", "cadre": "", "dates": "En développement", "statut": "En cours", "techs": "React, Vite, Supabase, Figma", "image": "", "alt": "Colibri", "texte": "Projet personnel démarré pour me faire la main sur Figma. Colibri est une application mobile-first qui aide à suivre, maintenir et célébrer ses bonnes résolutions tout au long de l'année. Construit en monorepo React/Vite + Supabase."},
+  {"key": "boardgame", "nom": "Boardgame", "famille": "Projets perso", "cadre": "", "dates": "En cours de conception", "statut": "En cours", "techs": "TypeScript, Supabase, pnpm monorepo", "image": "assets/projects/boardgame.jpg", "alt": "Boardgame", "texte": ""},
+  {"key": "bhuumi", "nom": "Bhuumi.land", "famille": "Projets perso", "cadre": "", "dates": "Pas encore commencé", "statut": "En pause", "techs": "GraphQL, React JS, Strapi, TypeScript", "image": "assets/projects/bhuumi.jpg", "alt": "Page d'accueil de Bhuumi.land (illustrations de la BNF, en attendant d'avoir mon propre landscape)", "texte": ""},
+  {"key": "krowns", "nom": "KROWNS", "famille": "Projets perso", "cadre": "", "dates": "Projet en cours de développement", "statut": "En pause", "techs": "GraphQL, React JS, Strapi, TypeScript", "image": "assets/projects/krowns.jpg", "alt": "Photo du détail d'un produit sur mon futur e-shop de broche et pendentif sculpté à la main dans du bois", "texte": ""},
+  {"key": "muejs", "nom": "MueJS", "famille": "Projets perso", "cadre": "", "dates": "1er commit : Juin 2018 - Dernière version : 15 Août 2021", "statut": "En pause", "techs": "CSS 3 (SASS, Stylus), React JS, TailwindCSS", "image": "assets/projects/muejs.jpg", "alt": "Exemple de l'utilisation de MueJS, librairie SCSS et de sa lib de composants React", "texte": ""},
+  {"key": "sandbox", "nom": "SandBox", "famille": "Projets perso", "cadre": "", "dates": "Occasionnellement", "statut": "En pause", "techs": "CSS 3 (SASS, Stylus), React JS, JavaScript", "image": "assets/projects/sandbox.jpg", "alt": "Sandbox / Porfolio 3D Tests", "texte": ""},
+  {"key": "cv", "nom": "CV version site web", "famille": "Projets perso", "cadre": "", "dates": "Mai 2023", "statut": "Terminé", "techs": "GraphQL, React JS, Strapi, TailwindCSS, TypeScript", "image": "assets/projects/cv.jpg", "alt": "Page d'accueil de mon ancien CV", "texte": ""},
+  {"key": "cssarticles", "nom": "Articles CSS", "famille": "Articles et meetup", "cadre": "", "dates": "Série en cours", "statut": "En cours", "techs": "CSS", "image": "", "alt": "Articles CSS", "texte": "Série d'articles techniques que je rédige pour le blog Elao autour des nouveautés CSS modernes. Trois articles publiés à ce jour, d'autres en préparation. L'exercice combine veille active, expérimentations en POC, et restitution pédagogique pour un public de développeurs front."},
+  {"key": "meetup", "nom": "Meetup bonnes pratiques CSS", "famille": "Articles et meetup", "cadre": "", "dates": "Fev. 2020 - Mars 2020", "statut": "Terminé", "techs": "", "image": "assets/projects/meetup.jpg", "alt": "Diapo d'entrée de mon meetup CSS sur des Tips'n'Tricks ainsi que sur l'Atomic CSS", "texte": ""},
+  {"key": "books", "nom": "Ecriture de romans fantasy", "famille": "Hors code", "cadre": "", "dates": "Mars 2023 - Aujourd'hui", "statut": "En cours", "techs": "", "image": "assets/projects/books.jpg", "alt": "Image d'un livre et d'une plume à encre", "texte": ""},
+  {"key": "drawing", "nom": "Dessin et Chara Design", "famille": "Hors code", "cadre": "", "dates": "Depuis mes 6 ans", "statut": "En cours", "techs": "", "image": "assets/projects/drawing.jpg", "alt": "Autoportrait", "texte": ""},
+  {"key": "mao", "nom": "MAO - Composition musicale orchestrale", "famille": "Hors code", "cadre": "", "dates": "Occasionnellement", "statut": "En pause", "techs": "", "image": "assets/projects/mao.jpg", "alt": "Photo de nuée par Daniel Biber, miniature de la musique \"Nuée\" composée par moi-même", "texte": ""},
+  {"key": "langs", "nom": "Devenir trilingue", "famille": "Hors code", "cadre": "", "dates": "2022 - Aujourd'hui", "statut": "En cours", "techs": "", "image": "assets/projects/langs.jpg", "alt": "Drapeaux", "texte": ""},
+  {"key": "tcg", "nom": "Jeu de cartes à collectionner (TCG)", "famille": "Hors code", "cadre": "", "dates": "Oct. 2019", "statut": "En pause", "techs": "", "image": "assets/projects/tcg.jpg", "alt": "Illustrations de cartes réalisées par mon frère", "texte": ""}
+];
+const FAMILLES = ['Projets clients', 'Projets perso', 'Articles et meetup', 'Hors code'];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { famille: null, choisi: null }; }
+  renderVals() {
+    const base = (this.props.vue ?? 'tous') === 'sansimage' ? 'cockpit360' : 'miooz';
+    const filtre = this.state.famille;
+    const cle = this.state.choisi ?? (filtre ? PROJETS.find((p) => p.famille === filtre).key : base);
+    const c = PROJETS.find((p) => p.key === cle);
+    const familles = FAMILLES.map((nom) => {
+      const on = filtre === nom;
+      const liste = PROJETS.filter((p) => p.famille === nom);
+      return {
+        nom: nom, total: liste.length, on: on, ouvert: !filtre || on,
+        bg: on ? 'var(--color-beige-300)' : 'transparent', fg: on ? '#292524' : '#fafaf9',
+        pick: () => this.setState({ famille: on ? null : nom, choisi: null }),
+        projets: liste.map((p, i) => ({
+          nom: p.nom, on: p.key === cle, cur: p.key === cle ? 'true' : undefined,
+          bg: p.key === cle ? 'var(--color-beige-300)' : 'transparent', fg: p.key === cle ? '#292524' : '#fafaf9',
+          voir: () => { if (p.key !== this.state.choisi) this.setState({ choisi: p.key }); }
+        }))
+      };
+    });
+    return {
+      gauche: [familles[0], familles[2]],
+      droite: [familles[1], familles[3]],
+      decal: '120px',
+      v: Object.assign({}, c, { avecImage: !!c.image, sansImage: !c.image, aCadre: !!c.cadre, aTechs: !!c.techs, corps: !c.image ? '84px' : c.nom.length > 30 ? '40px' : '50px' })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,4 +1,46 @@
 {
+  "archived": [
+    {
+      "at": "2026-12-24T09:05:00Z",
+      "files": [
+        "StackP1StackDesktop.dc.html",
+        "StackP1StackMobile.dc.html"
+      ],
+      "group": "piste-1",
+      "path": "docs/design/stack/archive/piste-1/",
+      "reason": "rejected"
+    },
+    {
+      "at": "2026-12-24T09:05:00Z",
+      "files": [
+        "StackP2StackDesktop.dc.html",
+        "StackP2StackMobile.dc.html"
+      ],
+      "group": "piste-2",
+      "path": "docs/design/stack/archive/piste-2/",
+      "reason": "rejected"
+    },
+    {
+      "at": "2026-12-24T09:05:00Z",
+      "files": [
+        "StackP3StackDesktop.dc.html",
+        "StackP3StackMobile.dc.html"
+      ],
+      "group": "piste-3",
+      "path": "docs/design/stack/archive/piste-3/",
+      "reason": "rejected"
+    },
+    {
+      "at": "2026-12-24T09:05:00Z",
+      "files": [
+        "StackP4StackDesktop.dc.html",
+        "StackP4StackMobile.dc.html"
+      ],
+      "group": "piste-4",
+      "path": "docs/design/stack/archive/piste-4/",
+      "reason": "rejected"
+    }
+  ],
   "canvas": "https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1",
   "chosen": null,
   "comments": null,

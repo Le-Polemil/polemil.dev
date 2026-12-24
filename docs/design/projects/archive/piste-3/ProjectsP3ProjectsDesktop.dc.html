@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Projets</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="ds/polemil-dev/fonts.css">
+<style>body{margin:0}
+.mi{font-family:"Material Icons Rounded";font-weight:400;font-style:normal;display:inline-block;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:"liga";flex:none}
+a.n,button.f{color:inherit;text-decoration:none;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
+a.n:hover .u,button.f:hover .u,a.n[aria-current] .u{text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.14em}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor !important;outline-offset:3px}
+a.in:focus-visible{outline-offset:-6px}
+.w button:focus-visible{outline-color:#fafaf9 !important}
+h1,h2,h3,ul,dl,dd,p{margin:0;padding:0}ul{list-style:none}</style>
+</helmet>
+<div data-route="/projects" style="box-sizing: border-box; width: 1440px; background: var(--color-purplish-800); color: #fafaf9; font-family: var(--font-rubikreg); font-size: 16px; line-height: 24px">
+<header style="box-sizing: border-box; display: flex; align-items: center; gap: 72px; height: 88px; padding: 0 40px; background: var(--color-purplish-800); color: #fafaf9">
+<div style="flex: none"><dc-import name="Logo" bare="{{ true }}" device="desktop" animate="{{ false }}" hint-size="190px,48px"></dc-import></div>
+<div style="flex: 1 1 0%; min-width: 0"><dc-import name="ProjectsP3Tabs" bare="{{ true }}" device="desktop" hint-size="100%,44px"></dc-import></div>
+</header>
+<sc-if value="{{ tous }}" hint-placeholder-val="{{ true }}">
+<main style="display: grid; grid-template: 'a a b' 510px 'd i b' 185px 'd c c' 117px / 700px 200px 540px">
+<div style="box-sizing: border-box; grid-area: i; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #292524; color: #fafaf9"><h1 style="font-family: var(--font-archivo); font-weight: 400; font-size: 34px; line-height: 34px; letter-spacing: -0.02em"><span style="display: block; font-size: 124px; line-height: 104px; letter-spacing: -0.05em">27</span> projets</h1></div>
+<section aria-label="Projets clients" style="box-sizing: border-box; grid-area: a; min-width: 0; display: flex; flex-direction: column; padding: 12px 40px 24px; background: var(--color-purplish-800); color: #fafaf9">
+<h2 style="flex: none; font-size: 24px; line-height: 40px; font-family: var(--font-rubikbold); font-weight: 400"><button type="button" class="f" aria-pressed="false" style="display: inline-flex; align-items: center; gap: 12px; font: inherit; line-height: inherit"><span class="u">Projets clients</span> <span style="font-family: var(--font-archivo); font-weight: 400; font-size: 40px">11</span><span aria-hidden="true" class="mi" style="font-size: 22px">open_in_full</span></button></h2><ul style="margin-top: 6px">
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 68px; line-height: 64px; letter-spacing: -0.02em"><span class="u">Miooz</span> <span style="font-size: 28px; line-height: 1; white-space: nowrap">(Musique &amp; Music)</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 68px; line-height: 64px; letter-spacing: -0.02em"><span class="u">Panneau Pocket</span> <span style="font-size: 28px; line-height: 1; white-space: nowrap">— SAG</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 68px; line-height: 64px; letter-spacing: -0.02em"><span class="u">Ansara</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 68px; line-height: 64px; letter-spacing: -0.02em"><span class="u">Sunzil Solae</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 68px; line-height: 64px; letter-spacing: -0.02em"><span class="u">Cockpit 360</span></a></li>
+</ul><ul style="display: grid; grid-template-columns: 300px 1fr; column-gap: 24px; margin-top: auto">
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 22px; line-height: 30px; letter-spacing: -0.02em"><span class="u">UNAYA</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 22px; line-height: 30px; letter-spacing: -0.02em"><span class="u">Refonte de l&#x27;app interne chez Cultura</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 22px; line-height: 30px; letter-spacing: -0.02em"><span class="u">Concertations Make.org</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 22px; line-height: 30px; letter-spacing: -0.02em"><span class="u">Sondages internes CGT</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 22px; line-height: 30px; letter-spacing: -0.02em"><span class="u">Medicofi</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 22px; line-height: 30px; letter-spacing: -0.02em"><span class="u">Artprice</span></a></li>
+</ul>
+</section>
+<section aria-label="Projets perso" style="box-sizing: border-box; grid-area: b; min-width: 0; display: flex; flex-direction: column; padding: 12px 36px 22px; background: var(--color-greenish-400); color: #292524">
+<h2 style="flex: none; font-size: 24px; line-height: 40px; font-family: var(--font-rubikbold); font-weight: 400"><button type="button" class="f" aria-pressed="false" style="display: inline-flex; align-items: center; gap: 12px; font: inherit; line-height: inherit"><span class="u">Projets perso</span> <span style="font-family: var(--font-archivo); font-weight: 400; font-size: 40px">9</span><span aria-hidden="true" class="mi" style="font-size: 22px">open_in_full</span></button></h2><ul style="display: flex; flex-direction: column; justify-content: space-between; flex: 1; margin-top: 8px">
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 42px; line-height: 58px; letter-spacing: -0.02em"><span class="u">cV2 - Refonte du CV</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 42px; line-height: 58px; letter-spacing: -0.02em"><span class="u">View Transition</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 42px; line-height: 58px; letter-spacing: -0.02em"><span class="u">Colibri</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 42px; line-height: 58px; letter-spacing: -0.02em"><span class="u">Boardgame</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 42px; line-height: 58px; letter-spacing: -0.02em"><span class="u">Bhuumi.land</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 42px; line-height: 58px; letter-spacing: -0.02em"><span class="u">KROWNS</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 42px; line-height: 58px; letter-spacing: -0.02em"><span class="u">MueJS</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 42px; line-height: 58px; letter-spacing: -0.02em"><span class="u">SandBox</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 42px; line-height: 58px; letter-spacing: -0.02em"><span class="u">CV version site web</span></a></li>
+</ul>
+</section>
+<section aria-label="Articles et meetup" style="box-sizing: border-box; grid-area: c; min-width: 0; display: flex; flex-direction: column; padding: 14px 36px; background: var(--color-beige-300); color: #292524">
+<h2 style="flex: none; font-size: 24px; line-height: 40px; font-family: var(--font-rubikbold); font-weight: 400"><button type="button" class="f" aria-pressed="false" style="display: inline-flex; align-items: center; gap: 12px; font: inherit; line-height: inherit"><span class="u">Articles et meetup</span> <span style="font-family: var(--font-archivo); font-weight: 400; font-size: 40px">2</span><span aria-hidden="true" class="mi" style="font-size: 22px">open_in_full</span></button></h2><ul style="display: flex; justify-content: space-between; margin-top: 8px">
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 26px; line-height: 36px; letter-spacing: -0.02em"><span class="u">Articles CSS</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 26px; line-height: 36px; letter-spacing: -0.02em"><span class="u">Meetup bonnes pratiques CSS</span></a></li>
+</ul>
+</section>
+<section aria-label="Hors code" style="box-sizing: border-box; grid-area: d; min-width: 0; display: flex; flex-direction: column; padding: 18px 40px 22px; background: var(--color-khaki-900); color: #fafaf9">
+<h2 style="flex: none; font-size: 24px; line-height: 40px; font-family: var(--font-rubikbold); font-weight: 400"><button type="button" class="f" aria-pressed="false" style="display: inline-flex; align-items: center; gap: 12px; font: inherit; line-height: inherit"><span class="u">Hors code</span> <span style="font-family: var(--font-archivo); font-weight: 400; font-size: 40px">5</span><span aria-hidden="true" class="mi" style="font-size: 22px">open_in_full</span></button></h2><ul style="display: flex; flex-direction: column; justify-content: space-between; flex: 1; margin-top: 8px">
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 27px; line-height: 38px; letter-spacing: -0.02em"><span class="u">Ecriture de romans fantasy</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 27px; line-height: 38px; letter-spacing: -0.02em"><span class="u">Dessin et Chara Design</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 27px; line-height: 38px; letter-spacing: -0.02em"><span class="u">MAO - Composition musicale orchestrale</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 27px; line-height: 38px; letter-spacing: -0.02em"><span class="u">Devenir trilingue</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 27px; line-height: 38px; letter-spacing: -0.02em"><span class="u">Jeu de cartes à collectionner (TCG)</span></a></li>
+</ul>
+</section>
+</main>
+</sc-if>
+<sc-if value="{{ horscode }}" hint-placeholder-val="{{ false }}">
+<main style="display: grid; grid-template: 'a a b' 128px 'd i b' 372px 'd c c' 312px / 940px 200px 300px">
+<div style="box-sizing: border-box; grid-area: i; display: flex; flex-direction: column; justify-content: space-between; padding: 24px 12px 16px; background: #292524; color: #fafaf9"><h1 style="font-family: var(--font-archivo); font-weight: 400; font-size: 34px; line-height: 34px; letter-spacing: -0.02em"><span style="display: block; font-size: 124px; line-height: 104px; letter-spacing: -0.05em">27</span> projets</h1><button type="button" class="f" style="display: flex; align-items: center; gap: 6px; min-height: 44px; white-space: nowrap; font-size: 17px; line-height: 24px; font-family: var(--font-rubikbold); font-weight: 400"><span aria-hidden="true" class="mi" style="font-size: 20px">arrow_back</span><span class="u">Tous les projets</span></button></div>
+<section aria-label="Projets clients" style="box-sizing: border-box; grid-area: a; min-width: 0; display: flex; flex-direction: column; padding: 0 40px 16px; background: var(--color-purplish-800); color: #fafaf9">
+<h2 style="flex: none; font-size: 24px; line-height: 40px; font-family: var(--font-rubikbold); font-weight: 400"><button type="button" class="f" aria-pressed="false" style="display: inline-flex; align-items: center; gap: 12px; font: inherit; line-height: inherit"><span class="u">Projets clients</span> <span style="font-family: var(--font-archivo); font-weight: 400; font-size: 40px">11</span><span aria-hidden="true" class="mi" style="font-size: 22px">open_in_full</span></button></h2><ul style="display: flex; flex-wrap: wrap; column-gap: 24px; margin-top: 8px">
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 16px; line-height: 26px; letter-spacing: -0.02em"><span class="u">Miooz (Musique &amp; Music)</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 16px; line-height: 26px; letter-spacing: -0.02em"><span class="u">Panneau Pocket — SAG</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 16px; line-height: 26px; letter-spacing: -0.02em"><span class="u">Ansara</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 16px; line-height: 26px; letter-spacing: -0.02em"><span class="u">Sunzil Solae</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 16px; line-height: 26px; letter-spacing: -0.02em"><span class="u">Cockpit 360</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 16px; line-height: 26px; letter-spacing: -0.02em"><span class="u">UNAYA</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 16px; line-height: 26px; letter-spacing: -0.02em"><span class="u">Refonte de l&#x27;app interne chez Cultura</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 16px; line-height: 26px; letter-spacing: -0.02em"><span class="u">Concertations Make.org</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 16px; line-height: 26px; letter-spacing: -0.02em"><span class="u">Sondages internes CGT</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 16px; line-height: 26px; letter-spacing: -0.02em"><span class="u">Medicofi</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 16px; line-height: 26px; letter-spacing: -0.02em"><span class="u">Artprice</span></a></li>
+</ul>
+</section>
+<section aria-label="Projets perso" style="box-sizing: border-box; grid-area: b; min-width: 0; display: flex; flex-direction: column; padding: 12px 28px 16px; background: var(--color-greenish-400); color: #292524">
+<h2 style="flex: none; font-size: 24px; line-height: 40px; font-family: var(--font-rubikbold); font-weight: 400"><button type="button" class="f" aria-pressed="false" style="display: inline-flex; align-items: center; gap: 12px; font: inherit; line-height: inherit"><span class="u">Projets perso</span> <span style="font-family: var(--font-archivo); font-weight: 400; font-size: 40px">9</span><span aria-hidden="true" class="mi" style="font-size: 22px">open_in_full</span></button></h2><ul style="display: flex; flex-direction: column; justify-content: space-between; flex: 1; margin-top: 8px">
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 20px; line-height: 32px; letter-spacing: -0.02em"><span class="u">cV2 - Refonte du CV</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 20px; line-height: 32px; letter-spacing: -0.02em"><span class="u">View Transition</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 20px; line-height: 32px; letter-spacing: -0.02em"><span class="u">Colibri</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 20px; line-height: 32px; letter-spacing: -0.02em"><span class="u">Boardgame</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 20px; line-height: 32px; letter-spacing: -0.02em"><span class="u">Bhuumi.land</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 20px; line-height: 32px; letter-spacing: -0.02em"><span class="u">KROWNS</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 20px; line-height: 32px; letter-spacing: -0.02em"><span class="u">MueJS</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 20px; line-height: 32px; letter-spacing: -0.02em"><span class="u">SandBox</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 20px; line-height: 32px; letter-spacing: -0.02em"><span class="u">CV version site web</span></a></li>
+</ul>
+</section>
+<section aria-label="Articles et meetup" style="box-sizing: border-box; grid-area: c; min-width: 0; display: flex; flex-direction: column; padding: 24px 28px; background: var(--color-beige-300); color: #292524">
+<h2 style="flex: none; font-size: 24px; line-height: 40px; font-family: var(--font-rubikbold); font-weight: 400"><button type="button" class="f" aria-pressed="false" style="display: inline-flex; align-items: center; gap: 12px; font: inherit; line-height: inherit"><span class="u">Articles et meetup</span> <span style="font-family: var(--font-archivo); font-weight: 400; font-size: 40px">2</span><span aria-hidden="true" class="mi" style="font-size: 22px">open_in_full</span></button></h2><ul style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px">
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 26px; line-height: 34px; letter-spacing: -0.02em"><span class="u">Articles CSS</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: inline-block; font-family: var(--font-archivo); font-weight: 400; font-size: 26px; line-height: 34px; letter-spacing: -0.02em"><span class="u">Meetup bonnes pratiques CSS</span></a></li>
+</ul>
+</section>
+<section aria-label="Hors code" style="box-sizing: border-box; grid-area: d; min-width: 0; display: flex; flex-direction: column; padding: 20px 40px 28px; background: var(--color-khaki-900); color: #fafaf9">
+<h2 style="flex: none; font-size: 32px; line-height: 56px; font-family: var(--font-rubikbold); font-weight: 400"><button type="button" class="f" aria-pressed="true" style="display: inline-flex; align-items: center; gap: 12px; font: inherit; line-height: inherit"><span class="u">Hors code</span> <span style="font-family: var(--font-archivo); font-weight: 400; font-size: 56px">5</span><span aria-hidden="true" class="mi" style="font-size: 30px">close_fullscreen</span></button></h2><ul style="display: flex; flex-direction: column; justify-content: space-between; flex: 1; margin-top: 12px">
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: block; font-family: var(--font-archivo); font-weight: 400; font-size: 42px; line-height: 46px; letter-spacing: -0.02em"><span class="u">Ecriture de romans fantasy</span><span style="display: block; font-family: var(--font-rubikreg); font-size: 18px; line-height: 26px; letter-spacing: 0">Mars 2023 - Aujourd&#x27;hui <span aria-hidden="true">/</span> En cours</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: block; font-family: var(--font-archivo); font-weight: 400; font-size: 42px; line-height: 46px; letter-spacing: -0.02em"><span class="u">Dessin et Chara Design</span><span style="display: block; font-family: var(--font-rubikreg); font-size: 18px; line-height: 26px; letter-spacing: 0">Depuis mes 6 ans <span aria-hidden="true">/</span> En cours</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: block; font-family: var(--font-archivo); font-weight: 400; font-size: 42px; line-height: 46px; letter-spacing: -0.02em"><span class="u">MAO - Composition musicale orchestrale</span><span style="display: block; font-family: var(--font-rubikreg); font-size: 18px; line-height: 26px; letter-spacing: 0">Occasionnellement <span aria-hidden="true">/</span> En pause</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: block; font-family: var(--font-archivo); font-weight: 400; font-size: 42px; line-height: 46px; letter-spacing: -0.02em"><span class="u">Devenir trilingue</span><span style="display: block; font-family: var(--font-rubikreg); font-size: 18px; line-height: 26px; letter-spacing: 0">2022 - Aujourd&#x27;hui <span aria-hidden="true">/</span> En cours</span></a></li>
+<li><a class="n" href="ProjectsP3ProjetDesktop.dc.html" style="display: block; font-family: var(--font-archivo); font-weight: 400; font-size: 42px; line-height: 46px; letter-spacing: -0.02em"><span class="u">Jeu de cartes à collectionner (TCG)</span><span style="display: block; font-family: var(--font-rubikreg); font-size: 18px; line-height: 26px; letter-spacing: 0">Oct. 2019 <span aria-hidden="true">/</span> En pause</span></a></li>
+</ul>
+</section>
+</main>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"vue": {"editor": "enum", "options": ["tous", "horscode"], "default": "tous"}, "$preview": {"width": 1440, "height": 900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const v = this.props.vue ?? 'tous';
+    return { tous: v !== 'horscode', horscode: v === 'horscode' };
+  }
+}
+</script>
+</body>
+</html>
