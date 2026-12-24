@@ -381,5 +381,25 @@ export interface Pages {
     }
     said: ContactLines
   }
+  privacy: {
+    headTitle: string
+    /** One entry per line. */
+    title: string[]
+    /** Text of the link to this page. */
+    link: string
+    count: Record<
+      | "title"
+      | "text"
+      | "counted"
+      | "refused"
+      | "byBrowser"
+      | "refuse"
+      | "accept",
+      string
+    >
+    form: { title: string; text: string }
+    browser: { title: string; text: string }
+    rights: { title: string; text: string }
+  }
   "404": { title: string; subTitle: string }
 }
