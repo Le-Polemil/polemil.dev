@@ -22,7 +22,7 @@ labels:
 clients:
   title: Projets clients
   # Écrits en grand. Le premier s'affiche à l'ouverture de la page.
-  large: [unaya, panneaupocket, foodemotion, ansara, sunzil, cultura]
+  large: [unaya, panneaupocket, rix, foodemotion, ansara, sunzil, cultura]
   small: [miooz, cockpit360, makeorg, cgt, medicofi, artprice]
 personal:
   title: Projets perso
