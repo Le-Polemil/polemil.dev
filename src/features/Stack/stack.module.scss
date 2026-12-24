@@ -11,8 +11,9 @@
 // `column-gap` and `padding-right` are read by useWheel: the space between the
 // disc and the names, and the one kept on the right of the large name.
 .main {
-  --x: 4vw;
   --radius: min(33vw, 12.5rem);
+  // The edge of the screen cuts the disc near its middle.
+  --x: calc(var(--radius) * 0.12);
 
   position: relative;
   flex: 1;
@@ -35,8 +36,7 @@
   }
 
   @include desktop {
-    --x: 15vw;
-    --radius: min(40vh, 23vw);
+    --radius: min(42vh, 26vw);
     min-height: 0;
     column-gap: u(34px);
     padding-right: u(40px);
@@ -60,8 +60,8 @@
   place-items: center;
   width: calc(2 * var(--radius));
   height: calc(2 * var(--radius));
-  // Centres the text in the part of the disc that is on the screen.
-  padding-left: calc(var(--radius) - var(--x));
+  // Centres the text between the edge of the screen and the curve.
+  padding: 0 calc(var(--radius) * 0.025) 0 calc(var(--radius) - var(--x));
   border-radius: 50%;
   background: #1c1917;
   color: #fafaf9;
@@ -76,50 +76,28 @@
 }
 
 .hub {
-  position: relative;
-
   strong {
     display: block;
     font-family: Archivo;
-    font-size: calc(var(--radius) * 0.58);
+    font-size: calc(var(--radius) * 0.6);
     font-weight: 400;
     line-height: 0.9;
   }
 
-  // Out of the flow: the number stays level with the large name.
   span {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    white-space: nowrap;
-    translate: -50% 0;
+    display: block;
+    // Makes up for the empty space above the number.
+    padding-bottom: calc(var(--radius) * 0.03);
     font-family: RubikBold;
-    font-size: 1rem;
+    font-size: max(1rem, calc(var(--radius) * 0.12));
     line-height: 1.3;
   }
 
   p {
-    padding-inline: 1rem 0.875rem;
+    padding-inline: calc(var(--radius) * 0.1);
     font-family: Archivo, RubikBold;
     font-size: max(0.9375rem, calc(var(--radius) * 0.13));
     line-height: 1.2;
-    text-align: left;
-  }
-
-  @include desktop {
-    strong {
-      font-size: calc(var(--radius) * 0.9);
-    }
-
-    span {
-      font-size: calc(var(--radius) * 0.13);
-    }
-
-    p {
-      padding-inline: calc(var(--radius) * 0.22);
-      font-size: calc(var(--radius) * 0.19);
-      text-align: center;
-    }
   }
 }
 
