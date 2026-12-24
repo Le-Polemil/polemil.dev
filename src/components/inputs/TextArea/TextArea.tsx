@@ -3,6 +3,8 @@ import { TextareaHTMLAttributes } from "react"
 
 interface ITextAreaText extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string
+  /** For the field itself, `className` being for its label. */
+  inputClassName?: string
 }
 
 /**
@@ -11,13 +13,14 @@ interface ITextAreaText extends TextareaHTMLAttributes<HTMLTextAreaElement> {
 export default function TextArea({
   label = "Label",
   className,
+  inputClassName,
   placeholder,
   ...inputProps
 }: ITextAreaText) {
   return (
     <label className={cN("input-group relative", className)}>
       <textarea
-        className="input w-full h-full border-4"
+        className={cN("input w-full h-full border-4", inputClassName)}
         {...inputProps}
         placeholder={placeholder ?? " "}
       />
