@@ -11,6 +11,8 @@ export interface Egg {
    * comes out from the bottom of the window.
    */
   anchor?: string
+  /** Runs with public/images/dogs/gallop.webp, 8 frames of Flóki, then sits. */
+  gallops?: boolean
 }
 
 /**
@@ -20,7 +22,7 @@ export interface Egg {
  * public/images/dogs, named after the key, with the dog at the bottom.
  */
 export const EGGS: Egg[] = [
-  { key: "ball", pose: "run" },
+  { key: "ball", pose: "run", gallops: true },
   { key: "languages", pose: "head" },
   { key: "wheel", pose: "run" },
   { key: "steps", pose: "sit", anchor: "steps" },
