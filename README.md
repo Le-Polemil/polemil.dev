@@ -72,13 +72,17 @@ The languages are listed in `src/content/locales.js`. Visitors arriving on the h
 
 To keep spam out, a hidden field traps bots and the server forwards at most 10 messages every 10 minutes.
 
-## Visit counter
+## Visit statistics
 
-Each page seen adds one to the totals of the day: visits, pages, sites people come from, languages, phones or computers. `/api/visit` shows them in one Discord message per day, updated at most every 5 minutes. Set the address of its webhook in the `VISITS_WEBHOOK_URL` environment variable of the server, separate from the contact one. Without it, nothing is counted.
+The browser tells `/api/visit` which pages are seen, for how long, how far they are scrolled and which links are followed. The server passes it on to [Matomo](https://matomo.org), self-hosted. Without the three variables below, or if Matomo is down, nothing is counted and the site works the same.
 
-It is made to need no consent banner, so keep it that way: no IP address, no cookie or identifier, no time of a visit, no link between two pages seen by the same person. The price is that a visitor who comes back counts as a new visit. Visitors can refuse on `/privacy`; Do Not Track and Global Privacy Control are respected, and bots that say so are ignored.
+| Variable of the server | Value |
+| --- | --- |
+| `MATOMO_URL` | Address of Matomo |
+| `MATOMO_SITE_ID` | Number of the site in Matomo |
+| `MATOMO_TOKEN` | Token of a Matomo user with the admin right on that site. A secret: keep it out of the repository |
 
-The totals live in memory: after a restart, a second message starts for the same day, and up to 5 minutes of visits are lost.
+It is made to need no consent banner, following the [conditions of the CNIL](https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience), so keep it that way: no cookie or lasting identifier, no full IP address, only the name of the site people come from, nothing after the `?` of a link, and nothing typed in the contact form. Matomo must stay in its CNIL mode. Visitors can refuse on `/privacy`; Do Not Track and Global Privacy Control are respected.
 
 ## Running locally
 
