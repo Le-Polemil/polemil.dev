@@ -1,9 +1,9 @@
 ---
 name: Rix
 subTitle: Le site et le blog de Rix, spécialiste de l’infogérance cloud.
-summary: Le site et le blog de Rix, qui héberge et exploite des applications web pour ses clients. Je travaille sur les composants et sur leur intégration aux pages.
+summary: Le site et le blog de Rix, qui héberge et exploite des applications web pour ses clients. J’ai travaillé sur la refonte du site.
 company: Elao
-role: Composants et intégration des pages
+role: Refonte du site
 status: En cours
 dateInfos: Depuis septembre 2026
 link: https://rix.fr
@@ -23,4 +23,4 @@ features:
     - On consulte les offres d’emploi et on contacte l’équipe.
 ---
 
-Rix héberge et exploite des applications web pour ses clients. Son site présente ses offres, ses cas clients, son blog et ses offres d’emploi. Dans ce projet d’Elao, je travaille sur les composants et sur leur intégration aux pages, générées avec Symfony.
+Rix héberge et exploite des applications web pour ses clients. Son site présente ses offres, ses cas clients, son blog et ses offres d’emploi. Dans ce projet d’Elao, j’ai travaillé sur la refonte du site.
