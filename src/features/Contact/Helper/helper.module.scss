@@ -1,0 +1,118 @@
+@use "../../../styles/blocks" as *;
+
+$ink: #292524;
+$paper: #fafaf9;
+$page: #f87171;
+
+.root {
+  position: relative;
+  display: flex;
+  flex: auto;
+  flex-direction: column;
+}
+
+// The place he moves in, from its top left corner.
+.strip {
+  z-index: 11;
+  pointer-events: none;
+
+  // Above the card, and in sight while the fields scroll under it.
+  @include mobile {
+    position: sticky;
+    top: 0;
+    height: 4.5rem;
+    background: $page;
+
+    // The same margin as the card.
+    @media (min-width: 768px) {
+      padding-inline: 5rem;
+    }
+  }
+  @include desktop {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.polemil {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  color: $paper;
+  font-size: 0.875rem;
+  line-height: 1.35;
+
+  > svg {
+    position: relative;
+    z-index: 1;
+    display: block;
+    overflow: visible;
+    fill: $ink;
+    stroke: $paper;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    transform-origin: 10px 10px;
+  }
+  > span {
+    position: absolute;
+    top: 19px;
+    left: 19px;
+    padding: 4px 9px;
+    border-radius: 3px 12px 12px;
+    background: $ink;
+    font-family: RubikBold;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+  }
+
+  // His name comes once the balloon has burst.
+  &[data-state="away"] {
+    visibility: hidden;
+  }
+  &:not([data-state="here"]) > span {
+    opacity: 0;
+  }
+  &[data-grabbing="true"] {
+    > svg {
+      scale: 0.85;
+    }
+    > p {
+      opacity: 0;
+    }
+  }
+}
+
+.said {
+  position: absolute;
+  padding: 0.5rem 0.75rem;
+  border-radius: 14px;
+  background: $paper;
+  box-shadow: 0 4px 16px rgb(41 37 36 / 19%);
+  color: $ink;
+  font-family: RubikBold;
+  transition: opacity 0.25s;
+
+  &[data-on="false"] {
+    opacity: 0;
+  }
+
+  @include mobile {
+    top: -4px;
+    left: 6.75rem;
+    width: max-content;
+    max-width: min(20rem, 100vw - 11.5rem);
+  }
+  @include desktop {
+    top: 50px;
+    left: -8px;
+    width: max-content;
+    max-width: 11.25rem;
+
+    &[data-above="true"] {
+      top: auto;
+      bottom: calc(100% + 8px);
+    }
+  }
+}
