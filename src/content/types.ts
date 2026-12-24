@@ -381,12 +381,19 @@ export interface Pages {
     }
     said: ContactLines
   }
-  privacy: {
+  legal: {
     headTitle: string
     /** One entry per line. */
     title: string[]
     /** Text of the link to this page. */
     link: string
+    site: {
+      title: string
+      text: string
+      host: string
+      /** Name, address and phone number of the host, one per line. */
+      hostDetails: string[]
+    }
     count: Record<
       | "title"
       | "text"

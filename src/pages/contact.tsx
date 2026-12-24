@@ -23,7 +23,7 @@ const Lottie = dynamic(() => import("lottie-react"), { ssr: false })
 export default function Contact({
   previousRoute,
   page,
-  privacyLink,
+  legalLink,
 }: IPageProps & InferGetStaticPropsType<typeof getStaticProps>) {
   const [showThanks, setShowThanks] = useState(false)
   /** Otherwise the thanks are those of an earlier visit. */
@@ -164,10 +164,10 @@ export default function Contact({
                 />
               </Feat.Helper>
               <Link
-                href="/privacy"
+                href="/legal"
                 className="self-center py-2 font-bold underline"
               >
-                {privacyLink}
+                {legalLink}
               </Link>
             </div>
           </>
@@ -224,5 +224,5 @@ export default function Contact({
 }
 
 export const getStaticProps = staticProps("contact", (locale) => ({
-  privacyLink: getPage("privacy", locale).link,
+  legalLink: getPage("legal", locale).link,
 }))

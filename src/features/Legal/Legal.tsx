@@ -3,7 +3,7 @@ import { type CSSProperties, useEffect, useState } from "react"
 import { type Pages } from "@/content/types"
 import { AUTHOR, cN } from "@/lib"
 import { hasRefused, isRefusedByBrowser, setRefused } from "@/lib/visits"
-import css from "./privacy.module.scss"
+import css from "./legal.module.scss"
 
 type Status = "counted" | "refused" | "byBrowser"
 
@@ -12,10 +12,13 @@ const getStatus = (): Status => {
   return hasRefused() ? "refused" : "counted"
 }
 
+const getLongest = (lines: string[]) =>
+  Math.max(...lines.map((line) => line.length))
+
 const at = (i: number) => ({ "--i": i }) as CSSProperties
 
-export default function Privacy({ page }: { page: Pages["privacy"] }) {
-  const { count, form, browser, rights } = page
+export default function Legal({ page }: { page: Pages["legal"] }) {
+  const { site, count, form, browser, rights } = page
   /** Unknown until the page is in the browser. */
   const [status, setStatus] = useState<Status>()
 
@@ -28,7 +31,10 @@ export default function Privacy({ page }: { page: Pages["privacy"] }) {
 
   return (
     <main className={css.main}>
-      <h1 className={css.title}>
+      <h1
+        className={css.title}
+        style={{ "--chars": getLongest(page.title) } as CSSProperties}
+      >
         {page.title.map((line) => (
           <span key={line}>{line} </span>
         ))}
@@ -47,17 +53,28 @@ export default function Privacy({ page }: { page: Pages["privacy"] }) {
         </div>
       </section>
 
-      <section className={cN(css.block, css.form)} style={at(2)}>
+      <section className={cN(css.block, css.site)} style={at(2)}>
+        <h2>{site.title}</h2>
+        <p>{site.text}</p>
+        <p>
+          {site.host}
+          {site.hostDetails.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </p>
+      </section>
+
+      <section className={cN(css.block, css.form)} style={at(3)}>
         <h2>{form.title}</h2>
         <p>{form.text}</p>
       </section>
 
-      <section className={cN(css.block, css.browser)} style={at(3)}>
+      <section className={cN(css.block, css.browser)} style={at(4)}>
         <h2>{browser.title}</h2>
         <p>{browser.text}</p>
       </section>
 
-      <section className={cN(css.block, css.rights)} style={at(4)}>
+      <section className={cN(css.block, css.rights)} style={at(5)}>
         <h2>{rights.title}</h2>
         <p>{rights.text}</p>
         <a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a>
