@@ -8,55 +8,6 @@
   }
 }
 
-.page\:profile {
-  --picture-clamp: clamp(7.5rem, 15vw, 18rem);
-
-  /* prettier-ignore */
-  --base:
-  	"pagetitle pagetitle" minmax(2rem, auto)
-  	"photo     .        "
-  	"photo     name     "
-    "digest    digest   " auto
-    "mailBtn   mailBtn  " auto
-    "stats     stats    " 1fr
-  / auto 1fr;
-
-  /* prettier-ignore */
-  --sm:
-    "mailBtn mailBtn pagetitle pagetitle"
-  	"photo   name    name      .        " 1fr
-  	"digest  digest  digest    digest   " minmax(auto, 30vh)
-  	"stats   stats   stats     stats    "
-   / auto auto 1fr;
-
-  /* prettier-ignore */
-  --lg:
-    "mailBtn mailBtn      pagetitle pagetitle"
-    "photo   digest digest    digest   " 1fr
-    "stats   stats  stats     stats    "
-    ;
-
-  /* prettier-ignore */
-  --2xl:
-  	"mailBtn overlap pagetitle" minmax(6rem, auto)
-  	"photo   digest .        " 1fr
-  	"stats   stats  stats    "
-  / 1fr minmax(50rem, 1fr)  1fr;
-
-  .stats {
-    /* prettier-ignore */
-    --stats: 
-    "s1    empty   s2"
-    "s3    empty   s4"
-    /auto 1fr     auto;
-
-    /* prettier-ignore */
-    --stats-lg: 
-    "s1   s2   s3   s4" 
-    /1fr 1fr 1fr 1fr;
-  }
-}
-
 .page\:stack {
   /* prettier-ignore */
   --base:

@@ -1,34 +1,494 @@
-headTitle: Need a dev?
-title: Need a dev
-contactLink: Contact me
-digest:
-  job: Web developer
-  seniority: with solid experience
-  and: and
-  specialised: specialised in
-  expert: Expert in
-  degree:
-    before: Holder of a
-    name: Bachelor's degree
-    after: in computer science
-photo:
-  me: This is me :)
-  dog: And that's Flо́ki !
-langs:
-  fr: Native
-  en: Confirmed
-  ru: Notions
-stacks:
-  prefered: My favorite stack
-  other: Other techs I know well
-links:
-  cvLabel: Download my CV
-stats:
-  experience:
-    text: years' experience
-  projects:
-    text: web projects
-  technos:
-    text: technologies mastered
-  words:
-    text: words
+headTitle: Polémil, front-end lead
+page: Home
+you: You
+header:
+  read: Read it all
+  close: Close
+  sound: { on: "Sound: on", off: "Sound: off" }
+
+items:
+  name: { label: Name, tag: Name, why: "That’s my name, I like it big." }
+  photo:
+    {
+      label: Polémil and Flóki,
+      tag: Photo,
+      why: Flóki reviews everything I do.,
+    }
+  job:
+    label: Job
+    tag: Job
+    lines: [Front-end lead, at Elao_]
+    why: That’s my current job.
+  stack:
+    {
+      label: Tools,
+      tag: Tile,
+      text: "and TypeScript, expert",
+      why: That’s my speciality.,
+    }
+  career: { label: Career, tag: Career, why: Click a colour to see the job. }
+  method:
+    label: Method
+    tag: Note
+    lines: ["I design,", "AI codes,", I review it all.]
+    why: "I write the spec and draw the mockup, AI writes the code, and I review it all."
+  contact:
+    { label: Contact me, tag: Button, why: That’s the button to write to me. }
+
+career:
+  title: 9 years
+  text: of front-end, from Artprice to Elao_
+  jobs:
+    artprice: { text: "Full-stack, 2018 to 2019" }
+    pentalog: { text: "Full-stack, 2019 to 2021" }
+    abbeal: { text: "Cultura and Make.org, 2021 to 2023" }
+    freelance: { text: "Self-employed, 2023 to 2024" }
+    elao: { text: "Front-end lead, since 2024" }
+
+sections:
+  - title: Me
+    list:
+      - { name: 9 years, text: of front-end }
+      - { name: Elao_, text: I am their front-end lead }
+      - { name: Bachelor’s degree, text: in computer science }
+      - { name: "3", text: "languages: French, English, Russian" }
+      - { name: "2", text: "dogs, Flóki being one of them" }
+  - title: Method
+    list:
+      - { name: Need, text: I meet the client and learn their trade }
+      - { name: Mockup, text: in Figma or with AI }
+      - { name: Storybook, text: the source of truth }
+      - { name: AI, text: "writes the code, and I review it all" }
+      - { name: Changes, text: the mockups follow the app }
+  - title: Tools
+    list:
+      - { name: React, text: expert }
+      - { name: TypeScript, text: expert }
+      - { name: Next.js, text: runs this site }
+      - { name: Figma, text: for the mockups }
+      - { name: AI, text: "Claude, Codex, Gemini" }
+
+hint:
+  mouse: Drag a block or a colour. Double-click to type
+  touch: Drag a block or a colour. Tap a text twice to edit it
+  rewind: "Slide to watch the page being made, then carry on from any point"
+again:
+  mouse: Click again to write to me
+  touch: Tap again to write to me
+
+tools:
+  label: Tools
+  color: "Colour:"
+  colors: [ink, paper, coral, indigo, petrol, yellow, pink]
+  font: Font
+  code: Code
+  ask: Ask
+  duplicate: Duplicate
+  remove: Delete
+  format: "Page size:"
+  formats: { wide: Desktop, mid: Tablet, tall: Mobile }
+  width: Page width
+  undo: Undo
+  rewind: Rewind
+  tidy: Tidy up
+  replay: Replay
+  moment: Point in the session
+  resume: Resume here
+  contrast: Contrast
+  askTitle: Ask Polémil
+  bigger: Bigger
+  otherColor: Another colour
+  front: Make it stand out
+  why: Why this block?
+
+code:
+  background: background
+  color: color
+  font: font
+  size: size
+  copy: copy linked to its original
+  original: "original, linked copies: {count}"
+
+# One list per situation, see profile.yml for when each is used.
+said:
+  welcome:
+    [
+      "You can change everything.",
+      "Go ahead, everything moves.",
+      "Feel free to touch anything.",
+      "Make yourself at home, it all moves.",
+    ]
+  pitch:
+    [
+      "If you want to write to me, it’s here.",
+      "Drop me a line?",
+      "I’m circling it, just in case.",
+      "By the way, there’s this button.",
+      "This is how you reach me.",
+      "There, you can’t miss it now.",
+      "This one really works.",
+    ]
+  gasp: ["*gasp*", "Oh!", "*holds his breath*", "Wait…", "*freezes*"]
+  open:
+    [
+      "Oh, are you really going to click?",
+      "Ah, at last!",
+      "Is it to write to me?",
+      "Are you seriously considering it?",
+      "You’re very close now.",
+      "That’s the right button.",
+    ]
+  push:
+    [
+      "If I were you, I’d click on it.",
+      "I’m not touching anything.",
+      "Go ahead, I’m not moving.",
+      "One click and we can talk.",
+      "It’s just waiting for you.",
+      "I’m just saying.",
+      "Write to me, I’d like that.",
+    ]
+  drop:
+    [
+      "Never mind the block.",
+      "I’ll pick it up later.",
+      "That wasn’t planned.",
+      "It fell, no big deal.",
+      "Don’t look at the floor.",
+    ]
+  hold:
+    [
+      "Take your time.",
+      "Still there?",
+      "I’m getting a cramp.",
+      "I can wait.",
+      "Having second thoughts?",
+      "I’ll stop talking.",
+    ]
+  fetch:
+    [
+      "Now, where did it fall?",
+      "Right, back to work.",
+      "Picking it up.",
+      "Where was I?",
+      "Nothing broken.",
+      "Another time, then.",
+    ]
+  joy: ["Yesss!", "Yes!", "You did it!", "Great!", "See you in a second!"]
+  whistle: ["*whistles*", "*whistles innocently*", "*looks away*"]
+  busy:
+    [
+      "Hmm… is this one straight?",
+      "Let’s see about this margin…",
+      "Just checking something over here.",
+      "One pixel to the left, maybe…",
+      "Ah, that will need another look.",
+      "Don’t mind me.",
+    ]
+  busted:
+    [
+      "What?",
+      "Just passing by.",
+      "Nothing, nothing.",
+      "I was tidying it up, that’s all.",
+      "Ahem.",
+      "Forget what you saw.",
+    ]
+  excuses:
+    - ["… huh?", "What do you mean, on purpose?"]
+    - [
+        "It’s not my fault!",
+        "I meant to put it there before you left your cursor lying around.",
+      ]
+    - ["What?", "Your mouse got on top of it."]
+    - ["Me?", "I was at the other end of the page."]
+    - ["No, that’s just the layout.", "It’s been like that from the start."]
+    - ["Why are you looking at me like that?"]
+    - ["Oh, the button is under your mouse.", "Funny coincidence."]
+    - ["It must have slipped."]
+    - ["Ah, there it is.", "I was looking for it."]
+    - ["I didn’t see anything.", "And neither did you."]
+  page:
+    [
+      "Trying another layout.",
+      "What about this?",
+      "No, more like this.",
+      "Starting over.",
+      "I have another idea.",
+      "What if the photo went somewhere else?",
+      "Let’s add some air.",
+      "Hold on, I’m testing something.",
+      "I wasn’t sure about the last one.",
+      "One more and I’ll stop.",
+    ]
+  tweak:
+    [
+      "Too much.",
+      "A bit less.",
+      "There.",
+      "No, it was fine before.",
+      "Almost.",
+      "That’s better.",
+    ]
+  check:
+    [
+      "Checking on mobile.",
+      "How does it look on a phone?",
+      "Checking the small screens.",
+      "Let’s see if it holds on mobile.",
+      "Quick tablet test.",
+    ]
+  width:
+    wide:
+      [
+        "Ah, more room.",
+        "That’s more comfortable.",
+        "Room to breathe.",
+        "Back to the big screen.",
+      ]
+    mid:
+      [
+        "It still fits.",
+        "I tightened it a little.",
+        "Tablet size, that works.",
+        "A bit tight, but it fits.",
+      ]
+    tall:
+      [
+        "It works on mobile too.",
+        "I stacked everything.",
+        "Small, but it’s all there.",
+        "Everything fits, even Flóki.",
+      ]
+  proud:
+    admire:
+      [
+        "Oh, I really like what I did there!",
+        "Not bad at all, actually.",
+        "I’m fond of this page.",
+        "I should take a screenshot.",
+        "It has room to breathe.",
+        "For once, I wouldn’t change a thing.",
+      ]
+    warn:
+      [
+        "You’d better not touch what I did!",
+        "Look, don’t touch.",
+        "Nobody move, it’s perfect.",
+        "If you move a block, I’ll know.",
+        "It’s all quite fragile.",
+      ]
+    rest:
+      [
+        "I’m leaving it as it is.",
+        "There, I’m done. For now.",
+        "Taking a break.",
+        "I’ll sit down for two minutes.",
+      ]
+  dare:
+    [
+      "Oh, you dared.",
+      "I had only just sat down.",
+      "I did warn you.",
+      "Right, break’s over.",
+      "You couldn’t resist.",
+      "It was too good to last.",
+    ]
+  near:
+    [
+      "Hands off.",
+      "I can see you coming.",
+      "It’s fine where it is.",
+      "Go on, try.",
+      "You’re hesitating.",
+      "I placed that one with care.",
+      "What were you about to do?",
+      "Easy with that one.",
+    ]
+  move:
+    [
+      "Hey, that was pixel-perfect.",
+      "Fine, I’ll leave it.",
+      "It was better before.",
+      "There? Really?",
+      "Why not.",
+      "Huh, I hadn’t thought of that.",
+      "Noted.",
+    ]
+  size:
+    [
+      "Really, that size?",
+      "If it makes you happy.",
+      "At least you can see it.",
+      "A bit big, no?",
+      "All right, let’s own it.",
+    ]
+  color:
+    [
+      "Not a bad colour.",
+      "I wouldn’t have dared.",
+      "Do we keep it?",
+      "Ah, that’s different.",
+      "It suits it.",
+      "You have a good eye.",
+    ]
+  sheet:
+    [
+      "Oh, the whole page.",
+      "My orange was just fine.",
+      "Well, why not.",
+      "You don’t do things by halves.",
+      "That changes the mood.",
+    ]
+  font:
+    [
+      "I liked the other one.",
+      "Still readable, fine.",
+      "Ah, a type lover.",
+      "That one has character.",
+      "Sure, why not.",
+    ]
+  text:
+    [
+      "Proofreading…",
+      "Approved.",
+      "I couldn’t have put it better.",
+      "No typos, all good.",
+      "So you’re writing my CV now?",
+    ]
+  deleted:
+    [
+      "I liked that one.",
+      "You can undo it down there.",
+      "It was useful, though.",
+      "Well, one less.",
+      "That leaves a gap, no?",
+    ]
+  dogDeleted:
+    ["Hey, Flóki was in it!", "You don’t delete Flóki.", "Give me back my dog!"]
+  notOnDog:
+    [
+      "Not on Flóki!",
+      "Flóki stays as he is.",
+      "He just had a bath, leave him alone.",
+    ]
+  copy: ["Recolour the original, the copy will follow."]
+  detached: ["Copy detached from the original."]
+  undo:
+    [
+      "Ah, you see.",
+      "Thanks.",
+      "We agree.",
+      "It was better, right?",
+      "Like it never happened.",
+    ]
+  resume: ["Carrying on from here.", "OK, picking up from there."]
+  back:
+    [
+      "Oh no, that’s enough.",
+      "Putting it back.",
+      "We couldn’t read it any more.",
+      "You again!",
+      "It was in the way.",
+      "I’m tidying up after you.",
+      "Putting it back, don’t move.",
+      "Not there, it hides everything.",
+    ]
+  lean:
+    [
+      "It’s leaning.",
+      "Straightening it.",
+      "I’m getting seasick.",
+      "There, level.",
+      "It’s a CV, not a fairground ride.",
+      "That’s better.",
+    ]
+  contrast:
+    [
+      "You can hardly see it now.",
+      "Not enough contrast, I’m changing it.",
+      "Everyone should be able to read it.",
+      "Pretty, but unreadable.",
+      "I have to squint.",
+      "I’ll keep the idea, not the colour.",
+    ]
+  yours: ["I’ll leave it to you.", "OK, it’s yours.", "Here.", "Fine, take it."]
+  yield:
+    [
+      "All right, you win.",
+      "Fine, if you like it better that way.",
+      "If you insist…",
+      "OK, I’ll leave it there.",
+      "After all, it’s up to you.",
+    ]
+  called:
+    [
+      "Yes?",
+      "Do we know each other?",
+      "Something wrong?",
+      "I’m listening.",
+      "Hm?",
+    ]
+  thrown:
+    [
+      "Hey!",
+      "Easy.",
+      "I was working.",
+      "Again?",
+      "I’m fine, I’m fine.",
+      "Do you do that to everyone?",
+      "Whoa.",
+      "I’ll be back.",
+    ]
+  onIt: ["OK, I’m on it.", "Coming.", "Let me see.", "Sure.", "Right away."]
+  catch:
+    [
+      "Got it!",
+      "Not even out of breath.",
+      "Nice try.",
+      "What are you aiming at?",
+      "Caught!",
+      "None of that here.",
+      "Just in time.",
+      "That was close.",
+    ]
+  catchDog: ["Not Flóki!", "You don’t throw the dog!", "Flóki, come back!"]
+  bigger:
+    [
+      "Bigger, all right.",
+      "Making it bigger.",
+      "You’ll see it from afar.",
+      "A little more…",
+    ]
+  tooBig:
+    [
+      "No, it would cover the others.",
+      "I’m out of room.",
+      "Any bigger and it pushes its neighbours.",
+    ]
+  noPaint:
+    [
+      "I’m not repainting Flóki.",
+      "Flóki already has his colour.",
+      "You don’t paint a husky.",
+    ]
+  done:
+    [
+      "There you go.",
+      "Done.",
+      "Like this?",
+      "Is that all right?",
+      "I like it better.",
+    ]
+  around:
+    [
+      "I’ll redo the page around it.",
+      "OK, I’ll make room for it.",
+      "The others will move over.",
+    ]
+  already:
+    [
+      "It already does, I think.",
+      "It can’t stand out any more.",
+      "It’s all you can see already.",
+    ]
