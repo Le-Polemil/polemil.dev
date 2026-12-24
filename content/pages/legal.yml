@@ -1,9 +1,18 @@
-headTitle: Confidentialité
+headTitle: Mentions légales
 # Une entrée par ligne.
-title: ["Vos", "données"]
-link: Ce que je fais de vos données
+title: ["Mentions", "légales"]
+link: Mentions légales et vos données
+site:
+  title: Le site
+  text: "polemil.dev est le site personnel de Paul-Emile Moreau, dit Polémil, qui le publie et en dirige la publication."
+  host: "Hébergeur :"
+  hostDetails:
+    - Hetzner Online GmbH
+    - Industriestr. 25
+    - 91710 Gunzenhausen, Allemagne
+    - "+49 9831 505-0"
 count:
-  title: Je compte les visites
+  title: "Vos données : je compte les visites"
   text: "Je regarde les pages vues, le temps passé, les liens suivis, le site d’où l’on vient, le pays, la langue, le navigateur et le type d’appareil. Aucun cookie de suivi. La fin de votre adresse IP est retirée avant d’être enregistrée. Ces chiffres restent sur mon serveur, ne servent qu’à améliorer ce site, et leur détail est effacé au bout de 25 mois au plus."
   counted: Vos visites sont comptées.
   refused: Vos visites ne sont pas comptées.
@@ -15,7 +24,7 @@ form:
   text: "Votre nom, votre e-mail ou votre numéro et votre message me sont envoyés sur Discord, un service américain. Je m’en sers seulement pour vous répondre."
 browser:
   title: Dans votre navigateur
-  text: "Le site y retient votre langue, le son, le numéro de votre dernier message, sa propre version et, si vous refusez le comptage, ce choix."
+  text: "Le site y retient votre langue, le son, le numéro de votre dernier message, sa propre version et, si vous refusez le comptage, ce choix. Le trafic du site passe aussi par Cloudflare, un service américain."
 rights:
   title: Vos droits
   text: "Pour voir, corriger ou faire effacer ce que vous m’avez envoyé, écrivez à Paul-Emile Moreau, responsable de ce site. Vous pouvez aussi saisir la CNIL."

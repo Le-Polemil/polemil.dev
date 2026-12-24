@@ -5,15 +5,16 @@
 .main {
   display: grid;
   flex: 1;
-  grid-template-areas: "title" "count" "form" "browser" "rights";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "title" "site" "count" "form" "browser" "rights";
   align-content: start;
 
   @include desktop {
-    grid-template-rows: 3fr 2fr;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: repeat(20, minmax(0, 1fr));
     grid-template-areas:
-      "title count   count "
-      "form  browser rights";
+      "title title title title title title title title count count count count count count count count count count count count"
+      "site site site site site form form form form form browser browser browser browser browser rights rights rights rights rights";
     align-content: stretch;
   }
 }
@@ -24,7 +25,8 @@
   padding: 0.25rem 1.25rem 2rem;
   background: var(--page-bg);
   font-family: Archivo, RubikBold;
-  font-size: min(15vw, 6rem);
+  // Longer words, as in Russian, get smaller letters.
+  font-size: min(15vw, 130vw / var(--chars), 6rem);
   line-height: 1;
 
   > span {
@@ -36,7 +38,7 @@
     flex-direction: column;
     justify-content: center;
     padding: 0 0 0 u(40px);
-    font-size: u(92px);
+    font-size: u(78px);
   }
 
   @include motion {
@@ -72,15 +74,15 @@
   @include desktop {
     justify-content: center;
     gap: u(16px);
-    padding: u(32px) u(40px);
+    padding: u(24px) u(32px);
 
     h2 {
-      font-size: u(30px);
+      font-size: u(26px);
     }
 
     p,
     a {
-      font-size: text(17px);
+      font-size: text(16px);
     }
   }
 
@@ -102,12 +104,11 @@
 
   @include desktop {
     h2 {
-      font-size: u(52px);
+      font-size: u(38px);
     }
 
     > p {
-      max-width: 42em;
-      font-size: text(20px);
+      font-size: text(18px);
     }
   }
 }
@@ -140,6 +141,15 @@
   &:focus-visible {
     outline: 3px solid #1c1917;
     outline-offset: 4px;
+  }
+}
+
+.site {
+  grid-area: site;
+  background: #14b8a6;
+
+  span {
+    display: block;
   }
 }
 

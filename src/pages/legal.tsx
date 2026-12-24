@@ -2,10 +2,10 @@ import { type InferGetStaticPropsType } from "next"
 
 import BlocksPage from "@/components/BlocksPage"
 import { staticProps } from "@/content/staticProps"
-import Privacy from "@/features/Privacy"
+import Legal from "@/features/Legal"
 import { type IPageProps } from "@/types"
 
-export default function PrivacyPage({
+export default function LegalPage({
   previousRoute,
   page,
 }: IPageProps & InferGetStaticPropsType<typeof getStaticProps>) {
@@ -16,10 +16,10 @@ export default function PrivacyPage({
       background="#14532d"
       color="#fafaf9"
     >
-      <Privacy page={page} />
+      <Legal page={page} />
     </BlocksPage>
   )
 }
-PrivacyPage.hasOwnHeader = true
+LegalPage.hasOwnHeader = true
 
-export const getStaticProps = staticProps("privacy")
+export const getStaticProps = staticProps("legal")
