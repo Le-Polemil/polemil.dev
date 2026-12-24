@@ -1,4 +1,4 @@
-import { CSSProperties, FormEventHandler } from "react"
+import { type CSSProperties, type FormEventHandler, useState } from "react"
 
 import Button, { Colors } from "@/components/Button"
 import Inputs from "@/components/inputs"
@@ -27,6 +27,9 @@ export default function Form({
   text,
 }: IForm) {
   const { reveal } = useEasterEggs()
+  // One way to answer is enough: each makes the other optional.
+  const [hasEmail, setHasEmail] = useState(false)
+  const [hasPhone, setHasPhone] = useState(false)
 
   return (
     <form
@@ -62,13 +65,19 @@ export default function Form({
         required
       />
 
+      <p id="contact-reach" className="area-[reach] font-bold -mb-2">
+        {text.reach}
+      </p>
+
       <Inputs.Text
         className="area-[email]"
         name="email"
         maxLength={CONTACT_MAX_LENGTHS.email}
-        label={`${text.email} *`}
+        label={text.email}
         type="email"
-        required
+        aria-describedby="contact-reach"
+        onInput={(event) => setHasEmail(!!event.currentTarget.value.trim())}
+        required={!hasPhone}
       />
 
       <Inputs.Text
@@ -77,6 +86,9 @@ export default function Form({
         maxLength={CONTACT_MAX_LENGTHS.phone}
         label={text.phone}
         type="tel"
+        aria-describedby="contact-reach"
+        onInput={(event) => setHasPhone(!!event.currentTarget.value.trim())}
+        required={!hasEmail}
         pattern="\+?[0-9 \(\).\-]{6,30}"
       />
 
@@ -86,9 +98,8 @@ export default function Form({
         maxLength={CONTACT_MAX_LENGTHS.message}
         label={text.message}
         data-egg="bark"
-        onChange={(event) =>
-          BARK.test(event.target.value) && reveal("bark")
-        }
+        onChange={(event) => BARK.test(event.target.value) && reveal("bark")}
+        inputClassName="resize-none"
       />
 
       {/* Trap for bots: the API drops the messages that fill it. */}
