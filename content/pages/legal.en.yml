@@ -3,16 +3,16 @@ title: ["Legal", "notice"]
 link: Legal notice and your data
 site:
   title: The site
-  text: "polemil.dev is the personal site of Paul-Emile Moreau, known as Polémil, who publishes it and is its publication director."
+  text: "polemil.dev is the **personal site of Paul-Emile Moreau**, known as Polémil, who publishes it and is its publication director."
   host: "Host:"
   hostDetails:
-    - Hetzner Online GmbH
+    - "**Hetzner Online GmbH**"
     - Industriestr. 25
     - 91710 Gunzenhausen, Germany
     - "+49 9831 505-0"
 count:
-  title: "Your data: I count visits"
-  text: "I look at the pages seen, the time spent, the links followed, the site people come from, the country, the language, the browser and the type of device. No tracking cookie. The end of your IP address is removed before it is saved. These figures stay on my server, only serve to improve this site, and their detail is erased after 25 months at most."
+  title: Visits
+  text: "**I count visits, without any tracking cookie**: pages seen, time spent, links followed, the site people come from, country, language, browser and type of device. The end of your IP address is removed before it is saved. These figures stay on my server, only serve to improve this site, and their detail is erased after 25 months at most."
   counted: Your visits are counted.
   refused: Your visits are not counted.
   byBrowser: "Your browser asks not to be tracked: your visits are not counted."
@@ -20,10 +20,10 @@ count:
   accept: Count me again
 form:
   title: The contact form
-  text: "Your name, your e-mail or phone number and your message are sent to me on Discord, an American service. I only use them to answer you."
+  text: "Your name, your e-mail or phone number and your message are **sent to me on Discord, an American service**. I use them **only to answer you**."
 browser:
   title: In your browser
-  text: "The site remembers your language, the sound, the number of your last message, its own version and, if you refuse to be counted, that choice. The traffic of the site also goes through Cloudflare, an American service."
+  text: "The site **remembers your language, the sound**, the number of your last message, its own version and, if you refuse to be counted, that choice. The traffic of the site **also goes through Cloudflare, an American service**."
 rights:
   title: Your rights
-  text: "To see, correct or erase what you sent me, write to Paul-Emile Moreau, who is responsible for this site. You can also complain to the CNIL, the French data protection authority."
+  text: "To **see, correct or erase** what you sent me, write to Paul-Emile Moreau, who is responsible for this site. You can also **complain to the CNIL**, the French data protection authority."
