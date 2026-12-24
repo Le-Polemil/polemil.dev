@@ -1,5 +1,5 @@
-import { motion as m } from "framer-motion"
-import { useState } from "react"
+import { motion as m, useReducedMotion } from "framer-motion"
+import { useEffect, useState } from "react"
 import { useIsomorphicLayoutEffect } from "usehooks-ts"
 
 import css from "./easterEggs.module.scss"
@@ -89,11 +89,8 @@ export default function HiddenDog({ egg, label, onCatch }: IHiddenDogProps) {
         >
           {egg.gallops && !hasArrived ? (
             <span className={css.gallop} />
-          ) : egg.loops ? (
-            <span
-              className={css.loop}
-              style={{ backgroundImage: `url(${getLoop(egg.key)})` }}
-            />
+          ) : egg.loop ? (
+            <Loop src={getLoop(egg.key)} durations={egg.loop} />
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -105,6 +102,33 @@ export default function HiddenDog({ egg, label, onCatch }: IHiddenDogProps) {
         </m.button>
       </m.div>
     </>
+  )
+}
+
+/** A drawn animation, whose frames do not all last the same time. */
+function Loop({ src, durations }: { src: string; durations: number[] }) {
+  const [frame, setFrame] = useState(0)
+  const isStill = useReducedMotion()
+  const last = durations.length - 1
+
+  useEffect(() => {
+    if (isStill) return
+    const timer = setTimeout(
+      () => setFrame(frame === last ? 0 : frame + 1),
+      durations[frame]
+    )
+    return () => clearTimeout(timer)
+  }, [frame, isStill, durations, last])
+
+  return (
+    <span
+      className={css.loop}
+      style={{
+        backgroundImage: `url(${src})`,
+        backgroundSize: `${durations.length * 100}% 100%`,
+        backgroundPositionX: `${(frame * 100) / last}%`,
+      }}
+    />
   )
 }
 

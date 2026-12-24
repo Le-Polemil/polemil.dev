@@ -13,8 +13,11 @@ export interface Egg {
   anchor?: string
   /** Runs with public/images/dogs/gallop.webp, 8 frames of Flóki, then sits. */
   gallops?: boolean
-  /** Moves with public/images/dogs/<key>-loop.webp, 8 square frames in a line. */
-  loops?: boolean
+  /**
+   * Moves with public/images/dogs/<key>-loop.webp, square frames in a line:
+   * how long each one stays, in milliseconds.
+   */
+  loop?: number[]
 }
 
 /**
@@ -27,9 +30,19 @@ export const EGGS: Egg[] = [
   { key: "ball", pose: "run", gallops: true },
   { key: "languages", pose: "head" },
   { key: "wheel", pose: "run" },
-  { key: "steps", pose: "sit", anchor: "steps", loops: true },
-  { key: "cap", pose: "sit", anchor: "cap" },
-  { key: "versions", pose: "head", anchor: "versions", loops: true },
+  { key: "steps", pose: "sit", anchor: "steps", loop: Array(8).fill(100) },
+  {
+    key: "cap",
+    pose: "sit",
+    anchor: "cap",
+    loop: [900, 160, 500, 700, 800, 160, 240, 500],
+  },
+  {
+    key: "versions",
+    pose: "head",
+    anchor: "versions",
+    loop: [480, 190, 190, 580, 190, 190, 390, 190],
+  },
   { key: "bark", pose: "head", anchor: "bark" },
   { key: "lost", pose: "sit", anchor: "lost" },
 ]
