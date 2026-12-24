@@ -202,6 +202,7 @@ export default function createCanvas(
     said = el("p", { className: "said off" })
   him.append(said)
   him.style.setProperty("--c", CORAL)
+  him.classList.add("unborn")
   const you = el(
     "div",
     { className: "cur you", innerHTML: ARROW("var(--c)"), hidden: true },
@@ -2193,6 +2194,21 @@ export default function createCanvas(
     }
     requestAnimationFrame(f)
   }
+  // He pops out of nothing: a drop spreads, shrinks and turns into him.
+  async function born(x: number, y: number) {
+    px = x
+    py = y
+    him.style.transform = `translate(${px}px,${py}px)`
+    him.classList.remove("unborn", "born")
+    void him.offsetWidth
+    him.classList.add("born")
+    tone(260, 880, 0.16, 0.12)
+    setTimeout(() => {
+      if (!dead) noise(0.05, 1500, 0.14)
+    }, 330)
+    await wait(800)
+    him.classList.remove("born")
+  }
   function beside(b: DOMRect): Point {
     // next to a box, never on it
     const o = root.getBoundingClientRect(),
@@ -3282,9 +3298,9 @@ export default function createCanvas(
 
   async function draw() {
     drawn = true
-    px = root.clientWidth * 0.9
-    py = root.clientHeight * 0.3
-    await wait(250)
+    await wait(600)
+    if (dead) return
+    await born(root.clientWidth / 2 - 50, root.clientHeight * 0.4)
     for (const it of items) {
       if (dead) return
       const q = box(it),

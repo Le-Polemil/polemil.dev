@@ -23,3 +23,89 @@ thanks:
     - On y retourne ?
   resend: Renvoyez moi un mail
   resendButton: J'ai besoin de renvoyer un mail !
+# Ce que dit Polémil, le curseur, à côté du formulaire. Il prend les phrases à tour de rôle.
+said:
+  welcome:
+    [
+      "Prenez votre temps, je ne touche à rien.",
+      "Ici, je vous laisse la main.",
+      "Je reste là si besoin.",
+      "Allez-y, je lis tout.",
+    ]
+  email:
+    [
+      "C’est à cette adresse que je vous répondrai.",
+      "Je vous répondrai là.",
+      "Une adresse que vous consultez, si possible.",
+    ]
+  # {name} : le prénom déjà écrit.
+  emailTo:
+    [
+      "Enchanté, {name}. C’est là que je vous répondrai.",
+      "{name}, c’est noté. Et votre adresse ?",
+      "Bonjour {name} ! Où est-ce que je vous réponds ?",
+    ]
+  badEmail:
+    [
+      "Il manque quelque chose dans l’adresse, non ?",
+      "Cette adresse me paraît bizarre.",
+      "Vous pouvez vérifier l’adresse ?",
+    ]
+  phone:
+    [
+      "Seulement si vous préférez qu’on s’appelle.",
+      "Le téléphone, c’est facultatif.",
+    ]
+  message:
+    [
+      "Dites-moi ce que vous cherchez, même en une phrase.",
+      "Même deux lignes, ça me va.",
+      "Racontez-moi.",
+    ]
+  # Le message est vide ou très court, puis court, puis assez long.
+  short:
+    [
+      "Un poste, un projet, une question ?",
+      "Vous pouvez m’en dire un peu plus ?",
+      "C’est à quel sujet ?",
+    ]
+  medium:
+    [
+      "Si vous avez une date en tête, dites-la aussi.",
+      "C’est un bon début.",
+      "Un lien peut aider, si vous en avez un.",
+    ]
+  long:
+    [
+      "C’est clair, vous pouvez envoyer.",
+      "J’ai tout ce qu’il me faut.",
+      "Très bien. Le bouton est juste en dessous.",
+    ]
+  missing:
+    firstname: ["Il manque votre prénom.", "Juste votre prénom, là."]
+    lastname: ["Et votre nom ?", "Il manque votre nom."]
+    email:
+      ["Sans adresse, je ne pourrai pas répondre.", "Il me faut votre adresse."]
+    phone:
+      [
+        "Ce numéro me paraît bizarre.",
+        "Vous pouvez aussi laisser le téléphone vide.",
+      ]
+  sent:
+    [
+      "Merci ! Je vous réponds vite.",
+      "Bien reçu, merci !",
+      "C’est parti. Merci !",
+    ]
+  failed:
+    [
+      "Aïe, ce n’est pas parti. Votre message n’est pas perdu.",
+      "Ça a coincé. Il reste l’e-mail.",
+    ]
+  # Le visiteur revient alors qu'il a déjà écrit.
+  again:
+    [
+      "Je l’ai bien eu, votre message.",
+      "Vous avez déjà écrit, merci !",
+      "Vous vouliez ajouter quelque chose ?",
+    ]

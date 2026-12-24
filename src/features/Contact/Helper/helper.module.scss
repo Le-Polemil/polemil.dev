@@ -1,0 +1,104 @@
+@use "../../../styles/blocks" as *;
+@use "../../../styles/polemil";
+
+@include polemil.keyframes;
+
+$ink: #292524;
+$paper: #fafaf9;
+$page: #f87171;
+
+.root {
+  position: relative;
+  display: flex;
+  flex: auto;
+  flex-direction: column;
+}
+
+.strip {
+  z-index: 11;
+  pointer-events: none;
+
+  // Above the card, and in sight while the fields scroll under it.
+  @include mobile {
+    position: sticky;
+    top: 0;
+    height: 4.5rem;
+    background: $page;
+
+    // The same margin as the card.
+    @media (min-width: 768px) {
+      padding-inline: 5rem;
+    }
+  }
+  // In the margin of the page, on the right of the card.
+  @include desktop {
+    position: absolute;
+    top: 0;
+    // The card has the same margin, and the arrow touches its edge.
+    left: calc(100% - 5rem - 1.75rem);
+  }
+}
+
+.polemil {
+  position: relative;
+  color: $paper;
+  font-size: 0.875rem;
+  line-height: 1.35;
+
+  @include desktop {
+    translate: 0 var(--top, 4rem);
+
+    @include motion {
+      transition: translate 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
+
+  > svg {
+    display: block;
+    fill: $ink;
+    stroke: $paper;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+  > span {
+    position: absolute;
+    top: 19px;
+    left: 19px;
+    padding: 4px 9px;
+    border-radius: 3px 12px 12px;
+    background: $ink;
+    font-family: RubikBold;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  // Once the page has slid in.
+  @include polemil.pop(0.55s);
+}
+
+.said {
+  position: absolute;
+  padding: 0.5rem 0.75rem;
+  border-radius: 14px;
+  background: $paper;
+  box-shadow: 0 4px 16px rgb(41 37 36 / 19%);
+  color: $ink;
+  font-family: RubikBold;
+  transition: opacity 0.25s;
+
+  &[data-on="false"] {
+    opacity: 0;
+  }
+
+  @include mobile {
+    top: 0;
+    left: 6.75rem;
+    max-width: calc(100% - 6.75rem);
+  }
+  @include desktop {
+    top: 50px;
+    left: 0;
+    width: max-content;
+    max-width: 11.25rem;
+  }
+}

@@ -21,3 +21,81 @@ thanks:
     - Shall we go again?
   resend: Send me another message
   resendButton: I need to send another message!
+# What Polémil, the cursor, says beside the form. He takes the sentences in turn.
+said:
+  welcome:
+    [
+      "Take your time, I’m not touching anything.",
+      "This page is all yours.",
+      "I’m right here if you need me.",
+      "Go ahead, I read everything.",
+    ]
+  email:
+    [
+      "That’s the address I’ll reply to.",
+      "I’ll reply there.",
+      "One you actually check, if possible.",
+    ]
+  # {name}: the first name already typed.
+  emailTo:
+    [
+      "Nice to meet you, {name}. I’ll reply there.",
+      "Got it, {name}. And your address?",
+      "Hello {name}! Where do I reply?",
+    ]
+  badEmail:
+    [
+      "Something is missing in that address, no?",
+      "That address looks odd to me.",
+      "Could you check the address?",
+    ]
+  phone: ["Only if you’d rather have a call.", "The phone number is optional."]
+  message:
+    [
+      "Tell me what you’re looking for, even in one sentence.",
+      "Two lines are fine.",
+      "Tell me about it.",
+    ]
+  # The message is empty or very short, then short, then long enough.
+  short:
+    [
+      "A job, a project, a question?",
+      "Could you tell me a bit more?",
+      "What is it about?",
+    ]
+  medium:
+    [
+      "If you have a date in mind, tell me too.",
+      "That’s a good start.",
+      "A link can help, if you have one.",
+    ]
+  long:
+    [
+      "That’s clear, you can send it.",
+      "I have everything I need.",
+      "Very good. The button is just below.",
+    ]
+  missing:
+    firstname: ["Your first name is missing.", "Just your first name, there."]
+    lastname: ["And your last name?", "Your last name is missing."]
+    email: ["Without an address, I can’t reply.", "I need your address."]
+    phone:
+      ["That number looks odd to me.", "You can also leave the phone empty."]
+  sent:
+    [
+      "Thank you! I’ll reply soon.",
+      "Got it, thank you!",
+      "Off it goes. Thank you!",
+    ]
+  failed:
+    [
+      "Ouch, it wasn’t sent. Your message isn’t lost.",
+      "Something got stuck. There’s still e-mail.",
+    ]
+  # The visitor comes back after writing.
+  again:
+    [
+      "I did get your message.",
+      "You already wrote, thank you!",
+      "Did you want to add something?",
+    ]
