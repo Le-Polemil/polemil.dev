@@ -1,49 +1,530 @@
-headTitle: Besoin d'un dev ?
-title: Besoin d'un dev
-contactLink: Me contacter
-digest:
-  job: Développeur Web
-  seniority: Confirmé
-  expert: Expert
-  and: et
-  specialised: spécialisé
-  specialty: Front-End
-  technos:
-    - React
-    - Typescript
-  degree:
-    before: Diplômé d'un
-    name: BAC+3
-    after: en informatique
-photo:
-  me: Ici c'est moi :)
-  dog: Et là c'est Flо́ki !
-langs:
-  fr: Natif
-  en: Confirmé
-  ru: Notions
-stacks:
-  prefered: Ma stack préférée
-  other: Mes autres technos phares
+# La page d'accueil : un CV à modifier comme une maquette, avec Polémil qui repasse derrière.
+headTitle: Polémil, lead front-end
+page: Accueil
+you: Vous
+header:
+  read: Tout lire
+  close: Fermer
+  sound: { on: "Son : oui", off: "Son : non" }
 links:
-  cvLabel: Télécharger mon CV
-  cv: /cv.pdf
   linkedin: https://www.linkedin.com/in/paul-emile-moreau/
   github: https://github.com/Le-Polemil
-stats:
-  experience:
-    count: 9
-    href: /timeline
-    text: ans d'expérience
-  projects:
-    count: 20
-    href: /projects
-    text: projets web
-  technos:
-    count: 23
-    href: /stack
-    text: technos domptées
-  words:
-    count: 6342
-    href: https://docs.google.com/document/d/10EXKfruj-3s_1H7w2wt2i6PjiXV682pkp-26OHBYKUg/edit?usp=sharing
-    text: mots
+
+# Les blocs de la page. `why` est la réponse à « Pourquoi ce bloc ? », `tag` leur nom dans l'encart de code.
+items:
+  name:
+    label: Nom
+    tag: Nom
+    why: C’est mon nom, je le garde en grand.
+  photo:
+    label: Polémil et Flóki
+    tag: Photo
+    why: Flóki relit tout ce que je fais.
+  job:
+    label: Poste
+    tag: Poste
+    lines: [Lead front-end, chez Elao_]
+    why: C’est mon poste actuel.
+  stack:
+    label: Outils
+    tag: Tuile
+    title: React
+    text: et TypeScript, expert
+    why: C’est ma spécialité.
+  career:
+    label: Parcours
+    tag: Parcours
+    why: Cliquez sur une couleur pour voir l’expérience.
+  method:
+    label: Méthode
+    tag: Note
+    lines: ["Je conçois,", "l’IA code,", je relis tout.]
+    why: Je fais la spec et la maquette, l’IA écrit le code, et je relis tout.
+  contact:
+    label: Me contacter
+    tag: Bouton
+    why: C’est le bouton pour m’écrire.
+
+# Le bloc du parcours : l'ensemble, puis un texte par fichier de content/jobs.
+career:
+  title: 9 ans
+  text: de front-end, d’Artprice à Elao_
+  jobs:
+    artprice: { name: Artprice, text: "Full-stack, de 2018 à 2019" }
+    pentalog: { name: Soluti, text: "Full-stack, de 2019 à 2021" }
+    abbeal: { name: Abbeal, text: "Cultura et Make.org, de 2021 à 2023" }
+    freelance: { name: Freelance, text: "À mon compte, de 2023 à 2024" }
+    elao: { name: Elao_, text: "Lead front-end, depuis 2024" }
+
+# « Tout lire » : la même chose en texte simple.
+sections:
+  - title: Moi
+    list:
+      - { name: 9 ans, text: de front-end }
+      - { name: Elao_, text: je suis lead front-end chez eux }
+      - { name: BAC+3, text: en informatique }
+      - { name: "3", text: "langues : français, anglais, russe" }
+      - { name: "2", text: "chiens, dont Flóki" }
+  - title: Méthode
+    list:
+      - { name: Besoin, text: je rencontre le client et son métier }
+      - { name: Maquette, text: sur Figma ou avec l’IA }
+      - { name: Storybook, text: la source de vérité }
+      - { name: L’IA, text: "écrit le code, et je relis tout" }
+      - { name: Évolution, text: les maquettes suivent l’application }
+  - title: Outils
+    list:
+      - { name: React, text: expert }
+      - { name: TypeScript, text: expert }
+      - { name: Next.js, text: ce site tourne avec }
+      - { name: Figma, text: pour les maquettes }
+      - { name: L’IA, text: "Claude, Codex, Gemini" }
+
+hint:
+  mouse: Glissez un bloc ou une couleur. Double-clic pour écrire
+  touch: Glissez un bloc ou une couleur. Touchez deux fois un texte pour l’écrire
+  rewind: Glissez pour revoir la page se faire, puis reprenez où vous voulez
+again:
+  mouse: Cliquez encore pour m’écrire
+  touch: Touchez encore pour m’écrire
+
+tools:
+  label: Outils
+  color: "Couleur :"
+  # Dans l'ordre des pastilles.
+  colors: [encre, papier, corail, indigo, pétrole, jaune, rose]
+  font: Police
+  code: Code
+  ask: Demander
+  duplicate: Dupliquer
+  remove: Supprimer
+  format: "Format de la page :"
+  formats: { wide: Ordinateur, mid: Tablette, tall: Mobile }
+  width: Largeur de la page
+  undo: Annuler
+  rewind: Rembobiner
+  tidy: Ranger
+  replay: Rejouer
+  moment: Moment de la séance
+  resume: Reprendre ici
+  contrast: Contraste
+  askTitle: Demandez à Polémil
+  bigger: Plus gros
+  otherColor: Une autre couleur
+  front: Mettez-le en avant
+  why: Pourquoi ce bloc ?
+
+code:
+  background: fond
+  color: couleur
+  font: police
+  size: taille
+  copy: copie liée à son original
+  original: "original, copies liées : {count}"
+
+# Ce que dit Polémil. Il prend les phrases d'une liste à tour de rôle, et pas à chaque fois.
+said:
+  welcome:
+    [
+      "Vous pouvez tout modifier.",
+      "Allez-y, tout se déplace.",
+      "Vous pouvez toucher à tout.",
+      "Faites comme chez vous, tout bouge.",
+    ]
+  pitch:
+    [
+      "Si vous voulez m’écrire, c’est là.",
+      "Un petit mot ?",
+      "Je l’entoure, au cas où.",
+      "Au fait, il y a ce bouton.",
+      "Pour me joindre, c’est ici.",
+      "Voilà, on ne peut plus le rater.",
+      "Celui-là, il marche vraiment.",
+    ]
+  # La souris est sur « Me contacter » : il s'arrête net, lâche ce qu'il portait, et attend.
+  gasp: ["*gasp*", "Oh !", "*retient son souffle*", "Attendez…", "*se fige*"]
+  open:
+    [
+      "Oh, vraiment, vous allez cliquer ?",
+      "Ah, enfin !",
+      "C’est pour m’écrire ?",
+      "Vous y pensez sérieusement ?",
+      "Vous êtes tout près, là.",
+      "C’est le bon bouton.",
+    ]
+  push:
+    [
+      "Si j’étais vous, je cliquerais dessus.",
+      "Je ne touche plus à rien.",
+      "Allez-y, je ne bouge plus.",
+      "Un clic, et on discute.",
+      "Il n’attend que vous.",
+      "Je dis ça, je ne dis rien.",
+      "Écrivez-moi, ça me fera plaisir.",
+    ]
+  drop:
+    [
+      "Tant pis pour le bloc.",
+      "Je le ramasserai après.",
+      "Ça, c’était pas prévu.",
+      "Il est tombé, ce n’est pas grave.",
+      "Ne regardez pas par terre.",
+    ]
+  hold:
+    [
+      "Prenez votre temps.",
+      "Toujours là ?",
+      "Je commence à avoir une crampe.",
+      "Je peux attendre.",
+      "Vous hésitez ?",
+      "Je ne dis plus rien.",
+    ]
+  fetch:
+    [
+      "Où est-ce qu’il est tombé, déjà ?",
+      "Bon, je reprends.",
+      "Je le ramasse.",
+      "Où en étais-je ?",
+      "Rien de cassé.",
+      "Une autre fois, alors.",
+    ]
+  joy:
+    ["Ouiii !", "Yes !", "Vous l’avez fait !", "Super !", "À tout de suite !"]
+  # Il se met à bouger le bouton « Me contacter » sous une souris immobile, l'air de rien.
+  whistle: ["*sifflote*", "*sifflote innocemment*", "*regarde ailleurs*"]
+  busy:
+    [
+      "Hmm… il est droit, celui-là ?",
+      "Voyons voir cette marge…",
+      "Je vérifie un truc par ici.",
+      "Un pixel à gauche, peut-être…",
+      "Ah, ça, il faudra le revoir.",
+      "Ne faites pas attention à moi.",
+    ]
+  busted:
+    [
+      "Quoi ?",
+      "Je passais.",
+      "Rien, rien.",
+      "Je le rangeais, c’est tout.",
+      "Hum.",
+      "Oubliez ce que vous avez vu.",
+    ]
+  # Une excuse par ligne, en une ou deux phrases.
+  excuses:
+    - ["… hein ?", "Comment ça, je l’ai fait exprès ?"]
+    - [
+        "Ce n’est pas ma faute !",
+        "J’avais prévu de le mettre là avant que vous laissiez traîner votre curseur.",
+      ]
+    - ["Quoi ?", "C’est votre souris qui s’est mise dessus."]
+    - ["Moi ?", "J’étais à l’autre bout de la page."]
+    - [
+        "Non mais c’est la mise en page, ça.",
+        "Elle est comme ça depuis le début.",
+      ]
+    - ["Pourquoi vous me regardez comme ça ?"]
+    - ["Tiens, le bouton est sous votre souris.", "Drôle de coïncidence."]
+    - ["Il a dû glisser."]
+    - ["Ah, il est là, lui ?", "Je le cherchais."]
+    - ["Je n’ai rien vu.", "Et vous non plus."]
+  # Il travaille
+  page:
+    [
+      "J’essaie une autre mise en page.",
+      "Et comme ça ?",
+      "Non, plutôt comme ça.",
+      "Je recommence.",
+      "J’ai une autre idée.",
+      "Et si je mettais la photo ailleurs ?",
+      "On va aérer un peu.",
+      "Attendez, je teste un truc.",
+      "Je n’étais pas sûr de la version d’avant.",
+      "Encore une, et j’arrête.",
+    ]
+  tweak:
+    [
+      "Trop.",
+      "Un peu moins.",
+      "Voilà.",
+      "Non, c’était bien avant.",
+      "Presque.",
+      "Là, c’est mieux.",
+    ]
+  check:
+    [
+      "Je regarde sur mobile.",
+      "Et sur un téléphone, ça donne quoi ?",
+      "Je vérifie les petits écrans.",
+      "On va voir si ça tient sur mobile.",
+      "Petit test sur tablette.",
+    ]
+  width:
+    wide:
+      [
+        "Ah, j’ai plus de place.",
+        "C’est plus confortable.",
+        "On respire.",
+        "Retour sur grand écran.",
+      ]
+    mid:
+      [
+        "Ça tient encore.",
+        "J’ai un peu resserré.",
+        "Format tablette, ça va.",
+        "Un peu juste, mais ça passe.",
+      ]
+    tall:
+      [
+        "Sur mobile, ça marche aussi.",
+        "J’ai tout mis en colonne.",
+        "C’est petit, mais tout y est.",
+        "Tout rentre, même Flóki.",
+      ]
+  # Personne ne touche à la page depuis un moment
+  proud:
+    admire:
+      [
+        "Ah, c’est vraiment sympa, ce que j’ai fait là !",
+        "C’est pas mal du tout, en fait.",
+        "Je l’aime bien, cette page.",
+        "Tiens, j’en ferais bien une capture.",
+        "Ça respire, là.",
+        "Pour une fois, je ne changerais rien.",
+      ]
+    warn:
+      [
+        "Vous n’avez pas intérêt à modifier ce que j’ai fait, hein !",
+        "On regarde, on ne touche pas.",
+        "Ne bougez plus rien, c’est parfait.",
+        "Si vous déplacez un bloc, je le verrai.",
+        "C’est fragile, tout ça.",
+      ]
+    rest:
+      [
+        "Je n’y touche plus.",
+        "Voilà, j’ai fini. Pour l’instant.",
+        "Je fais une pause.",
+        "Bon, je m’assois deux minutes.",
+      ]
+  dare:
+    [
+      "Ah, vous osez.",
+      "Je m’étais à peine assis.",
+      "Je l’avais dit, pourtant.",
+      "Bon, la pause est finie.",
+      "Vous n’avez pas pu résister.",
+      "C’était trop beau.",
+    ]
+  near:
+    [
+      "Pas touche.",
+      "Je vous vois venir.",
+      "Il est très bien là où il est.",
+      "Allez-y, pour voir.",
+      "Vous hésitez, là.",
+      "Celui-là, je l’ai placé avec soin.",
+      "Vous alliez faire quoi ?",
+      "Doucement avec celui-là.",
+    ]
+  # Le visiteur modifie
+  move:
+    [
+      "Hé, c’était aligné au pixel.",
+      "Bon, je laisse.",
+      "C’était mieux avant.",
+      "Là ? Vraiment ?",
+      "Pourquoi pas.",
+      "Tiens, je n’y avais pas pensé.",
+      "Je note.",
+    ]
+  size:
+    [
+      "Ah bon, cette taille ?",
+      "Si ça vous fait plaisir.",
+      "Ça se voit, au moins.",
+      "Un peu grand, non ?",
+      "D’accord, on assume.",
+    ]
+  color:
+    [
+      "Pas mal, cette couleur.",
+      "Je n’aurais pas osé.",
+      "On garde ?",
+      "Ah, ça change.",
+      "Elle lui va bien.",
+      "Vous avez l’œil.",
+    ]
+  sheet:
+    [
+      "Ah, toute la page.",
+      "Mon orange était très bien.",
+      "Bon, pourquoi pas.",
+      "Vous ne faites pas les choses à moitié.",
+      "Ça change l’ambiance.",
+    ]
+  font:
+    [
+      "J’aimais bien l’autre.",
+      "Ça reste lisible, ça va.",
+      "Ah, un amateur de typo.",
+      "Celle-là a du caractère.",
+      "Pourquoi pas, tiens.",
+    ]
+  text:
+    [
+      "Je relis…",
+      "Validé.",
+      "Je n’aurais pas dit mieux.",
+      "Pas de faute, c’est bon.",
+      "Vous écrivez mon CV, maintenant ?",
+    ]
+  deleted:
+    [
+      "Je l’aimais bien, celui-là.",
+      "Vous pouvez annuler, en bas.",
+      "Il servait, pourtant.",
+      "Bon, un de moins.",
+      "Ça fait un trou, non ?",
+    ]
+  dogDeleted:
+    [
+      "Eh, Flóki était dessus !",
+      "On ne supprime pas Flóki.",
+      "Rendez-moi mon chien !",
+    ]
+  notOnDog:
+    [
+      "Pas sur Flóki !",
+      "Flóki reste comme il est.",
+      "Il sort du bain, laissez-le.",
+    ]
+  copy: ["Recolorez l’original, la copie suivra."]
+  detached: ["Copie détachée de l’original."]
+  undo:
+    [
+      "Ah, vous voyez.",
+      "Merci.",
+      "On est d’accord.",
+      "C’était mieux, hein ?",
+      "Ni vu ni connu.",
+    ]
+  resume: ["On repart d’ici.", "D’accord, je reprends là."]
+  # Il corrige
+  back:
+    [
+      "Ah non, ça va là.",
+      "Je le remets à sa place.",
+      "On ne pouvait plus lire.",
+      "Encore vous !",
+      "Il gênait, là.",
+      "Je range derrière vous.",
+      "Je le remets, ne bougez pas.",
+      "Pas là, on ne voit plus rien.",
+    ]
+  lean:
+    [
+      "Il penche, là.",
+      "Je le redresse.",
+      "J’ai le mal de mer.",
+      "Hop, à l’horizontale.",
+      "C’est un CV, pas un manège.",
+      "Voilà qui est mieux.",
+    ]
+  contrast:
+    [
+      "On ne le voit plus assez, là.",
+      "Pas assez de contraste, je change.",
+      "Tout le monde doit pouvoir le lire.",
+      "Joli, mais illisible.",
+      "Il faut plisser les yeux, là.",
+      "Je garde l’idée, pas la couleur.",
+    ]
+  yours:
+    [
+      "Je vous le laisse.",
+      "D’accord, il est à vous.",
+      "Tenez.",
+      "Bon, prenez-le.",
+    ]
+  yield:
+    [
+      "D’accord, vous avez gagné.",
+      "Très bien, si vous le préférez comme ça.",
+      "Si vous y tenez…",
+      "Bon, je le laisse là.",
+      "Après tout, c’est vous qui voyez.",
+    ]
+  # Le visiteur l'attrape, ou lance un bloc
+  called: ["Oui ?", "On se connaît ?", "Un souci ?", "Je vous écoute.", "Hm ?"]
+  thrown:
+    [
+      "Eh !",
+      "Doucement.",
+      "J’étais en train de travailler.",
+      "Encore ?",
+      "Ça va, je n’ai rien.",
+      "Vous faites ça avec tout le monde ?",
+      "Ouh là.",
+      "Je reviens.",
+    ]
+  onIt:
+    [
+      "D’accord, je m’en occupe.",
+      "J’arrive.",
+      "Je regarde ça.",
+      "Ça marche.",
+      "Tout de suite.",
+    ]
+  catch:
+    [
+      "Hop, je l’ai !",
+      "Même pas essoufflé.",
+      "Bien essayé.",
+      "Vous visez quoi, là ?",
+      "Attrapé !",
+      "Pas de ça ici.",
+      "Juste à temps.",
+      "Encore un peu et il était perdu.",
+    ]
+  catchDog: ["Pas Flóki !", "On ne lance pas le chien !", "Flóki, reviens !"]
+  # Le visiteur lui demande quelque chose
+  bigger:
+    [
+      "Plus gros, d’accord.",
+      "Je l’agrandis.",
+      "On va le voir de loin.",
+      "Encore un peu…",
+    ]
+  tooBig:
+    [
+      "Non, il passerait sur les autres.",
+      "Je n’ai plus la place.",
+      "Plus gros, il pousse les voisins.",
+    ]
+  noPaint:
+    [
+      "Je ne repeins pas Flóki.",
+      "Flóki a déjà sa couleur.",
+      "On ne peint pas un husky.",
+    ]
+  done:
+    [
+      "Et voilà.",
+      "C’est fait.",
+      "Comme ça ?",
+      "Ça vous va ?",
+      "Je le trouve mieux.",
+    ]
+  around:
+    [
+      "Je refais la page autour.",
+      "D’accord, je lui fais de la place.",
+      "Les autres vont se pousser.",
+    ]
+  already:
+    [
+      "Il y est déjà, je crois.",
+      "Plus en avant, ce n’est pas possible.",
+      "On ne voit déjà que lui.",
+    ]
