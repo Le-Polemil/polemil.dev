@@ -7,26 +7,26 @@ restart: Start over
 close: Close
 eggs:
   ball:
-    title: The ball chaser
+    title: Flóki the ball chaser
     hint: The logo ends with a ball.
   languages:
-    title: The polyglot
-    hint: It understands the three languages of the site.
+    title: Grishka the polyglot
+    hint: She understands the three languages of the site.
   wheel:
-    title: The dizzy one
+    title: Dizzy Grishka
     hint: Spin the wheel of skills from one end to the other, very fast.
   steps:
-    title: The well-trained one
-    hint: It follows the way I work, step by step, with a finger.
+    title: Flóki the good boy
+    hint: He follows the way I work, step by step, with a finger.
   cap:
-    title: The graduate
+    title: Grishka the graduate
     hint: On graduation day, you throw your cap.
   versions:
-    title: The nostalgic one
+    title: Flóki the nostalgic
     hint: Watch this site grow up, version after version.
   bark:
-    title: The chatty one
-    hint: Write to me in its language.
+    title: Grishka the chatterbox
+    hint: Write to me in her language.
   lost:
-    title: The rescuer
+    title: Flóki the rescuer
     hint: Get lost, then help someone even more lost than you.

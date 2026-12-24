@@ -8,26 +8,26 @@ restart: Tout recommencer
 close: Fermer
 eggs:
   ball:
-    title: La baballe
+    title: Flóki et la baballe
     hint: Le logo se termine par une balle.
   languages:
-    title: Le polyglotte
-    hint: Il comprend les trois langues du site.
+    title: Grishka la polyglotte
+    hint: Elle comprend les trois langues du site.
   wheel:
-    title: Le tournis
+    title: Grishka a le tournis
     hint: Faites tourner la roue des compétences d'un bout à l'autre, très vite.
   steps:
-    title: Le bien dressé
+    title: Flóki le bien dressé
     hint: Il suit ma façon de travailler, étape par étape, du doigt.
   cap:
-    title: Le diplômé
+    title: Grishka la diplômée
     hint: À la remise des diplômes, on lance sa toque.
   versions:
-    title: Le nostalgique
+    title: Flóki le nostalgique
     hint: Regardez ce site grandir, version après version.
   bark:
-    title: Le bavard
+    title: Grishka la bavarde
     hint: Écrivez-moi dans sa langue.
   lost:
-    title: Le sauveteur
+    title: Flóki le sauveteur
     hint: Perdez-vous, puis aidez celui qui est encore plus perdu.

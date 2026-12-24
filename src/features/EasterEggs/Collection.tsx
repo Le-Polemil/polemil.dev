@@ -56,7 +56,7 @@ export default function Collection({
             return (
               <li key={egg.key} data-found={isFound || undefined}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={getPicture(egg)} alt="" />
+                <img src={getPicture(egg.key)} alt="" />
                 {isFound ? <strong>{title}</strong> : <span>{hint}</span>}
               </li>
             )

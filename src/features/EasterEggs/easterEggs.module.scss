@@ -6,6 +6,31 @@
   }
 }
 
+@keyframes breathe {
+  50% {
+    scale: 1.015 0.975;
+  }
+}
+
+@keyframes gallop {
+  50% {
+    translate: 0 -9%;
+    rotate: -5deg;
+  }
+}
+
+@keyframes tilt {
+  0%,
+  60%,
+  100% {
+    rotate: 0deg;
+  }
+  70%,
+  90% {
+    rotate: -7deg;
+  }
+}
+
 // Cuts the dog along the edge it hides behind.
 .hidingPlace {
   position: fixed;
@@ -14,7 +39,7 @@
   pointer-events: none;
 
   // This one crosses the whole window.
-  &[data-running] {
+  &[data-pose="run"] {
     overflow: visible;
   }
 }
@@ -35,6 +60,20 @@
     height: 100%;
     object-fit: contain;
     object-position: bottom;
+    transform-origin: bottom;
+  }
+
+  @include motion {
+    [data-pose="sit"] & img {
+      animation: breathe 2.4s ease-in-out infinite;
+    }
+    // As long as the run of HiddenDog.tsx.
+    [data-pose="run"] & img {
+      animation: gallop 0.28s ease-in-out 5;
+    }
+    [data-pose="head"] & img {
+      animation: tilt 3.6s ease-in-out 0.6s infinite;
+    }
   }
 }
 
