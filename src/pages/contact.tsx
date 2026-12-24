@@ -22,6 +22,8 @@ export default function Contact({
   page,
 }: IPageProps & InferGetStaticPropsType<typeof getStaticProps>) {
   const [showThanks, setShowThanks] = useState(false)
+  /** Otherwise the thanks are those of an earlier visit. */
+  const [hasJustWritten, setHasJustWritten] = useState(false)
   const router = useRouter()
   const [lastContactId, saveLastContactId] = useLocalStorage(
     "lastContactId",
@@ -54,6 +56,7 @@ export default function Contact({
 
       const { id } = await response.json()
       saveLastContactId(id)
+      setHasJustWritten(true)
       setShowThanks(true)
     } catch {
       // Nothing is lost: the visitor's mail app opens with the message in it,
@@ -143,51 +146,61 @@ export default function Contact({
                   </a>
                 </p>
               )}
-              <Feat.Form
-                onSubmit={onSubmit}
-                loading={loading}
-                text={page.form}
-              />
+              <Feat.Helper lines={page.said} hasFailed={!!mailto}>
+                <Feat.Form
+                  onSubmit={onSubmit}
+                  loading={loading}
+                  text={page.form}
+                />
+              </Feat.Helper>
             </div>
           </>
         ) : (
-          <div className="area-[form] flex flex-col gap-4 items-center bg-stone-50 md:mx-20 my-auto p-12 rounded-xl">
-            <Title.h1
-              className="pb-6 justify-self-center mt-auto"
-              text={`#${lastContactId} - ${page.thanks.message}`}
-            />
-            <div className="relative md:py-12 md:px-32 -m-4">
-              <div className="absolute inset-0 bg-indigo-200 rounded-full blur-2xl"></div>
-              <Lottie
-                animationData={mailSentAnimation}
-                className="w-[14rem] -m-4"
-              />
-            </div>
+          <div className="area-[form] flex flex-col">
+            <Feat.Helper
+              lines={page.said}
+              hasWritten={hasJustWritten}
+              isBack={!hasJustWritten}
+            >
+              <div className="flex flex-col gap-4 items-center bg-stone-50 md:mx-20 my-auto p-12 rounded-xl">
+                <Title.h1
+                  className="pb-6 justify-self-center mt-auto"
+                  text={`#${lastContactId} - ${page.thanks.message}`}
+                />
+                <div className="relative md:py-12 md:px-32 -m-4">
+                  <div className="absolute inset-0 bg-indigo-200 rounded-full blur-2xl"></div>
+                  <Lottie
+                    animationData={mailSentAnimation}
+                    className="w-[14rem] -m-4"
+                  />
+                </div>
 
-            <div className=" mt-12">
-              <Title.h6
-                className="inline mr-2"
-                text={
-                  page.thanks.questions[
-                    Math.floor(Math.random() * page.thanks.questions.length)
-                  ]
-                }
-              />
-              <Title.h6 className="inline-flex items-center gap-2 text-left">
-                {page.thanks.resend}
-                <span className="material-icons text-3xl text-indigo-500">
-                  south_west
-                </span>
-              </Title.h6>
-            </div>
+                <div className=" mt-12">
+                  <Title.h6
+                    className="inline mr-2"
+                    text={
+                      page.thanks.questions[
+                        Math.floor(Math.random() * page.thanks.questions.length)
+                      ]
+                    }
+                  />
+                  <Title.h6 className="inline-flex items-center gap-2 text-left">
+                    {page.thanks.resend}
+                    <span className="material-icons text-3xl text-indigo-500">
+                      south_west
+                    </span>
+                  </Title.h6>
+                </div>
 
-            <div className="mb-auto">
-              <Button
-                type="button"
-                onClick={() => setShowThanks(false)}
-                text={page.thanks.resendButton}
-              />
-            </div>
+                <div className="mb-auto">
+                  <Button
+                    type="button"
+                    onClick={() => setShowThanks(false)}
+                    text={page.thanks.resendButton}
+                  />
+                </div>
+              </div>
+            </Feat.Helper>
           </div>
         )}
       </m.main>

@@ -30,6 +30,7 @@ import "@fontsource/material-icons-rounded"
 // is still visible under the next one. Loaded here, they stay.
 import "@/components/BlocksPage/blocksPage.module.scss"
 import "@/components/Header/header.module.scss"
+import "@/features/Contact/Helper/helper.module.scss"
 import "@/features/Experience/experience.module.scss"
 import "@/features/Profile/profile.module.scss"
 import "@/features/Projects/projects.module.scss"

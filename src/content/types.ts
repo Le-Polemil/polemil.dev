@@ -193,6 +193,28 @@ export type ProfileLines = Record<
   width: { wide: string[]; mid: string[]; tall: string[] }
 }
 
+/** What Polémil says beside the contact form. He takes the sentences in turn. */
+export type ContactLines = Record<
+  | "welcome"
+  | "email"
+  /** Same, once the first name is known: it replaces `{name}`. */
+  | "emailTo"
+  | "badEmail"
+  | "phone"
+  | "message"
+  /** The message, by length. */
+  | "short"
+  | "medium"
+  | "long"
+  | "sent"
+  | "failed"
+  /** The visitor comes back after writing. */
+  | "again",
+  string[]
+> & {
+  missing: Record<"firstname" | "lastname" | "email" | "phone", string[]>
+}
+
 /** One entry per file of content/pages. */
 export interface Pages {
   profile: {
@@ -340,6 +362,7 @@ export interface Pages {
       resend: string
       resendButton: string
     }
+    said: ContactLines
   }
   "404": { title: string; subTitle: string }
 }

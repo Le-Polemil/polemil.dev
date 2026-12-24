@@ -1,6 +1,8 @@
 @use "../../styles/blocks" as *;
+@use "../../styles/polemil";
 
 @include keyframes;
+@include polemil.keyframes;
 
 $ink: #292524;
 $paper: #fafaf9;
@@ -921,6 +923,14 @@ $petrol: #17506b;
   // Out of `:global`, or the keyframes are not found.
   :global(.it.pop) {
     animation: pop 0.35s;
+  }
+  // Before he pops out, then while he does.
+  :global(.pol.unborn) {
+    visibility: hidden;
+  }
+  :global(.pol.born) {
+    pointer-events: none;
+    @include polemil.pop;
   }
   // Startled when the visitor reaches the contact button, delighted when they click it.
   :global(.pol.gasp) {
