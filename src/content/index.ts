@@ -249,7 +249,7 @@ const plural = (forms: Plural, count: number, locale: Locale) =>
   )
 
 /**
- * The wheel of the Stack page: AI, then the technologies from the most to the
+ * The wheel of the Stack page: the AI tools, then the technologies from the most to the
  * least used in the projects, then those that no project names.
  */
 export function getSkillWheel(locale: Locale): WheelItem[] {
@@ -257,6 +257,7 @@ export function getSkillWheel(locale: Locale): WheelItem[] {
   const { tools } = getPage("workflow", locale)
   const techs = getStack(locale).find(({ key }) => key === "techs")!
   const projects = getProjects(locale).filter((project) => project.isDev)
+  const { apps } = getPage("projects", locale).personal
 
   const list = new Intl.ListFormat(locale)
   const summary = (names: string[], max: number) =>
@@ -278,13 +279,40 @@ export function getSkillWheel(locale: Locale): WheelItem[] {
     .map((skill) => skill.name)
     .sort((a, b) => a.localeCompare(b, locale))
 
+  const getHub = (count: number) => ({
+    count,
+    label: plural(label, count, locale),
+  })
+
+  // The family of apps is written once, and each of its apps counts.
+  const aiProjects = ai.projects.map((key) => {
+    const project = projects.find((item) => item.key === key)
+    if (!project) {
+      throw new Error(
+        `content/pages/stack.yml: "${key}" is not a project of projects.yml with isDev: true`
+      )
+    }
+    return {
+      name: project.shortName ?? project.name,
+      count: key === apps.key ? 1 + apps.large.length + apps.small.length : 1,
+    }
+  })
+  const sum = (items: typeof aiProjects) =>
+    items.reduce((total, { count }) => total + count, 0)
+  const aiSummary = (max: number) => {
+    const names = aiProjects.map(({ name }) => name)
+    return names.length <= max
+      ? list.format(names)
+      : `${names.slice(0, max).join(", ")} ${plural(more, sum(aiProjects.slice(max)), locale)}`
+  }
+
   return [
     {
       key: "ai",
-      name: ai.name,
-      hub: { text: ai.text },
-      proof: tools.list.join(", "),
-      shortProof: tools.list.join(", "),
+      name: tools.list.join(", "),
+      hub: getHub(sum(aiProjects)),
+      proof: aiSummary(5),
+      shortProof: aiSummary(3),
     },
     ...skills
       .filter((skill) => skill.projects.length)
@@ -292,10 +320,7 @@ export function getSkillWheel(locale: Locale): WheelItem[] {
       .map(({ key, name, projects: names }) => ({
         key,
         name,
-        hub: {
-          count: names.length,
-          label: plural(label, names.length, locale),
-        },
+        hub: getHub(names.length),
         proof: summary(names, 3),
         shortProof: summary(names, 2),
       })),
