@@ -6,7 +6,7 @@ next: Compétence suivante
 # par leur nom de fichier dans content/projects ; les cinq premiers sont écrits.
 # `zozios` compte aussi chacune de ses applications.
 ai:
-  projects: [unaya, panneaupocket, zozios, gemstone, cv3]
+  projects: [unaya, panneaupocket, rix, zozios, gemstone, foodemotion, cv3, boardgame, bhuumi, krowns]
 # Le dernier cran : les compétences qu'aucun projet ne cite.
 rest:
   name: Le reste
