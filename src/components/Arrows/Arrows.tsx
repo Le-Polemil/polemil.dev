@@ -8,6 +8,10 @@ import { useRouter } from "next/router"
 import { useEffect, useRef, useState } from "react"
 import { appearFromLeft, appearFromRight } from "../../animations/pageContainer"
 
+const isEditable = (target: EventTarget | null) =>
+  target instanceof HTMLElement &&
+  (target.isContentEditable || target.matches("input, textarea, select"))
+
 /**
  * The left and right keys always change page, with or without the buttons.
  *
@@ -23,6 +27,11 @@ export default function Arrows({ withButtons = true }) {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || isEditable(event.target)) return
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+        return
+      }
+
       const currentTime = Date.now()
       if (currentTime - lastExecutionTime.current < PAGE_ANIM_MS) return
 

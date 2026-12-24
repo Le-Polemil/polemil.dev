@@ -151,30 +151,164 @@ export interface EasterEggsTexts {
   eggs: Record<EggKey, { title: string; hint: string }>
 }
 
+export interface ProfileItem {
+  label: string
+  /** Name of the block in the code card. */
+  tag: string
+  /** Answer to "why this block?". */
+  why: string
+}
+
+/** What Polémil says on the home page: he takes the sentences in turn. */
+export type ProfileLines = Record<
+  | "welcome"
+  | "pitch"
+  | "gasp"
+  | "open"
+  | "push"
+  | "drop"
+  | "hold"
+  | "fetch"
+  | "joy"
+  | "whistle"
+  | "busy"
+  | "busted"
+  | "page"
+  | "tweak"
+  | "check"
+  | "dare"
+  | "near"
+  | "move"
+  | "size"
+  | "color"
+  | "sheet"
+  | "font"
+  | "text"
+  | "deleted"
+  | "dogDeleted"
+  | "notOnDog"
+  | "copy"
+  | "detached"
+  | "undo"
+  | "resume"
+  | "back"
+  | "lean"
+  | "contrast"
+  | "yours"
+  | "yield"
+  | "called"
+  | "thrown"
+  | "onIt"
+  | "catch"
+  | "catchDog"
+  | "bigger"
+  | "tooBig"
+  | "noPaint"
+  | "done"
+  | "around"
+  | "already",
+  string[]
+> & {
+  /** One sentence of each, in this order. */
+  proud: { admire: string[]; warn: string[]; rest: string[] }
+  /** One or two sentences each. */
+  excuses: string[][]
+  width: { wide: string[]; mid: string[]; tall: string[] }
+}
+
+/** What Polémil says beside the contact form. He takes the sentences in turn. */
+export type ContactLines = Record<
+  | "welcome"
+  | "email"
+  /** Same, once the first name is known: it replaces `{name}`. */
+  | "emailTo"
+  | "badEmail"
+  /** `{name}` stands for the address probably meant. */
+  | "typo"
+  | "phone"
+  /** The e-mail is already there. */
+  | "phoneToo"
+  /** There is a number and no e-mail. */
+  | "phoneOnly"
+  | "badPhone"
+  | "message"
+  | "short"
+  | "job"
+  | "project"
+  | "when"
+  | "long"
+  | "erased"
+  | "grow"
+  | "shrink"
+  | "ready"
+  | "notYet"
+  | "copy"
+  | "leave"
+  | "sent"
+  | "failed"
+  /** The visitor comes back after writing. */
+  | "again",
+  string[]
+> & {
+  missing: Record<"firstname" | "lastname" | "email", string[]>
+}
+
 /** One entry per file of content/pages. */
 export interface Pages {
   profile: {
     headTitle: string
-    title: string
-    contactLink: string
-    digest: {
-      job: string
-      seniority: string
-      expert: string
-      and: string
-      specialised: string
-      specialty: string
-      technos: [string, string]
-      degree: { before: string; name: string; after: string }
+    /** Name of the page, above it, as in a design tool. */
+    page: string
+    you: string
+    header: { read: string; close: string; sound: { on: string; off: string } }
+    links: { linkedin: string; github: string }
+    items: Record<"name" | "photo" | "career" | "contact", ProfileItem> &
+      Record<"job" | "method", ProfileItem & { lines: string[] }> &
+      Record<"stack", ProfileItem & { title: string; text: string }>
+    career: {
+      title: string
+      text: string
+      /** By file of content/jobs. */
+      jobs: Record<string, { name: string; text: string }>
     }
-    photo: { me: string; dog: string }
-    langs: { fr: string; en: string; ru: string }
-    stacks: { prefered: string; other: string }
-    links: { cvLabel: string; cv: string; linkedin: string; github: string }
-    stats: Record<
-      "experience" | "projects" | "technos" | "words",
-      { count: number; text: string; href: string }
+    sections: Array<{
+      title: string
+      list: Array<{ name: string; text: string }>
+    }>
+    hint: { mouse: string; touch: string; rewind: string }
+    again: { mouse: string; touch: string }
+    tools: Record<
+      | "label"
+      | "color"
+      | "font"
+      | "code"
+      | "ask"
+      | "duplicate"
+      | "remove"
+      | "format"
+      | "width"
+      | "undo"
+      | "rewind"
+      | "tidy"
+      | "replay"
+      | "moment"
+      | "resume"
+      | "contrast"
+      | "askTitle"
+      | "bigger"
+      | "otherColor"
+      | "front"
+      | "why",
+      string
+    > & {
+      colors: string[]
+      formats: { wide: string; mid: string; tall: string }
+    }
+    code: Record<
+      "background" | "color" | "font" | "size" | "copy" | "original",
+      string
     >
+    said: ProfileLines
   }
   projects: {
     title: string
@@ -256,6 +390,8 @@ export interface Pages {
       firstname: string
       lastname: string
       email: string
+      /** Tells that one of the two is enough. */
+      reach: string
       phone: string
       message: string
       submit: string
@@ -266,6 +402,7 @@ export interface Pages {
       resend: string
       resendButton: string
     }
+    said: ContactLines
   }
   "404": { title: string; subTitle: string }
 }
