@@ -45,6 +45,12 @@ export const EGGS: Egg[] = [
   },
   { key: "bark", pose: "head", anchor: "bark" },
   { key: "lost", pose: "sit", anchor: "lost" },
+  {
+    key: "letter",
+    pose: "sit",
+    anchor: "letter",
+    loop: [500, 170, 170, 650, 650, 420, 170, 200],
+  },
 ]
 
 /** In the pictures of heads, the paws hang below the wall by this much. */
