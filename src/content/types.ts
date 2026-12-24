@@ -381,6 +381,7 @@ export interface Pages {
     }
     said: ContactLines
   }
+  /** Polémil highlights what is between ** ** in the texts. */
   legal: {
     headTitle: string
     /** One entry per line. */

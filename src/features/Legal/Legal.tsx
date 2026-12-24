@@ -1,8 +1,10 @@
-import { type CSSProperties, useEffect, useState } from "react"
+import { type CSSProperties, useEffect, useRef, useState } from "react"
 
 import { type Pages } from "@/content/types"
-import { AUTHOR, cN } from "@/lib"
+import { AUTHOR } from "@/lib"
+import { ARROW_PATH } from "@/lib/popArrow"
 import { hasRefused, isRefusedByBrowser, setRefused } from "@/lib/visits"
+import createHighlighter from "./highlighter"
 import css from "./legal.module.scss"
 
 type Status = "counted" | "refused" | "byBrowser"
@@ -15,14 +17,35 @@ const getStatus = (): Status => {
 const getLongest = (lines: string[]) =>
   Math.max(...lines.map((line) => line.length))
 
-const at = (i: number) => ({ "--i": i }) as CSSProperties
+/** A text in which the words between ** ** are highlighted. */
+const Marked = ({ children }: { children: string }) =>
+  children
+    .split("**")
+    .map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part))
 
+/**
+ * A plain text page. Polémil, the cursor of the home page, highlights the
+ * essentials as they come into sight: the yellow alone tells the whole page.
+ */
 export default function Legal({ page }: { page: Pages["legal"] }) {
   const { site, count, form, browser, rights } = page
   /** Unknown until the page is in the browser. */
   const [status, setStatus] = useState<Status>()
+  const sheet = useRef<HTMLElement>(null)
+  const ink = useRef<HTMLDivElement>(null)
+  const him = useRef<HTMLDivElement>(null)
 
   useEffect(() => setStatus(getStatus()), [])
+
+  useEffect(
+    () =>
+      createHighlighter({
+        sheet: sheet.current!,
+        ink: ink.current!,
+        him: him.current!,
+      }),
+    [page]
+  )
 
   function toggle() {
     setRefused(status === "counted")
@@ -30,55 +53,91 @@ export default function Legal({ page }: { page: Pages["legal"] }) {
   }
 
   return (
-    <main className={css.main}>
+    <main ref={sheet} className={css.main}>
+      <div ref={ink} className={css.ink} aria-hidden />
+
       <h1
         className={css.title}
-        style={{ "--chars": getLongest(page.title) } as CSSProperties}
+        style={
+          {
+            "--line": getLongest(page.title),
+            "--chars": page.title.join(" ").length,
+          } as CSSProperties
+        }
       >
         {page.title.map((line) => (
-          <span key={line}>{line} </span>
+          <span key={line}>
+            <mark>{line}</mark>{" "}
+          </span>
         ))}
       </h1>
 
-      <section className={cN(css.block, css.count)} style={at(1)}>
-        <h2>{count.title}</h2>
-        <p>{count.text}</p>
-        <div className={css.choice}>
-          <p role="status">{status && count[status]}</p>
-          {status && status !== "byBrowser" && (
-            <button type="button" className={css.button} onClick={toggle}>
-              {status === "counted" ? count.refuse : count.accept}
-            </button>
-          )}
+      <section>
+        <h2>{site.title}</h2>
+        <div>
+          <p>
+            <Marked>{site.text}</Marked>
+          </p>
+          <p>
+            {site.host}
+            {site.hostDetails.map((line) => (
+              <span key={line} className={css.line}>
+                <Marked>{line}</Marked>
+              </span>
+            ))}
+          </p>
         </div>
       </section>
 
-      <section className={cN(css.block, css.site)} style={at(2)}>
-        <h2>{site.title}</h2>
-        <p>{site.text}</p>
+      <section>
+        <h2>{form.title}</h2>
         <p>
-          {site.host}
-          {site.hostDetails.map((line) => (
-            <span key={line}>{line}</span>
-          ))}
+          <Marked>{form.text}</Marked>
         </p>
       </section>
 
-      <section className={cN(css.block, css.form)} style={at(3)}>
-        <h2>{form.title}</h2>
-        <p>{form.text}</p>
-      </section>
-
-      <section className={cN(css.block, css.browser)} style={at(4)}>
+      <section>
         <h2>{browser.title}</h2>
-        <p>{browser.text}</p>
+        <p>
+          <Marked>{browser.text}</Marked>
+        </p>
       </section>
 
-      <section className={cN(css.block, css.rights)} style={at(5)}>
-        <h2>{rights.title}</h2>
-        <p>{rights.text}</p>
-        <a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a>
+      <section>
+        <h2>{count.title}</h2>
+        <div>
+          <p>
+            <Marked>{count.text}</Marked>
+          </p>
+          <div className={css.choice}>
+            <p role="status">{status && count[status]}</p>
+            {status && status !== "byBrowser" && (
+              <button type="button" onClick={toggle}>
+                {status === "counted" ? count.refuse : count.accept}
+              </button>
+            )}
+          </div>
+        </div>
       </section>
+
+      <section>
+        <h2>{rights.title}</h2>
+        <div>
+          <p>
+            <Marked>{rights.text}</Marked>
+          </p>
+          <a href={`mailto:${AUTHOR.email}`}>
+            <mark>{AUTHOR.email}</mark>
+          </a>
+        </div>
+      </section>
+
+      <div ref={him} className={css.him} aria-hidden>
+        <svg viewBox="0 0 24 24" width="24" height="24">
+          <path d={ARROW_PATH} />
+        </svg>
+        <span>Polémil</span>
+      </div>
     </main>
   )
 }
