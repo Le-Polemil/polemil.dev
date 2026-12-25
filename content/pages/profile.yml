@@ -393,6 +393,8 @@ said:
       "On ne supprime pas Flóki.",
       "Rendez-moi mon chien !",
     ]
+  stolen:
+    ["Flóki, au pied !", "Il m’a pris pour un os.", "Je suis plein de bave."]
   notOnDog:
     [
       "Pas sur Flóki !",

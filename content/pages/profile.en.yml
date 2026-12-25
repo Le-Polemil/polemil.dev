@@ -366,6 +366,7 @@ said:
     ]
   dogDeleted:
     ["Hey, Flóki was in it!", "You don’t delete Flóki.", "Give me back my dog!"]
+  stolen: ["Flóki, heel!", "He took me for a bone.", "I’m covered in drool."]
   notOnDog:
     [
       "Not on Flóki!",

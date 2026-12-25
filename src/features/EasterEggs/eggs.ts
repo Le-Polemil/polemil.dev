@@ -51,6 +51,8 @@ export const EGGS: Egg[] = [
     anchor: "letter",
     loop: [500, 170, 170, 650, 650, 420, 170, 200],
   },
+  // This one runs away from the photo of the home page, see Thief.tsx.
+  { key: "photo", pose: "run" },
 ]
 
 /** In the pictures of heads, the paws hang below the wall by this much. */
@@ -59,6 +61,13 @@ export const PAWS = 44 / 320
 export const getPicture = (key: EggKey) => `/images/dogs/${key}.webp`
 
 export const getLoop = (key: EggKey) => `/images/dogs/${key}-loop.webp`
+
+/** Height of a dog in the window, which is also the width of its box. */
+export const getSize = () =>
+  Math.min(200, Math.max(120, window.innerHeight * 0.2))
+
+/** Widths of the dog per second: faster, its paws would slide on the ground. */
+export const GALLOP_SPEED = 2.4
 
 /** The element is there twice when a menu repeats it: takes the visible one. */
 export const findAnchor = (name?: string) =>
