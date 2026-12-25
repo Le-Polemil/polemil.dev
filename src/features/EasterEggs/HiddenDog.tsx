@@ -15,11 +15,12 @@ interface IHiddenDogProps {
 
 /** Room kept between a dog and the edges of the window. */
 const MARGIN = 8
-/** Pixels per second, less on small screens: the visitor needs time to click. */
-const CROSSING_SPEED = 650
-const MIN_CROSSING = 2.2
-/** Width of the ball, with its cream edge. */
-const BALL = 38
+/** Widths of the dog per second: faster, its paws would slide on the ground. */
+const GALLOP_SPEED = 2.4
+/** Seconds to cross a small screen: the visitor needs time to click. */
+const MIN_CROSSING = 2
+/** Width of the ball, with its cream edge, for a dog of 1. */
+const BALL = 0.14
 
 /** A dog out of its hiding place, waiting to be clicked. */
 export default function HiddenDog({
@@ -73,7 +74,7 @@ export default function HiddenDog({
   const hidden = isRunning ? { x: -left - size } : { y: size }
   // The ball and the dog go at the same speed: it never catches up with it.
   const distance = window.innerWidth + size
-  const speed = Math.min(CROSSING_SPEED, distance / MIN_CROSSING)
+  const speed = Math.min(size * GALLOP_SPEED, distance / MIN_CROSSING)
 
   return (
     <>
@@ -82,6 +83,7 @@ export default function HiddenDog({
           left={crosses ? window.innerWidth : left + size}
           floor={top + size}
           speed={speed}
+          size={size * BALL}
         />
       )}
       <m.div
@@ -163,29 +165,31 @@ function Ball({
   left,
   floor,
   speed,
+  size,
 }: {
   left: number
   floor: number
   speed: number
+  size: number
 }) {
   const [start] = useState(() =>
     findAnchor("ball")?.getBoundingClientRect().toJSON()
   )
   if (!start) return null
-  const end = floor - BALL
+  const end = floor - size
   const duration = (left - start.left) / speed
   // It rolls without sliding.
-  const turns = (left - start.left) / (Math.PI * BALL)
+  const turns = (left - start.left) / (Math.PI * size)
 
   return (
     <m.svg
       viewBox="0 0 36 36"
       className={css.ball}
-      style={{ width: BALL, height: BALL }}
-      initial={{ x: start.left, y: start.bottom - 24, scale: 0.4 }}
+      style={{ width: size, height: size }}
+      initial={{ x: start.left, y: start.bottom - size, scale: 0.4 }}
       animate={{
         x: left,
-        y: [start.bottom - 24, end, end - 120, end, end - 40, end],
+        y: [start.bottom - size, end, end - 120, end, end - 40, end],
         scale: 1,
       }}
       exit={{ opacity: 0 }}
