@@ -1,4 +1,4 @@
-import { motion as m, useReducedMotion } from "framer-motion"
+import { motion as m, useIsPresent, useReducedMotion } from "framer-motion"
 import { useEffect, useState } from "react"
 import { useIsomorphicLayoutEffect } from "usehooks-ts"
 
@@ -9,17 +9,32 @@ interface IHiddenDogProps {
   egg: Egg
   label: string
   onCatch: () => void
+  /** The dog has crossed the window, and nobody caught it. */
+  onEscape: () => void
 }
 
 /** Room kept between a dog and the edges of the window. */
 const MARGIN = 8
+/** Pixels per second, less on small screens: the visitor needs time to click. */
+const CROSSING_SPEED = 650
+const MIN_CROSSING = 2.2
+/** Width of the ball, with its cream edge. */
+const BALL = 38
 
 /** A dog out of its hiding place, waiting to be clicked. */
-export default function HiddenDog({ egg, label, onCatch }: IHiddenDogProps) {
+export default function HiddenDog({
+  egg,
+  label,
+  onCatch,
+  onEscape,
+}: IHiddenDogProps) {
   const [box, setBox] = useState<{ left: number; top: number; size: number }>()
-  const [hasArrived, setHasArrived] = useState(false)
   const isRunning = egg.pose === "run"
   const hasPaws = egg.pose === "head"
+  const isStill = useReducedMotion()
+  // Without motion, it sits beside its ball.
+  const crosses = egg.gallops && !isStill
+  const isPresent = useIsPresent()
 
   useIsomorphicLayoutEffect(() => {
     const place = () => {
@@ -56,10 +71,19 @@ export default function HiddenDog({ egg, label, onCatch }: IHiddenDogProps) {
   if (!box) return null
   const { size, left, top } = box
   const hidden = isRunning ? { x: -left - size } : { y: size }
+  // The ball and the dog go at the same speed: it never catches up with it.
+  const distance = window.innerWidth + size
+  const speed = Math.min(CROSSING_SPEED, distance / MIN_CROSSING)
 
   return (
     <>
-      {egg.key === "ball" && <Ball left={left + size} floor={top + size} />}
+      {egg.key === "ball" && (
+        <Ball
+          left={crosses ? window.innerWidth : left + size}
+          floor={top + size}
+          speed={speed}
+        />
+      )}
       <m.div
         className={css.hidingPlace}
         data-pose={egg.pose}
@@ -73,8 +97,8 @@ export default function HiddenDog({ egg, label, onCatch }: IHiddenDogProps) {
           className={css.dog}
           onClick={onCatch}
           initial={hidden}
-          animate={{ x: 0, y: 0 }}
-          onAnimationComplete={() => setHasArrived(true)}
+          animate={{ x: crosses ? window.innerWidth - left : 0, y: 0 }}
+          onAnimationComplete={() => crosses && isPresent && onEscape()}
           exit={{
             y: [0, -size * 0.4, -size * 0.3],
             scale: [1, 1.15, 0.4],
@@ -82,12 +106,14 @@ export default function HiddenDog({ egg, label, onCatch }: IHiddenDogProps) {
             transition: { duration: 0.5 },
           }}
           transition={
-            isRunning
-              ? { duration: 1.4, delay: 0.3, ease: "easeOut" }
-              : { type: "spring", stiffness: 260, damping: 18 }
+            crosses
+              ? { duration: distance / speed, delay: 0.3, ease: "linear" }
+              : isRunning
+                ? { duration: 1.4, delay: 0.3, ease: "easeOut" }
+                : { type: "spring", stiffness: 260, damping: 18 }
           }
         >
-          {egg.gallops && !hasArrived ? (
+          {crosses ? (
             <span className={css.gallop} />
           ) : egg.loop ? (
             <Loop src={getLoop(egg.key)} durations={egg.loop} />
@@ -132,33 +158,85 @@ function Loop({ src, durations }: { src: string; durations: number[] }) {
   )
 }
 
-/** The dot of the logo falls, bounces and waits for the dog. */
-function Ball({ left, floor }: { left: number; floor: number }) {
+/** The dot of the logo falls, bounces and rolls to `left`. */
+function Ball({
+  left,
+  floor,
+  speed,
+}: {
+  left: number
+  floor: number
+  speed: number
+}) {
   const [start] = useState(() =>
     findAnchor("ball")?.getBoundingClientRect().toJSON()
   )
   if (!start) return null
-  const end = floor - 26
+  const end = floor - BALL
+  const duration = (left - start.left) / speed
+  // It rolls without sliding.
+  const turns = (left - start.left) / (Math.PI * BALL)
 
   return (
-    <m.span
+    <m.svg
+      viewBox="0 0 36 36"
       className={css.ball}
-      initial={{ x: start.left, y: start.bottom - 20, scale: 0.4 }}
+      style={{ width: BALL, height: BALL }}
+      initial={{ x: start.left, y: start.bottom - 24, scale: 0.4 }}
       animate={{
         x: left,
-        y: [start.bottom - 20, end, end - 120, end, end - 40, end],
+        y: [start.bottom - 24, end, end - 120, end, end - 40, end],
         scale: 1,
       }}
       exit={{ opacity: 0 }}
       transition={{
-        duration: 1.1,
+        duration,
         ease: "linear",
+        scale: { duration: 0.4 },
         y: {
           duration: 1.1,
           times: [0, 0.4, 0.57, 0.74, 0.87, 1],
           ease: ["easeIn", "easeOut", "easeIn", "easeOut", "easeIn"],
         },
       }}
-    />
+    >
+      {/* Drawn like the dogs: cream edge, dark line, flat colours. */}
+      <circle cx="18" cy="18" r="18" fill="#fdefd9" />
+      <circle cx="18" cy="18" r="14" fill="#d9ec3f" />
+      <m.g
+        fill="none"
+        strokeLinecap="round"
+        initial={{ rotate: 0 }}
+        animate={{ rotate: turns * 360 }}
+        transition={{ duration, ease: "linear" }}
+      >
+        {/* Its box is centred on the ball, so it turns around it. */}
+        <circle cx="18" cy="18" r="14" />
+        <path
+          d="M10.5 9.2C14.5 14 14.5 22 10.5 26.8M25.5 9.2C21.5 14 21.5 22 25.5 26.8"
+          stroke="#4b2216"
+          strokeWidth="4.6"
+        />
+        <path
+          d="M10.5 9.2C14.5 14 14.5 22 10.5 26.8M25.5 9.2C21.5 14 21.5 22 25.5 26.8"
+          stroke="#fdefd9"
+          strokeWidth="2.2"
+        />
+      </m.g>
+      {/* The shade stays below while the ball turns. */}
+      <path
+        d="M31.6 14.5A14 14 0 0 1 6.6 26.2 15 15 0 0 0 31.6 14.5Z"
+        fill="#6f8a12"
+        fillOpacity="0.45"
+      />
+      <circle
+        cx="18"
+        cy="18"
+        r="14"
+        fill="none"
+        stroke="#4b2216"
+        strokeWidth="2.2"
+      />
+    </m.svg>
   )
 }
