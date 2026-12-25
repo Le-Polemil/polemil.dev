@@ -25,18 +25,39 @@
   }
 }
 
-// Goes with the frames: up on the hind legs, down on the front ones.
+// Goes with the frames: the back legs give way then push, the body stretches in
+// the air, and the front legs take the shock.
 @keyframes rock {
   0%,
   100% {
-    rotate: 0deg;
+    translate: 0 -4%;
+    rotate: 1deg;
+    scale: 0.97 1.02;
   }
-  40% {
+  18% {
+    translate: 0 0;
+    rotate: -2deg;
+    scale: 1.02 0.94;
+  }
+  38% {
     translate: 0 -5%;
-    rotate: -5deg;
+    rotate: -7deg;
+    scale: 1.02 1;
   }
-  80% {
-    rotate: 5deg;
+  54% {
+    translate: 0 -13%;
+    rotate: -1deg;
+    scale: 1.08 0.95;
+  }
+  70% {
+    translate: 0 0;
+    rotate: 6deg;
+    scale: 1.03 0.92;
+  }
+  84% {
+    translate: 0 -2%;
+    rotate: 6deg;
+    scale: 0.96 1.03;
   }
 }
 
@@ -104,11 +125,12 @@
   height: 75%;
   margin-top: 25%;
   background: url("/images/dogs/gallop.webp") 0 0 / 800% 100%;
+  transform-origin: bottom;
 
   @include motion {
     animation:
-      frames 0.56s steps(8) infinite,
-      rock 0.56s ease-in-out infinite;
+      frames 0.44s steps(8) infinite,
+      rock 0.44s ease-in-out infinite;
   }
 }
 
