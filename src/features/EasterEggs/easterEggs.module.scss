@@ -91,7 +91,7 @@
   background: url("/images/dogs/gallop.webp") 0 0 / 700% 100%;
 
   @include motion {
-    animation: frames 0.49s steps(7) infinite;
+    animation: frames 0.42s steps(7) infinite;
   }
 }
 
