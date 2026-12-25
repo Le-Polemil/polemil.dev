@@ -26,7 +26,7 @@ form:
   text: "Votre nom, votre e-mail ou votre numéro et votre message me sont **envoyés sur Discord, un service américain**. Je m’en sers **seulement pour vous répondre**."
 browser:
   title: Dans votre navigateur
-  text: "Le site y **retient votre langue, le son**, le numéro de votre dernier message, sa propre version et, si vous refusez le comptage, ce choix. Le trafic du site **passe aussi par Cloudflare, un service américain**."
+  text: "Le site y **retient votre langue, le son**, le numéro de votre dernier message, les chiens que vous avez trouvés, sa propre version et, si vous refusez le comptage, ce choix. Le trafic du site **passe aussi par Cloudflare, un service américain**."
 rights:
   title: Vos droits
   text: "Pour **voir, corriger ou faire effacer** ce que vous m’avez envoyé, écrivez à Paul-Emile Moreau, responsable de ce site. Vous pouvez aussi **saisir la CNIL**."
