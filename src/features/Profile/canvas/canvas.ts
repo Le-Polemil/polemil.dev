@@ -133,6 +133,8 @@ interface Options {
   jobs: CareerJob[]
   /** The visitor has already sent a message: no need to insist. */
   hasWritten: () => boolean
+  /** The photo was there, in the window: its dog may run off with him. */
+  steal: (from: DOMRect) => Promise<void> | undefined
   openContact: () => void
 }
 
@@ -160,7 +162,7 @@ const ARROW = (c: string) =>
 
 export default function createCanvas(
   root: HTMLElement,
-  { text: t_, blocks: ITEMS, jobs: JOBS, hasWritten, openContact }: Options
+  { text: t_, blocks: ITEMS, jobs: JOBS, hasWritten, steal, openContact }: Options
 ) {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches,
     touch = matchMedia("(pointer: coarse)").matches
@@ -772,9 +774,12 @@ export default function createCanvas(
     )
   )
   root.append(bar, you) // the visitor's pointer stays above the tools
+  /** Where the photo was in the window when it was deleted. */
+  let emptied: DOMRect | null = null
   function remove() {
     need((it) => {
       items.splice(items.indexOf(it), 1)
+      if (it.d.image) emptied = it.e.getBoundingClientRect()
       it.e.remove()
       for (const o of copies(it)) o.of = null
       pick(null)
@@ -2049,7 +2054,15 @@ export default function createCanvas(
     if (kind === "delete" && it.d.image) {
       await glide(it.x + 40, it.y + 40)
       if (items.includes(it)) return
-      say(turn("dogDeleted", lines.dogDeleted))
+      const theft = emptied && steal(emptied)
+      if (theft) {
+        him.classList.add("unborn")
+        await theft
+        if (dead) return
+        await born(px, py)
+        if (items.includes(it)) return
+        say(turn("stolen", lines.stolen))
+      } else say(turn("dogDeleted", lines.dogDeleted))
       await wait(700)
       if (dead || items.includes(it)) return
       items.push(it)

@@ -3,7 +3,15 @@ import { useEffect, useState } from "react"
 import { useIsomorphicLayoutEffect } from "usehooks-ts"
 
 import css from "./easterEggs.module.scss"
-import { type Egg, findAnchor, getLoop, getPicture, PAWS } from "./eggs"
+import {
+  type Egg,
+  findAnchor,
+  GALLOP_SPEED,
+  getLoop,
+  getPicture,
+  getSize,
+  PAWS,
+} from "./eggs"
 
 interface IHiddenDogProps {
   egg: Egg
@@ -15,8 +23,6 @@ interface IHiddenDogProps {
 
 /** Room kept between a dog and the edges of the window. */
 const MARGIN = 8
-/** Widths of the dog per second: faster, its paws would slide on the ground. */
-const GALLOP_SPEED = 2.4
 /** Seconds to cross a small screen: the visitor needs time to click. */
 const MIN_CROSSING = 2
 /** Width of the ball, with its cream edge, for a dog of 1. */
@@ -40,7 +46,7 @@ export default function HiddenDog({
   useIsomorphicLayoutEffect(() => {
     const place = () => {
       const { innerWidth, innerHeight } = window
-      const size = Math.min(200, Math.max(120, innerHeight * 0.2))
+      const size = getSize()
       const anchor = findAnchor(egg.anchor)?.getBoundingClientRect()
       const centre = anchor ? anchor.left + anchor.width / 2 : innerWidth / 2
       // The line the dog stands on, or hides behind.

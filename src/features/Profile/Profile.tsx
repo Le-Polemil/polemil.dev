@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef } from "react"
 import { useLocalStorage } from "usehooks-ts"
 
 import { type Job, type Pages } from "@/content/types"
+import { useEasterEggs } from "@/features/EasterEggs"
 import { AUTHOR } from "@/lib"
 import createCanvas from "./canvas/canvas"
 import { getBlocks, getCareerJobs } from "./canvas/items"
@@ -25,6 +26,7 @@ export default function Profile({ page, jobs }: IProfileProps) {
   const root = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const { push, prefetch } = useRouter()
+  const { flee } = useEasterEggs()
   const [hasSound, setHasSound] = useLocalStorage("sound", true, {
     initializeWithValue: false,
   })
@@ -37,10 +39,10 @@ export default function Profile({ page, jobs }: IProfileProps) {
   )
 
   // Read by the canvas when it needs them: a change must not start it again.
-  const latest = useRef({ push, hasWritten: false })
+  const latest = useRef({ push, flee, hasWritten: false })
   useEffect(() => {
-    latest.current = { push, hasWritten: !!lastContactId }
-  }, [push, lastContactId])
+    latest.current = { push, flee, hasWritten: !!lastContactId }
+  }, [push, flee, lastContactId])
 
   useEffect(() => setSound(hasSound), [hasSound])
   useEffect(() => void prefetch("/contact"), [prefetch])
@@ -57,6 +59,7 @@ export default function Profile({ page, jobs }: IProfileProps) {
         ),
         jobs: careerJobs,
         hasWritten: () => latest.current.hasWritten,
+        steal: (from) => latest.current.flee(from),
         openContact: () => void latest.current.push("/contact"),
       }),
     [page, careerJobs]

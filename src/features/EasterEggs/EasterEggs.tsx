@@ -16,6 +16,7 @@ import { LOCALES } from "@/content/locales"
 import { type EasterEggsTexts, type EggKey } from "@/content/types"
 import Collection from "./Collection"
 import HiddenDog from "./HiddenDog"
+import Thief from "./Thief"
 import { EGGS } from "./eggs"
 
 interface IEasterEggsContext {
@@ -24,13 +25,26 @@ interface IEasterEggsContext {
   isFound: (key: EggKey) => boolean
   /** Brings a dog out of hiding, unless it was already caught. */
   reveal: (key: EggKey) => void
+  /**
+   * Flóki leaps out of the photo, which was at this place in the window, and
+   * runs off with the cursor. Resolves once he is caught or gone. Nothing
+   * happens when he was already caught.
+   */
+  flee: (from: DOMRect) => Promise<void> | undefined
   openCollection: () => void
+}
+
+interface Out {
+  key: EggKey
+  from?: DOMRect
+  onGone?: () => void
 }
 
 const EasterEggsContext = createContext<IEasterEggsContext>({
   found: [],
   isFound: () => true,
   reveal: () => {},
+  flee: () => undefined,
   openCollection: () => {},
 })
 
@@ -48,7 +62,7 @@ export default function EasterEggs({ texts, children }: IEasterEggsProps) {
   const [saved, setSaved] = useLocalStorage<string[]>("easterEggs", [], {
     initializeWithValue: false,
   })
-  const [out, setOut] = useState<EggKey>()
+  const [out, setOut] = useState<Out>()
   const [isOpen, setIsOpen] = useState(false)
 
   const found = useMemo(
@@ -63,11 +77,21 @@ export default function EasterEggs({ texts, children }: IEasterEggsProps) {
       // Nothing can be clicked behind an open dialog: the dog waits.
       const dialog = document.querySelector("dialog[open]")
       if (dialog) {
-        dialog.addEventListener("close", () => setOut(key), { once: true })
-      } else setOut(key)
+        dialog.addEventListener("close", () => setOut({ key }), { once: true })
+      } else setOut({ key })
     },
     [isFound]
   )
+
+  const flee = useCallback(
+    (from: DOMRect) =>
+      isFound("photo")
+        ? undefined
+        : new Promise<void>((onGone) => setOut({ key: "photo", from, onGone })),
+    [isFound]
+  )
+  // Caught, gone, or replaced by another dog.
+  useEffect(() => () => out?.onGone?.(), [out])
 
   const openCollection = useCallback(() => setIsOpen(true), [])
 
@@ -84,10 +108,19 @@ export default function EasterEggs({ texts, children }: IEasterEggsProps) {
   }, [locale, reveal])
 
   const context = useMemo(
-    () => ({ found, texts, isFound, reveal, openCollection }),
-    [found, texts, isFound, reveal, openCollection]
+    () => ({ found, texts, isFound, reveal, flee, openCollection }),
+    [found, texts, isFound, reveal, flee, openCollection]
   )
-  const egg = EGGS.find(({ key }) => key === out)
+  const egg = EGGS.find(({ key }) => key === out?.key)
+  const dog = egg &&
+    texts && {
+      label: texts.catch,
+      onEscape: () => setOut(undefined),
+      onCatch: () => {
+        setOut(undefined)
+        setSaved((keys) => [...keys, egg.key])
+      },
+    }
 
   return (
     <EasterEggsContext.Provider value={context}>
@@ -96,18 +129,12 @@ export default function EasterEggs({ texts, children }: IEasterEggsProps) {
       {texts && (
         <MotionConfig reducedMotion="user">
           <AnimatePresence>
-            {egg && (
-              <HiddenDog
-                key={egg.key}
-                egg={egg}
-                label={texts.catch}
-                onEscape={() => setOut(undefined)}
-                onCatch={() => {
-                  setOut(undefined)
-                  setSaved((keys) => [...keys, egg.key])
-                }}
-              />
-            )}
+            {dog &&
+              (out?.from ? (
+                <Thief key={egg.key} from={out.from} {...dog} />
+              ) : (
+                <HiddenDog key={egg.key} egg={egg} {...dog} />
+              ))}
           </AnimatePresence>
           <p className="sr-only" aria-live="polite">
             {egg && texts.catch}

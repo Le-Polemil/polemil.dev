@@ -139,6 +139,7 @@ export type EggKey =
   | "bark"
   | "lost"
   | "letter"
+  | "photo"
 
 export interface EasterEggsTexts {
   /** `{found}` and `{total}` stand for numbers. */
@@ -187,6 +188,7 @@ export type ProfileLines = Record<
   | "text"
   | "deleted"
   | "dogDeleted"
+  | "stolen"
   | "notOnDog"
   | "copy"
   | "detached"
