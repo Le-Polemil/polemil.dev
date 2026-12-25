@@ -13,8 +13,8 @@ export default function LegalPage({
     <BlocksPage
       headTitle={page.headTitle}
       previousRoute={previousRoute}
-      background="#14532d"
-      color="#fafaf9"
+      background="#fafaf9"
+      color="#1c1917"
     >
       <Legal page={page} />
     </BlocksPage>
