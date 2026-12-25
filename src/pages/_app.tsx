@@ -10,6 +10,7 @@ import { DEFAULT_LOCALE, LOCALES } from "@/content/locales"
 import { type Locale, type NavigationItem, type Site } from "@/content/types"
 import { NavigationContext } from "@/hooks/useNavigation"
 import usePreviousRoute from "@/hooks/usePreviousRoute"
+import useVisits from "@/hooks/useVisits"
 import { AUTHOR, cN, SITE_URL, THUMBNAIL_URL } from "@/lib"
 import { IPageProps } from "@/types"
 
@@ -32,6 +33,7 @@ import "@/components/BlocksPage/blocksPage.module.scss"
 import "@/components/Header/header.module.scss"
 import "@/features/Contact/Helper/helper.module.scss"
 import "@/features/Experience/experience.module.scss"
+import "@/features/Legal/legal.module.scss"
 import "@/features/Profile/profile.module.scss"
 import "@/features/Projects/projects.module.scss"
 import "@/features/Stack/stack.module.scss"
@@ -50,6 +52,7 @@ type AppPropsWithHeader = AppProps<AppPageProps> & {
 
 function MyApp({ Component, pageProps, router }: AppPropsWithHeader) {
   const previousRoute = usePreviousRoute()
+  useVisits(router)
   const { site, navigation = [] } = pageProps
   const { pathname, asPath, locale = DEFAULT_LOCALE } = router
   const path = asPath.split(/[?#]/)[0]

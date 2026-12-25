@@ -18,3 +18,25 @@ export const CONTACT_MAX_LENGTHS = {
   phone: 30,
   message: 4000, // a Discord embed description holds 4096 characters
 }
+
+/** The only actions counted by name, see /api/visit. */
+export const VISIT_EVENTS = [
+  "contact-sent",
+  "email-copied",
+  "email-link",
+  "scroll-50",
+  "scroll-100",
+] as const
+
+/** What the browser tells /api/visit. */
+export interface Visit {
+  type: "page" | "ping" | "link" | "event"
+  path: string
+  locale: string
+  /** Drawn at random for each page seen, so that a ping finds its page. */
+  view: string
+  /** The site the visitor comes from: its name only. */
+  source?: string
+  link?: string
+  event?: (typeof VISIT_EVENTS)[number]
+}
