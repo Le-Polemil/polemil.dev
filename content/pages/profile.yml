@@ -393,8 +393,10 @@ said:
       "On ne supprime pas Flóki.",
       "Rendez-moi mon chien !",
     ]
+  photoGone: ["NOOON ! QU’AVEZ-VOUS FAIT !?!"]
+  # Said one after the other when he comes back.
   stolen:
-    ["Flóki, au pied !", "Il m’a pris pour un os.", "Je suis plein de bave."]
+    ["Beurk… Je suis plein de bave maintenant.", "Je ne vous dis pas merci."]
   notOnDog:
     [
       "Pas sur Flóki !",

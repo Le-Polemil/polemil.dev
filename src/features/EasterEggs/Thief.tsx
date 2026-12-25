@@ -13,15 +13,14 @@ interface IThiefProps {
   onEscape: () => void
 }
 
-/** Seconds: his leap down to the bottom of the window, then his time outside. */
+/** Seconds: his leap down to the bottom of the window. */
 const LEAP = 0.7
-const OUTSIDE = 0.5
 /** Without motion, he sits there this long. */
 const STAY = 8
 
 /**
  * Flóki out of the photo of the home page, with the cursor in his mouth. He
- * leaves by the farther side, then comes back and crosses the whole window.
+ * leaves by the farther side.
  */
 export default function Thief({ from, label, onCatch, onEscape }: IThiefProps) {
   const isStill = useReducedMotion()
@@ -31,38 +30,24 @@ export default function Thief({ from, label, onCatch, onEscape }: IThiefProps) {
     width: window.innerWidth,
     height: window.innerHeight,
   }))
-  const [isBack, setIsBack] = useState(false)
 
   const middle = from.left + from.width / 2
   const goesLeft = middle > width / 2
-  const looksLeft = goesLeft !== isBack
-  const [left, right] = [-size, width]
+  const exit = goesLeft ? -size : width
 
   const start = Math.max(0, Math.min(width - size, middle - size / 2))
   const top = Math.max(0, Math.min(height, from.bottom) - size)
   const floor = height - size
 
-  const speed = size * GALLOP_SPEED
-  const away = (goesLeft ? start - left : right - start) / speed
-  const across = (right - left) / speed
+  const seconds = Math.abs(exit - start) / (size * GALLOP_SPEED)
 
   useEffect(() => {
     if (!isPresent) return
-    const seconds = isStill
-      ? [STAY]
-      : [away + OUTSIDE / 2, away + OUTSIDE + across]
-    const [turn, end] = isStill ? [undefined, seconds[0]] : seconds
-    const timers = [
-      turn && setTimeout(() => setIsBack(true), turn * 1000),
-      setTimeout(onEscape, end! * 1000),
-    ]
-    return () => timers.forEach((timer) => timer && clearTimeout(timer))
-    // Once: these are the times of the animation below.
+    const timer = setTimeout(onEscape, (isStill ? STAY : seconds) * 1000)
+    return () => clearTimeout(timer)
+    // Once: this is the time of the animation below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isPresent])
-
-  const total = away + OUTSIDE + across
-  const [exit, entry] = goesLeft ? [left, right] : [right, left]
 
   return (
     <div
@@ -80,7 +65,7 @@ export default function Thief({ from, label, onCatch, onEscape }: IThiefProps) {
           isStill
             ? { scale: 1 }
             : {
-                x: [start, exit, exit, entry],
+                x: exit,
                 y: [top, top - size * 0.25, floor],
                 scale: 1,
               }
@@ -91,11 +76,7 @@ export default function Thief({ from, label, onCatch, onEscape }: IThiefProps) {
           transition: { duration: 0.5 },
         }}
         transition={{
-          x: {
-            duration: total,
-            ease: "linear",
-            times: [0, away / total, (away + OUTSIDE) / total, 1],
-          },
+          x: { duration: seconds, ease: "linear" },
           y: {
             duration: LEAP,
             times: [0, 0.3, 1],
@@ -107,7 +88,7 @@ export default function Thief({ from, label, onCatch, onEscape }: IThiefProps) {
         <span
           className={css.thief}
           style={{
-            transform: looksLeft && !isStill ? "scaleX(-1)" : undefined,
+            transform: goesLeft && !isStill ? "scaleX(-1)" : undefined,
           }}
         >
           {isStill ? (
@@ -123,7 +104,7 @@ export default function Thief({ from, label, onCatch, onEscape }: IThiefProps) {
             {/* His name can still be read when the dog looks to the left. */}
             <span
               style={{
-                transform: looksLeft && !isStill ? "scaleX(-1)" : undefined,
+                transform: goesLeft && !isStill ? "scaleX(-1)" : undefined,
               }}
             >
               Polémil
