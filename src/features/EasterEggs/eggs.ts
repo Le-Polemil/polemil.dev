@@ -62,6 +62,13 @@ export const getPicture = (key: EggKey) => `/images/dogs/${key}.webp`
 
 export const getLoop = (key: EggKey) => `/images/dogs/${key}-loop.webp`
 
+/** So that he is there as soon as he leaps out of the photo. */
+export const loadThief = () => {
+  const image = new Image()
+  image.src = "/images/dogs/gallop.webp"
+  return image.decode().catch(() => {})
+}
+
 /** Height of a dog in the window, which is also the width of its box. */
 export const getSize = () =>
   Math.min(200, Math.max(120, window.innerHeight * 0.2))

@@ -188,6 +188,7 @@ export type ProfileLines = Record<
   | "text"
   | "deleted"
   | "dogDeleted"
+  | "photoGone"
   | "stolen"
   | "notOnDog"
   | "copy"

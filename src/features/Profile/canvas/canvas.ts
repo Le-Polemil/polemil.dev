@@ -133,8 +133,15 @@ interface Options {
   jobs: CareerJob[]
   /** The visitor has already sent a message: no need to insist. */
   hasWritten: () => boolean
-  /** The photo was there, in the window: its dog may run off with him. */
-  steal: (from: DOMRect) => Promise<void> | undefined
+  /** The dog of the photo, who runs off with him when it is deleted. */
+  dog: {
+    /** False once the visitor has caught him. */
+    isIn: () => boolean
+    /** Loads his pictures. */
+    wake: () => Promise<unknown>
+    /** The photo was there, in the window. Resolves once he is caught or gone. */
+    steal: (from: DOMRect) => Promise<void> | undefined
+  }
   openContact: () => void
 }
 
@@ -162,7 +169,7 @@ const ARROW = (c: string) =>
 
 export default function createCanvas(
   root: HTMLElement,
-  { text: t_, blocks: ITEMS, jobs: JOBS, hasWritten, steal, openContact }: Options
+  { text: t_, blocks: ITEMS, jobs: JOBS, hasWritten, dog, openContact }: Options
 ) {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches,
     touch = matchMedia("(pointer: coarse)").matches
@@ -250,7 +257,15 @@ export default function createCanvas(
     pinTimer: Timer | undefined
   let caught: Caught | null = null,
     flying: { it: Item } | null = null,
-    alert: { it: Item; at: number; hot?: boolean } | null = null,
+    alert: {
+      it: Item
+      at: number
+      hot?: boolean
+      /** The dog is about to take him away, or has: nothing else counts. */
+      stolen?: boolean
+    } | null = null,
+    /** The deleted photo, which stays until the dog leaps out of it. */
+    doomed: Item | null = null,
     sel: Item | null = null,
     drag: Drag | null = null,
     items: Item[] = [],
@@ -365,6 +380,7 @@ export default function createCanvas(
   }
   const restore = (h: Shot) => {
     flying = null
+    doomed = null
     flooding = null
     board.style.background = ""
     show(h)
@@ -774,15 +790,18 @@ export default function createCanvas(
     )
   )
   root.append(bar, you) // the visitor's pointer stays above the tools
-  /** Where the photo was in the window when it was deleted. */
-  let emptied: DOMRect | null = null
+  function takeOut(it: Item) {
+    items.splice(items.indexOf(it), 1)
+    it.e.remove()
+    for (const o of copies(it)) o.of = null
+    if (it === sel) pick(null)
+  }
   function remove() {
+    if (sel && sel === doomed) return
     need((it) => {
-      items.splice(items.indexOf(it), 1)
-      if (it.d.image) emptied = it.e.getBoundingClientRect()
-      it.e.remove()
-      for (const o of copies(it)) o.of = null
-      pick(null)
+      if (it.d.image && !doomed && !alert?.stolen && dog.isIn())
+        return void robbery(it)
+      takeOut(it)
       noise(0.08, 900, 0.25)
       react("delete", it)
     })()
@@ -794,6 +813,7 @@ export default function createCanvas(
   }
   function tidy() {
     flooding = null
+    doomed = null
     board.style.background = ""
     for (const it of items) it.fill = null
     dye(null)
@@ -1147,6 +1167,7 @@ export default function createCanvas(
       snap()
       paused = true
       flying = null
+      doomed = null
       hold(null)
       said.classList.add("off")
       slide.max = `${tape.length - 1}`
@@ -1683,6 +1704,7 @@ export default function createCanvas(
     return ms
   }
   const say = (t: string, ms?: number) => {
+    if (alert?.stolen) return // nothing else to say, see robbery
     excuseOn = null
     speak(t, ms)
   }
@@ -2054,22 +2076,9 @@ export default function createCanvas(
     if (kind === "delete" && it.d.image) {
       await glide(it.x + 40, it.y + 40)
       if (items.includes(it)) return
-      const theft = emptied && steal(emptied)
-      if (theft) {
-        him.classList.add("unborn")
-        await theft
-        if (dead) return
-        await born(px, py)
-        if (items.includes(it)) return
-        say(turn("stolen", lines.stolen))
-      } else say(turn("dogDeleted", lines.dogDeleted))
+      say(turn("dogDeleted", lines.dogDeleted))
       await wait(700)
-      if (dead || items.includes(it)) return
-      items.push(it)
-      board.append(it.e)
-      put(it)
-      it.e.classList.add("pop")
-      tone(420, 170, 0.11, 0.25, "sawtooth")
+      bringBack(it)
     } else if (kind === "delete") {
       await glide(it.x + 30, it.y + 20)
       say(turn("deleted", lines.deleted))
@@ -2080,6 +2089,86 @@ export default function createCanvas(
       if (kind in LINES) maybe(kind, LINES[kind as keyof typeof LINES], 0.5)
     }
     await wait(500)
+  }
+
+  function bringBack(it: Item) {
+    if (dead || items.includes(it)) return
+    items.push(it)
+    board.append(it.e)
+    put(it)
+    it.e.classList.add("pop")
+    tone(420, 170, 0.11, 0.25, "sawtooth")
+  }
+
+  // The photo is deleted while its dog is in: he drops everything and runs to it, shouting. The dog leaps out and takes him away.
+  async function robbery(it: Item) {
+    const pause = (ms: number) => new Promise((r) => setTimeout(r, ms)), // to be read, even without motion
+      load = dog.wake()
+    doomed = it
+    flying = null
+    const fell = letGoOf(it)
+    alert = { it, at: performance.now(), hot: true, stolen: true }
+    if (fell) fall(fell)
+    said.classList.add("off")
+    him.classList.remove("gasp", "joy")
+    void him.offsetWidth
+    him.classList.add("gasp")
+    excuseOn = null
+    speak(turn("photoGone", lines.photoGone))
+    tone(620, 900, 0.09, 0.07)
+    await runTo(it, 1200)
+    await Promise.all([pause(300), Promise.race([load, pause(1500)])])
+    if (dead) return
+    him.classList.remove("gasp")
+    const theft =
+      doomed === it &&
+      items.includes(it) &&
+      dog.steal(it.e.getBoundingClientRect())
+    doomed = null
+    if (!theft) {
+      alert = null // the visitor changed their mind
+      return
+    }
+    // The dog is drawn on the next frame: the photo leaves then, not before.
+    await new Promise(requestAnimationFrame)
+    if (drag?.it === it) drag = null
+    takeOut(it)
+    noise(0.08, 900, 0.25)
+    said.classList.add("off")
+    him.classList.add("unborn")
+    await theft
+    await pause(dog.isIn() ? 2500 : 600) // caught, he gives him back at once
+    if (dead) return
+    await born(px, py)
+    for (const line of lines.stolen) {
+      await pause(speak(line) + 200)
+      if (dead) return
+    }
+    bringBack(it)
+    alert = null
+    rest = performance.now() + 1200
+  }
+  // Runs to an item, wherever the visitor takes it, unless they hold him.
+  function runTo(it: Item, ms: number) {
+    let [x0, y0] = [px, py],
+      t0 = performance.now()
+    return new Promise<void>((done) => {
+      const f = (n: number) => {
+        if (dead || doomed !== it) return done()
+        if (caught) {
+          ;[x0, y0, t0] = [px, py, n]
+          return requestAnimationFrame(f)
+        }
+        const t = Math.max(0, Math.min(1, (n - t0) / ms)),
+          s = calm ? 1 : t * t * (3 - 2 * t),
+          [x, y] = mid(it)
+        px = x0 + (board.offsetLeft + x * k - x0) * s
+        py = y0 + (board.offsetTop + y * k - y0) * s
+        him.style.transform = `translate(${px}px,${py}px)`
+        t < 1 ? requestAnimationFrame(f) : done()
+      }
+      requestAnimationFrame(f)
+    })
   }
 
   async function obey(it: Item, what: string) {
@@ -2244,6 +2333,23 @@ export default function createCanvas(
   // Once it is on the button, he lets go of the block he was carrying. He fetches it when the pointer leaves.
   let dropped: Carried | null = null,
     planted: Item | null = null
+  /** Stops what he was doing, for this item. Returns the block that he drops. */
+  function letGoOf(it: Item) {
+    const fell =
+      carried &&
+      carried.it !== it &&
+      items.includes(carried.it) &&
+      drag?.it !== carried.it
+        ? carried
+        : null
+    if (fell) dropped = fell
+    else {
+      hold(null)
+      it.e.classList.remove("up")
+    }
+    carried = null
+    return fell
+  }
   function guard(it: Item) {
     if (alert) return
     if (it.e.classList.contains("go")) {
@@ -2255,18 +2361,7 @@ export default function createCanvas(
       put(it)
     }
     alert = { it, at: performance.now() }
-    if (
-      carried &&
-      carried.it !== it &&
-      items.includes(carried.it) &&
-      drag?.it !== carried.it
-    )
-      dropped = carried
-    else {
-      hold(null)
-      it.e.classList.remove("up")
-    }
-    carried = null
+    letGoOf(it)
     // He only steps aside if he, or what he says, would cover the button.
     const o = root.getBoundingClientRect(),
       b = it.e.getBoundingClientRect(),
@@ -2281,7 +2376,7 @@ export default function createCanvas(
       step(...beside(b), 420)
   }
   function relax() {
-    if (!alert || leaving) return
+    if (!alert || alert.stolen || leaving) return
     if (alert.hot) said.classList.add("off")
     alert = null
     rest = performance.now() + 1200
