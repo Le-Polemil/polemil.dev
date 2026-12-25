@@ -101,6 +101,7 @@ export default function EasterEggs({ texts, children }: IEasterEggsProps) {
                 key={egg.key}
                 egg={egg}
                 label={texts.catch}
+                onEscape={() => setOut(undefined)}
                 onCatch={() => {
                   setOut(undefined)
                   setSaved((keys) => [...keys, egg.key])
