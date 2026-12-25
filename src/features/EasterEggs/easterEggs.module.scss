@@ -1,0 +1,219 @@
+@use "../../styles/blocks" as *;
+
+@keyframes pop {
+  40% {
+    scale: 1.5;
+  }
+}
+
+@keyframes breathe {
+  50% {
+    scale: 1.015 0.975;
+  }
+}
+
+@keyframes gallop {
+  50% {
+    translate: 0 -9%;
+    rotate: -5deg;
+  }
+}
+
+@keyframes frames {
+  to {
+    background-position-x: calc(700% / 6);
+  }
+}
+
+@keyframes tilt {
+  0%,
+  60%,
+  100% {
+    rotate: 0deg;
+  }
+  70%,
+  90% {
+    rotate: -7deg;
+  }
+}
+
+// Cuts the dog along the edge it hides behind.
+.hidingPlace {
+  position: fixed;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+
+  // This one crosses the whole window.
+  &[data-pose="run"] {
+    overflow: visible;
+  }
+}
+
+.dog {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+
+  &:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: -3px;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+    transform-origin: bottom;
+  }
+
+  @include motion {
+    [data-pose="sit"] & img {
+      animation: breathe 2.4s ease-in-out infinite;
+    }
+    // As long as the run of HiddenDog.tsx.
+    [data-pose="run"] & img {
+      animation: gallop 0.28s ease-in-out 6;
+    }
+    [data-pose="head"] & img {
+      animation: tilt 3.6s ease-in-out 0.6s infinite;
+    }
+  }
+}
+
+// Seven frames side by side: all the movement is in the drawings.
+.gallop {
+  display: block;
+  height: 75%;
+  margin-top: 25%;
+  background: url("/images/dogs/gallop.webp") 0 0 / 700% 100%;
+
+  @include motion {
+    animation: frames 0.42s steps(7) infinite;
+  }
+}
+
+.loop {
+  display: block;
+  height: 100%;
+}
+
+.ball {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font-family: RubikBold;
+  font-size: 1rem;
+
+  img {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  @include motion {
+    span {
+      animation: pop 0.4s $ease-out;
+    }
+  }
+}
+
+.collection {
+  width: min(56rem, 100vw - 2rem);
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  background: #fafaf9;
+  color: #1c1917;
+  font-family: RubikReg;
+
+  &::backdrop {
+    background: rgb(28 25 23 / 0.6);
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+
+  header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+
+    button {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      font-size: 1.75rem;
+    }
+  }
+
+  h2 {
+    font-family: Archivo, RubikBold;
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: #e7e5e4;
+    font-size: 0.875rem;
+    line-height: 1.4;
+
+    img {
+      width: 5rem;
+      height: 5rem;
+      // Only its shadow, until it is caught.
+      filter: brightness(0);
+      opacity: 0.15;
+    }
+
+    &[data-found] {
+      background: #fdba74;
+
+      img {
+        filter: none;
+        opacity: 1;
+      }
+    }
+  }
+
+  strong {
+    font-family: RubikBold;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+}
+
+.restart {
+  align-self: flex-start;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}

@@ -10,6 +10,7 @@ interface IStepProps {
   index: number
   isLast: boolean
   labels: Record<"me" | "ai", string>
+  onClick: () => void
 }
 
 const ICONS = { me: SVG.UserRound, ai: SVG.Bot }
@@ -17,13 +18,21 @@ const ICONS = { me: SVG.UserRound, ai: SVG.Bot }
 // Beyond this, a title takes two lines on desktop, in a smaller size.
 const SHORT_TITLE = 12
 
-export default function Step({ step, index, isLast, labels }: IStepProps) {
+export default function Step({
+  step,
+  index,
+  isLast,
+  labels,
+  onClick,
+}: IStepProps) {
   const { who, title, text } = step
 
   return (
     <li
       className={cN(css.step, !who.includes("me") && css.byAi)}
       style={{ "--i": index } as CSSProperties}
+      data-egg={isLast ? "steps" : undefined}
+      onClick={onClick}
     >
       <div className={css.who}>
         <span className={css.number}>{index + 1}</span>

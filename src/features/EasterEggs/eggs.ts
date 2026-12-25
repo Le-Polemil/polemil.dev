@@ -1,0 +1,69 @@
+import { type EggKey } from "@/content/types"
+
+type Pose = "head" | "sit" | "run"
+
+export interface Egg {
+  key: EggKey
+  pose: Pose
+  /**
+   * The dog comes out from behind the top edge of the element that has this
+   * value in `data-egg`. Without it, or when the element is not on screen, it
+   * comes out from the bottom of the window.
+   */
+  anchor?: string
+  /** Crosses the whole window with public/images/dogs/gallop.webp, 7 frames. */
+  gallops?: boolean
+  /**
+   * Moves with public/images/dogs/<key>-loop.webp, square frames in a line:
+   * how long each one stays, in milliseconds.
+   */
+  loop?: number[]
+}
+
+/**
+ * The hidden dogs. To add one: a line here, its texts in
+ * content/easter-eggs.yml, its key in EggKey, and a call to `reveal(key)`
+ * where the visitor does the right thing. Its picture is a square of 480 px in
+ * public/images/dogs, named after the key, with the dog at the bottom.
+ */
+export const EGGS: Egg[] = [
+  { key: "ball", pose: "run", gallops: true },
+  { key: "languages", pose: "head" },
+  { key: "wheel", pose: "run" },
+  { key: "steps", pose: "sit", anchor: "steps", loop: Array(8).fill(100) },
+  {
+    key: "cap",
+    pose: "sit",
+    anchor: "cap",
+    loop: [900, 160, 500, 700, 800, 160, 240, 500],
+  },
+  {
+    key: "versions",
+    pose: "head",
+    anchor: "versions",
+    loop: [480, 190, 190, 580, 190, 190, 390, 190],
+  },
+  { key: "bark", pose: "head", anchor: "bark" },
+  { key: "lost", pose: "sit", anchor: "lost" },
+  {
+    key: "letter",
+    pose: "sit",
+    anchor: "letter",
+    loop: [500, 170, 170, 650, 650, 420, 170, 200],
+  },
+]
+
+/** In the pictures of heads, the paws hang below the wall by this much. */
+export const PAWS = 44 / 320
+
+export const getPicture = (key: EggKey) => `/images/dogs/${key}.webp`
+
+export const getLoop = (key: EggKey) => `/images/dogs/${key}-loop.webp`
+
+/** The element is there twice when a menu repeats it: takes the visible one. */
+export const findAnchor = (name?: string) =>
+  name
+    ? Array.from(
+        document.querySelectorAll<HTMLElement>(`[data-egg="${name}"]`)
+      ).find((element) => element.getClientRects().length > 0)
+    : undefined

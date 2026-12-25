@@ -1,6 +1,6 @@
 import { type GetStaticPropsContext } from "next"
 
-import { getNavigation, getPage, getSite } from "."
+import { getEasterEggs, getNavigation, getPage, getSite } from "."
 import { DEFAULT_LOCALE, LOCALES } from "./locales"
 import { type Locale, type Pages } from "./types"
 
@@ -22,6 +22,7 @@ export function staticProps<Name extends keyof Pages, PageData = {}>(
       props: {
         site: getSite(locale),
         navigation: getNavigation(locale),
+        easterEggs: getEasterEggs(locale),
         page: getPage(name, locale),
         ...(getData?.(locale) as PageData),
       },

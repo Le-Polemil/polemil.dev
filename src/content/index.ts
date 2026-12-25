@@ -7,6 +7,7 @@ import { parse } from "yaml"
 import { DEFAULT_LOCALE } from "./locales"
 import {
   type ContentImage,
+  type EasterEggsTexts,
   type Education,
   type Hobby,
   type Job,
@@ -128,6 +129,9 @@ export function getPage<Name extends keyof Pages>(name: Name, locale: Locale) {
 }
 
 export const getSite = (locale: Locale) => read("site", "yml", locale) as Site
+
+export const getEasterEggs = (locale: Locale) =>
+  read("easter-eggs", "yml", locale) as EasterEggsTexts
 
 export function getNavigation(locale: Locale): NavigationItem[] {
   const items = readBase("navigation.yml") as Data[]

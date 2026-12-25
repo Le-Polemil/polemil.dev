@@ -1,7 +1,8 @@
-import { useRef } from "react"
+import { useEffect, useRef } from "react"
 
 import { type Pages, type WheelItem } from "@/content/types"
 import { cN } from "@/lib"
+import { useEasterEggs } from "@/features/EasterEggs"
 import css from "./stack.module.scss"
 import useWheel from "./useWheel"
 
@@ -12,12 +13,24 @@ interface IStackProps {
 
 /** The page opens on the second notch: the most used technology. */
 const START = 1
+/** Time to turn the wheel from one end to the other and make a dog dizzy. */
+const SPIN_MS = 6000
 
 /** A wheel of skills. The one facing right is written large. */
 export default function Stack({ page, items }: IStackProps) {
   const main = useRef<HTMLElement>(null)
   const { current, turnTo, turnBy } = useWheel(main, items.length, START)
   const { hub, name, proof, shortProof } = items[current]
+
+  const { reveal } = useEasterEggs()
+  const ends = useRef({ first: -Infinity, last: -Infinity })
+  useEffect(() => {
+    if (current === 0) ends.current.first = performance.now()
+    else if (current === items.length - 1) ends.current.last = performance.now()
+    else return
+    const { first, last } = ends.current
+    if (Math.abs(first - last) < SPIN_MS) reveal("wheel")
+  }, [current, items.length, reveal])
 
   return (
     <main ref={main} className={css.main}>
