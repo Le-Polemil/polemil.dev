@@ -8,11 +8,14 @@ import Button, { Colors } from "@/components/Button"
 import PageTitle from "@/components/PageTitle"
 import PageTransition from "@/components/PageTransition"
 import Title from "@/components/Title"
+import { getPage } from "@/content"
 import { staticProps } from "@/content/staticProps"
 import Feat from "@/features/Contact"
 import { useEasterEggs } from "@/features/EasterEggs"
 import { AUTHOR, cN } from "@/lib"
+import { trackEvent } from "@/lib/visits"
 import { IPageProps } from "@/types"
+import Link from "next/link"
 import { useRouter } from "next/router"
 import { useLocalStorage } from "usehooks-ts"
 
@@ -21,6 +24,7 @@ const Lottie = dynamic(() => import("lottie-react"), { ssr: false })
 export default function Contact({
   previousRoute,
   page,
+  legalLink,
 }: IPageProps & InferGetStaticPropsType<typeof getStaticProps>) {
   const [showThanks, setShowThanks] = useState(false)
   /** Otherwise the thanks are those of an earlier visit. */
@@ -57,6 +61,7 @@ export default function Contact({
       if (!response.ok) throw new Error(`HTTP ${response.status}`)
 
       const { id } = await response.json()
+      trackEvent("contact-sent")
       saveLastContactId(id)
       setHasJustWritten(true)
       setShowThanks(true)
@@ -119,7 +124,10 @@ export default function Contact({
               color={Colors.BLUE}
               data-helper="copy"
               className="area-[copyBtn] justify-self-center group tooltiped overflow-visible w-full mt-4 mb-4 max-w-80"
-              onClick={() => navigator.clipboard.writeText(AUTHOR.email)}
+              onClick={() => {
+                void navigator.clipboard.writeText(AUTHOR.email)
+                trackEvent("email-copied")
+              }}
             >
               <div className="flex gap-2 items-center">
                 <span className="material-icons">mail</span>
@@ -158,6 +166,12 @@ export default function Contact({
                   text={page.form}
                 />
               </Feat.Helper>
+              <Link
+                href="/legal"
+                className="self-center py-2 font-bold underline"
+              >
+                {legalLink}
+              </Link>
             </div>
           </>
         ) : (
@@ -215,4 +229,6 @@ export default function Contact({
   )
 }
 
-export const getStaticProps = staticProps("contact")
+export const getStaticProps = staticProps("contact", (locale) => ({
+  legalLink: getPage("legal", locale).link,
+}))

@@ -405,5 +405,33 @@ export interface Pages {
     }
     said: ContactLines
   }
+  /** Polémil highlights what is between ** ** in the texts. */
+  legal: {
+    headTitle: string
+    /** One entry per line. */
+    title: string[]
+    /** Text of the link to this page. */
+    link: string
+    site: {
+      title: string
+      text: string
+      host: string
+      /** Name, address and phone number of the host, one per line. */
+      hostDetails: string[]
+    }
+    count: Record<
+      | "title"
+      | "text"
+      | "counted"
+      | "refused"
+      | "byBrowser"
+      | "refuse"
+      | "accept",
+      string
+    >
+    form: { title: string; text: string }
+    browser: { title: string; text: string }
+    rights: { title: string; text: string }
+  }
   "404": { title: string; subTitle: string }
 }
