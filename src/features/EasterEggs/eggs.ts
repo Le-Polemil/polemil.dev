@@ -11,7 +11,7 @@ export interface Egg {
    * comes out from the bottom of the window.
    */
   anchor?: string
-  /** Runs with public/images/dogs/gallop.webp, 8 frames of Flóki, then sits. */
+  /** Runs with public/images/dogs/gallop.webp, 7 frames of Flóki, then sits. */
   gallops?: boolean
   /**
    * Moves with public/images/dogs/<key>-loop.webp, square frames in a line:
