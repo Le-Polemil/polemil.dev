@@ -27,7 +27,7 @@ export default function Profile({ page, jobs }: IProfileProps) {
   const root = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const { push, prefetch } = useRouter()
-  const { flee, isFound } = useEasterEggs()
+  const { flee, isFound, reveal } = useEasterEggs()
   const [hasSound, setHasSound] = useLocalStorage("sound", true, {
     initializeWithValue: false,
   })
@@ -40,10 +40,16 @@ export default function Profile({ page, jobs }: IProfileProps) {
   )
 
   // Read by the canvas when it needs them: a change must not start it again.
-  const latest = useRef({ push, flee, isFound, hasWritten: false })
+  const latest = useRef({ push, flee, isFound, reveal, hasWritten: false })
   useEffect(() => {
-    latest.current = { push, flee, isFound, hasWritten: !!lastContactId }
-  }, [push, flee, isFound, lastContactId])
+    latest.current = {
+      push,
+      flee,
+      isFound,
+      reveal,
+      hasWritten: !!lastContactId,
+    }
+  }, [push, flee, isFound, reveal, lastContactId])
 
   useEffect(() => setSound(hasSound), [hasSound])
   useEffect(() => void prefetch("/contact"), [prefetch])
@@ -64,6 +70,7 @@ export default function Profile({ page, jobs }: IProfileProps) {
           isIn: () => !latest.current.isFound("photo"),
           wake: loadThief,
           steal: (from) => latest.current.flee(from),
+          call: () => latest.current.reveal("hello"),
         },
         openContact: () => void latest.current.push("/contact"),
       }),
