@@ -48,6 +48,17 @@ export default function HiddenDog({
     box?.size ?? 0,
     onCatch
   )
+  // It stops as soon as it is caught.
+  const { frame, turns } = useFrames(egg.loop, isCaught || !!isStill)
+  const walks = egg.steps && !isStill
+  const walked = egg.steps
+    ? turns * sum(egg.steps) + sum(egg.steps.slice(0, frame + 1))
+    : 0
+  const isGone = !!walks && !!box && (walked - 1) * box.size > window.innerWidth
+
+  useEffect(() => {
+    if (isGone && isPresent) onEscape()
+  }, [isGone, isPresent]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useIsomorphicLayoutEffect(() => {
     const place = () => {
@@ -121,21 +132,37 @@ export default function HiddenDog({
           onClick={onClick}
           style={{ visibility }}
           initial={egg.isThere ? false : hidden}
-          animate={{ x: crosses ? window.innerWidth - left : 0, y: 0 }}
+          animate={{
+            x: crosses
+              ? window.innerWidth - left
+              : walks
+                ? (walked - 1) * size - left
+                : 0,
+            y: 0,
+          }}
           onAnimationComplete={() => crosses && isPresent && onEscape()}
           exit={exit}
           transition={
             crosses
               ? { duration: distance / speed, delay: 0.3, ease: "linear" }
-              : isRunning
-                ? { duration: 1.4, delay: 0.3, ease: "easeOut" }
-                : { type: "spring", stiffness: 260, damping: 18 }
+              : walks
+                ? { duration: 0 }
+                : isRunning
+                  ? { duration: 1.4, delay: 0.3, ease: "easeOut" }
+                  : { type: "spring", stiffness: 260, damping: 18 }
           }
         >
           {crosses ? (
             <span className={css.gallop} />
           ) : egg.loop ? (
-            <Loop src={getLoop(egg.key)} durations={egg.loop} />
+            <span
+              className={css.loop}
+              style={{
+                backgroundImage: `url(${getLoop(egg.key)})`,
+                backgroundSize: `${egg.loop.length * 100}% 100%`,
+                backgroundPositionX: `${(frame * 100) / (egg.loop.length - 1)}%`,
+              }}
+            />
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -151,31 +178,24 @@ export default function HiddenDog({
   )
 }
 
-/** A drawn animation, whose frames do not all last the same time. */
-function Loop({ src, durations }: { src: string; durations: number[] }) {
-  const [frame, setFrame] = useState(0)
-  const isStill = useReducedMotion()
-  const last = durations.length - 1
+const sum = (values: number[]) => values.reduce((a, b) => a + b, 0)
+
+/** Plays a drawn animation, whose frames do not all last the same time. */
+function useFrames(durations: number[] = [], isStopped: boolean) {
+  const [count, setCount] = useState(0)
+  const frame = durations.length ? count % durations.length : 0
+  const duration = durations[frame]
 
   useEffect(() => {
-    if (isStill) return
-    const timer = setTimeout(
-      () => setFrame(frame === last ? 0 : frame + 1),
-      durations[frame]
-    )
+    if (isStopped || !duration) return
+    const timer = setTimeout(() => setCount(count + 1), duration)
     return () => clearTimeout(timer)
-  }, [frame, isStill, durations, last])
+  }, [count, isStopped, duration])
 
-  return (
-    <span
-      className={css.loop}
-      style={{
-        backgroundImage: `url(${src})`,
-        backgroundSize: `${durations.length * 100}% 100%`,
-        backgroundPositionX: `${(frame * 100) / last}%`,
-      }}
-    />
-  )
+  return {
+    frame,
+    turns: durations.length ? (count - frame) / durations.length : 0,
+  }
 }
 
 /** The dot of the logo falls, bounces and rolls to `left`. */

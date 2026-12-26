@@ -20,6 +20,12 @@ export interface Egg {
    * how long each one stays, in milliseconds.
    */
   loop?: number[]
+  /**
+   * Crosses the window on foot: how far it goes when each frame of its loop
+   * appears, in widths of the dog. Between two frames it does not move, or its
+   * paws would slide on the ground.
+   */
+  steps?: number[]
 }
 
 /**
@@ -31,7 +37,18 @@ export interface Egg {
 export const EGGS: Egg[] = [
   { key: "ball", pose: "run", gallops: true },
   { key: "languages", pose: "head" },
-  { key: "wheel", pose: "run" },
+  {
+    key: "wheel",
+    pose: "run",
+    // Dizzy: she lurches, crosses her paws, nearly sits, steps back.
+    loop: [
+      130, 130, 110, 130, 170, 110, 200, 130, 120, 120, 140, 120, 110, 180, 140,
+    ],
+    steps: [
+      0.03, 0, 0.12, 0.25, 0.03, 0.12, 0.06, 0.12, 0.04, 0, -0.06, 0.1, 0.02,
+      0.07, 0.03,
+    ],
+  },
   { key: "steps", pose: "sit", anchor: "steps", loop: Array(8).fill(100) },
   {
     key: "cap",
