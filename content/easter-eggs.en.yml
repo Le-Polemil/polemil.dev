@@ -5,34 +5,15 @@ done: You found them all. Good dog!
 catch: Catch the dog
 restart: Start over
 close: Close
+hidden: Not found yet
 eggs:
-  ball:
-    title: Flóki the ball chaser
-    hint: Tease the dot of the logo until it gives up.
-  languages:
-    title: Grishka the polyglot
-    hint: She understands the three languages of the site.
-  wheel:
-    title: Dizzy Grishka
-    hint: Spin the wheel of skills from one end to the other, very fast.
-  steps:
-    title: Flóki the good boy
-    hint: He follows the way I work, step by step, with a finger.
-  cap:
-    title: Grishka the graduate
-    hint: On graduation day, you throw your cap.
-  versions:
-    title: Flóki the nostalgic
-    hint: Watch this site grow up, version after version.
-  bark:
-    title: Grishka the chatterbox
-    hint: Write to me in her language.
-  lost:
-    title: Flóki the rescuer
-    hint: Get lost, then help someone even more lost than you.
-  letter:
-    title: Flóki the postman
-    hint: "He only carries real mail: send me a message."
-  photo:
-    title: Flóki the thief
-    hint: A dog poses in a photo on the home page. Delete it.
+  ball: Flóki the ball chaser
+  languages: Grishka the polyglot
+  wheel: Dizzy Grishka
+  steps: Flóki the good boy
+  cap: Grishka the graduate
+  versions: Flóki the nostalgic
+  bark: Grishka the chatterbox
+  lost: Flóki the rescuer
+  letter: Flóki the postman
+  photo: Flóki the thief
