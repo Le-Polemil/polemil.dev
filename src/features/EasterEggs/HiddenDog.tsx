@@ -11,7 +11,9 @@ import {
   getPicture,
   getSize,
   PAWS,
+  SEAT,
 } from "./eggs"
+import useCatch from "./useCatch"
 
 interface IHiddenDogProps {
   egg: Egg
@@ -42,6 +44,10 @@ export default function HiddenDog({
   // Without motion, it sits beside its ball.
   const crosses = egg.gallops && !isStill
   const isPresent = useIsPresent()
+  const { isCaught, onClick, exit, smoke, visibility } = useCatch(
+    box?.size ?? 0,
+    onCatch
+  )
 
   useIsomorphicLayoutEffect(() => {
     const place = () => {
@@ -61,7 +67,11 @@ export default function HiddenDog({
         // The paws of a head hang in front of what it hides behind.
         top:
           Math.max(MARGIN, Math.min(innerHeight, line) - size) +
-          (hasPaws ? size * PAWS : 0),
+          (hasPaws
+            ? size * PAWS
+            : anchor && egg.pose === "sit"
+              ? size * SEAT
+              : 0),
       })
     }
 
@@ -92,27 +102,28 @@ export default function HiddenDog({
           size={size * BALL}
         />
       )}
-      <m.div
+      <div
         className={css.hidingPlace}
         data-pose={egg.pose}
-        style={{ left, top, width: size, height: size }}
-        // Out of its box, the dog can jump of joy.
-        exit={{ overflow: "visible", transition: { duration: 0 } }}
+        style={{
+          left,
+          top,
+          width: size,
+          height: size,
+          // The smoke goes out of its box.
+          overflow: isCaught ? "visible" : undefined,
+        }}
       >
         <m.button
           type="button"
           aria-label={label}
           className={css.dog}
-          onClick={onCatch}
-          initial={hidden}
+          onClick={onClick}
+          style={{ visibility }}
+          initial={egg.isThere ? false : hidden}
           animate={{ x: crosses ? window.innerWidth - left : 0, y: 0 }}
           onAnimationComplete={() => crosses && isPresent && onEscape()}
-          exit={{
-            y: [0, -size * 0.4, -size * 0.3],
-            scale: [1, 1.15, 0.4],
-            opacity: [1, 1, 0],
-            transition: { duration: 0.5 },
-          }}
+          exit={exit}
           transition={
             crosses
               ? { duration: distance / speed, delay: 0.3, ease: "linear" }
@@ -134,7 +145,8 @@ export default function HiddenDog({
             />
           )}
         </m.button>
-      </m.div>
+        {smoke}
+      </div>
     </>
   )
 }

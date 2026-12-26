@@ -334,6 +334,21 @@
   }
 }
 
+// The edge of the block above the cap, where the dog sits.
+.seat {
+  position: absolute;
+  top: 0;
+  right: -0.375rem;
+  width: 14.75rem;
+  height: 1px;
+  pointer-events: none;
+
+  @include desktop {
+    right: u(4px);
+    width: u(340px);
+  }
+}
+
 .diplomasTitle {
   position: relative;
   align-self: flex-start; // leaves the cap clickable

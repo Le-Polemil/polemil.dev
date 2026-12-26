@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { ARROW_PATH } from "@/lib/popArrow"
 import css from "./easterEggs.module.scss"
 import { GALLOP_SPEED, getPicture, getSize } from "./eggs"
+import useCatch from "./useCatch"
 
 interface IThiefProps {
   /** Where the photo was, in the window. */
@@ -30,6 +31,8 @@ export default function Thief({ from, label, onCatch, onEscape }: IThiefProps) {
     width: window.innerWidth,
     height: window.innerHeight,
   }))
+
+  const { onClick, exit: leave, smoke, visibility } = useCatch(size, onCatch)
 
   const middle = from.left + from.width / 2
   const goesLeft = middle > width / 2
@@ -59,7 +62,8 @@ export default function Thief({ from, label, onCatch, onEscape }: IThiefProps) {
         type="button"
         aria-label={label}
         className={css.dog}
-        onClick={onCatch}
+        onClick={onClick}
+        style={{ visibility }}
         initial={{ x: start, y: top, scale: 0.6 }}
         animate={
           isStill
@@ -70,11 +74,7 @@ export default function Thief({ from, label, onCatch, onEscape }: IThiefProps) {
                 scale: 1,
               }
         }
-        exit={{
-          scale: [1, 1.15, 0.4],
-          opacity: [1, 1, 0],
-          transition: { duration: 0.5 },
-        }}
+        exit={leave}
         transition={{
           x: { duration: seconds, ease: "linear" },
           y: {
@@ -112,6 +112,7 @@ export default function Thief({ from, label, onCatch, onEscape }: IThiefProps) {
           </span>
         </span>
       </m.button>
+      {smoke}
     </div>
   )
 }
