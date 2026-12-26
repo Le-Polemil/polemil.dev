@@ -12,8 +12,8 @@ export const COVERED = sum(FRAMES.slice(0, 3))
 
 /** A frame, for a dog of 1, and how far it goes below the ground. */
 const WIDTH = 1.647
-const HEIGHT = 1.932
-const BELOW = 0.092
+const HEIGHT = 2.055
+const BELOW = 0.077
 
 /** Smoke bombs go off at the feet of the dog, and the cloud takes it away. */
 export default function Smoke({ size }: { size: number }) {
