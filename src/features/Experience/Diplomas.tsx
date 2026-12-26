@@ -82,7 +82,6 @@ const GraduationCap = () => {
       width,
       pointerEvents: "none",
     })
-    copy.querySelector("[data-gap]")!.setAttribute("fill", "#fafaf9")
     document.body.append(copy)
     cap.style.visibility = "hidden"
     isFlying.current = true
@@ -108,17 +107,12 @@ const GraduationCap = () => {
         aria-hidden="true"
         onClick={toss}
       >
-        {/* In the air, no dog can be seen between the board and the band. */}
+        {/* All in one grey: the cord is cut out, so nothing white takes off. */}
         <path
-          data-gap
-          d="M10 95 200 20 390 95 352 113 315 196 200 241 85 196V126Z"
-          fill="none"
-        />
-        <path
-          d="M200 20 390 95 200 170 10 95ZM85 136 200 181.4 315 136V196L200 241 85 196ZM347.5 120.5 352.5 118.5V186L361 228H339L347.5 186Z"
+          d="M200 20 390 95 200 170 10 95ZM200.2 93 343 108.7 342.6 112.7 199.8 97ZM85 136 200 181.4 315 136V196L200 241 85 196ZM347.5 120.5 352.5 118.5V186L361 228H339L347.5 186Z"
           fill="#eae8e6"
+          fillRule="evenodd"
         />
-        <path d="M200 95 350 111.5" stroke="#fafaf9" strokeWidth="4" />
       </svg>
     </>
   )
