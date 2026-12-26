@@ -9,8 +9,6 @@ interface Step {
   ms: number
   /** How far the dog goes meanwhile, in widths of the dog. */
   go: number
-  /** How much it leans forward, in degrees. */
-  lean: number
 }
 
 export interface Egg {
@@ -41,8 +39,6 @@ const walk = (first: number, count: number): Step[] =>
     frame: (first + i) % 8,
     ms: 80,
     go: 0.075,
-    // It sways from one side to the other.
-    lean: 3 * Math.sin((i * Math.PI) / 4),
   }))
 
 /**
@@ -57,14 +53,14 @@ export const EGGS: Egg[] = [
   {
     key: "wheel",
     pose: "run",
-    // Dizzy: she sways, nearly falls forward, brakes and goes back a little.
+    // Dizzy: she nearly falls forward, brakes and goes back a little.
     // The other drawings are where the walk leaves off.
     walk: [
       ...walk(2, 12),
-      { frame: 8, ms: 170, go: 0.14, lean: 6 },
+      { frame: 8, ms: 170, go: 0.14 },
       ...walk(7, 7),
-      { frame: 9, ms: 240, go: 0.03, lean: -5 },
-      { frame: 10, ms: 200, go: -0.07, lean: -7 },
+      { frame: 9, ms: 240, go: 0.03 },
+      { frame: 10, ms: 200, go: -0.07 },
     ],
   },
   { key: "steps", pose: "sit", anchor: "steps", loop: Array(8).fill(100) },
