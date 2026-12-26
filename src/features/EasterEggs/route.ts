@@ -1,40 +1,40 @@
-import { type Step } from "./eggs"
-
-interface RouteStep extends Step {
-  isStop?: boolean
-}
+import { type Egg, type Step } from "./eggs"
 
 /** The drawing of the walk that is closest to the first one of the stop. */
 const BEFORE_STOP = 5
-/** The drawing of the stop where the puddle appears. */
+/** The drawings of the rainbow where the puddle appears, and shrinks. */
 const SPILL = 5
-/** Steps after the stop until the puddle fades. */
-const DRYING = 24
+const DRY = 7
 
 /** Widths of the dog that these steps cover. */
 export const getLength = (steps: Step[]) =>
   steps.reduce((total, { go }) => total + go, 0)
 
 /**
- * All the steps of a dog that crosses the window, whose width is given in
- * widths of the dog. It stops once, a third of the way.
+ * All the steps of a dog that comes in on foot, for a window whose width is
+ * given in widths of the dog. From `loopFrom` on, they are played again.
  */
-export function getRoute(walk: Step[], stop: Step[], width: number) {
-  const steps: RouteStep[] = []
-  // From behind the left edge to behind the right one.
+export function getRoute(
+  { walk = [], stop = [], rest = [] }: Egg,
+  width: number
+) {
+  const steps: Step[] = []
+  // From behind the left edge until its middle is a third of the way.
   let gone = 0
-  let end = 0
-  for (let i = 0; gone < width + 1; i++) {
-    const step = walk[(i - end) % walk.length]
+  for (let i = 0; walk.length; i++) {
+    const step = walk[i % walk.length]
     steps.push(step)
     gone += step.go
-    if (!end && step.frame === BEFORE_STOP && gone - 0.5 >= width / 3) {
-      steps.push(...stop.map((still) => ({ ...still, isStop: true })))
-      end = i + 1
-    }
+    if (step.frame === BEFORE_STOP && gone - 0.5 >= width / 3) break
   }
-  const spill = steps.findIndex(
-    ({ isStop, frame }) => isStop && frame === SPILL
-  )
-  return { steps, puddle: { from: spill, to: end + stop.length + DRYING } }
+  steps.push(...stop)
+  const find = (drawing: number) =>
+    steps.findIndex(
+      ({ line, frame }) => line === "rainbow" && frame === drawing
+    )
+  return {
+    puddle: { from: find(SPILL), to: find(DRY) },
+    loopFrom: steps.length,
+    steps: [...steps, ...rest],
+  }
 }
