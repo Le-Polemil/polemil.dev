@@ -132,6 +132,24 @@
   height: 100%;
 }
 
+// Beside her paws in the drawings of the rainbow; 1em is the width of the dog.
+.puddle {
+  position: fixed;
+  bottom: 0;
+  z-index: 60;
+  width: 0.35em;
+  height: 0.15em;
+  margin-left: 0.75em;
+  background: url("/images/dogs/puddle.webp") 0 0 / 100% 100%;
+  pointer-events: none;
+  transition: scale 0.8s ease-in;
+  transform-origin: 50% 80%;
+
+  &[data-dry] {
+    scale: 0;
+  }
+}
+
 .thief {
   position: relative;
   display: flow-root;

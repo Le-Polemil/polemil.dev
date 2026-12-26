@@ -7,13 +7,16 @@ import {
   type Egg,
   findAnchor,
   GALLOP_SPEED,
-  getLoop,
   getPicture,
   getSize,
+  loadPicture,
   PAWS,
+  RAINBOW_FRAMES,
   SEAT,
+  type Step,
   WALK_FRAMES,
 } from "./eggs"
+import { getLength, getRoute } from "./route"
 import useCatch from "./useCatch"
 
 interface IHiddenDogProps {
@@ -49,19 +52,25 @@ export default function HiddenDog({
     box?.size ?? 0,
     onCatch
   )
-  // It stops as soon as it is caught.
-  const { index, turns } = useFrames(
-    egg.walk?.map(({ ms }) => ms) ?? egg.loop,
-    isCaught || !!isStill
+  const [route] = useState(
+    () =>
+      egg.walk &&
+      getRoute(egg.walk, egg.stop ?? [], window.innerWidth / getSize())
   )
-  const step = egg.walk?.[index]
+  // It stops as soon as it is caught.
+  const count = useFrames(route?.steps ?? egg.loop, isCaught || !!isStill)
+  const step = route?.steps[Math.min(count, route.steps.length - 1)]
   const walks = step && !isStill
-  /** Widths of the dog since the left edge, at the end of this step. */
-  const walked = egg.walk
-    ? turns * sumOf(egg.walk) + sumOf(egg.walk.slice(0, index + 1))
-    : 0
-  const isGone = !!walks && !!box && (walked - 1) * box.size > window.innerWidth
-  const drawings = egg.walk ? WALK_FRAMES : egg.loop?.length
+  const isGone = !!route && count >= route.steps.length
+  /** Where the left of the dog is, in its widths, after that many steps. */
+  const getX = (steps: number) =>
+    route ? getLength(route.steps.slice(0, steps)) - 1 : 0
+
+  useEffect(() => {
+    if (!egg.stop) return
+    void loadPicture("wheel-rainbow")
+    void loadPicture("puddle")
+  }, [egg.stop])
 
   useEffect(() => {
     if (isGone && isPresent) onEscape()
@@ -120,6 +129,14 @@ export default function HiddenDog({
           size={size * BALL}
         />
       )}
+      {walks && count >= route.puddle.from && (
+        <m.div
+          className={css.puddle}
+          data-dry={count >= route.puddle.to ? "" : undefined}
+          style={{ fontSize: size, left: getX(route.puddle.from) * size }}
+          exit={{ opacity: 0 }}
+        />
+      )}
       <div
         className={css.hidingPlace}
         data-pose={egg.pose}
@@ -143,7 +160,7 @@ export default function HiddenDog({
             x: crosses
               ? window.innerWidth - left
               : walks
-                ? (walked - 1) * size - left
+                ? getX(count + 1) * size - left
                 : 0,
             y: 0,
           }}
@@ -161,14 +178,24 @@ export default function HiddenDog({
         >
           {crosses ? (
             <span className={css.gallop} />
-          ) : drawings ? (
-            <span
-              className={css.loop}
-              style={{
-                backgroundImage: `url(${getLoop(egg.key)})`,
-                backgroundSize: `${drawings * 100}% 100%`,
-                backgroundPositionX: `${((step?.frame ?? index) * 100) / (drawings - 1)}%`,
-              }}
+          ) : step?.isStop ? (
+            <Drawing
+              name={`${egg.key}-rainbow`}
+              frame={step.frame}
+              count={RAINBOW_FRAMES}
+              width="110%"
+            />
+          ) : step ? (
+            <Drawing
+              name={`${egg.key}-loop`}
+              frame={step.frame}
+              count={WALK_FRAMES}
+            />
+          ) : egg.loop ? (
+            <Drawing
+              name={`${egg.key}-loop`}
+              frame={count % egg.loop.length}
+              count={egg.loop.length}
             />
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
@@ -185,14 +212,41 @@ export default function HiddenDog({
   )
 }
 
-const sumOf = (steps: { go: number }[]) =>
-  steps.reduce((total, { go }) => total + go, 0)
+interface IDrawingProps {
+  /** Its line of drawings in public/images/dogs. */
+  name: string
+  frame: number
+  count: number
+  width?: string
+}
 
-/** Plays a drawn animation, whose frames do not all last the same time. */
-function useFrames(durations: number[] = [], isStopped: boolean) {
+function Drawing({ name, frame, count, width }: IDrawingProps) {
+  return (
+    <span
+      className={css.loop}
+      style={{
+        width,
+        backgroundImage: `url(/images/dogs/${name}.webp)`,
+        backgroundSize: `${count * 100}% 100%`,
+        backgroundPositionX: `${(frame * 100) / (count - 1)}%`,
+      }}
+    />
+  )
+}
+
+/**
+ * Counts the drawings played so far. They do not all last the same time: a
+ * list of durations starts again at its end, a list of steps does not.
+ */
+function useFrames(frames: number[] | Step[] = [], isStopped: boolean) {
   const [count, setCount] = useState(0)
-  const index = durations.length ? count % durations.length : 0
-  const duration = durations[index]
+  const frame = frames[count] ?? frames[count % frames.length]
+  const duration =
+    typeof frame === "number"
+      ? frame
+      : count < frames.length
+        ? frame?.ms
+        : undefined
 
   useEffect(() => {
     if (isStopped || !duration) return
@@ -200,10 +254,7 @@ function useFrames(durations: number[] = [], isStopped: boolean) {
     return () => clearTimeout(timer)
   }, [count, isStopped, duration])
 
-  return {
-    index,
-    turns: durations.length ? (count - index) / durations.length : 0,
-  }
+  return count
 }
 
 /** The dot of the logo falls, bounces and rolls to `left`. */
