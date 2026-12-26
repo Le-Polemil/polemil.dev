@@ -164,12 +164,10 @@ export default function HiddenDog({
           ) : drawings ? (
             <span
               className={css.loop}
-              data-walks={walks ? "" : undefined}
               style={{
                 backgroundImage: `url(${getLoop(egg.key)})`,
                 backgroundSize: `${drawings * 100}% 100%`,
                 backgroundPositionX: `${((step?.frame ?? index) * 100) / (drawings - 1)}%`,
-                rotate: walks ? `${step.lean}deg` : undefined,
               }}
             />
           ) : (
