@@ -30,7 +30,7 @@ export const EGGS: Egg[] = [
   { key: "ball", pose: "run", gallops: true },
   { key: "languages", pose: "head" },
   { key: "wheel", pose: "run" },
-  { key: "steps", pose: "sit", anchor: "steps", loop: Array(8).fill(100) },
+  { key: "hello", pose: "sit", anchor: "hello", loop: Array(8).fill(100) },
   {
     key: "cap",
     pose: "sit",
