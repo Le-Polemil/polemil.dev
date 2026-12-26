@@ -2,7 +2,7 @@ import { type EggKey } from "@/content/types"
 
 type Pose = "head" | "sit" | "run"
 
-interface Step {
+export interface Step {
   /** Which drawing of the line. */
   frame: number
   /** How long it stays, in milliseconds. */
@@ -31,6 +31,11 @@ export interface Egg {
   loop?: number[]
   /** Crosses the window on foot, with the frames of <key>-loop.webp. */
   walk?: Step[]
+  /**
+   * What it does once on its way, with the frames of <key>-rainbow.webp: see
+   * route.ts.
+   */
+  stop?: Step[]
 }
 
 /** The eight drawings of a step, from the one numbered `first`. */
@@ -40,6 +45,8 @@ const walk = (first: number, count: number): Step[] =>
     ms: 80,
     go: 0.075,
   }))
+
+const stay = (frame: number, ms: number): Step => ({ frame, ms, go: 0 })
 
 /**
  * The hidden dogs. To add one: a line here, its texts in
@@ -59,8 +66,20 @@ export const EGGS: Egg[] = [
       ...walk(2, 12),
       { frame: 8, ms: 170, go: 0.14 },
       ...walk(7, 7),
-      { frame: 9, ms: 240, go: 0 },
-      { frame: 10, ms: 200, go: 0 },
+      stay(9, 240),
+      stay(10, 200),
+    ],
+    // All that spinning: her cheeks swell, and out comes a rainbow.
+    stop: [
+      stay(0, 420),
+      stay(1, 340),
+      stay(2, 240),
+      stay(1, 200),
+      stay(2, 380),
+      stay(3, 100),
+      ...Array.from({ length: 12 }, (_, i) => stay(4 + (i % 2), 120)),
+      stay(6, 600),
+      stay(7, 900),
     ],
   },
   { key: "steps", pose: "sit", anchor: "steps", loop: Array(8).fill(100) },
@@ -94,16 +113,17 @@ export const PAWS = 44 / 320
 
 /** How many drawings there are in the line of a dog that walks. */
 export const WALK_FRAMES = 11
+export const RAINBOW_FRAMES = 8
 
 /** Sitting on an edge, the front paws hang a little over it. */
 export const SEAT = 0.05
 
 export const getPicture = (key: EggKey) => `/images/dogs/${key}.webp`
 
-export const getLoop = (key: EggKey) => `/images/dogs/${key}-loop.webp`
-
 /** For a picture that must be there as soon as it is needed. */
-export const loadPicture = (name: "gallop" | "smoke") => {
+export const loadPicture = (
+  name: "gallop" | "smoke" | "wheel-rainbow" | "puddle"
+) => {
   const image = new Image()
   image.src = `/images/dogs/${name}.webp`
   return image.decode().catch(() => {})
