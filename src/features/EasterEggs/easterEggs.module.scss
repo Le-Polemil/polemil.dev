@@ -25,6 +25,32 @@
   }
 }
 
+// Where his mouth is in each frame of the gallop.
+@keyframes mouth {
+  0% {
+    translate: 0 0;
+  }
+  14.28% {
+    translate: 0 -0.8em;
+  }
+  28.57% {
+    translate: 0 -0.5em;
+  }
+  42.85% {
+    translate: 0.3em 0.2em;
+  }
+  57.14% {
+    translate: 0.2em 1.1em;
+  }
+  71.42% {
+    translate: 0.2em 1.6em;
+  }
+  85.71%,
+  100% {
+    translate: -0.1em -0.1em;
+  }
+}
+
 @keyframes tilt {
   0%,
   60%,
@@ -98,6 +124,56 @@
 .loop {
   display: block;
   height: 100%;
+}
+
+.thief {
+  position: relative;
+  display: flow-root;
+  height: 100%;
+}
+
+// The cursor of Polémil, held by its arrow.
+.stolen {
+  position: absolute;
+  top: 53%;
+  left: 80%;
+  color: #fafaf9;
+  font-family: RubikBold;
+  font-size: 0.75rem;
+  line-height: 1;
+  white-space: nowrap;
+
+  &[data-still] {
+    top: 42%;
+    left: 38%;
+  }
+
+  svg {
+    display: block;
+    width: 24px;
+    height: 24px;
+    fill: #e9594f;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  > span {
+    position: absolute;
+    top: 20px;
+    left: 14px;
+    padding: 4px 9px;
+    border-radius: 3px 12px 12px;
+    background: #e9594f;
+    color: #1c1917;
+  }
+
+  @include motion {
+    &:not([data-still]) {
+      // In step with the frames.
+      animation: mouth 0.42s step-end infinite;
+    }
+  }
 }
 
 .ball {
