@@ -100,10 +100,10 @@ export const EGGS: Egg[] = [
     ],
     // She pants, her eyes still spinning.
     rest: [
-      stay("rest", 4, 130),
-      stay("rest", 5, 90),
-      stay("rest", 6, 160),
-      stay("rest", 7, 90),
+      stay("rest", 4, 320),
+      stay("rest", 5, 180),
+      stay("rest", 6, 380),
+      stay("rest", 7, 180),
     ],
   },
   { key: "steps", pose: "sit", anchor: "steps", loop: Array(8).fill(100) },
