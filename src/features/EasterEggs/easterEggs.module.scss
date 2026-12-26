@@ -121,9 +121,10 @@
   }
 }
 
+// Eight frames side by side.
 .smoke {
   position: absolute;
-  max-width: none;
+  background: url("/images/dogs/smoke.webp") 0 0 / 800% 100%;
 }
 
 .loop {

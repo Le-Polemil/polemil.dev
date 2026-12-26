@@ -4,7 +4,7 @@ import { useLocalStorage } from "usehooks-ts"
 
 import { type Job, type Pages } from "@/content/types"
 import { useEasterEggs } from "@/features/EasterEggs"
-import { loadThief } from "@/features/EasterEggs/eggs"
+import { loadPicture } from "@/features/EasterEggs/eggs"
 import { AUTHOR } from "@/lib"
 import createCanvas from "./canvas/canvas"
 import { getBlocks, getCareerJobs } from "./canvas/items"
@@ -62,7 +62,7 @@ export default function Profile({ page, jobs }: IProfileProps) {
         hasWritten: () => latest.current.hasWritten,
         dog: {
           isIn: () => !latest.current.isFound("photo"),
-          wake: loadThief,
+          wake: () => loadPicture("gallop"),
           steal: (from) => latest.current.flee(from),
         },
         openContact: () => void latest.current.push("/contact"),
