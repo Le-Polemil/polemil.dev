@@ -35,6 +35,16 @@ export interface Egg {
   walk?: Step[]
 }
 
+/** The eight drawings of a step, from the one numbered `first`. */
+const walk = (first: number, count: number): Step[] =>
+  Array.from({ length: count }, (_, i) => ({
+    frame: (first + i) % 8,
+    ms: 80,
+    go: 0.075,
+    // It sways from one side to the other.
+    lean: 3 * Math.sin((i * Math.PI) / 4),
+  }))
+
 /**
  * The hidden dogs. To add one: a line here, its texts in
  * content/easter-eggs.yml, its key in EggKey, and a call to `reveal(key)`
@@ -47,21 +57,14 @@ export const EGGS: Egg[] = [
   {
     key: "wheel",
     pose: "run",
-    // Dizzy: eight quick steps, she tips forward, brakes, goes back a little.
+    // Dizzy: she sways, nearly falls forward, brakes and goes back a little.
+    // The other drawings are where the walk leaves off.
     walk: [
-      { frame: 0, ms: 90, go: 0.1, lean: 0 },
-      { frame: 1, ms: 90, go: 0.12, lean: 2 },
-      { frame: 2, ms: 90, go: 0.12, lean: 3 },
-      { frame: 3, ms: 90, go: 0.1, lean: 2 },
-      { frame: 0, ms: 90, go: 0.1, lean: 0 },
-      { frame: 1, ms: 90, go: 0.12, lean: -2 },
-      { frame: 2, ms: 90, go: 0.12, lean: -3 },
-      { frame: 3, ms: 90, go: 0.1, lean: 0 },
-      { frame: 4, ms: 110, go: 0.16, lean: 5 },
-      { frame: 1, ms: 90, go: 0.12, lean: 4 },
-      { frame: 5, ms: 240, go: 0.02, lean: -5 },
-      { frame: 6, ms: 190, go: -0.08, lean: -7 },
-      { frame: 3, ms: 120, go: -0.03, lean: -2 },
+      ...walk(2, 12),
+      { frame: 8, ms: 170, go: 0.14, lean: 6 },
+      ...walk(7, 7),
+      { frame: 9, ms: 240, go: 0.03, lean: -5 },
+      { frame: 10, ms: 200, go: -0.07, lean: -7 },
     ],
   },
   { key: "steps", pose: "sit", anchor: "steps", loop: Array(8).fill(100) },
@@ -94,7 +97,7 @@ export const EGGS: Egg[] = [
 export const PAWS = 44 / 320
 
 /** How many drawings there are in the line of a dog that walks. */
-export const WALK_FRAMES = 7
+export const WALK_FRAMES = 11
 
 /** Sitting on an edge, the front paws hang a little over it. */
 export const SEAT = 0.05
