@@ -18,9 +18,9 @@ const START = 1
 const SPIN_MS = 6000
 
 /** Like the eyes of the dizzy dog. */
-const SPIRAL = Array.from({ length: 90 }, (_, i) => {
-  const angle = (i / 89) * 3 * 2 * Math.PI
-  const radius = 6 + (i / 89) * 72
+const SPIRAL = Array.from({ length: 240 }, (_, i) => {
+  const angle = (i / 239) * 3 * 2 * Math.PI
+  const radius = 6 + (i / 239) * 72
   const x = (radius * Math.cos(angle)).toFixed(1)
   const y = (radius * Math.sin(angle)).toFixed(1)
   return `${i ? "L" : "M"}${x} ${y}`
