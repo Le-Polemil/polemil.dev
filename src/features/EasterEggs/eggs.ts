@@ -2,6 +2,17 @@ import { type EggKey } from "@/content/types"
 
 type Pose = "head" | "sit" | "run"
 
+interface Step {
+  /** Which drawing of the line. */
+  frame: number
+  /** How long it stays, in milliseconds. */
+  ms: number
+  /** How far the dog goes meanwhile, in widths of the dog. */
+  go: number
+  /** How much it leans forward, in degrees. */
+  lean: number
+}
+
 export interface Egg {
   key: EggKey
   pose: Pose
@@ -20,12 +31,8 @@ export interface Egg {
    * how long each one stays, in milliseconds.
    */
   loop?: number[]
-  /**
-   * Crosses the window on foot: how far it goes when each frame of its loop
-   * appears, in widths of the dog. Between two frames it does not move, or its
-   * paws would slide on the ground.
-   */
-  steps?: number[]
+  /** Crosses the window on foot, with the frames of <key>-loop.webp. */
+  walk?: Step[]
 }
 
 /**
@@ -40,13 +47,21 @@ export const EGGS: Egg[] = [
   {
     key: "wheel",
     pose: "run",
-    // Dizzy: she lurches, crosses her paws, nearly sits, steps back.
-    loop: [
-      130, 130, 110, 130, 170, 110, 200, 130, 120, 120, 140, 120, 110, 180, 140,
-    ],
-    steps: [
-      0.03, 0, 0.12, 0.25, 0.03, 0.12, 0.06, 0.12, 0.04, 0, -0.06, 0.1, 0.02,
-      0.07, 0.03,
+    // Dizzy: eight quick steps, she tips forward, brakes, goes back a little.
+    walk: [
+      { frame: 0, ms: 90, go: 0.1, lean: 0 },
+      { frame: 1, ms: 90, go: 0.12, lean: 2 },
+      { frame: 2, ms: 90, go: 0.12, lean: 3 },
+      { frame: 3, ms: 90, go: 0.1, lean: 2 },
+      { frame: 0, ms: 90, go: 0.1, lean: 0 },
+      { frame: 1, ms: 90, go: 0.12, lean: -2 },
+      { frame: 2, ms: 90, go: 0.12, lean: -3 },
+      { frame: 3, ms: 90, go: 0.1, lean: 0 },
+      { frame: 4, ms: 110, go: 0.16, lean: 5 },
+      { frame: 1, ms: 90, go: 0.12, lean: 4 },
+      { frame: 5, ms: 240, go: 0.02, lean: -5 },
+      { frame: 6, ms: 190, go: -0.08, lean: -7 },
+      { frame: 3, ms: 120, go: -0.03, lean: -2 },
     ],
   },
   { key: "steps", pose: "sit", anchor: "steps", loop: Array(8).fill(100) },
@@ -77,6 +92,9 @@ export const EGGS: Egg[] = [
 
 /** In the pictures of heads, the paws hang below the wall by this much. */
 export const PAWS = 44 / 320
+
+/** How many drawings there are in the line of a dog that walks. */
+export const WALK_FRAMES = 7
 
 /** Sitting on an edge, the front paws hang a little over it. */
 export const SEAT = 0.05

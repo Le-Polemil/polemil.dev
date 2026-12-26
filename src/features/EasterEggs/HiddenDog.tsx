@@ -12,6 +12,7 @@ import {
   getSize,
   PAWS,
   SEAT,
+  WALK_FRAMES,
 } from "./eggs"
 import useCatch from "./useCatch"
 
@@ -49,12 +50,18 @@ export default function HiddenDog({
     onCatch
   )
   // It stops as soon as it is caught.
-  const { frame, turns } = useFrames(egg.loop, isCaught || !!isStill)
-  const walks = egg.steps && !isStill
-  const walked = egg.steps
-    ? turns * sum(egg.steps) + sum(egg.steps.slice(0, frame + 1))
+  const { index, turns } = useFrames(
+    egg.walk?.map(({ ms }) => ms) ?? egg.loop,
+    isCaught || !!isStill
+  )
+  const step = egg.walk?.[index]
+  const walks = step && !isStill
+  /** Widths of the dog since the left edge, at the end of this step. */
+  const walked = egg.walk
+    ? turns * sumOf(egg.walk) + sumOf(egg.walk.slice(0, index + 1))
     : 0
   const isGone = !!walks && !!box && (walked - 1) * box.size > window.innerWidth
+  const drawings = egg.walk ? WALK_FRAMES : egg.loop?.length
 
   useEffect(() => {
     if (isGone && isPresent) onEscape()
@@ -146,7 +153,7 @@ export default function HiddenDog({
             crosses
               ? { duration: distance / speed, delay: 0.3, ease: "linear" }
               : walks
-                ? { duration: 0 }
+                ? { duration: step.ms / 1000, ease: "linear" }
                 : isRunning
                   ? { duration: 1.4, delay: 0.3, ease: "easeOut" }
                   : { type: "spring", stiffness: 260, damping: 18 }
@@ -154,13 +161,15 @@ export default function HiddenDog({
         >
           {crosses ? (
             <span className={css.gallop} />
-          ) : egg.loop ? (
+          ) : drawings ? (
             <span
               className={css.loop}
+              data-walks={walks ? "" : undefined}
               style={{
                 backgroundImage: `url(${getLoop(egg.key)})`,
-                backgroundSize: `${egg.loop.length * 100}% 100%`,
-                backgroundPositionX: `${(frame * 100) / (egg.loop.length - 1)}%`,
+                backgroundSize: `${drawings * 100}% 100%`,
+                backgroundPositionX: `${((step?.frame ?? index) * 100) / (drawings - 1)}%`,
+                rotate: walks ? `${step.lean}deg` : undefined,
               }}
             />
           ) : (
@@ -178,13 +187,14 @@ export default function HiddenDog({
   )
 }
 
-const sum = (values: number[]) => values.reduce((a, b) => a + b, 0)
+const sumOf = (steps: { go: number }[]) =>
+  steps.reduce((total, { go }) => total + go, 0)
 
 /** Plays a drawn animation, whose frames do not all last the same time. */
 function useFrames(durations: number[] = [], isStopped: boolean) {
   const [count, setCount] = useState(0)
-  const frame = durations.length ? count % durations.length : 0
-  const duration = durations[frame]
+  const index = durations.length ? count % durations.length : 0
+  const duration = durations[index]
 
   useEffect(() => {
     if (isStopped || !duration) return
@@ -193,8 +203,8 @@ function useFrames(durations: number[] = [], isStopped: boolean) {
   }, [count, isStopped, duration])
 
   return {
-    frame,
-    turns: durations.length ? (count - frame) / durations.length : 0,
+    index,
+    turns: durations.length ? (count - index) / durations.length : 0,
   }
 }
 

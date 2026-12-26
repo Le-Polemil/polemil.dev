@@ -130,6 +130,12 @@
 .loop {
   display: block;
   height: 100%;
+
+  // It sways on its paws.
+  &[data-walks] {
+    transform-origin: bottom;
+    transition: rotate 0.2s ease-in-out;
+  }
 }
 
 .thief {
