@@ -9,6 +9,7 @@ skills:
   - techs.react
   - typescript
   - tailwind
+  - css
 ---
 
 Cette troisième version de mon CV est en cours de refonte. Elle remplacera la v2 sur polemil.dev.

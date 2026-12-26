@@ -10,6 +10,11 @@ isDev: true
 skills:
   - astro
   - techs.strapi
+  - techs.react
+  - typescript
+  - css
+  - vitest
+  - postgre
 image:
   src: /images/projects/panneaupocket.webp
   alt: Bannière panneau pocket

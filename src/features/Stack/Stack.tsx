@@ -38,14 +38,8 @@ export default function Stack({ page, items }: IStackProps) {
 
       <div data-disc className={css.disc}>
         <div className={css.hub}>
-          {"text" in hub ? (
-            <p>{hub.text}</p>
-          ) : (
-            <>
-              <strong>{hub.count}</strong>
-              <span>{hub.label}</span>
-            </>
-          )}
+          <strong>{hub.count}</strong>
+          <span>{hub.label}</span>
         </div>
       </div>
 
@@ -70,7 +64,7 @@ export default function Stack({ page, items }: IStackProps) {
       </p>
 
       <p className="sr-only" aria-live="polite">
-        {name}, {"text" in hub ? hub.text : `${hub.count} ${hub.label}`}
+        {name}, {hub.count} {hub.label}
       </p>
 
       <div className={css.arrows}>

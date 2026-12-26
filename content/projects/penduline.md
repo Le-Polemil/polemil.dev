@@ -11,6 +11,8 @@ skills:
   - typescript
   - vite
   - supabase
+  - node
+  - vitest
 image:
   src: /images/projects/penduline.jpg
   alt: "Penduline : quatre cases, faire, planifier, déléguer, éliminer"

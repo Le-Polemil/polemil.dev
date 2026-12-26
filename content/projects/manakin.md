@@ -9,6 +9,8 @@ skills:
   - techs.react
   - typescript
   - vite
+  - css
+  - vitest
 features:
   title: Ce qui est prévu
   list:

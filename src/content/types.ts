@@ -109,8 +109,8 @@ export interface SkillCategory {
 export interface WheelItem {
   key: string
   name: string
-  /** Written in the disc: a number with its label, or a sentence. */
-  hub: { count: number; label: string } | { text: string }
+  /** Written in the disc. */
+  hub: { count: number; label: string }
   /** What backs the skill up, most often projects. */
   proof: string
   /** Same, short enough for one line of a phone. */
@@ -353,7 +353,8 @@ export interface Pages {
     heading: string
     previous: string
     next: string
-    ai: { name: string; text: string }
+    /** Keys of the projects made with AI. The first ones are written. */
+    ai: { projects: string[] }
     rest: { name: string; label: string }
     projects: Plural
     /** `{count}` stands for a number. */

@@ -13,6 +13,9 @@ skills:
   - tailwind
   - storybook
   - supabase
+  - apiRest
+  - vitest
+  - playwright
 features:
   list:
     - On crée une recette à partir d’ingrédients et de sous-recettes, et l’application estime son coût matière.

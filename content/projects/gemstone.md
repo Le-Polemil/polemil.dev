@@ -12,6 +12,7 @@ skills:
   - postgre
   - tailwind
   - playwright
+  - vitest
 image:
   src: /images/projects/gemstone.jpg
   alt: Fiche d’un personnage dans Gemstone
