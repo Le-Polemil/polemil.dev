@@ -1,7 +1,74 @@
 {
+  "archived": [
+    {
+      "at": "2026-12-24T09:05:00Z",
+      "files": [
+        "ProjectsP1ProjectsDesktop.dc.html",
+        "ProjectsP1ProjectsMobile.dc.html",
+        "ProjectsP1ProjetDesktop.dc.html",
+        "ProjectsP1ProjetMobile.dc.html",
+        "ProjectsP1Tabs.dc.html"
+      ],
+      "group": "piste-1",
+      "path": "docs/design/projects/archive/piste-1/",
+      "reason": "rejected"
+    },
+    {
+      "at": "2026-12-24T09:05:00Z",
+      "files": [
+        "ProjectsP2ProjectsDesktop.dc.html",
+        "ProjectsP2ProjectsMobile.dc.html",
+        "ProjectsP2ProjetDesktop.dc.html",
+        "ProjectsP2ProjetMobile.dc.html",
+        "ProjectsP2Tabs.dc.html"
+      ],
+      "group": "piste-2",
+      "path": "docs/design/projects/archive/piste-2/",
+      "reason": "rejected"
+    },
+    {
+      "at": "2026-12-24T09:05:00Z",
+      "files": [
+        "ProjectsP3ProjectsDesktop.dc.html",
+        "ProjectsP3ProjectsMobile.dc.html",
+        "ProjectsP3ProjetDesktop.dc.html",
+        "ProjectsP3ProjetMobile.dc.html",
+        "ProjectsP3Tabs.dc.html"
+      ],
+      "group": "piste-3",
+      "path": "docs/design/projects/archive/piste-3/",
+      "reason": "rejected"
+    },
+    {
+      "at": "2026-12-24T09:05:00Z",
+      "files": [
+        "ProjectsP4ProjectsDesktop.dc.html",
+        "ProjectsP4ProjectsMobile.dc.html",
+        "ProjectsP4ProjetDesktop.dc.html",
+        "ProjectsP4ProjetMobile.dc.html",
+        "ProjectsP4Tabs.dc.html"
+      ],
+      "group": "piste-4",
+      "path": "docs/design/projects/archive/piste-4/",
+      "reason": "rejected"
+    },
+    {
+      "at": "2026-12-24T09:05:00Z",
+      "files": [
+        "ProjectsP5ProjectsDesktop.dc.html",
+        "ProjectsP5ProjectsMobile.dc.html",
+        "ProjectsP5ProjetDesktop.dc.html",
+        "ProjectsP5ProjetMobile.dc.html"
+      ],
+      "group": "piste-5",
+      "path": "docs/design/projects/archive/piste-5/",
+      "reason": "rejected"
+    }
+  ],
   "canvas": "https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1",
   "chosen": "melange-1-3",
   "comments": null,
+  "design_page": "suggestions-validees",
   "page_id": "projects",
   "pistes": [
     {

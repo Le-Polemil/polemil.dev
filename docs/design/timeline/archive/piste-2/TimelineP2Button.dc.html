@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>TimelineP2Button</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="ds/polemil-dev/fonts.css">
+<style>body{margin:0}
+.tl-focus:focus-visible{outline:3px solid #292524;outline-offset:2px}</style>
+</helmet>
+<div data-nav='{"/contact": {"prop": "href-contact", "label": "M&#39;embaucher"}}' style="{{ rootStyle }}">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="1">
+<a class="tl-focus" href="{{ it.href }}" style="{{ it.style }}">{{ it.text }}</a>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"bare": {"editor": null, "default": false}, "tone": {"editor": "enum", "options": ["dark", "light"], "default": "dark"}, "text": {"editor": null}, "wide": {"editor": null}, "hrefContact": {"editor": null}, "$preview": {"width": 480, "height": 240}}'>
+const TONES = { dark: { background: '#292524', color: '#fafaf9', shade: '#0c0a09' }, light: { background: '#fafaf9', color: '#292524', shade: '#d6d3d1' } };
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const bare = p.bare === true;
+    const one = (tone, wide) => ({
+      href: p.hrefContact ?? '#', text: p.text ?? "M'embaucher",
+      style: { boxSizing: 'border-box', display: wide ? 'flex' : 'inline-flex', width: wide ? '100%' : 'auto', alignItems: 'center', justifyContent: 'center', minHeight: '52px', padding: '10px 24px', background: TONES[tone].background, color: TONES[tone].color, borderStyle: 'solid', borderWidth: '0 4px 4px 0', borderColor: TONES[tone].shade, fontFamily: 'var(--font-archivo)', fontSize: '20px', lineHeight: '28px', textDecoration: 'none', whiteSpace: 'nowrap' }
+    });
+    return {
+      items: bare ? [one(p.tone ?? 'dark', p.wide === true)] : [one('dark', false), one('light', false)],
+      rootStyle: bare ? { display: p.wide === true ? 'flex' : 'inline-flex', width: p.wide === true ? '100%' : 'auto' } : { boxSizing: 'border-box', width: '480px', minHeight: '240px', padding: '40px', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '40px', background: '#818cf8' }
+    };
+  }
+}
+</script>
+</body>
+</html>

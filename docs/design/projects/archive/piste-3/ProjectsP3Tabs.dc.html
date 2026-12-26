@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Navigation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="ds/polemil-dev/fonts.css">
+<style>body{margin:0}
+.mi{font-family:"Material Icons Rounded";font-weight:400;font-style:normal;display:inline-block;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:"liga";flex:none}
+a.n,button.f{color:inherit;text-decoration:none;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
+a.n:hover .u,button.f:hover .u,a.n[aria-current] .u{text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.14em}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor !important;outline-offset:3px}
+a.in:focus-visible{outline-offset:-6px}
+.w button:focus-visible{outline-color:#fafaf9 !important}
+h1,h2,h3,ul,dl,dd,p{margin:0;padding:0}ul{list-style:none}
+a.n:hover .v{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+a.in:focus-visible{outline-offset:-6px}</style>
+</helmet>
+<div data-nav='{"/": {"prop": "href-profile", "label": "Profil"}, "/stack": {"prop": "href-stack", "label": "Compétences"}, "/timeline": {"prop": "href-timeline", "label": "Exp. Pros"}, "/projects": {"prop": "href-projects", "label": "Projets"}, "/contact": {"prop": "href-contact", "label": "Me contacter"}}' style="{{ root }}">
+<sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}"><div style="{{ pad }}"><div style="display: flex; align-items: center; justify-content: space-between; width: 100%">
+<nav aria-label="Navigation principale"><ul style="display: flex; gap: 48px"><li><a class="n" href="{{ profile }}" style="display: flex; align-items: center; height: 44px; font-size: 18px; line-height: 24px; font-family: var(--font-rubikreg); box-shadow: none"><span class="v">Profil</span></a></li><li><a class="n" href="{{ stack }}" style="display: flex; align-items: center; height: 44px; font-size: 18px; line-height: 24px; font-family: var(--font-rubikreg); box-shadow: none"><span class="v">Compétences</span></a></li><li><a class="n" href="{{ timeline }}" style="display: flex; align-items: center; height: 44px; font-size: 18px; line-height: 24px; font-family: var(--font-rubikreg); box-shadow: none"><span class="v">Exp. Pros</span></a></li><li><a class="n" href="{{ projects }}" aria-current="page" style="display: flex; align-items: center; height: 44px; font-size: 18px; line-height: 24px; font-family: var(--font-rubikbold); font-weight: 400; box-shadow: inset 0 -4px 0 currentColor"><span class="v">Projets</span></a></li></ul></nav>
+<ul aria-label="Langue" style="display: flex; gap: 8px"><li><button type="button" class="f" lang="fr" aria-label="FR, Français" aria-pressed="true" style="display: flex; align-items: center; justify-content: center; min-width: 36px; height: 44px; font-size: 18px; line-height: 24px; font-family: var(--font-rubikbold); font-weight: 400; box-shadow: inset 0 -4px 0 currentColor"><span class="u">FR</span></button></li><li><button type="button" class="f" lang="en" aria-label="EN, English" aria-pressed="false" style="display: flex; align-items: center; justify-content: center; min-width: 36px; height: 44px; font-size: 18px; line-height: 24px; font-family: var(--font-rubikbold); font-weight: 400; box-shadow: none"><span class="u">EN</span></button></li><li><button type="button" class="f" lang="ru" aria-label="RU, Русский" aria-pressed="false" style="display: flex; align-items: center; justify-content: center; min-width: 36px; height: 44px; font-size: 18px; line-height: 24px; font-family: var(--font-rubikbold); font-weight: 400; box-shadow: none"><span class="u">RU</span></button></li></ul>
+</div></div></sc-if>
+<sc-if value="{{ tools }}" hint-placeholder-val="{{ false }}"><div style="{{ narrow }}"><div style="display: flex; align-items: center"><ul aria-label="Langue" style="display: flex; gap: 0px"><li><button type="button" class="f" lang="fr" aria-label="FR, Français" aria-pressed="true" style="display: flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; font-size: 16px; line-height: 24px; font-family: var(--font-rubikbold); font-weight: 400; box-shadow: inset 0 -4px 0 currentColor"><span class="u">FR</span></button></li><li><button type="button" class="f" lang="en" aria-label="EN, English" aria-pressed="false" style="display: flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; font-size: 16px; line-height: 24px; font-family: var(--font-rubikbold); font-weight: 400; box-shadow: none"><span class="u">EN</span></button></li><li><button type="button" class="f" lang="ru" aria-label="RU, Русский" aria-pressed="false" style="display: flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; font-size: 16px; line-height: 24px; font-family: var(--font-rubikbold); font-weight: 400; box-shadow: none"><span class="u">RU</span></button></li></ul><a class="n" href="{{ contact }}" aria-label="Me contacter" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px"><span aria-hidden="true" class="mi" style="font-size: 26px">mail</span></a></div></div></sc-if>
+<sc-if value="{{ bar }}" hint-placeholder-val="{{ false }}"><div style="{{ narrow }}"><nav aria-label="Navigation principale" style="width: 100%; background: #292524; color: #fafaf9"><ul style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: 72px"><li style="display: grid"><a class="n in" href="{{ profile }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 14px; line-height: 18px; font-family: var(--font-rubikreg); background: #292524; color: #fafaf9"><span aria-hidden="true" class="mi" style="font-size: 24px">face</span><span class="v">Profil</span></a></li><li style="display: grid"><a class="n in" href="{{ stack }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 14px; line-height: 18px; font-family: var(--font-rubikreg); background: #292524; color: #fafaf9"><span aria-hidden="true" class="mi" style="font-size: 24px">lightbulb</span><span class="v">Compétences</span></a></li><li style="display: grid"><a class="n in" href="{{ timeline }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 14px; line-height: 18px; font-family: var(--font-rubikreg); background: #292524; color: #fafaf9"><span aria-hidden="true" class="mi" style="font-size: 24px">work</span><span class="v">Exp. Pros</span></a></li><li style="display: grid"><a class="n in" href="{{ projects }}" aria-current="page" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 14px; line-height: 18px; font-family: var(--font-rubikbold); font-weight: 400; background: #fafaf9; color: #292524"><span aria-hidden="true" class="mi" style="font-size: 24px">handyman</span><span class="v">Projets</span></a></li></ul></nav></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"bare": {"editor": null, "default": false}, "device": {"editor": "enum", "options": ["desktop", "mobile"], "default": "desktop"}, "part": {"editor": null}, "hrefProfile": {"editor": null}, "hrefStack": {"editor": null}, "hrefTimeline": {"editor": null}, "hrefProjects": {"editor": null}, "hrefContact": {"editor": null}, "$preview": {"width": 1440, "height": 200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const bare = p.bare === true;
+    const mobile = p.device === 'mobile';
+    return {
+      profile: p.hrefProfile ?? '#', stack: p.hrefStack ?? '#', timeline: p.hrefTimeline ?? '#', contact: p.hrefContact ?? '#',
+      projects: p.hrefProjects ?? (mobile ? 'ProjectsP3ProjectsMobile.dc.html' : 'ProjectsP3ProjectsDesktop.dc.html'),
+      desktop: !mobile, tools: mobile && (!bare || p.part === 'tools'), bar: mobile && (!bare || p.part !== 'tools'),
+      root: bare ? { width: '100%', color: 'inherit' } : { boxSizing: 'border-box', width: '100%', minHeight: '200px', background: 'var(--color-purplish-800)', color: '#fafaf9' },
+      pad: bare ? { width: '100%' } : { padding: '22px 40px' },
+      narrow: bare ? { width: '100%' } : { width: '390px', paddingBottom: '20px' }
+    };
+  }
+}
+</script>
+</body>
+</html>

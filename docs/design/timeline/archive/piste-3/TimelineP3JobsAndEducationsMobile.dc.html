@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>TimelineP3JobsAndEducationsMobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="ds/polemil-dev/fonts.css">
+<style>body{margin:0}
+.tl-focus:focus-visible{outline:3px solid #292524;outline-offset:2px}
+.tl-dash{opacity:0}
+.tl-row[data-open="false"]:hover .tl-dash{opacity:1}
+html{scroll-padding-bottom:104px}
+</style>
+</helmet>
+<div data-route="/timeline" style="position: relative; box-sizing: border-box; width: 390px; padding: 24px 0 0; background: #818cf8; color: #292524; font-family: var(--font-rubikreg); font-weight: 400">
+<div style="padding: 0 24px"><dc-import name="TimelineP3Header" bare="{{ true }}" part="top" device="mobile" hint-size="100%,44px"></dc-import></div>
+<main style="padding: 24px 24px 40px">
+<h1 style="margin: 0 0 20px; font-family: var(--font-archivo); font-weight: 400; font-size: 36px; line-height: 40px">Mes expériences pro<span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; margin-left: 6px; background: #fafaf9"></span></h1>
+<div style="display: flex; flex-direction: column; margin: 0 -12px">
+<section style="{{ v.elao.item }}">
+<span aria-hidden="true" style="{{ v.elao.rule }}"></span>
+<h2 style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px">
+<button type="button" class="tl-focus tl-row" id="ligne-elao" data-open="{{ v.elao.expanded }}" aria-expanded="{{ v.elao.expanded }}" aria-controls="fiche-elao" onClick="{{ v.elao.pick }}" style="{{ v.elao.row }}">
+<span class="tl-dash" aria-hidden="true" style="position: absolute; top: 4px; right: 2px; bottom: 4px; left: 2px; pointer-events: none"><dc-import name="DashBorder" bare="{{ true }}" weight="4" hint-size="100%,100%"></dc-import></span>
+<span style="{{ v.elao.company }}">Elao_</span>
+<span style="{{ v.elao.role }}">Lead développeur <span style="white-space: nowrap">front-end</span></span>
+<span style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; width: 100%; font-size: 16px; line-height: 26px"><span>Depuis octobre 2024</span><span style="font-family: var(--font-rubikbold); font-weight: 400">2 ans 1 mois</span></span>
+<span aria-hidden="true" style="{{ v.elao.chevron }}">expand_more</span>
+</button>
+</h2>
+<div id="fiche-elao" role="region" aria-labelledby="ligne-elao" style="{{ v.elao.panel }}">
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 0 12px 24px">
+<p style="margin: 0; font-size: 16px; line-height: 24px">Agence Web à Lyon</p>
+<ul style="display: flex; flex-direction: column; gap: 24px; list-style: none; margin: 0; padding: 0; font-family: var(--font-rubikreg); font-weight: 400; font-size: 16px; line-height: 24px">
+<li><p style="margin: 0; font-family: var(--font-rubikbold); font-weight: 400; font-size: 18px; line-height: 26px">Front-end sur divers projets :</p>
+<ul style="display: flex; flex-direction: column; gap: 4px; list-style: disc; margin: 4px 0 0; padding: 0 0 0 22px">
+<li>App React/Symfony pour les rendez-vous médicaux pour les allophones</li>
+<li>App React/Supabase de suivi du temps pour déterminer la répartition et l'impact des activités quotidiennes sur le bien-être de l'utilisateur</li>
+<li>App Astro/React/Strapi de création de sites pour les mairies</li>
+</ul></li>
+<li><p style="margin: 0; font-family: var(--font-rubikbold); font-weight: 400; font-size: 18px; line-height: 26px">Travail sur le workflow :</p>
+<ol style="list-style: none; margin: 4px 0 0; padding: 0">
+<li style="display: inline; white-space: nowrap">Maquette Figma<span aria-hidden="true" style="font-family: 'Material Icons Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'; text-transform: none; letter-spacing: normal; display: inline-block; margin: 0 6px; vertical-align: -4px; font-size: 20px; color: #4338ca">arrow_forward</span></li>
+<li style="display: inline; white-space: nowrap">Handoff<span aria-hidden="true" style="font-family: 'Material Icons Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'; text-transform: none; letter-spacing: normal; display: inline-block; margin: 0 6px; vertical-align: -4px; font-size: 20px; color: #4338ca">arrow_forward</span></li>
+<li style="display: inline; white-space: nowrap">Développement<span aria-hidden="true" style="font-family: 'Material Icons Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'; text-transform: none; letter-spacing: normal; display: inline-block; margin: 0 6px; vertical-align: -4px; font-size: 20px; color: #4338ca">arrow_forward</span></li>
+<li style="display: inline; white-space: nowrap">Evolutions dans le code<span aria-hidden="true" style="font-family: 'Material Icons Rounded'; font-weight: 400; line-height: 1; white-space: nowrap; font-feature-settings: 'liga'; text-transform: none; letter-spacing: normal; display: inline-block; margin: 0 6px; vertical-align: -4px; font-size: 20px; color: #4338ca">arrow_forward</span></li>
+<li style="display: inline; white-space: nowrap">Remontée des évolutions dans le Figma.</li>
+</ol>
+<p style="margin: 0; max-width: 64ch; margin: 4px 0 0">En utilisant les skills et MCPs IA, et en ayant la plus grande rigueur possible</p></li>
+<li><p style="margin: 0; font-family: var(--font-rubikbold); font-weight: 400; font-size: 18px; line-height: 26px">Divers articles de blog sur l'évolution du CSS dans le développement moderne</p></li>
+</ul>
+</div>
+<dc-import name="TimelineP3Button" bare="{{ true }}" tone="dark" text="M'embaucher" wide="{{ true }}" hint-size="100%,52px"></dc-import>
+</div>
+</section>
+<section style="{{ v.freelance.item }}">
+<span aria-hidden="true" style="{{ v.freelance.rule }}"></span>
+<h2 style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px">
+<button type="button" class="tl-focus tl-row" id="ligne-freelance" data-open="{{ v.freelance.expanded }}" aria-expanded="{{ v.freelance.expanded }}" aria-controls="fiche-freelance" onClick="{{ v.freelance.pick }}" style="{{ v.freelance.row }}">
+<span class="tl-dash" aria-hidden="true" style="position: absolute; top: 4px; right: 2px; bottom: 4px; left: 2px; pointer-events: none"><dc-import name="DashBorder" bare="{{ true }}" weight="4" hint-size="100%,100%"></dc-import></span>
+<span style="{{ v.freelance.company }}">Polémil</span>
+<span style="{{ v.freelance.role }}">Freelance</span>
+<span style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; width: 100%; font-size: 16px; line-height: 26px"><span>Août 2023 à <span style="padding: 0 6px; border: 2px dashed currentColor; white-space: nowrap">[date de fin]</span></span><span style="font-family: var(--font-rubikbold); font-weight: 400"><span style="padding: 0 6px; border: 2px dashed currentColor; white-space: nowrap">[durée]</span></span></span>
+<span aria-hidden="true" style="{{ v.freelance.chevron }}">expand_more</span>
+</button>
+</h2>
+<div id="fiche-freelance" role="region" aria-labelledby="ligne-freelance" style="{{ v.freelance.panel }}">
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 12px 12px 24px">
+<p style="margin: 0; font-family: var(--font-rubikreg); font-weight: 400; font-size: 30px; line-height: 38px">Nouvelle aventure ! Je me lance en freelance.</p>
+
+</div>
+<dc-import name="TimelineP3Button" bare="{{ true }}" tone="dark" text="M'embaucher" wide="{{ true }}" hint-size="100%,52px"></dc-import>
+</div>
+</section>
+<section style="{{ v.abbeal.item }}">
+<span aria-hidden="true" style="{{ v.abbeal.rule }}"></span>
+<h2 style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px">
+<button type="button" class="tl-focus tl-row" id="ligne-abbeal" data-open="{{ v.abbeal.expanded }}" aria-expanded="{{ v.abbeal.expanded }}" aria-controls="fiche-abbeal" onClick="{{ v.abbeal.pick }}" style="{{ v.abbeal.row }}">
+<span class="tl-dash" aria-hidden="true" style="position: absolute; top: 4px; right: 2px; bottom: 4px; left: 2px; pointer-events: none"><dc-import name="DashBorder" bare="{{ true }}" weight="4" hint-size="100%,100%"></dc-import></span>
+<span style="{{ v.abbeal.company }}">Abbeal</span>
+<span style="{{ v.abbeal.role }}">Ingénieur d'études</span>
+<span style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; width: 100%; font-size: 16px; line-height: 26px"><span>Juin 2021 à janvier 2023</span><span style="font-family: var(--font-rubikbold); font-weight: 400">1 an 7 mois</span></span>
+<span aria-hidden="true" style="{{ v.abbeal.chevron }}">expand_more</span>
+</button>
+</h2>
+<div id="fiche-abbeal" role="region" aria-labelledby="ligne-abbeal" style="{{ v.abbeal.panel }}">
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 0 12px 24px">
+<p style="margin: 0; font-size: 16px; line-height: 24px">ESN de Paris</p>
+<p style="margin: 0; font-family: var(--font-rubikreg); font-weight: 400; font-size: 20px; line-height: 28px">Me voici employé chez Abbeal, une ESN, avec laquelle j'intègre les équipes de Cultura, avant de m'atteler à la refonte de l'app interne.</p>
+<ul style="display: flex; flex-direction: column; gap: 24px; list-style: none; margin: 0; padding: 0; font-family: var(--font-rubikreg); font-weight: 400; font-size: 16px; line-height: 24px">
+<li><p style="margin: 0; font-family: var(--font-rubikbold); font-weight: 400; font-size: 18px; line-height: 26px">16 mois avec Cultura :</p>
+<p style="margin: 0; max-width: 64ch; margin: 4px 0 0">Refonte des applications internes en TypeScript / React / React-Native / IndexedDB / Full Remote</p></li>
+<li><p style="margin: 0; font-family: var(--font-rubikbold); font-weight: 400; font-size: 18px; line-height: 26px">3 mois avec Clint/Make.org :</p>
+<p style="margin: 0; max-width: 64ch; margin: 4px 0 0">Mise en place des consultations : Full-Stack / TypeScript / React / Strapi / Next / en Autonomie / Full Remote</p></li>
+</ul>
+</div>
+<dc-import name="TimelineP3Button" bare="{{ true }}" tone="dark" text="M'embaucher" wide="{{ true }}" hint-size="100%,52px"></dc-import>
+</div>
+</section>
+<section style="{{ v.pentalog.item }}">
+<span aria-hidden="true" style="{{ v.pentalog.rule }}"></span>
+<h2 style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px">
+<button type="button" class="tl-focus tl-row" id="ligne-pentalog" data-open="{{ v.pentalog.expanded }}" aria-expanded="{{ v.pentalog.expanded }}" aria-controls="fiche-pentalog" onClick="{{ v.pentalog.pick }}" style="{{ v.pentalog.row }}">
+<span class="tl-dash" aria-hidden="true" style="position: absolute; top: 4px; right: 2px; bottom: 4px; left: 2px; pointer-events: none"><dc-import name="DashBorder" bare="{{ true }}" weight="4" hint-size="100%,100%"></dc-import></span>
+<span style="{{ v.pentalog.company }}">Pentalog/Soluti</span>
+<span style="{{ v.pentalog.role }}">Développeur <span style="white-space: nowrap">Full-Stack</span></span>
+<span style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; width: 100%; font-size: 16px; line-height: 26px"><span>Octobre 2019 à juin 2021</span><span style="font-family: var(--font-rubikbold); font-weight: 400">1 an 7 mois</span></span>
+<span aria-hidden="true" style="{{ v.pentalog.chevron }}">expand_more</span>
+</button>
+</h2>
+<div id="fiche-pentalog" role="region" aria-labelledby="ligne-pentalog" style="{{ v.pentalog.panel }}">
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 0 12px 24px">
+<p style="margin: 0; font-size: 16px; line-height: 24px">Lyon</p>
+<p style="margin: 0; font-family: var(--font-rubikreg); font-weight: 400; font-size: 20px; line-height: 28px">Je quitte Artprice pour rejoindre une agence Web : Soluti. J'y travaille quasi uniquement en binôme avec un dev back Symfony, tant on est complémentaire.</p>
+<ul style="display: flex; flex-direction: column; gap: 8px; list-style: disc; margin: 0; padding: 0 0 0 22px; font-family: var(--font-rubikreg); font-weight: 400; font-size: 16px; line-height: 24px">
+<li style="max-width: 60ch">Réalisation de plusieurs projets conséquents en binome : front-end d'un back-office, application web BtoB, et site marchand.</li>
+<li style="max-width: 60ch">Agile (Suite Atlassian, Scrum-master)</li>
+</ul>
+</div>
+<dc-import name="TimelineP3Button" bare="{{ true }}" tone="dark" text="M'embaucher" wide="{{ true }}" hint-size="100%,52px"></dc-import>
+</div>
+</section>
+<section style="{{ v.artprice.item }}">
+<span aria-hidden="true" style="{{ v.artprice.rule }}"></span>
+<h2 style="margin: 0; font-weight: 400; font-size: 16px; line-height: 24px">
+<button type="button" class="tl-focus tl-row" id="ligne-artprice" data-open="{{ v.artprice.expanded }}" aria-expanded="{{ v.artprice.expanded }}" aria-controls="fiche-artprice" onClick="{{ v.artprice.pick }}" style="{{ v.artprice.row }}">
+<span class="tl-dash" aria-hidden="true" style="position: absolute; top: 4px; right: 2px; bottom: 4px; left: 2px; pointer-events: none"><dc-import name="DashBorder" bare="{{ true }}" weight="4" hint-size="100%,100%"></dc-import></span>
+<span style="{{ v.artprice.company }}">Artprice</span>
+<span style="{{ v.artprice.role }}">Développeur <span style="white-space: nowrap">Full-Stack</span></span>
+<span style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; width: 100%; font-size: 16px; line-height: 26px"><span>Mai 2018 à octobre 2019</span><span style="font-family: var(--font-rubikbold); font-weight: 400">1 an 5 mois</span></span>
+<span aria-hidden="true" style="{{ v.artprice.chevron }}">expand_more</span>
+</button>
+</h2>
+<div id="fiche-artprice" role="region" aria-labelledby="ligne-artprice" style="{{ v.artprice.panel }}">
+<div style="display: flex; flex-direction: column; gap: 20px; padding: 0 12px 24px">
+<p style="margin: 0; font-size: 16px; line-height: 24px">St-Romain-au-Mont-d'Or</p>
+<p style="margin: 0; font-family: var(--font-rubikreg); font-weight: 400; font-size: 20px; line-height: 28px">J'intègre Artprice ! Une entreprise de cotation d'art et d'artistes. Ils me forment à React et Redux, en parallèle du maintien de l'historique en Ruby-on-Rails.</p>
+<ul style="display: flex; flex-direction: column; gap: 8px; list-style: disc; margin: 0; padding: 0 0 0 22px; font-family: var(--font-rubikreg); font-weight: 400; font-size: 16px; line-height: 24px">
+<li style="max-width: 60ch">Site de référencement de vente aux enchères d'art</li>
+<li style="max-width: 60ch">Migration en ReactJS du site marchand</li>
+<li style="max-width: 60ch">Gestion d'évènements (backoffice, site marchand)</li>
+</ul>
+</div>
+<dc-import name="TimelineP3Button" bare="{{ true }}" tone="dark" text="M'embaucher" wide="{{ true }}" hint-size="100%,52px"></dc-import>
+</div>
+</section>
+</div>
+<section aria-labelledby="diplomes" style="margin: 40px 0 32px">
+<h2 id="diplomes" style="margin: 0 0 12px; font-family: var(--font-archivo); font-weight: 400; font-size: 30px; line-height: 36px">Diplômes</h2>
+<ul style="display: flex; flex-direction: column; gap: 16px; list-style: none; margin: 0; padding: 0">
+<li>
+<p style="display: flex; justify-content: space-between; gap: 12px; margin: 0; font-family: var(--font-rubikbold); font-weight: 400; font-size: 18px; line-height: 26px"><span>Licence Générale Informatique</span><span style="flex: none">Bac +3</span></p>
+<p style="display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 16px; line-height: 24px"><span>UCBL, Lyon</span><span style="flex: none">2017 à 2018</span></p>
+</li>
+<li>
+<p style="display: flex; justify-content: space-between; gap: 12px; margin: 0; font-family: var(--font-rubikbold); font-weight: 400; font-size: 18px; line-height: 26px"><span>DUT Informatique</span><span style="flex: none">Bac +2</span></p>
+<p style="display: flex; justify-content: space-between; gap: 12px; margin: 0; font-size: 16px; line-height: 24px"><span>UCBL, Bourg-en-Bresse</span><span style="flex: none">2015 à 2017</span></p>
+</li>
+</ul>
+</section>
+<dc-import name="TimelineP3Button" bare="{{ true }}" tone="dark" text="M'embaucher" wide="{{ true }}" hint-size="100%,52px"></dc-import>
+</main>
+<div style="position: sticky; bottom: 0; z-index: 30; width: 100%"><dc-import name="TimelineP3Header" bare="{{ true }}" part="bottom" device="mobile" hint-size="100%,80px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"openJob": {"editor": "enum", "options": ["elao", "freelance", "abbeal", "pentalog", "artprice"], "default": "elao"}, "$preview": {"width": 390, "height": 1700}}'>
+const JOBS = [
+  { id: 'elao', company: 'Elao_', role: 'Lead développeur front-end', dates: 'Depuis octobre 2024', length: '2 ans 1 mois' },
+  { id: 'freelance', company: 'Polémil', role: 'Freelance', dates: 'Août 2023 à', missingEnd: '[date de fin]', missingLength: '[durée]' },
+  { id: 'abbeal', company: 'Abbeal', role: "Ingénieur d'études", dates: 'Juin 2021 à janvier 2023', length: '1 an 7 mois' },
+  { id: 'pentalog', company: 'Pentalog/Soluti', role: 'Développeur Full-Stack', dates: 'Octobre 2019 à juin 2021', length: '1 an 7 mois' },
+  { id: 'artprice', company: 'Artprice', role: 'Développeur Full-Stack', dates: 'Mai 2018 à octobre 2019', length: '1 an 5 mois' }
+];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: undefined };
+  }
+  componentDidUpdate(prev) {
+    if (prev && prev.openJob !== this.props.openJob) this.setState({ open: undefined });
+  }
+  toggle(id, button) {
+    const open = this.state.open ?? this.props.openJob ?? 'elao';
+    const before = button.getBoundingClientRect().top;
+    this.setState({ open: open === id ? 'aucun' : id });
+    // la ligne touchée reste sous le doigt quand le poste ouvert au-dessus se referme
+    requestAnimationFrame(() => window.scrollBy(0, button.getBoundingClientRect().top - before));
+  }
+  renderVals() {
+    const open = this.state.open ?? this.props.openJob ?? 'elao';
+    const at = JOBS.findIndex((j) => j.id === open);
+    const v = {};
+    JOBS.forEach((j, i) => {
+      const on = i === at;
+      v[j.id] = {
+        expanded: on ? 'true' : 'false',
+        pick: (e) => this.toggle(j.id, e.currentTarget),
+        item: { position: 'relative', background: on ? '#fafaf9' : 'transparent', borderStyle: 'solid', borderColor: '#d6d3d1', borderWidth: on ? '0 6px 6px 0' : '0', marginRight: on ? '-6px' : 0 },
+        rule: { position: 'absolute', top: '-1px', left: '12px', right: '12px', height: '2px', background: '#292524', display: i === 0 || on || (at >= 0 && i === at + 1) ? 'none' : 'block' },
+        row: { position: 'relative', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'flex-start', width: '100%', margin: 0, padding: on ? '16px 12px 8px' : '14px 12px', border: 0, background: 'transparent', color: '#292524', fontFamily: 'var(--font-rubikreg)', fontWeight: 400, textAlign: 'left', cursor: 'pointer', outlineOffset: '-4px' },
+        role: on ? { fontFamily: 'var(--font-archivo)', fontSize: '32px', lineHeight: '36px', padding: '6px 0 8px' } : { fontSize: '18px', lineHeight: '26px' },
+        company: { fontFamily: 'var(--font-archivo)', fontWeight: 400, fontSize: '24px', lineHeight: '30px', paddingRight: '40px', color: on ? '#4338ca' : '#292524' },
+        chevron: { position: 'absolute', top: '14px', right: '10px', transform: on ? 'rotate(180deg)' : 'none', fontFamily: "'Material Icons Rounded'", fontWeight: 400, fontSize: '32px', lineHeight: 1, whiteSpace: 'nowrap', fontFeatureSettings: "'liga'" },
+        panel: { display: on ? 'block' : 'none' }
+      };
+    });
+    return { v };
+  }
+}
+</script>
+</body>
+</html>
