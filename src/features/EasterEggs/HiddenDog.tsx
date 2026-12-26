@@ -1,4 +1,9 @@
-import { motion as m, useIsPresent, useReducedMotion } from "framer-motion"
+import {
+  AnimatePresence,
+  motion as m,
+  useIsPresent,
+  useReducedMotion,
+} from "framer-motion"
 import { useEffect, useState } from "react"
 import { useIsomorphicLayoutEffect } from "usehooks-ts"
 
@@ -14,7 +19,8 @@ import {
   PAWS,
   SEAT,
 } from "./eggs"
-import { getLength, getRoute } from "./route"
+import Halo from "./Halo"
+import { getLength, getRoute, LOW_HEAD } from "./route"
 import useCatch from "./useCatch"
 
 interface IHiddenDogProps {
@@ -196,6 +202,11 @@ export default function HiddenDog({
               draggable={false}
             />
           )}
+          <AnimatePresence>
+            {walks && index < route.haloTo && (
+              <Halo isLow={step.line === "loop" && step.frame === LOW_HEAD} />
+            )}
+          </AnimatePresence>
         </m.button>
         {smoke}
       </div>

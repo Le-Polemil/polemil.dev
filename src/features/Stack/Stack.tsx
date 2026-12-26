@@ -1,9 +1,10 @@
-import { useEffect, useRef } from "react"
+import { type CSSProperties, useEffect, useRef } from "react"
 
 import { type Pages, type WheelItem } from "@/content/types"
 import { cN } from "@/lib"
 import { useEasterEggs } from "@/features/EasterEggs"
 import css from "./stack.module.scss"
+import useDizziness from "./useDizziness"
 import useWheel from "./useWheel"
 
 interface IStackProps {
@@ -16,10 +17,20 @@ const START = 1
 /** Time to turn the wheel from one end to the other and make a dog dizzy. */
 const SPIN_MS = 6000
 
+/** Like the eyes of the dizzy dog. */
+const SPIRAL = Array.from({ length: 90 }, (_, i) => {
+  const angle = (i / 89) * 3 * 2 * Math.PI
+  const radius = 6 + (i / 89) * 72
+  const x = (radius * Math.cos(angle)).toFixed(1)
+  const y = (radius * Math.sin(angle)).toFixed(1)
+  return `${i ? "L" : "M"}${x} ${y}`
+}).join("")
+
 /** A wheel of skills. The one facing right is written large. */
 export default function Stack({ page, items }: IStackProps) {
   const main = useRef<HTMLElement>(null)
   const { current, turnTo, turnBy } = useWheel(main, items.length, START)
+  const dizziness = useDizziness(current)
   const { hub, name, proof, shortProof } = items[current]
 
   const { reveal } = useEasterEggs()
@@ -36,7 +47,15 @@ export default function Stack({ page, items }: IStackProps) {
     <main ref={main} className={css.main}>
       <h1 className="sr-only">{page.heading}</h1>
 
-      <div data-disc className={css.disc}>
+      <div
+        data-disc
+        className={css.disc}
+        style={{ "--dizzy": dizziness } as CSSProperties}
+      >
+        <svg viewBox="-100 -100 200 200" className={css.spiral} aria-hidden>
+          <circle r="100" />
+          <path d={SPIRAL} />
+        </svg>
         <div className={css.hub}>
           {"text" in hub ? (
             <p>{hub.text}</p>

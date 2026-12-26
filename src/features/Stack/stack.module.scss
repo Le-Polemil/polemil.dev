@@ -8,6 +8,12 @@
   }
 }
 
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
 // `column-gap` and `padding-right` are read by useWheel: the space between the
 // disc and the names, and the one kept on the right of the large name.
 .main {
@@ -75,7 +81,37 @@
   }
 }
 
+// The wheel turns too fast: the disc looks like the eye of a dizzy dog.
+.spiral {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+
+  circle {
+    fill: #b4b5c3;
+  }
+
+  path {
+    fill: none;
+    stroke: #1c1917;
+    stroke-width: 12;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @include motion {
+    opacity: var(--dizzy);
+    transition: opacity 0.35s;
+    animation: turn 1.1s linear infinite;
+  }
+}
+
 .hub {
+  @include motion {
+    opacity: calc(1 - var(--dizzy));
+    transition: opacity 0.35s;
+  }
+
   strong {
     display: block;
     font-family: Archivo;

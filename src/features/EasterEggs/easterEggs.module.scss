@@ -51,6 +51,12 @@
   }
 }
 
+@keyframes ring {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
 @keyframes tilt {
   0%,
   60%,
@@ -130,6 +136,47 @@
 .loop {
   display: block;
   height: 100%;
+}
+
+.halo {
+  position: absolute;
+  top: -8%;
+  left: 33%;
+  width: 84%;
+  overflow: visible;
+  rotate: -6deg;
+  pointer-events: none;
+  // Always a little late on the head.
+  transition: translate 0.18s ease-out;
+
+  &[data-low] {
+    translate: 4% 50%;
+  }
+}
+
+.ring {
+  fill: none;
+  // As fast as the stars of Halo.tsx.
+  animation: ring 1.7s linear infinite;
+  stroke-linecap: round;
+
+  :first-child {
+    stroke: #fdf6dc;
+    stroke-width: 4.6;
+  }
+
+  :last-child {
+    stroke: #1d1c1b;
+    stroke-width: 1.5;
+  }
+}
+
+.star {
+  fill: #f7cf4a;
+  stroke: #1d1c1b;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 0.5px #fdf6dc);
 }
 
 // Beside her paws in the drawings of the rainbow; 1em is the width of the dog.

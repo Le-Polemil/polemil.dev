@@ -6,6 +6,11 @@ const BEFORE_STOP = 5
 const SPILL = 5
 const DRY = 7
 
+/** The drawing of the walk where the head is low. */
+export const LOW_HEAD = 8
+/** The drawing of the rainbow where it comes out. */
+const OUT = 3
+
 /** Widths of the dog that these steps cover. */
 export const getLength = (steps: Step[]) =>
   steps.reduce((total, { go }) => total + go, 0)
@@ -34,6 +39,8 @@ export function getRoute(
     )
   return {
     puddle: { from: find(SPILL), to: find(DRY) },
+    /** Until this step, stars go around its head. */
+    haloTo: find(OUT),
     loopFrom: steps.length,
     steps: [...steps, ...rest],
   }
