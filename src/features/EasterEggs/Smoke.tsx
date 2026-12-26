@@ -3,17 +3,17 @@ import { useEffect, useState } from "react"
 import css from "./easterEggs.module.scss"
 
 /** public/images/dogs/smoke.webp: how long each frame stays, in milliseconds. */
-const FRAMES = [150, 80, 80, 90, 210, 130, 130, 130]
+const FRAMES = [70, 70, 90, 80, 90, 130, 110, 110, 120, 130]
 const sum = (list: number[]) => list.reduce((total, ms) => total + ms, 0)
 
-/** Milliseconds: the smoke lasts this long, and its fifth frame hides the dog. */
+/** Milliseconds: the smoke lasts this long, and its fourth frame hides the dog. */
 export const SMOKE = sum(FRAMES)
-export const COVERED = sum(FRAMES.slice(0, 4))
+export const COVERED = sum(FRAMES.slice(0, 3))
 
 /** A frame, for a dog of 1, and how far it goes below the ground. */
-const WIDTH = 1.574
-const HEIGHT = 1.382
-const BELOW = 0.07
+const WIDTH = 1.647
+const HEIGHT = 1.932
+const BELOW = 0.092
 
 /** Smoke bombs go off at the feet of the dog, and the cloud takes it away. */
 export default function Smoke({ size }: { size: number }) {
