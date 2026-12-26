@@ -33,3 +33,6 @@ eggs:
   letter:
     title: Flóki the postman
     hint: "He only carries real mail: send me a message."
+  photo:
+    title: Flóki the thief
+    hint: A dog poses in a photo on the home page. Delete it.

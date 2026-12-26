@@ -34,3 +34,6 @@ eggs:
   letter:
     title: Flóki le facteur
     hint: "Il ne porte que le vrai courrier : envoyez-moi un message."
+  photo:
+    title: Flóki le voleur
+    hint: Sur l’accueil, un chien pose sur une photo. Supprimez-la.

@@ -366,6 +366,9 @@ said:
     ]
   dogDeleted:
     ["Hey, Flóki was in it!", "You don’t delete Flóki.", "Give me back my dog!"]
+  photoGone: ["NOOO! WHAT HAVE YOU DONE?!"]
+  # Said one after the other when he comes back.
+  stolen: ["Yuck… I’m covered in drool now.", "I won’t be thanking you."]
   notOnDog:
     [
       "Not on Flóki!",
