@@ -3,6 +3,8 @@ import { type EggKey } from "@/content/types"
 type Pose = "head" | "sit" | "run"
 
 export interface Step {
+  /** Its line of drawings, <key>-<line>.webp: see LINES. */
+  line: keyof typeof LINES
   /** Which drawing of the line. */
   frame: number
   /** How long it stays, in milliseconds. */
@@ -29,24 +31,32 @@ export interface Egg {
    * how long each one stays, in milliseconds.
    */
   loop?: number[]
-  /** Crosses the window on foot, with the frames of <key>-loop.webp. */
-  walk?: Step[]
   /**
-   * What it does once on its way, with the frames of <key>-rainbow.webp: see
-   * route.ts.
+   * Comes in on foot from the left and repeats this walk, until it reaches the
+   * first third of the window. See route.ts.
    */
+  walk?: Step[]
+  /** What it does there. */
   stop?: Step[]
+  /** Then this, again and again, until it is caught. */
+  rest?: Step[]
 }
 
 /** The eight drawings of a step, from the one numbered `first`. */
 const walk = (first: number, count: number): Step[] =>
   Array.from({ length: count }, (_, i) => ({
+    line: "loop",
     frame: (first + i) % 8,
     ms: 80,
     go: 0.075,
   }))
 
-const stay = (frame: number, ms: number): Step => ({ frame, ms, go: 0 })
+const stay = (line: Step["line"], frame: number, ms: number): Step => ({
+  line,
+  frame,
+  ms,
+  go: 0,
+})
 
 /**
  * The hidden dogs. To add one: a line here, its texts in
@@ -64,22 +74,36 @@ export const EGGS: Egg[] = [
     // The other drawings are where the walk leaves off.
     walk: [
       ...walk(2, 12),
-      { frame: 8, ms: 170, go: 0.14 },
+      { line: "loop", frame: 8, ms: 170, go: 0.14 },
       ...walk(7, 7),
-      stay(9, 240),
-      stay(10, 200),
+      stay("loop", 9, 240),
+      stay("loop", 10, 200),
     ],
     // All that spinning: her cheeks swell, and out comes a rainbow.
     stop: [
-      stay(0, 420),
-      stay(1, 340),
-      stay(2, 240),
-      stay(1, 200),
-      stay(2, 380),
-      stay(3, 100),
-      ...Array.from({ length: 12 }, (_, i) => stay(4 + (i % 2), 120)),
-      stay(6, 600),
-      stay(7, 900),
+      stay("rainbow", 0, 420),
+      stay("rainbow", 1, 340),
+      stay("rainbow", 2, 240),
+      stay("rainbow", 1, 200),
+      stay("rainbow", 2, 380),
+      stay("rainbow", 3, 100),
+      ...Array.from({ length: 12 }, (_, i) =>
+        stay("rainbow", 4 + (i % 2), 120)
+      ),
+      stay("rainbow", 6, 600),
+      stay("rainbow", 7, 900),
+      // She lies down.
+      stay("rest", 0, 260),
+      stay("rest", 1, 520),
+      stay("rest", 2, 170),
+      stay("rest", 3, 420),
+    ],
+    // She pants, her eyes still spinning.
+    rest: [
+      stay("rest", 4, 130),
+      stay("rest", 5, 90),
+      stay("rest", 6, 160),
+      stay("rest", 7, 90),
     ],
   },
   { key: "steps", pose: "sit", anchor: "steps", loop: Array(8).fill(100) },
@@ -111,9 +135,8 @@ export const EGGS: Egg[] = [
 /** In the pictures of heads, the paws hang below the wall by this much. */
 export const PAWS = 44 / 320
 
-/** How many drawings there are in the line of a dog that walks. */
-export const WALK_FRAMES = 11
-export const RAINBOW_FRAMES = 8
+/** The lines of drawings of a dog that walks: how many there are in each. */
+export const LINES = { loop: 11, rainbow: 8, rest: 8 }
 
 /** Sitting on an edge, the front paws hang a little over it. */
 export const SEAT = 0.05
@@ -122,7 +145,7 @@ export const getPicture = (key: EggKey) => `/images/dogs/${key}.webp`
 
 /** For a picture that must be there as soon as it is needed. */
 export const loadPicture = (
-  name: "gallop" | "smoke" | "wheel-rainbow" | "puddle"
+  name: "gallop" | "smoke" | "wheel-rainbow" | "wheel-rest" | "puddle"
 ) => {
   const image = new Image()
   image.src = `/images/dogs/${name}.webp`

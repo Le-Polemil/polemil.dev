@@ -9,12 +9,10 @@ import {
   GALLOP_SPEED,
   getPicture,
   getSize,
+  LINES,
   loadPicture,
   PAWS,
-  RAINBOW_FRAMES,
   SEAT,
-  type Step,
-  WALK_FRAMES,
 } from "./eggs"
 import { getLength, getRoute } from "./route"
 import useCatch from "./useCatch"
@@ -53,15 +51,16 @@ export default function HiddenDog({
     onCatch
   )
   const [route] = useState(
-    () =>
-      egg.walk &&
-      getRoute(egg.walk, egg.stop ?? [], window.innerWidth / getSize())
+    () => egg.walk && getRoute(egg, window.innerWidth / getSize())
   )
   // It stops as soon as it is caught.
-  const count = useFrames(route?.steps ?? egg.loop, isCaught || !!isStill)
-  const step = route?.steps[Math.min(count, route.steps.length - 1)]
+  const index = useFrames(
+    route?.steps.map(({ ms }) => ms) ?? egg.loop,
+    route?.loopFrom,
+    isCaught || !!isStill
+  )
+  const step = route?.steps[index]
   const walks = step && !isStill
-  const isGone = !!route && count >= route.steps.length
   /** Where the left of the dog is, in its widths, after that many steps. */
   const getX = (steps: number) =>
     route ? getLength(route.steps.slice(0, steps)) - 1 : 0
@@ -69,12 +68,9 @@ export default function HiddenDog({
   useEffect(() => {
     if (!egg.stop) return
     void loadPicture("wheel-rainbow")
+    void loadPicture("wheel-rest")
     void loadPicture("puddle")
   }, [egg.stop])
-
-  useEffect(() => {
-    if (isGone && isPresent) onEscape()
-  }, [isGone, isPresent]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useIsomorphicLayoutEffect(() => {
     const place = () => {
@@ -129,10 +125,10 @@ export default function HiddenDog({
           size={size * BALL}
         />
       )}
-      {walks && count >= route.puddle.from && (
+      {walks && index >= route.puddle.from && (
         <m.div
           className={css.puddle}
-          data-dry={count >= route.puddle.to ? "" : undefined}
+          data-dry={index >= route.puddle.to ? "" : undefined}
           style={{ fontSize: size, left: getX(route.puddle.from) * size }}
           exit={{ opacity: 0 }}
         />
@@ -160,7 +156,7 @@ export default function HiddenDog({
             x: crosses
               ? window.innerWidth - left
               : walks
-                ? getX(count + 1) * size - left
+                ? getX(index + 1) * size - left
                 : 0,
             y: 0,
           }}
@@ -178,23 +174,18 @@ export default function HiddenDog({
         >
           {crosses ? (
             <span className={css.gallop} />
-          ) : step?.isStop ? (
-            <Drawing
-              name={`${egg.key}-rainbow`}
-              frame={step.frame}
-              count={RAINBOW_FRAMES}
-              width="110%"
-            />
           ) : step ? (
             <Drawing
-              name={`${egg.key}-loop`}
+              name={`${egg.key}-${step.line}`}
               frame={step.frame}
-              count={WALK_FRAMES}
+              count={LINES[step.line]}
+              // Room for the rainbow.
+              width={step.line === "rainbow" ? "110%" : undefined}
             />
           ) : egg.loop ? (
             <Drawing
               name={`${egg.key}-loop`}
-              frame={count % egg.loop.length}
+              frame={index}
               count={egg.loop.length}
             />
           ) : (
@@ -235,26 +226,23 @@ function Drawing({ name, frame, count, width }: IDrawingProps) {
 }
 
 /**
- * Counts the drawings played so far. They do not all last the same time: a
- * list of durations starts again at its end, a list of steps does not.
+ * Plays drawings that do not all last the same time, then starts again from the
+ * one numbered `loopFrom`. Returns the number of the current one.
  */
-function useFrames(frames: number[] | Step[] = [], isStopped: boolean) {
-  const [count, setCount] = useState(0)
-  const frame = frames[count] ?? frames[count % frames.length]
-  const duration =
-    typeof frame === "number"
-      ? frame
-      : count < frames.length
-        ? frame?.ms
-        : undefined
+function useFrames(durations: number[] = [], loopFrom = 0, isStopped: boolean) {
+  const [index, setIndex] = useState(0)
+  const { length } = durations
+  const duration = durations[index]
 
   useEffect(() => {
     if (isStopped || !duration) return
-    const timer = setTimeout(() => setCount(count + 1), duration)
+    const timer = setTimeout(() => {
+      setIndex(index + 1 < length ? index + 1 : loopFrom)
+    }, duration)
     return () => clearTimeout(timer)
-  }, [count, isStopped, duration])
+  }, [index, isStopped, duration, length, loopFrom])
 
-  return count
+  return index
 }
 
 /** The dot of the logo falls, bounces and rolls to `left`. */
