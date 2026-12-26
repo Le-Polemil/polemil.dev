@@ -121,6 +121,11 @@
   }
 }
 
+.smoke {
+  position: absolute;
+  max-width: none;
+}
+
 .loop {
   display: block;
   height: 100%;
@@ -249,22 +254,18 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
     @media (min-width: 768px) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
 
   li {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 1rem;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
     background: #e7e5e4;
-    font-size: 0.875rem;
-    line-height: 1.4;
 
     img {
-      width: 5rem;
-      height: 5rem;
+      width: 72%;
       // Only its shadow, until it is caught.
       filter: brightness(0);
       opacity: 0.15;
@@ -278,12 +279,6 @@
         opacity: 1;
       }
     }
-  }
-
-  strong {
-    font-family: RubikBold;
-    font-size: 1rem;
-    font-weight: 400;
   }
 }
 

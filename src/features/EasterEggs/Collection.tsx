@@ -11,7 +11,13 @@ interface ICollectionProps {
   onClose: () => void
 }
 
-/** The caught dogs, and a hint for each of the others. */
+/**
+ * The pictures have the dog at the bottom: how far up to move them, so that it
+ * is in the middle.
+ */
+const LIFT = { run: "-15.5%", head: "-5.5%", sit: "-1%" }
+
+/** The caught dogs, and the shadow of the others, without any hint. */
 export default function Collection({
   texts,
   found,
@@ -52,12 +58,14 @@ export default function Collection({
         <ul>
           {EGGS.map((egg) => {
             const isFound = found.includes(egg.key)
-            const { title, hint } = texts.eggs[egg.key]
             return (
               <li key={egg.key} data-found={isFound || undefined}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={getPicture(egg.key)} alt="" />
-                {isFound ? <strong>{title}</strong> : <span>{hint}</span>}
+                <img
+                  src={getPicture(egg.key)}
+                  alt={isFound ? texts.eggs[egg.key] : texts.hidden}
+                  style={{ translate: `0 ${LIFT[egg.pose]}` }}
+                />
               </li>
             )
           })}

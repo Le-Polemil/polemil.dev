@@ -11,6 +11,8 @@ export interface Egg {
    * comes out from the bottom of the window.
    */
   anchor?: string
+  /** Already there when it is revealed: something was hiding it. */
+  isThere?: boolean
   /** Crosses the whole window with public/images/dogs/gallop.webp, 7 frames. */
   gallops?: boolean
   /**
@@ -34,6 +36,7 @@ export const EGGS: Egg[] = [
   {
     key: "cap",
     pose: "sit",
+    isThere: true,
     anchor: "cap",
     loop: [900, 160, 500, 700, 800, 160, 240, 500],
   },
@@ -57,6 +60,9 @@ export const EGGS: Egg[] = [
 
 /** In the pictures of heads, the paws hang below the wall by this much. */
 export const PAWS = 44 / 320
+
+/** Sitting on an edge, the front paws hang a little over it. */
+export const SEAT = 0.05
 
 export const getPicture = (key: EggKey) => `/images/dogs/${key}.webp`
 
