@@ -68,10 +68,10 @@ export const getPicture = (key: EggKey) => `/images/dogs/${key}.webp`
 
 export const getLoop = (key: EggKey) => `/images/dogs/${key}-loop.webp`
 
-/** So that he is there as soon as he leaps out of the photo. */
-export const loadThief = () => {
+/** For a picture that must be there as soon as it is needed. */
+export const loadPicture = (name: "gallop" | "smoke") => {
   const image = new Image()
-  image.src = "/images/dogs/gallop.webp"
+  image.src = `/images/dogs/${name}.webp`
   return image.decode().catch(() => {})
 }
 
