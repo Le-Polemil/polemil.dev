@@ -15,9 +15,9 @@ eggs:
   wheel:
     title: Dizzy Grishka
     hint: Spin the wheel of skills from one end to the other, very fast.
-  steps:
-    title: Flóki the good boy
-    hint: He follows the way I work, step by step, with a finger.
+  hello:
+    title: Flóki the polite
+    hint: He comes when you call his name. On the home page, every text can be rewritten.
   cap:
     title: Grishka the graduate
     hint: On graduation day, you throw your cap.

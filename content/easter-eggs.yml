@@ -16,9 +16,9 @@ eggs:
   wheel:
     title: Grishka a le tournis
     hint: Faites tourner la roue des compétences d'un bout à l'autre, très vite.
-  steps:
-    title: Flóki le bien dressé
-    hint: Il suit ma façon de travailler, étape par étape, du doigt.
+  hello:
+    title: Flóki le poli
+    hint: Il vient quand on l’appelle par son nom. Sur l’accueil, tout se réécrit.
   cap:
     title: Grishka la diplômée
     hint: À la remise des diplômes, on lance sa toque.
