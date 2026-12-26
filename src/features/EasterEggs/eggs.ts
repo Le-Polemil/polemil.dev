@@ -53,14 +53,14 @@ export const EGGS: Egg[] = [
   {
     key: "wheel",
     pose: "run",
-    // Dizzy: she nearly falls forward, brakes and goes back a little.
+    // Dizzy: she nearly falls forward, brakes and finds her balance.
     // The other drawings are where the walk leaves off.
     walk: [
       ...walk(2, 12),
       { frame: 8, ms: 170, go: 0.14 },
       ...walk(7, 7),
-      { frame: 9, ms: 240, go: 0.03 },
-      { frame: 10, ms: 200, go: -0.07 },
+      { frame: 9, ms: 240, go: 0 },
+      { frame: 10, ms: 200, go: 0 },
     ],
   },
   { key: "steps", pose: "sit", anchor: "steps", loop: Array(8).fill(100) },
