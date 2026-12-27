@@ -3,6 +3,8 @@ import { usePathname } from "next/navigation"
 import { useRef } from "react"
 
 import LanguageSwitcher from "@/components/LanguageSwitcher"
+import Logo from "@/components/Logo"
+import { Counter } from "@/features/EasterEggs"
 import useNavigation, { getSection } from "@/hooks/useNavigation"
 import css from "./header.module.scss"
 
@@ -13,11 +15,12 @@ export default function Header() {
 
   return (
     <header className={css.header}>
-      <Logo />
+      <Logo className={css.logo} />
 
       <nav aria-label="Menu" className={css.nav}>
         <Links />
       </nav>
+      <Counter className={css.counter} />
       <Languages className={css.languages} />
 
       <button
@@ -39,7 +42,7 @@ export default function Header() {
         }
       >
         <div className={css.dialogHeader}>
-          <Logo />
+          <Logo className={css.logo} />
           <button
             type="button"
             aria-label="Menu"
@@ -56,14 +59,6 @@ export default function Header() {
         <Languages />
       </dialog>
     </header>
-  )
-}
-
-function Logo() {
-  return (
-    <Link href="/" className={css.logo}>
-      Polémil.
-    </Link>
   )
 }
 

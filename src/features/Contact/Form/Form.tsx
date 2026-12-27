@@ -5,7 +5,11 @@ import Inputs from "@/components/inputs"
 import Title from "@/components/Title"
 import { CONTACT_MAX_LENGTHS } from "@/constants"
 import { type Pages } from "@/content/types"
+import { useEasterEggs } from "@/features/EasterEggs"
 import { cN } from "@/lib"
+
+/** A dog answers to these, in the three languages. */
+const BARK = /\b(wouf|ouaf|waf|woof|arf|bark)|гав/i
 
 interface IForm {
   loading: boolean
@@ -22,6 +26,7 @@ export default function Form({
   loading = false,
   text,
 }: IForm) {
+  const { reveal } = useEasterEggs()
   // One way to answer is enough: each makes the other optional.
   const [hasEmail, setHasEmail] = useState(false)
   const [hasPhone, setHasPhone] = useState(false)
@@ -92,6 +97,8 @@ export default function Form({
         name="message"
         maxLength={CONTACT_MAX_LENGTHS.message}
         label={text.message}
+        data-egg="bark"
+        onChange={(event) => BARK.test(event.target.value) && reveal("bark")}
         inputClassName="resize-none"
       />
 

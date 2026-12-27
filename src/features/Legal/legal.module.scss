@@ -1,0 +1,202 @@
+@use "../../styles/blocks" as *;
+
+@include keyframes;
+
+// Also in the colours of the home page.
+$marker: #f6c453;
+$ink: #292524;
+$paper: #fafaf9;
+
+.main {
+  position: relative;
+  // The strokes stay behind the text, but over the background.
+  isolation: isolate;
+  padding: 1.25rem 1.25rem 6.5rem;
+
+  @include desktop {
+    padding: u(36px) u(40px) u(120px);
+  }
+
+  @include motion {
+    animation: appear 0.3s 0.2s backwards;
+  }
+
+  mark {
+    background: $marker;
+    color: inherit;
+    box-decoration-break: clone;
+
+    // Drawn by hand instead, see highlighter.ts.
+    @include motion {
+      @media screen and (scripting: enabled) and (forced-colors: none) {
+        background: none;
+      }
+    }
+  }
+
+  section {
+    margin-top: 4.5rem;
+
+    @include desktop {
+      display: grid;
+      grid-template-columns: u(340px) u(820px);
+      column-gap: u(60px);
+      margin-top: u(80px);
+    }
+  }
+
+  h1 + section {
+    margin-top: 3.5rem;
+  }
+
+  h2 {
+    margin-bottom: 1rem;
+    font-family: Archivo, RubikBold;
+    font-size: 1.625rem;
+    line-height: 1.2;
+
+    @include desktop {
+      margin: 0;
+      font-size: u(28px);
+      line-height: u(39px);
+    }
+  }
+
+  p,
+  a,
+  button {
+    font-size: 1.1875rem;
+    line-height: 1.6;
+
+    @include desktop {
+      font-size: max(1.125rem, #{u(26px)});
+      line-height: 1.5;
+    }
+  }
+
+  p {
+    text-wrap: pretty;
+
+    + p {
+      margin-top: 1.25rem;
+    }
+  }
+
+  a,
+  button {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+
+    &:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 4px;
+    }
+  }
+
+  a {
+    display: inline-block;
+    margin-top: 1rem;
+    padding-block: 0.4rem;
+    font-family: RubikBold;
+  }
+}
+
+.title {
+  font-family: Archivo, RubikBold;
+  // Longer words, as in Russian, get smaller letters.
+  font-size: min(16vw, 130vw / var(--line));
+  line-height: 1;
+
+  > span {
+    display: block;
+  }
+
+  @include desktop {
+    font-size: min(#{u(138px)}, 140vw / var(--chars));
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+
+    > span {
+      display: inline;
+    }
+  }
+}
+
+.line {
+  display: block;
+}
+
+.choice {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  align-items: center;
+  margin-top: 1rem;
+  // Keeps its place while the choice is being read.
+  min-height: 2.75rem;
+
+  button {
+    min-height: 2.75rem;
+  }
+}
+
+.ink {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  svg {
+    position: absolute;
+    overflow: visible;
+    fill: $marker;
+  }
+}
+
+.him {
+  position: absolute;
+  top: 0;
+  left: 0;
+  // As wide as the arrow and his name together.
+  padding: 19px 0 0 19px;
+  pointer-events: none;
+
+  &:not([data-here]) {
+    visibility: hidden;
+  }
+
+  > svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: visible;
+    fill: $ink;
+    stroke: $paper;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  > span {
+    display: block;
+    padding: 4px 9px;
+    border-radius: 3px 12px 12px;
+    background: $ink;
+    color: $paper;
+    font-family: RubikBold;
+    font-size: 14px;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: opacity 0.15s;
+  }
+
+  &[data-writing="true"] > span {
+    opacity: 0;
+  }
+}
+
+@media print, (forced-colors: active) {
+  .ink,
+  .him {
+    display: none;
+  }
+}
