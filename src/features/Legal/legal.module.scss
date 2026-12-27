@@ -12,6 +12,8 @@ $paper: #fafaf9;
   // The strokes stay behind the text, but over the background.
   isolation: isolate;
   padding: 1.25rem 1.25rem 11rem;
+  // The box of the cursor goes past the edge on a phone, not his name.
+  overflow-x: clip;
 
   @include desktop {
     padding: u(36px) u(40px) u(120px);
@@ -212,11 +214,6 @@ $paper: #fafaf9;
     font-size: 14px;
     line-height: 1.2;
     white-space: nowrap;
-    transition: opacity 0.15s;
-  }
-
-  &[data-writing="true"] > span {
-    opacity: 0;
   }
 }
 
