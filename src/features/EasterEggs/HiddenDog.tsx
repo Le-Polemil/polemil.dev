@@ -73,8 +73,7 @@ export default function HiddenDog({
 
   useEffect(() => {
     if (!egg.stop) return
-    void loadPicture("dizzy-rings")
-    void loadPicture("dizzy-stars")
+    void loadPicture("dizzy-halo")
     void loadPicture("wheel-rainbow")
     void loadPicture("wheel-rest")
     void loadPicture("puddle")
