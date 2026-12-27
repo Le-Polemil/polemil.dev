@@ -51,9 +51,9 @@
   }
 }
 
-@keyframes ring {
+@keyframes rings {
   to {
-    stroke-dashoffset: -100;
+    transform: translateX(-1216px);
   }
 }
 
@@ -140,9 +140,9 @@
 
 .halo {
   position: absolute;
-  top: -8%;
-  left: 33%;
-  width: 84%;
+  top: -7%;
+  left: 37%;
+  width: 77%;
   overflow: visible;
   rotate: -6deg;
   pointer-events: none;
@@ -154,29 +154,9 @@
   }
 }
 
-.ring {
-  fill: none;
-  // As fast as the stars of Halo.tsx.
-  animation: ring 1.7s linear infinite;
-  stroke-linecap: round;
-
-  :first-child {
-    stroke: #fdf6dc;
-    stroke-width: 4.6;
-  }
-
-  :last-child {
-    stroke: #1d1c1b;
-    stroke-width: 1.5;
-  }
-}
-
-.star {
-  fill: #f7cf4a;
-  stroke: #1d1c1b;
-  stroke-width: 1.5;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 0.5px #fdf6dc);
+// Four drawings of the same ring: its strokes seem to turn.
+.rings {
+  animation: rings 0.44s steps(4) infinite;
 }
 
 // Beside her paws in the drawings of the rainbow; 1em is the width of the dog.
