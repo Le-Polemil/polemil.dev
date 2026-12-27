@@ -76,11 +76,12 @@ export const EGGS: Egg[] = [
     anchor: "legal",
     loop: [
       // She peeps out, meets the visitor's eyes, blushes and hides.
-      ...[500, 300, 550, 600, 750, 450, 1400, 800, 380, 900],
+      ...[500, 300, 550, 500],
+      ...[160, 90, 90, 750, 450, 1400, 800, 380, 900],
       // Then she stays hidden, and keeps watch.
       ...[1000, 750, 500, 800, 130, 750, 650, 480, 320, 1300, 700, 900],
     ],
-    loopFrom: 10,
+    loopFrom: 13,
   },
   {
     key: "wheel",
