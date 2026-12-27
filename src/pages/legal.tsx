@@ -15,6 +15,7 @@ export default function LegalPage({
       previousRoute={previousRoute}
       background="#fafaf9"
       color="#1c1917"
+      dot="#1c1917"
     >
       <Legal page={page} />
     </BlocksPage>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>TimelineP1Header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="ds/polemil-dev/fonts.css">
+<style>body{margin:0}
+.tl-focus:focus-visible{outline:3px solid #292524;outline-offset:2px}</style>
+</helmet>
+<div data-nav='{"/": {"prop": "href-home", "label": "Profil"}, "/stack": {"prop": "href-stack", "label": "Compétences"}, "/timeline": {"prop": "href-timeline", "label": "Exp. Pros"}, "/projects": {"prop": "href-projects", "label": "Projets"}, "/contact": {"prop": "href-contact", "label": "Me contacter"}}' style="{{ rootStyle }}">
+<sc-for list="{{ parts }}" as="it" hint-placeholder-count="1">
+<div style="{{ it.cell }}">
+<sc-if value="{{ it.top }}" hint-placeholder-val="{{ true }}">
+<div style="{{ it.bar }}">
+<div style="flex: none"><dc-import name="Logo" bare="{{ true }}" device="{{ it.device }}" href-home="{{ it.hrefHome }}" animate="{{ false }}" hint-size="{{ it.logoHint }}"></dc-import></div>
+<sc-if value="{{ it.hasNav }}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Menu principal" style="flex: 1 1 0%; min-width: 0">
+<ul style="display: flex; justify-content: space-between; list-style: none; margin: 0; padding: 0 32px">
+<sc-for list="{{ it.tabs }}" as="tab" hint-placeholder-count="4">
+<li><a class="tl-focus" href="{{ tab.href }}" aria-current="{{ tab.current }}" style="{{ tab.link }}"><span aria-hidden="true" style="{{ tab.icon }}">{{ tab.glyph }}</span><span style="{{ tab.label }}">{{ tab.text }}</span></a></li>
+</sc-for>
+</ul>
+</nav>
+</sc-if>
+<ul aria-label="Langue" style="{{ it.langs }}">
+<li><a class="tl-focus" href="#" hreflang="fr" lang="fr" aria-label="Français" aria-current="true" style="{{ it.langOn }}">FR</a></li>
+<li><a class="tl-focus" href="#" hreflang="en" lang="en" aria-label="English" style="{{ it.lang }}">EN</a></li>
+<li><a class="tl-focus" href="#" hreflang="ru" lang="ru" aria-label="Русский" style="{{ it.lang }}">RU</a></li>
+</ul>
+<sc-if value="{{ it.hasMail }}" hint-placeholder-val="{{ false }}">
+<a class="tl-focus" href="{{ it.hrefContact }}" aria-label="Me contacter" style="display: flex; flex: none; align-items: center; justify-content: center; width: 44px; height: 44px; color: #292524; text-decoration: none"><span aria-hidden="true" style="{{ it.mailIcon }}">mail</span></a>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ it.bottom }}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Menu principal" style="box-sizing: border-box; width: 100%; padding: 8px 0 12px; background: #818cf8; border-top: 4px solid #292524">
+<ul style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0">
+<sc-for list="{{ it.tabs }}" as="tab" hint-placeholder-count="4">
+<li><a class="tl-focus" href="{{ tab.href }}" aria-current="{{ tab.current }}" style="{{ tab.link }}"><span aria-hidden="true" style="{{ tab.icon }}">{{ tab.glyph }}</span><span style="{{ tab.label }}">{{ tab.text }}</span></a></li>
+</sc-for>
+</ul>
+</nav>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"bare": {"editor": null, "default": false}, "part": {"editor": "enum", "options": ["top", "bottom"], "default": "top"}, "device": {"editor": "enum", "options": ["desktop", "mobile"], "default": "desktop"}, "hrefHome": {"editor": null}, "hrefStack": {"editor": null}, "hrefTimeline": {"editor": null}, "hrefProjects": {"editor": null}, "hrefContact": {"editor": null}, "$preview": {"width": 1440, "height": 360}}'>
+const ICON = { fontFamily: "'Material Icons Rounded'", fontStyle: 'normal', fontWeight: 400, display: 'inline-block', lineHeight: 1, textTransform: 'none', letterSpacing: 'normal', whiteSpace: 'nowrap', direction: 'ltr', fontFeatureSettings: "'liga'" };
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const bare = p.bare === true;
+    const one = (part, device) => {
+      const mobile = device === 'mobile';
+      const row = (glyph, text, href, on) => ({
+        glyph, text, href: href ?? '#', current: on ? 'page' : undefined,
+        icon: Object.assign({}, ICON, { fontSize: mobile ? '24px' : '36px' }),
+        label: { fontFamily: on ? 'var(--font-rubikbold)' : 'var(--font-rubikreg)', fontSize: mobile ? '14px' : '16px', lineHeight: mobile ? '20px' : '24px' },
+        link: { boxSizing: 'border-box', display: 'flex', flexDirection: mobile ? 'column' : 'row', alignItems: 'center', justifyContent: 'center', gap: mobile ? '2px' : '8px', minHeight: mobile ? '56px' : '52px', padding: mobile ? '2px 0' : '4px 8px', color: '#292524', textDecoration: 'none', borderBottom: '4px solid ' + (on ? '#292524' : 'transparent') }
+      });
+      const lang = { boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', minWidth: mobile ? '44px' : '40px', height: '44px', color: '#292524', fontFamily: 'var(--font-rubikreg)', fontSize: mobile ? '16px' : '18px', lineHeight: '24px', textDecoration: 'none' };
+      return {
+        device, top: part === 'top', bottom: part === 'bottom', hasNav: !mobile, hasMail: mobile,
+        hrefHome: p.hrefHome ?? '#', hrefContact: p.hrefContact ?? '#', logoHint: mobile ? '104px,40px' : '190px,48px',
+        tabs: [row('face', 'Profil', p.hrefHome, false), row('lightbulb', 'Compétences', p.hrefStack, false), row('work', 'Exp. Pros', p.hrefTimeline, true), row('construction', 'Projets', p.hrefProjects, false)],
+        cell: bare ? { width: '100%' } : { width: mobile ? '342px' : '1210px' },
+        bar: { display: 'flex', alignItems: 'center', gap: mobile ? '0' : '48px', width: '100%', minHeight: mobile ? '44px' : '56px' },
+        langs: { display: 'flex', flex: 'none', listStyle: 'none', margin: mobile ? '0 0 0 auto' : 0, padding: 0 },
+        lang, langOn: Object.assign({}, lang, { fontFamily: 'var(--font-rubikbold)', textDecoration: 'underline', textDecorationThickness: '4px', textUnderlineOffset: '6px' }),
+        mailIcon: Object.assign({}, ICON, { fontSize: '36px' })
+      };
+    };
+    return {
+      parts: bare ? [one(p.part ?? 'top', p.device ?? 'desktop')] : [one('top', 'desktop'), one('top', 'mobile'), one('bottom', 'mobile')],
+      rootStyle: bare ? { width: '100%', color: '#292524' } : { boxSizing: 'border-box', width: '1440px', minHeight: '360px', padding: '40px 115px', display: 'flex', flexDirection: 'column', gap: '40px', background: '#818cf8', color: '#292524' }
+    };
+  }
+}
+</script>
+</body>
+</html>
