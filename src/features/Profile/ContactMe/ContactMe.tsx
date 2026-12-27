@@ -7,6 +7,9 @@ import { cN } from "@/lib"
 import { type WithClassNameProps } from "@/types"
 import Link from "next/link"
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#ContactMe.dc.html
+ */
 export default function ContactMe({ className }: WithClassNameProps) {
   const [t] = useTranslation()
 

@@ -13,6 +13,9 @@ export interface TabType {
   className?: string
 }
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Tab.dc.html
+ */
 export default function Tab({
   id,
   url,

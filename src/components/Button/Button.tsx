@@ -69,6 +69,9 @@ const SHADOW_COLOR = {
   [Colors.WHITE]: "after:border-stone-300",
 }
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Button.dc.html
+ */
 export default function Button({
   children,
   text,
