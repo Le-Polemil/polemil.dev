@@ -92,6 +92,12 @@ export const EGGS: Egg[] = [
       ),
       stay("rainbow", 6, 600),
       stay("rainbow", 7, 900),
+      // She shakes her head to come to her senses. It nearly works.
+      stay("shake", 0, 420),
+      ...Array.from({ length: 12 }, (_, i) => stay("shake", 1 + (i % 4), 80)),
+      stay("shake", 5, 750),
+      stay("shake", 6, 1100),
+      stay("shake", 7, 700),
       // She lies down.
       stay("rest", 0, 260),
       stay("rest", 1, 520),
@@ -142,7 +148,7 @@ export const EGGS: Egg[] = [
 export const PAWS = 44 / 320
 
 /** The lines of drawings of a dog that walks: how many there are in each. */
-export const LINES = { loop: 11, rainbow: 8, rest: 8 }
+export const LINES = { loop: 11, rainbow: 8, shake: 8, rest: 8 }
 
 /** Sitting on an edge, the front paws hang a little over it. */
 export const SEAT = 0.05
