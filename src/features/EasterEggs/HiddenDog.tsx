@@ -75,6 +75,7 @@ export default function HiddenDog({
     if (!egg.stop) return
     void loadPicture("dizzy-halo")
     void loadPicture("wheel-rainbow")
+    void loadPicture("wheel-shake")
     void loadPicture("wheel-rest")
     void loadPicture("puddle")
   }, [egg.stop])
