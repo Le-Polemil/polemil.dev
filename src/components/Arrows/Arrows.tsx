@@ -26,8 +26,9 @@ export default function Arrows() {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || isEditable(event.target)) return
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
         return
+      }
 
       const currentTime = Date.now()
       if (currentTime - lastExecutionTime.current < PAGE_ANIM_MS) return
