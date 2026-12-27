@@ -1,0 +1,2031 @@
+[
+  {
+    "also": [
+      "UX-8",
+      "VH-2"
+    ],
+    "fix": "carte ancrée en haut, frise du plus récent au plus ancien",
+    "id": "OBJ-2",
+    "key": "OBJ-2:JobsAndEducations.dc.html:-",
+    "keys": [
+      "OBJ-2:JobsAndEducations.dc.html:-"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "JobsAndEducations.dc.html",
+        "key": "OBJ-2:JobsAndEducations.dc.html:-"
+      }
+    ],
+    "n": 1,
+    "priority": "P0",
+    "title": "OBJ-2 — Trouver son poste actuel et son parcours : non atteint sur ordinateur portable",
+    "verdict": "non atteint",
+    "locators": [
+      "`JobsAndEducations.dc.html`"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "UX-1"
+    ],
+    "fix": "remettre le PDF en ligne et corriger CV_URL (src/lib/config.ts)",
+    "id": "OBJ-4",
+    "key": "OBJ-4:Profile.dc.html:-",
+    "keys": [
+      "OBJ-4:Profile.dc.html:-"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "Profile.dc.html",
+        "key": "OBJ-4:Profile.dc.html:-"
+      }
+    ],
+    "n": 2,
+    "priority": "P0",
+    "title": "OBJ-4 — Télécharger son CV : non atteint, le lien est mort",
+    "verdict": "non atteint",
+    "locators": [
+      "`Profile.dc.html`"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "PROJ-1"
+    ],
+    "fix": "#292524 pour le texte, accent par le graissage",
+    "id": "A11Y-1",
+    "key": "A11Y-1:Profile.dc.html:-:key-words-on-orange@default",
+    "keys": [
+      "A11Y-1:Profile.dc.html:-:key-words-on-orange@default",
+      "A11Y-1:Profile.dc.html:-:surname-on-orange@default",
+      "A11Y-1:ProfileMobile.dc.html:-:key-words-on-orange@default",
+      "A11Y-1:ProfileMobile.dc.html:-:surname-on-orange@default"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "Profile.dc.html",
+        "key": "A11Y-1:Profile.dc.html:-:key-words-on-orange@default"
+      },
+      {
+        "element": null,
+        "file": "Profile.dc.html",
+        "key": "A11Y-1:Profile.dc.html:-:surname-on-orange@default"
+      },
+      {
+        "element": null,
+        "file": "ProfileMobile.dc.html",
+        "key": "A11Y-1:ProfileMobile.dc.html:-:key-words-on-orange@default"
+      },
+      {
+        "element": null,
+        "file": "ProfileMobile.dc.html",
+        "key": "A11Y-1:ProfileMobile.dc.html:-:surname-on-orange@default"
+      }
+    ],
+    "n": 3,
+    "priority": "P0",
+    "title": "Mots-clés et nom de famille presque illisibles sur l'orange",
+    "locators": [
+      "`Profile.dc.html`",
+      "`ProfileMobile.dc.html`"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "H9",
+      "H1"
+    ],
+    "fix": "message d'erreur près de « Envoyer », saisie conservée, « Réessayer » et adresse mail",
+    "id": "UX-3",
+    "key": "UX-3:Contact.dc.html:5dca9f3626",
+    "keys": [
+      "UX-3:Contact.dc.html:5dca9f3626",
+      "UX-3:ContactMobile.dc.html:6a6e45c102"
+    ],
+    "locs": [
+      {
+        "element": "22:1/1/0/4/0",
+        "file": "Contact.dc.html",
+        "key": "UX-3:Contact.dc.html:5dca9f3626"
+      },
+      {
+        "element": "23:1/2/0/4/0",
+        "file": "ContactMobile.dc.html",
+        "key": "UX-3:ContactMobile.dc.html:6a6e45c102"
+      }
+    ],
+    "n": 4,
+    "priority": "P0",
+    "title": "L'échec d'envoi du formulaire est silencieux",
+    "locators": [
+      "`Contact.dc.html` › Form",
+      "`ContactMobile.dc.html` › Form"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "A11Y-1",
+      "UI-1"
+    ],
+    "fix": "même niveau partout (« Lead développeur front-end »), mots-clés lisibles",
+    "id": "OBJ-1",
+    "key": "OBJ-1:Profile.dc.html:-",
+    "keys": [
+      "OBJ-1:Profile.dc.html:-"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "Profile.dc.html",
+        "key": "OBJ-1:Profile.dc.html:-"
+      }
+    ],
+    "n": 5,
+    "priority": "P1",
+    "title": "OBJ-1 — Comprendre qui il est, sa spécialité et son niveau : partiel",
+    "verdict": "partiel",
+    "locators": [
+      "`Profile.dc.html`"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "UX-3"
+    ],
+    "fix": "états erreur et succès du formulaire",
+    "id": "OBJ-3",
+    "key": "OBJ-3:Contact.dc.html:-",
+    "keys": [
+      "OBJ-3:Contact.dc.html:-"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "Contact.dc.html",
+        "key": "OBJ-3:Contact.dc.html:-"
+      }
+    ],
+    "n": 6,
+    "priority": "P1",
+    "title": "OBJ-3 — Le contacter : partiel",
+    "verdict": "partiel",
+    "locators": [
+      "`Contact.dc.html`"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "H8",
+      "UX-1"
+    ],
+    "fix": "contenu réel par passion, ou page retirée",
+    "id": "OBJ-8",
+    "key": "OBJ-8:Hobbies.dc.html:-",
+    "keys": [
+      "OBJ-8:Hobbies.dc.html:-"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "Hobbies.dc.html",
+        "key": "OBJ-8:Hobbies.dc.html:-"
+      }
+    ],
+    "n": 7,
+    "priority": "P1",
+    "title": "OBJ-8 — Découvrir ses passions : non atteint",
+    "verdict": "non atteint",
+    "locators": [
+      "`Hobbies.dc.html`"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [],
+    "fix": "t(\"…\") avec clés fr et en",
+    "id": "PROJ-2",
+    "key": "PROJ@33d0b7b74c:Contact.dc.html:f7d90f3391",
+    "keys": [
+      "PROJ@33d0b7b74c:Contact.dc.html:f7d90f3391",
+      "PROJ@33d0b7b74c:Contact.dc.html:5dca9f3626",
+      "PROJ@33d0b7b74c:ContactMobile.dc.html:6a6e45c102",
+      "PROJ@33d0b7b74c:Error404.dc.html:620aa46e02",
+      "PROJ@33d0b7b74c:Error404Mobile.dc.html:3a31e11194",
+      "PROJ@33d0b7b74c:Hobbies.dc.html:190ad341e2",
+      "PROJ@33d0b7b74c:HobbiesMobile.dc.html:2654853636",
+      "PROJ@33d0b7b74c:Profile.dc.html:cfaa181c51",
+      "PROJ@33d0b7b74c:ProfileMobile.dc.html:768da3afc5",
+      "PROJ@33d0b7b74c:Stack.dc.html:34c2854cd0",
+      "PROJ@33d0b7b74c:StackMobile.dc.html:d2cff477b6"
+    ],
+    "locs": [
+      {
+        "element": "12:1/1/0/0/0",
+        "file": "Contact.dc.html",
+        "key": "PROJ@33d0b7b74c:Contact.dc.html:f7d90f3391"
+      },
+      {
+        "element": "22:1/1/0/4/0",
+        "file": "Contact.dc.html",
+        "key": "PROJ@33d0b7b74c:Contact.dc.html:5dca9f3626"
+      },
+      {
+        "element": "23:1/2/0/4/0",
+        "file": "ContactMobile.dc.html",
+        "key": "PROJ@33d0b7b74c:ContactMobile.dc.html:6a6e45c102"
+      },
+      {
+        "element": "12:1/1/0/0/0",
+        "file": "Error404.dc.html",
+        "key": "PROJ@33d0b7b74c:Error404.dc.html:620aa46e02"
+      },
+      {
+        "element": "18:1/2/0/0/0",
+        "file": "Error404Mobile.dc.html",
+        "key": "PROJ@33d0b7b74c:Error404Mobile.dc.html:3a31e11194"
+      },
+      {
+        "element": "12:1/1/0/0/0",
+        "file": "Hobbies.dc.html",
+        "key": "PROJ@33d0b7b74c:Hobbies.dc.html:190ad341e2"
+      },
+      {
+        "element": "18:1/2/0/0/0",
+        "file": "HobbiesMobile.dc.html",
+        "key": "PROJ@33d0b7b74c:HobbiesMobile.dc.html:2654853636"
+      },
+      {
+        "element": "18:1/1/0/3/0",
+        "file": "Profile.dc.html",
+        "key": "PROJ@33d0b7b74c:Profile.dc.html:cfaa181c51"
+      },
+      {
+        "element": "27:1/2/0/4/0",
+        "file": "ProfileMobile.dc.html",
+        "key": "PROJ@33d0b7b74c:ProfileMobile.dc.html:768da3afc5"
+      },
+      {
+        "element": "12:1/1/0/0/0",
+        "file": "Stack.dc.html",
+        "key": "PROJ@33d0b7b74c:Stack.dc.html:34c2854cd0"
+      },
+      {
+        "element": "20:1/2/0/0/0",
+        "file": "StackMobile.dc.html",
+        "key": "PROJ@33d0b7b74c:StackMobile.dc.html:d2cff477b6"
+      }
+    ],
+    "n": 8,
+    "priority": "P1",
+    "title": "Textes en dur, absents des traductions",
+    "locators": [
+      "`Contact.dc.html` › PageTitle",
+      "`Contact.dc.html` › Form",
+      "`ContactMobile.dc.html` › Form",
+      "`Error404.dc.html` › PageTitle",
+      "`Error404Mobile.dc.html` › PageTitle",
+      "`Hobbies.dc.html` › PageTitle",
+      "`HobbiesMobile.dc.html` › PageTitle",
+      "`Profile.dc.html` › Digest",
+      "`ProfileMobile.dc.html` › Digest",
+      "`Stack.dc.html` › PageTitle",
+      "`StackMobile.dc.html` › PageTitle"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [],
+    "fix": "avertissement avant de quitter",
+    "id": "H3",
+    "key": "H3:canvas.json:-:expected/site/form-leave",
+    "keys": [
+      "H3:canvas.json:-:expected/site/form-leave"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "canvas.json",
+        "key": "H3:canvas.json:-:expected/site/form-leave"
+      }
+    ],
+    "n": 9,
+    "priority": "P1",
+    "title": "Écran attendu absent : quitter Contact avec un message commencé — à dessiner, ou hors périmètre ?",
+    "locators": [
+      "canevas"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "OBJ-8"
+    ],
+    "fix": "contenu réel, ou page masquée jusque-là",
+    "id": "H8",
+    "key": "H8:Hobbies.dc.html:398403500f",
+    "keys": [
+      "H8:Hobbies.dc.html:398403500f",
+      "H8:HobbiesMobile.dc.html:398403500f"
+    ],
+    "locs": [
+      {
+        "element": "15:1/1/0/2",
+        "file": "Hobbies.dc.html",
+        "key": "H8:Hobbies.dc.html:398403500f"
+      },
+      {
+        "element": "21:1/2/0/2",
+        "file": "HobbiesMobile.dc.html",
+        "key": "H8:HobbiesMobile.dc.html:398403500f"
+      }
+    ],
+    "n": 10,
+    "priority": "P1",
+    "title": "Texte provisoire en ligne : « Détail du hobby actif »",
+    "locators": [
+      "`Hobbies.dc.html` › <div>",
+      "`HobbiesMobile.dc.html` › <div>"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "PROJ-1"
+    ],
+    "fix": "fond #1d4ed8",
+    "id": "A11Y-1",
+    "key": "A11Y-1:Contact.dc.html:-:active-field-label@default",
+    "keys": [
+      "A11Y-1:Contact.dc.html:-:active-field-label@default",
+      "A11Y-1:Contact.dc.html:-:button-label-on-blue@default",
+      "A11Y-1:ContactMobile.dc.html:-:active-field-label@default",
+      "A11Y-1:ContactMobile.dc.html:-:button-label-on-blue@default"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "Contact.dc.html",
+        "key": "A11Y-1:Contact.dc.html:-:active-field-label@default"
+      },
+      {
+        "element": null,
+        "file": "Contact.dc.html",
+        "key": "A11Y-1:Contact.dc.html:-:button-label-on-blue@default"
+      },
+      {
+        "element": null,
+        "file": "ContactMobile.dc.html",
+        "key": "A11Y-1:ContactMobile.dc.html:-:active-field-label@default"
+      },
+      {
+        "element": null,
+        "file": "ContactMobile.dc.html",
+        "key": "A11Y-1:ContactMobile.dc.html:-:button-label-on-blue@default"
+      }
+    ],
+    "n": 11,
+    "priority": "P1",
+    "title": "Boutons bleus : texte trop pâle",
+    "locators": [
+      "`Contact.dc.html`",
+      "`ContactMobile.dc.html`"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "A11Y-9",
+      "PROJ-1"
+    ],
+    "fix": "#292524 souligné",
+    "id": "A11Y-1",
+    "key": "A11Y-1:Hobbies.dc.html:-:current-tab@default",
+    "keys": [
+      "A11Y-1:Hobbies.dc.html:-:current-tab@default",
+      "A11Y-1:HobbiesMobile.dc.html:-:current-tab@default",
+      "A11Y-1:JobsAndEducations.dc.html:-:current-tab@default",
+      "A11Y-1:JobsAndEducationsMobile.dc.html:-:current-tab@default",
+      "A11Y-1:Profile.dc.html:-:current-tab@default",
+      "A11Y-1:ProfileMobile.dc.html:-:current-tab@default",
+      "A11Y-1:Projects.dc.html:-:current-tab@default",
+      "A11Y-1:ProjectsMobile.dc.html:-:current-tab@default",
+      "A11Y-1:Stack.dc.html:-:current-tab@default",
+      "A11Y-1:StackMobile.dc.html:-:current-tab@default"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "Hobbies.dc.html",
+        "key": "A11Y-1:Hobbies.dc.html:-:current-tab@default"
+      },
+      {
+        "element": null,
+        "file": "HobbiesMobile.dc.html",
+        "key": "A11Y-1:HobbiesMobile.dc.html:-:current-tab@default"
+      },
+      {
+        "element": null,
+        "file": "JobsAndEducations.dc.html",
+        "key": "A11Y-1:JobsAndEducations.dc.html:-:current-tab@default"
+      },
+      {
+        "element": null,
+        "file": "JobsAndEducationsMobile.dc.html",
+        "key": "A11Y-1:JobsAndEducationsMobile.dc.html:-:current-tab@default"
+      },
+      {
+        "element": null,
+        "file": "Profile.dc.html",
+        "key": "A11Y-1:Profile.dc.html:-:current-tab@default"
+      },
+      {
+        "element": null,
+        "file": "ProfileMobile.dc.html",
+        "key": "A11Y-1:ProfileMobile.dc.html:-:current-tab@default"
+      },
+      {
+        "element": null,
+        "file": "Projects.dc.html",
+        "key": "A11Y-1:Projects.dc.html:-:current-tab@default"
+      },
+      {
+        "element": null,
+        "file": "ProjectsMobile.dc.html",
+        "key": "A11Y-1:ProjectsMobile.dc.html:-:current-tab@default"
+      },
+      {
+        "element": null,
+        "file": "Stack.dc.html",
+        "key": "A11Y-1:Stack.dc.html:-:current-tab@default"
+      },
+      {
+        "element": null,
+        "file": "StackMobile.dc.html",
+        "key": "A11Y-1:StackMobile.dc.html:-:current-tab@default"
+      }
+    ],
+    "n": 12,
+    "priority": "P1",
+    "title": "Onglet actif trop pâle et signalé par la seule couleur",
+    "locators": [
+      "`Hobbies.dc.html`",
+      "`HobbiesMobile.dc.html`",
+      "`JobsAndEducations.dc.html`",
+      "`JobsAndEducationsMobile.dc.html`",
+      "`Profile.dc.html`",
+      "`ProfileMobile.dc.html`",
+      "`Projects.dc.html`",
+      "`ProjectsMobile.dc.html`",
+      "`Stack.dc.html`",
+      "`StackMobile.dc.html`"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "PROJ-1"
+    ],
+    "fix": "#b91c1c et #4338ca",
+    "id": "A11Y-1",
+    "key": "A11Y-1:JobsAndEducations.dc.html:-:dates-on-card@default",
+    "keys": [
+      "A11Y-1:JobsAndEducations.dc.html:-:dates-on-card@default",
+      "A11Y-1:JobsAndEducations.dc.html:-:job-title-on-card@default",
+      "A11Y-1:JobsAndEducationsMobile.dc.html:-:dates-on-card@default",
+      "A11Y-1:JobsAndEducationsMobile.dc.html:-:job-title-on-card@default"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "JobsAndEducations.dc.html",
+        "key": "A11Y-1:JobsAndEducations.dc.html:-:dates-on-card@default"
+      },
+      {
+        "element": null,
+        "file": "JobsAndEducations.dc.html",
+        "key": "A11Y-1:JobsAndEducations.dc.html:-:job-title-on-card@default"
+      },
+      {
+        "element": null,
+        "file": "JobsAndEducationsMobile.dc.html",
+        "key": "A11Y-1:JobsAndEducationsMobile.dc.html:-:dates-on-card@default"
+      },
+      {
+        "element": null,
+        "file": "JobsAndEducationsMobile.dc.html",
+        "key": "A11Y-1:JobsAndEducationsMobile.dc.html:-:job-title-on-card@default"
+      }
+    ],
+    "n": 13,
+    "priority": "P1",
+    "title": "Frise : dates et intitulés de poste trop pâles sur la carte",
+    "locators": [
+      "`JobsAndEducations.dc.html`",
+      "`JobsAndEducationsMobile.dc.html`"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "PROJ-1"
+    ],
+    "fix": "texte #fafaf9 opaque sur fond #3730a3",
+    "id": "A11Y-1",
+    "key": "A11Y-1:JobsAndEducationsMobile.dc.html:-:inactive-entry@default",
+    "keys": [
+      "A11Y-1:JobsAndEducationsMobile.dc.html:-:inactive-entry@default"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "JobsAndEducationsMobile.dc.html",
+        "key": "A11Y-1:JobsAndEducationsMobile.dc.html:-:inactive-entry@default"
+      }
+    ],
+    "n": 14,
+    "priority": "P1",
+    "title": "Frise mobile : étapes fermées illisibles",
+    "locators": [
+      "`JobsAndEducationsMobile.dc.html`"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "PROJ-1"
+    ],
+    "fix": "fond var(--color-purplish-800), texte #fafaf9",
+    "id": "A11Y-1",
+    "key": "A11Y-1:Projects.dc.html:-:date-on-plum@default",
+    "keys": [
+      "A11Y-1:Projects.dc.html:-:date-on-plum@default",
+      "A11Y-1:Projects.dc.html:-:text-on-plum@default",
+      "A11Y-1:ProjectsMobile.dc.html:-:date-on-plum@default",
+      "A11Y-1:ProjectsMobile.dc.html:-:text-on-plum@default"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "Projects.dc.html",
+        "key": "A11Y-1:Projects.dc.html:-:date-on-plum@default"
+      },
+      {
+        "element": null,
+        "file": "Projects.dc.html",
+        "key": "A11Y-1:Projects.dc.html:-:text-on-plum@default"
+      },
+      {
+        "element": null,
+        "file": "ProjectsMobile.dc.html",
+        "key": "A11Y-1:ProjectsMobile.dc.html:-:date-on-plum@default"
+      },
+      {
+        "element": null,
+        "file": "ProjectsMobile.dc.html",
+        "key": "A11Y-1:ProjectsMobile.dc.html:-:text-on-plum@default"
+      }
+    ],
+    "n": 15,
+    "priority": "P1",
+    "title": "Projets : texte sombre sur prune",
+    "locators": [
+      "`Projects.dc.html`",
+      "`ProjectsMobile.dc.html`"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "PROJ-1"
+    ],
+    "fix": "fond #60a5fa",
+    "id": "A11Y-1",
+    "key": "A11Y-1:Stack.dc.html:-:titles-on-blue@default",
+    "keys": [
+      "A11Y-1:Stack.dc.html:-:titles-on-blue@default",
+      "A11Y-1:StackMobile.dc.html:-:titles-on-blue@default"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "Stack.dc.html",
+        "key": "A11Y-1:Stack.dc.html:-:titles-on-blue@default"
+      },
+      {
+        "element": null,
+        "file": "StackMobile.dc.html",
+        "key": "A11Y-1:StackMobile.dc.html:-:titles-on-blue@default"
+      }
+    ],
+    "n": 16,
+    "priority": "P1",
+    "title": "Compétences : titres sous le seuil du projet",
+    "locators": [
+      "`Stack.dc.html`",
+      "`StackMobile.dc.html`"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [],
+    "fix": "#292524",
+    "id": "A11Y-2",
+    "key": "A11Y-2:Contact.dc.html:-:close-icon@default",
+    "keys": [
+      "A11Y-2:Contact.dc.html:-:close-icon@default",
+      "A11Y-2:ContactMobile.dc.html:-:close-icon@default",
+      "A11Y-2:Error404.dc.html:-:close-icon@default",
+      "A11Y-2:Error404Mobile.dc.html:-:close-icon@default"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "Contact.dc.html",
+        "key": "A11Y-2:Contact.dc.html:-:close-icon@default"
+      },
+      {
+        "element": null,
+        "file": "ContactMobile.dc.html",
+        "key": "A11Y-2:ContactMobile.dc.html:-:close-icon@default"
+      },
+      {
+        "element": null,
+        "file": "Error404.dc.html",
+        "key": "A11Y-2:Error404.dc.html:-:close-icon@default"
+      },
+      {
+        "element": null,
+        "file": "Error404Mobile.dc.html",
+        "key": "A11Y-2:Error404Mobile.dc.html:-:close-icon@default"
+      }
+    ],
+    "n": 17,
+    "priority": "P1",
+    "title": "Croix de fermeture trop pâle sur le rouge",
+    "locators": [
+      "`Contact.dc.html`",
+      "`ContactMobile.dc.html`",
+      "`Error404.dc.html`",
+      "`Error404Mobile.dc.html`"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [],
+    "fix": "bordure #78716c",
+    "id": "A11Y-2",
+    "key": "A11Y-2:Contact.dc.html:-:input-border@default",
+    "keys": [
+      "A11Y-2:Contact.dc.html:-:input-border@default",
+      "A11Y-2:ContactMobile.dc.html:-:input-border@default"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "Contact.dc.html",
+        "key": "A11Y-2:Contact.dc.html:-:input-border@default"
+      },
+      {
+        "element": null,
+        "file": "ContactMobile.dc.html",
+        "key": "A11Y-2:ContactMobile.dc.html:-:input-border@default"
+      }
+    ],
+    "n": 18,
+    "priority": "P1",
+    "title": "Contours des champs invisibles",
+    "locators": [
+      "`Contact.dc.html`",
+      "`ContactMobile.dc.html`"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "PROJ-1"
+    ],
+    "fix": "outline: 3px solid #292524 en :focus-visible",
+    "id": "A11Y-4",
+    "key": "A11Y-4:Contact.dc.html:935739aa3f",
+    "keys": [
+      "A11Y-4:Contact.dc.html:935739aa3f",
+      "A11Y-4:Contact.dc.html:5dca9f3626",
+      "A11Y-4:ContactMobile.dc.html:9135bbffc5",
+      "A11Y-4:ContactMobile.dc.html:6a6e45c102",
+      "A11Y-4:Projects.dc.html:75fd3c5053",
+      "A11Y-4:ProjectsMobile.dc.html:e81e2a24ad",
+      "A11Y-4:Stack.dc.html:0c093dd7c1",
+      "A11Y-4:StackMobile.dc.html:d91e0be5a1"
+    ],
+    "locs": [
+      {
+        "element": "17:1/1/0/2/0",
+        "file": "Contact.dc.html",
+        "key": "A11Y-4:Contact.dc.html:935739aa3f"
+      },
+      {
+        "element": "22:1/1/0/4/0",
+        "file": "Contact.dc.html",
+        "key": "A11Y-4:Contact.dc.html:5dca9f3626"
+      },
+      {
+        "element": "18:1/2/0/2/0",
+        "file": "ContactMobile.dc.html",
+        "key": "A11Y-4:ContactMobile.dc.html:9135bbffc5"
+      },
+      {
+        "element": "23:1/2/0/4/0",
+        "file": "ContactMobile.dc.html",
+        "key": "A11Y-4:ContactMobile.dc.html:6a6e45c102"
+      },
+      {
+        "element": "24:1/1/0/3/0",
+        "file": "Projects.dc.html",
+        "key": "A11Y-4:Projects.dc.html:75fd3c5053"
+      },
+      {
+        "element": "28:1/2/0/3/0",
+        "file": "ProjectsMobile.dc.html",
+        "key": "A11Y-4:ProjectsMobile.dc.html:e81e2a24ad"
+      },
+      {
+        "element": "16:1/1/0/1/0/0/0",
+        "file": "Stack.dc.html",
+        "key": "A11Y-4:Stack.dc.html:0c093dd7c1"
+      },
+      {
+        "element": "24:1/2/0/1/0/0/0",
+        "file": "StackMobile.dc.html",
+        "key": "A11Y-4:StackMobile.dc.html:d91e0be5a1"
+      }
+    ],
+    "n": 19,
+    "priority": "P1",
+    "title": "Champs et boutons sans repère de focus suffisant",
+    "locators": [
+      "`Contact.dc.html` › Button",
+      "`Contact.dc.html` › Form",
+      "`ContactMobile.dc.html` › Button",
+      "`ContactMobile.dc.html` › Form",
+      "`Projects.dc.html` › Carousel",
+      "`ProjectsMobile.dc.html` › Carousel",
+      "`Stack.dc.html` › Button",
+      "`StackMobile.dc.html` › Button"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "PROJ-1"
+    ],
+    "fix": "<button> pour chaque étape et pour la croix",
+    "id": "A11Y-5",
+    "key": "A11Y-5:JobsAndEducations.dc.html:e1bd9d3f04",
+    "keys": [
+      "A11Y-5:JobsAndEducations.dc.html:e1bd9d3f04",
+      "A11Y-5:JobsAndEducationsMobile.dc.html:9f2df92dfe"
+    ],
+    "locs": [
+      {
+        "element": "16:1/1/0/1/0/0/0",
+        "file": "JobsAndEducations.dc.html",
+        "key": "A11Y-5:JobsAndEducations.dc.html:e1bd9d3f04"
+      },
+      {
+        "element": "23:1/2/0/1/0/0",
+        "file": "JobsAndEducationsMobile.dc.html",
+        "key": "A11Y-5:JobsAndEducationsMobile.dc.html:9f2df92dfe"
+      }
+    ],
+    "merged": 2,
+    "n": 20,
+    "priority": "P1",
+    "title": "Frise : étapes et croix qui ne sont pas de vrais boutons",
+    "locators": [
+      "`JobsAndEducations.dc.html` › Timeline",
+      "`JobsAndEducationsMobile.dc.html` › Timeline"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "A11Y-8",
+      "UX-10"
+    ],
+    "fix": "<button aria-expanded> « Voir les n autres »",
+    "id": "A11Y-5",
+    "key": "A11Y-5:Stack.dc.html:77f50a01a4",
+    "keys": [
+      "A11Y-5:Stack.dc.html:77f50a01a4",
+      "A11Y-5:StackMobile.dc.html:f6e9ddf394"
+    ],
+    "locs": [
+      {
+        "element": "21:1/1/0/2/0/0/0/0",
+        "file": "Stack.dc.html",
+        "key": "A11Y-5:Stack.dc.html:77f50a01a4"
+      },
+      {
+        "element": "29:1/2/0/2/0/0/0/0",
+        "file": "StackMobile.dc.html",
+        "key": "A11Y-5:StackMobile.dc.html:f6e9ddf394"
+      }
+    ],
+    "n": 21,
+    "priority": "P1",
+    "title": "« Voir plus » de compétences inutilisable au clavier",
+    "locators": [
+      "`Stack.dc.html` › Techs",
+      "`StackMobile.dc.html` › Techs"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "H1",
+      "A11Y-9"
+    ],
+    "fix": "<nav aria-label=\"Menu principal\"> avec liste et aria-current=\"page\"",
+    "id": "A11Y-7",
+    "key": "A11Y-7:Contact.dc.html:098f15aa44",
+    "keys": [
+      "A11Y-7:Contact.dc.html:098f15aa44",
+      "A11Y-7:ContactMobile.dc.html:71e90b925a",
+      "A11Y-7:Error404.dc.html:098f15aa44",
+      "A11Y-7:Error404Mobile.dc.html:71e90b925a",
+      "A11Y-7:Hobbies.dc.html:098f15aa44",
+      "A11Y-7:HobbiesMobile.dc.html:71e90b925a",
+      "A11Y-7:JobsAndEducations.dc.html:13018970e7",
+      "A11Y-7:JobsAndEducationsMobile.dc.html:5ff0a620ca",
+      "A11Y-7:Profile.dc.html:098f15aa44",
+      "A11Y-7:ProfileMobile.dc.html:71e90b925a",
+      "A11Y-7:Projects.dc.html:13018970e7",
+      "A11Y-7:ProjectsMobile.dc.html:5ff0a620ca",
+      "A11Y-7:Stack.dc.html:13018970e7",
+      "A11Y-7:StackMobile.dc.html:5ff0a620ca"
+    ],
+    "locs": [
+      {
+        "element": "8:1/0/1/0",
+        "file": "Contact.dc.html",
+        "key": "A11Y-7:Contact.dc.html:098f15aa44"
+      },
+      {
+        "element": "9:1/1/0/0",
+        "file": "ContactMobile.dc.html",
+        "key": "A11Y-7:ContactMobile.dc.html:71e90b925a"
+      },
+      {
+        "element": "8:1/0/1/0",
+        "file": "Error404.dc.html",
+        "key": "A11Y-7:Error404.dc.html:098f15aa44"
+      },
+      {
+        "element": "14:1/1/0/0",
+        "file": "Error404Mobile.dc.html",
+        "key": "A11Y-7:Error404Mobile.dc.html:71e90b925a"
+      },
+      {
+        "element": "8:1/0/1/0",
+        "file": "Hobbies.dc.html",
+        "key": "A11Y-7:Hobbies.dc.html:098f15aa44"
+      },
+      {
+        "element": "14:1/1/0/0",
+        "file": "HobbiesMobile.dc.html",
+        "key": "A11Y-7:HobbiesMobile.dc.html:71e90b925a"
+      },
+      {
+        "element": "8:1/0/1/0",
+        "file": "JobsAndEducations.dc.html",
+        "key": "A11Y-7:JobsAndEducations.dc.html:13018970e7"
+      },
+      {
+        "element": "16:1/1/0/0",
+        "file": "JobsAndEducationsMobile.dc.html",
+        "key": "A11Y-7:JobsAndEducationsMobile.dc.html:5ff0a620ca"
+      },
+      {
+        "element": "8:1/0/1/0",
+        "file": "Profile.dc.html",
+        "key": "A11Y-7:Profile.dc.html:098f15aa44"
+      },
+      {
+        "element": "14:1/1/0/0",
+        "file": "ProfileMobile.dc.html",
+        "key": "A11Y-7:ProfileMobile.dc.html:71e90b925a"
+      },
+      {
+        "element": "8:1/0/1/0",
+        "file": "Projects.dc.html",
+        "key": "A11Y-7:Projects.dc.html:13018970e7"
+      },
+      {
+        "element": "16:1/1/0/0",
+        "file": "ProjectsMobile.dc.html",
+        "key": "A11Y-7:ProjectsMobile.dc.html:5ff0a620ca"
+      },
+      {
+        "element": "8:1/0/1/0",
+        "file": "Stack.dc.html",
+        "key": "A11Y-7:Stack.dc.html:13018970e7"
+      },
+      {
+        "element": "16:1/1/0/0",
+        "file": "StackMobile.dc.html",
+        "key": "A11Y-7:StackMobile.dc.html:5ff0a620ca"
+      }
+    ],
+    "n": 22,
+    "priority": "P1",
+    "title": "Le menu n'est pas une navigation",
+    "locators": [
+      "`Contact.dc.html` › Tabs",
+      "`ContactMobile.dc.html` › Tabs",
+      "`Error404.dc.html` › Tabs",
+      "`Error404Mobile.dc.html` › Tabs",
+      "`Hobbies.dc.html` › Tabs",
+      "`HobbiesMobile.dc.html` › Tabs",
+      "`JobsAndEducations.dc.html` › Tabs",
+      "`JobsAndEducationsMobile.dc.html` › Tabs",
+      "`Profile.dc.html` › Tabs",
+      "`ProfileMobile.dc.html` › Tabs",
+      "`Projects.dc.html` › Tabs",
+      "`ProjectsMobile.dc.html` › Tabs",
+      "`Stack.dc.html` › Tabs",
+      "`StackMobile.dc.html` › Tabs"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [],
+    "fix": "un seul <h1> par page, titres suivants en <h2>",
+    "id": "A11Y-7",
+    "key": "A11Y-7:Contact.dc.html:5dca9f3626",
+    "keys": [
+      "A11Y-7:Contact.dc.html:5dca9f3626",
+      "A11Y-7:ContactMobile.dc.html:6a6e45c102",
+      "A11Y-7:Profile.dc.html:cfaa181c51",
+      "A11Y-7:ProfileMobile.dc.html:7b3f455dc7",
+      "A11Y-7:Projects.dc.html:f9ffad4b2e",
+      "A11Y-7:Projects.dc.html:d0a8b4093c",
+      "A11Y-7:ProjectsMobile.dc.html:338068b9d3"
+    ],
+    "locs": [
+      {
+        "element": "22:1/1/0/4/0",
+        "file": "Contact.dc.html",
+        "key": "A11Y-7:Contact.dc.html:5dca9f3626"
+      },
+      {
+        "element": "23:1/2/0/4/0",
+        "file": "ContactMobile.dc.html",
+        "key": "A11Y-7:ContactMobile.dc.html:6a6e45c102"
+      },
+      {
+        "element": "18:1/1/0/3/0",
+        "file": "Profile.dc.html",
+        "key": "A11Y-7:Profile.dc.html:cfaa181c51"
+      },
+      {
+        "element": "22:1/2/0/2/0",
+        "file": "ProfileMobile.dc.html",
+        "key": "A11Y-7:ProfileMobile.dc.html:7b3f455dc7"
+      },
+      {
+        "element": "16:1/1/0/1/0/0/0",
+        "file": "Projects.dc.html",
+        "key": "A11Y-7:Projects.dc.html:f9ffad4b2e"
+      },
+      {
+        "element": "18:1/1/0/1/0/1/0",
+        "file": "Projects.dc.html",
+        "key": "A11Y-7:Projects.dc.html:d0a8b4093c"
+      },
+      {
+        "element": "24:1/2/0/1/0/0/0",
+        "file": "ProjectsMobile.dc.html",
+        "key": "A11Y-7:ProjectsMobile.dc.html:338068b9d3"
+      }
+    ],
+    "n": 23,
+    "priority": "P1",
+    "title": "Titres en désordre",
+    "locators": [
+      "`Contact.dc.html` › Form",
+      "`ContactMobile.dc.html` › Form",
+      "`Profile.dc.html` › Digest",
+      "`ProfileMobile.dc.html` › <h1>",
+      "`Projects.dc.html` › Title",
+      "`ProjectsMobile.dc.html` › Title"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "H6",
+      "H2"
+    ],
+    "fix": "aria-label en français (« Projet suivant », « Écrire un message », « Fermer »)",
+    "id": "A11Y-8",
+    "key": "A11Y-8:Contact.dc.html:d044edf7fd",
+    "keys": [
+      "A11Y-8:Contact.dc.html:d044edf7fd",
+      "A11Y-8:ContactMobile.dc.html:023a6f7b1e",
+      "A11Y-8:Error404.dc.html:d044edf7fd",
+      "A11Y-8:Error404Mobile.dc.html:11613eb9b2",
+      "A11Y-8:Error404Mobile.dc.html:023a6f7b1e",
+      "A11Y-8:Hobbies.dc.html:ed83793cb7",
+      "A11Y-8:HobbiesMobile.dc.html:11613eb9b2",
+      "A11Y-8:HobbiesMobile.dc.html:035bd64141",
+      "A11Y-8:JobsAndEducationsMobile.dc.html:564f3cabf6",
+      "A11Y-8:ProfileMobile.dc.html:11613eb9b2",
+      "A11Y-8:Projects.dc.html:75fd3c5053",
+      "A11Y-8:ProjectsMobile.dc.html:564f3cabf6",
+      "A11Y-8:ProjectsMobile.dc.html:e81e2a24ad",
+      "A11Y-8:Stack.dc.html:77f50a01a4",
+      "A11Y-8:StackMobile.dc.html:564f3cabf6",
+      "A11Y-8:StackMobile.dc.html:f6e9ddf394"
+    ],
+    "locs": [
+      {
+        "element": "14:1/1/0/1/0",
+        "file": "Contact.dc.html",
+        "key": "A11Y-8:Contact.dc.html:d044edf7fd"
+      },
+      {
+        "element": "15:1/2/0/1/0",
+        "file": "ContactMobile.dc.html",
+        "key": "A11Y-8:ContactMobile.dc.html:023a6f7b1e"
+      },
+      {
+        "element": "14:1/1/0/1/0",
+        "file": "Error404.dc.html",
+        "key": "A11Y-8:Error404.dc.html:d044edf7fd"
+      },
+      {
+        "element": "7:1/0/1",
+        "file": "Error404Mobile.dc.html",
+        "key": "A11Y-8:Error404Mobile.dc.html:11613eb9b2"
+      },
+      {
+        "element": "20:1/2/0/1/0",
+        "file": "Error404Mobile.dc.html",
+        "key": "A11Y-8:Error404Mobile.dc.html:023a6f7b1e"
+      },
+      {
+        "element": "14:1/1/0/1/0",
+        "file": "Hobbies.dc.html",
+        "key": "A11Y-8:Hobbies.dc.html:ed83793cb7"
+      },
+      {
+        "element": "7:1/0/1",
+        "file": "HobbiesMobile.dc.html",
+        "key": "A11Y-8:HobbiesMobile.dc.html:11613eb9b2"
+      },
+      {
+        "element": "20:1/2/0/1/0",
+        "file": "HobbiesMobile.dc.html",
+        "key": "A11Y-8:HobbiesMobile.dc.html:035bd64141"
+      },
+      {
+        "element": "9:1/0/1/0/0",
+        "file": "JobsAndEducationsMobile.dc.html",
+        "key": "A11Y-8:JobsAndEducationsMobile.dc.html:564f3cabf6"
+      },
+      {
+        "element": "7:1/0/1",
+        "file": "ProfileMobile.dc.html",
+        "key": "A11Y-8:ProfileMobile.dc.html:11613eb9b2"
+      },
+      {
+        "element": "24:1/1/0/3/0",
+        "file": "Projects.dc.html",
+        "key": "A11Y-8:Projects.dc.html:75fd3c5053"
+      },
+      {
+        "element": "9:1/0/1/0/0",
+        "file": "ProjectsMobile.dc.html",
+        "key": "A11Y-8:ProjectsMobile.dc.html:564f3cabf6"
+      },
+      {
+        "element": "28:1/2/0/3/0",
+        "file": "ProjectsMobile.dc.html",
+        "key": "A11Y-8:ProjectsMobile.dc.html:e81e2a24ad"
+      },
+      {
+        "element": "21:1/1/0/2/0/0/0/0",
+        "file": "Stack.dc.html",
+        "key": "A11Y-8:Stack.dc.html:77f50a01a4"
+      },
+      {
+        "element": "9:1/0/1/0/0",
+        "file": "StackMobile.dc.html",
+        "key": "A11Y-8:StackMobile.dc.html:564f3cabf6"
+      },
+      {
+        "element": "29:1/2/0/2/0/0/0/0",
+        "file": "StackMobile.dc.html",
+        "key": "A11Y-8:StackMobile.dc.html:f6e9ddf394"
+      }
+    ],
+    "n": 24,
+    "priority": "P1",
+    "title": "Boutons et liens réduits à une icône sans nom utile",
+    "locators": [
+      "`Contact.dc.html` › <a>",
+      "`ContactMobile.dc.html` › <a>",
+      "`Error404.dc.html` › <a>",
+      "`Error404Mobile.dc.html` › <a>",
+      "`Hobbies.dc.html` › CircularCarousel",
+      "`HobbiesMobile.dc.html` › <a>",
+      "`HobbiesMobile.dc.html` › CircularCarousel",
+      "`JobsAndEducationsMobile.dc.html` › <a>",
+      "`ProfileMobile.dc.html` › <a>",
+      "`Projects.dc.html` › Carousel",
+      "`ProjectsMobile.dc.html` › <a>",
+      "`ProjectsMobile.dc.html` › Carousel",
+      "`Stack.dc.html` › Techs",
+      "`StackMobile.dc.html` › <a>",
+      "`StackMobile.dc.html` › Techs"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [],
+    "fix": "14px minimum",
+    "id": "A11Y-11",
+    "key": "A11Y-11:ProfileMobile.dc.html:f0a853be84",
+    "keys": [
+      "A11Y-11:ProfileMobile.dc.html:f0a853be84"
+    ],
+    "locs": [
+      {
+        "element": "29:1/2/0/5/0",
+        "file": "ProfileMobile.dc.html",
+        "key": "A11Y-11:ProfileMobile.dc.html:f0a853be84"
+      }
+    ],
+    "n": 25,
+    "priority": "P1",
+    "title": "Textes de 12px sur mobile",
+    "locators": [
+      "`ProfileMobile.dc.html` › Stats"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [],
+    "fix": "état erreur de chargement",
+    "id": "UX-3",
+    "key": "UX-3:canvas.json:-:expected/site/fetch-error",
+    "keys": [
+      "UX-3:canvas.json:-:expected/site/fetch-error"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "canvas.json",
+        "key": "UX-3:canvas.json:-:expected/site/fetch-error"
+      }
+    ],
+    "n": 26,
+    "priority": "P1",
+    "title": "Écran attendu absent : contenu du CMS indisponible, avec « Réessayer » — à dessiner, ou hors périmètre ?",
+    "locators": [
+      "canevas"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [],
+    "fix": "écran Contact, état erreur",
+    "id": "UX-3",
+    "key": "UX-3:canvas.json:-:expected/site/form-error",
+    "keys": [
+      "UX-3:canvas.json:-:expected/site/form-error"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "canvas.json",
+        "key": "UX-3:canvas.json:-:expected/site/form-error"
+      }
+    ],
+    "n": 27,
+    "priority": "P1",
+    "title": "Écran attendu absent : erreur de champ et d'envoi du formulaire de contact — à dessiner, ou hors périmètre ?",
+    "locators": [
+      "canevas"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "UX-1",
+      "UI-5"
+    ],
+    "fix": "les 4 onglets affichés à largeur égale",
+    "id": "UI-1",
+    "key": "UI-1:ContactMobile.dc.html:71e90b925a",
+    "keys": [
+      "UI-1:ContactMobile.dc.html:71e90b925a",
+      "UI-1:Error404Mobile.dc.html:71e90b925a",
+      "UI-1:HobbiesMobile.dc.html:71e90b925a",
+      "UI-1:JobsAndEducationsMobile.dc.html:5ff0a620ca",
+      "UI-1:ProfileMobile.dc.html:71e90b925a",
+      "UI-1:ProjectsMobile.dc.html:5ff0a620ca",
+      "UI-1:StackMobile.dc.html:5ff0a620ca"
+    ],
+    "locs": [
+      {
+        "element": "9:1/1/0/0",
+        "file": "ContactMobile.dc.html",
+        "key": "UI-1:ContactMobile.dc.html:71e90b925a"
+      },
+      {
+        "element": "14:1/1/0/0",
+        "file": "Error404Mobile.dc.html",
+        "key": "UI-1:Error404Mobile.dc.html:71e90b925a"
+      },
+      {
+        "element": "14:1/1/0/0",
+        "file": "HobbiesMobile.dc.html",
+        "key": "UI-1:HobbiesMobile.dc.html:71e90b925a"
+      },
+      {
+        "element": "16:1/1/0/0",
+        "file": "JobsAndEducationsMobile.dc.html",
+        "key": "UI-1:JobsAndEducationsMobile.dc.html:5ff0a620ca"
+      },
+      {
+        "element": "14:1/1/0/0",
+        "file": "ProfileMobile.dc.html",
+        "key": "UI-1:ProfileMobile.dc.html:71e90b925a"
+      },
+      {
+        "element": "16:1/1/0/0",
+        "file": "ProjectsMobile.dc.html",
+        "key": "UI-1:ProjectsMobile.dc.html:5ff0a620ca"
+      },
+      {
+        "element": "16:1/1/0/0",
+        "file": "StackMobile.dc.html",
+        "key": "UI-1:StackMobile.dc.html:5ff0a620ca"
+      }
+    ],
+    "n": 28,
+    "priority": "P1",
+    "title": "Mobile : le menu cache toujours un onglet",
+    "locators": [
+      "`ContactMobile.dc.html` › Tabs",
+      "`Error404Mobile.dc.html` › Tabs",
+      "`HobbiesMobile.dc.html` › Tabs",
+      "`JobsAndEducationsMobile.dc.html` › Tabs",
+      "`ProfileMobile.dc.html` › Tabs",
+      "`ProjectsMobile.dc.html` › Tabs",
+      "`StackMobile.dc.html` › Tabs"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "OBJ-1"
+    ],
+    "fix": "« Lead développeur front-end » sur Profil, mobile compris",
+    "id": "UI-1",
+    "key": "UI-1:Profile.dc.html:cfaa181c51",
+    "keys": [
+      "UI-1:Profile.dc.html:cfaa181c51",
+      "UI-1:ProfileMobile.dc.html:768da3afc5"
+    ],
+    "locs": [
+      {
+        "element": "18:1/1/0/3/0",
+        "file": "Profile.dc.html",
+        "key": "UI-1:Profile.dc.html:cfaa181c51"
+      },
+      {
+        "element": "27:1/2/0/4/0",
+        "file": "ProfileMobile.dc.html",
+        "key": "UI-1:ProfileMobile.dc.html:768da3afc5"
+      }
+    ],
+    "n": 29,
+    "priority": "P1",
+    "title": "Le niveau change selon l'écran",
+    "locators": [
+      "`Profile.dc.html` › Digest",
+      "`ProfileMobile.dc.html` › Digest"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "OBJ-8"
+    ],
+    "fix": "une colonne : roue réduite puis détail",
+    "id": "UI-5",
+    "key": "UI-5:HobbiesMobile.dc.html:035bd64141",
+    "keys": [
+      "UI-5:HobbiesMobile.dc.html:035bd64141",
+      "UI-5:HobbiesMobile.dc.html:398403500f"
+    ],
+    "locs": [
+      {
+        "element": "20:1/2/0/1/0",
+        "file": "HobbiesMobile.dc.html",
+        "key": "UI-5:HobbiesMobile.dc.html:035bd64141"
+      },
+      {
+        "element": "21:1/2/0/2",
+        "file": "HobbiesMobile.dc.html",
+        "key": "UI-5:HobbiesMobile.dc.html:398403500f"
+      }
+    ],
+    "n": 30,
+    "priority": "P1",
+    "title": "Mobile : le détail des passions est hors écran et injoignable",
+    "locators": [
+      "`HobbiesMobile.dc.html` › CircularCarousel",
+      "`HobbiesMobile.dc.html` › <div>"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "UX-8"
+    ],
+    "fix": "minmax(0, 1fr) sur la colonne de la grille",
+    "id": "UI-5",
+    "key": "UI-5:ProjectsMobile.dc.html:6fd68e645b",
+    "keys": [
+      "UI-5:ProjectsMobile.dc.html:6fd68e645b"
+    ],
+    "locs": [
+      {
+        "element": "18:1/2/0",
+        "file": "ProjectsMobile.dc.html",
+        "key": "UI-5:ProjectsMobile.dc.html:6fd68e645b"
+      }
+    ],
+    "n": 31,
+    "priority": "P1",
+    "title": "Mobile : la page Projets déborde en largeur",
+    "locators": [
+      "`ProjectsMobile.dc.html` › <main>"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "A11Y-3",
+      "PROJ-1"
+    ],
+    "fix": "flex-wrap: wrap, hauteur 44px",
+    "id": "UI-5",
+    "key": "UI-5:StackMobile.dc.html:c1db09683b",
+    "keys": [
+      "UI-5:StackMobile.dc.html:c1db09683b"
+    ],
+    "locs": [
+      {
+        "element": "21:1/2/0/1",
+        "file": "StackMobile.dc.html",
+        "key": "UI-5:StackMobile.dc.html:c1db09683b"
+      }
+    ],
+    "n": 32,
+    "priority": "P1",
+    "title": "Mobile : les boutons de catégorie sont rognés des deux côtés",
+    "locators": [
+      "`StackMobile.dc.html` › <div>"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "LEGAL-3"
+    ],
+    "fix": "une phrase d'usage et un lien vers la politique de confidentialité sous « Envoyer »",
+    "id": "LEGAL-1",
+    "key": "LEGAL-1:Contact.dc.html:5dca9f3626",
+    "keys": [
+      "LEGAL-1:Contact.dc.html:5dca9f3626",
+      "LEGAL-1:ContactMobile.dc.html:6a6e45c102"
+    ],
+    "locs": [
+      {
+        "element": "22:1/1/0/4/0",
+        "file": "Contact.dc.html",
+        "key": "LEGAL-1:Contact.dc.html:5dca9f3626"
+      },
+      {
+        "element": "23:1/2/0/4/0",
+        "file": "ContactMobile.dc.html",
+        "key": "LEGAL-1:ContactMobile.dc.html:6a6e45c102"
+      }
+    ],
+    "n": 33,
+    "priority": "P1",
+    "title": "Le formulaire ne dit pas ce que deviennent les données",
+    "locators": [
+      "`Contact.dc.html` › Form",
+      "`ContactMobile.dc.html` › Form"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "UX-10"
+    ],
+    "fix": "toutes les compétences visibles, avec contexte d'usage",
+    "id": "OBJ-5",
+    "key": "OBJ-5:Stack.dc.html:-",
+    "keys": [
+      "OBJ-5:Stack.dc.html:-"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "Stack.dc.html",
+        "key": "OBJ-5:Stack.dc.html:-"
+      }
+    ],
+    "n": 34,
+    "priority": "P2",
+    "title": "OBJ-5 — Vérifier une compétence : partiel",
+    "verdict": "partiel",
+    "locators": [
+      "`Stack.dc.html`"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "UX-8",
+      "H6"
+    ],
+    "fix": "liste ou sommaire des projets",
+    "id": "OBJ-6",
+    "key": "OBJ-6:Projects.dc.html:-",
+    "keys": [
+      "OBJ-6:Projects.dc.html:-"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "Projects.dc.html",
+        "key": "OBJ-6:Projects.dc.html:-"
+      }
+    ],
+    "n": 35,
+    "priority": "P2",
+    "title": "OBJ-6 — Parcourir ses projets et en ouvrir un : partiel",
+    "verdict": "partiel",
+    "locators": [
+      "`Projects.dc.html`"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "UX-1",
+      "H3"
+    ],
+    "fix": "bouton « Retour à l'accueil »",
+    "id": "OBJ-7",
+    "key": "OBJ-7:Error404.dc.html:-",
+    "keys": [
+      "OBJ-7:Error404.dc.html:-"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "Error404.dc.html",
+        "key": "OBJ-7:Error404.dc.html:-"
+      }
+    ],
+    "n": 36,
+    "priority": "P2",
+    "title": "OBJ-7 — Repartir d'une adresse introuvable : atteint, difficile à découvrir",
+    "verdict": "atteint",
+    "locators": [
+      "`Error404.dc.html`"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [],
+    "fix": "« du maintien » ; « M'écrire un message »",
+    "id": "H2",
+    "key": "H2:Contact.dc.html:5dca9f3626",
+    "keys": [
+      "H2:Contact.dc.html:5dca9f3626",
+      "H2:ContactMobile.dc.html:6a6e45c102",
+      "H2:JobsAndEducations.dc.html:e1bd9d3f04",
+      "H2:JobsAndEducationsMobile.dc.html:9f2df92dfe"
+    ],
+    "locs": [
+      {
+        "element": "22:1/1/0/4/0",
+        "file": "Contact.dc.html",
+        "key": "H2:Contact.dc.html:5dca9f3626"
+      },
+      {
+        "element": "23:1/2/0/4/0",
+        "file": "ContactMobile.dc.html",
+        "key": "H2:ContactMobile.dc.html:6a6e45c102"
+      },
+      {
+        "element": "16:1/1/0/1/0/0/0",
+        "file": "JobsAndEducations.dc.html",
+        "key": "H2:JobsAndEducations.dc.html:e1bd9d3f04"
+      },
+      {
+        "element": "23:1/2/0/1/0/0",
+        "file": "JobsAndEducationsMobile.dc.html",
+        "key": "H2:JobsAndEducationsMobile.dc.html:9f2df92dfe"
+      }
+    ],
+    "merged": 2,
+    "n": 37,
+    "priority": "P2",
+    "title": "Fautes et ton : « d'un maintient », « Un petit form' rapidos »",
+    "locators": [
+      "`Contact.dc.html` › Form",
+      "`ContactMobile.dc.html` › Form",
+      "`JobsAndEducations.dc.html` › Timeline",
+      "`JobsAndEducationsMobile.dc.html` › Timeline"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "UX-1"
+    ],
+    "fix": "lien vers « / »",
+    "id": "H3",
+    "key": "H3:Contact.dc.html:d044edf7fd",
+    "keys": [
+      "H3:Contact.dc.html:d044edf7fd",
+      "H3:ContactMobile.dc.html:023a6f7b1e",
+      "H3:Error404.dc.html:d044edf7fd",
+      "H3:Error404Mobile.dc.html:023a6f7b1e"
+    ],
+    "locs": [
+      {
+        "element": "14:1/1/0/1/0",
+        "file": "Contact.dc.html",
+        "key": "H3:Contact.dc.html:d044edf7fd"
+      },
+      {
+        "element": "15:1/2/0/1/0",
+        "file": "ContactMobile.dc.html",
+        "key": "H3:ContactMobile.dc.html:023a6f7b1e"
+      },
+      {
+        "element": "14:1/1/0/1/0",
+        "file": "Error404.dc.html",
+        "key": "H3:Error404.dc.html:d044edf7fd"
+      },
+      {
+        "element": "20:1/2/0/1/0",
+        "file": "Error404Mobile.dc.html",
+        "key": "H3:Error404Mobile.dc.html:023a6f7b1e"
+      }
+    ],
+    "n": 38,
+    "priority": "P2",
+    "title": "La croix renvoie à la page précédente, pas à l'accueil",
+    "locators": [
+      "`Contact.dc.html` › <a>",
+      "`ContactMobile.dc.html` › <a>",
+      "`Error404.dc.html` › <a>",
+      "`Error404Mobile.dc.html` › <a>"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "UX-8"
+    ],
+    "fix": "barre de défilement native et dégradé de bord",
+    "id": "H6",
+    "key": "H6:JobsAndEducations.dc.html:b11a8de95d",
+    "keys": [
+      "H6:JobsAndEducations.dc.html:b11a8de95d"
+    ],
+    "locs": [
+      {
+        "element": "14:1/1/0/1/0",
+        "file": "JobsAndEducations.dc.html",
+        "key": "H6:JobsAndEducations.dc.html:b11a8de95d"
+      }
+    ],
+    "n": 39,
+    "priority": "P2",
+    "title": "Frise : rien n'indique qu'elle continue à droite",
+    "locators": [
+      "`JobsAndEducations.dc.html` › <div>"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "VH-2"
+    ],
+    "fix": "GIF réduit sous le bouton de retour",
+    "id": "H8",
+    "key": "H8:Error404.dc.html:6c317f76d1",
+    "keys": [
+      "H8:Error404.dc.html:6c317f76d1",
+      "H8:Error404Mobile.dc.html:1910c1b4d7"
+    ],
+    "locs": [
+      {
+        "element": "19:1/1/0/2/1",
+        "file": "Error404.dc.html",
+        "key": "H8:Error404.dc.html:6c317f76d1"
+      },
+      {
+        "element": "25:1/2/0/2/1",
+        "file": "Error404Mobile.dc.html",
+        "key": "H8:Error404Mobile.dc.html:1910c1b4d7"
+      }
+    ],
+    "n": 40,
+    "priority": "P2",
+    "title": "404 : le GIF externe prend la place de la sortie",
+    "locators": [
+      "`Error404.dc.html` › <div>",
+      "`Error404Mobile.dc.html` › <div>"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "H2"
+    ],
+    "fix": "libellé explicite, ou statistique retirée",
+    "id": "H8",
+    "key": "H8:Profile.dc.html:1a63e1cf86",
+    "keys": [
+      "H8:Profile.dc.html:1a63e1cf86",
+      "H8:ProfileMobile.dc.html:f0a853be84"
+    ],
+    "locs": [
+      {
+        "element": "20:1/1/0/4/0",
+        "file": "Profile.dc.html",
+        "key": "H8:Profile.dc.html:1a63e1cf86"
+      },
+      {
+        "element": "29:1/2/0/5/0",
+        "file": "ProfileMobile.dc.html",
+        "key": "H8:ProfileMobile.dc.html:f0a853be84"
+      }
+    ],
+    "n": 41,
+    "priority": "P2",
+    "title": "« 6342 mots » ne dit rien au visiteur",
+    "locators": [
+      "`Profile.dc.html` › Stats",
+      "`ProfileMobile.dc.html` › Stats"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "SLOP-17"
+    ],
+    "fix": "prefers-reduced-motion via <MotionConfig reducedMotion=\"user\">",
+    "id": "A11Y-10",
+    "key": "A11Y-10:Hobbies.dc.html:ed83793cb7",
+    "keys": [
+      "A11Y-10:Hobbies.dc.html:ed83793cb7",
+      "A11Y-10:HobbiesMobile.dc.html:035bd64141",
+      "A11Y-10:Profile.dc.html:-",
+      "A11Y-10:ProfileMobile.dc.html:-",
+      "A11Y-10:Projects.dc.html:687de772e5",
+      "A11Y-10:ProjectsMobile.dc.html:687de772e5"
+    ],
+    "locs": [
+      {
+        "element": "14:1/1/0/1/0",
+        "file": "Hobbies.dc.html",
+        "key": "A11Y-10:Hobbies.dc.html:ed83793cb7"
+      },
+      {
+        "element": "20:1/2/0/1/0",
+        "file": "HobbiesMobile.dc.html",
+        "key": "A11Y-10:HobbiesMobile.dc.html:035bd64141"
+      },
+      {
+        "element": null,
+        "file": "Profile.dc.html",
+        "key": "A11Y-10:Profile.dc.html:-"
+      },
+      {
+        "element": null,
+        "file": "ProfileMobile.dc.html",
+        "key": "A11Y-10:ProfileMobile.dc.html:-"
+      },
+      {
+        "element": "25:1/1/0/4",
+        "file": "Projects.dc.html",
+        "key": "A11Y-10:Projects.dc.html:687de772e5"
+      },
+      {
+        "element": "29:1/2/0/4",
+        "file": "ProjectsMobile.dc.html",
+        "key": "A11Y-10:ProjectsMobile.dc.html:687de772e5"
+      }
+    ],
+    "n": 42,
+    "priority": "P2",
+    "title": "Animations sans respect de « réduire les animations »",
+    "locators": [
+      "`Hobbies.dc.html` › CircularCarousel",
+      "`HobbiesMobile.dc.html` › CircularCarousel",
+      "`Profile.dc.html`",
+      "`ProfileMobile.dc.html`",
+      "`Projects.dc.html` › <div>",
+      "`ProjectsMobile.dc.html` › <div>"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [],
+    "fix": "état vide",
+    "id": "UX-2",
+    "key": "UX-2:canvas.json:-:expected/site/list-empty",
+    "keys": [
+      "UX-2:canvas.json:-:expected/site/list-empty"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "canvas.json",
+        "key": "UX-2:canvas.json:-:expected/site/list-empty"
+      }
+    ],
+    "n": 43,
+    "priority": "P2",
+    "title": "Écran attendu absent : liste de projets ou de compétences vide — à dessiner, ou hors périmètre ?",
+    "locators": [
+      "canevas"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [],
+    "fix": "état chargement",
+    "id": "UX-4",
+    "key": "UX-4:canvas.json:-:expected/site/fetch-loading",
+    "keys": [
+      "UX-4:canvas.json:-:expected/site/fetch-loading"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "canvas.json",
+        "key": "UX-4:canvas.json:-:expected/site/fetch-loading"
+      }
+    ],
+    "n": 44,
+    "priority": "P2",
+    "title": "Écran attendu absent : chargement des onglets, projets et compétences — à dessiner, ou hors périmètre ?",
+    "locators": [
+      "canevas"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "H1",
+      "A11Y-5"
+    ],
+    "fix": "message de 3 s avec role=\"status\"",
+    "id": "UX-5",
+    "key": "UX-5:Contact.dc.html:8926e167a5",
+    "keys": [
+      "UX-5:Contact.dc.html:8926e167a5",
+      "UX-5:ContactMobile.dc.html:8926e167a5"
+    ],
+    "locs": [
+      {
+        "element": "18:1/1/0/2/1",
+        "file": "Contact.dc.html",
+        "key": "UX-5:Contact.dc.html:8926e167a5"
+      },
+      {
+        "element": "19:1/2/0/2/1",
+        "file": "ContactMobile.dc.html",
+        "key": "UX-5:ContactMobile.dc.html:8926e167a5"
+      }
+    ],
+    "n": 45,
+    "priority": "P2",
+    "title": "« C'est copié ! » disparaît dès qu'on relâche la souris",
+    "locators": [
+      "`Contact.dc.html` › <span>",
+      "`ContactMobile.dc.html` › <span>"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [],
+    "fix": "écran Contact, état envoyé",
+    "id": "UX-5",
+    "key": "UX-5:canvas.json:-:expected/site/form-success",
+    "keys": [
+      "UX-5:canvas.json:-:expected/site/form-success"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "canvas.json",
+        "key": "UX-5:canvas.json:-:expected/site/form-success"
+      }
+    ],
+    "n": 46,
+    "priority": "P2",
+    "title": "Écran attendu absent : confirmation d'envoi — à dessiner, ou hors périmètre ?",
+    "locators": [
+      "canevas"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "H5"
+    ],
+    "fix": "type=\"tel\", formats « 06 … » acceptés, exemple visible",
+    "id": "UX-7",
+    "key": "UX-7:Contact.dc.html:5dca9f3626",
+    "keys": [
+      "UX-7:Contact.dc.html:5dca9f3626",
+      "UX-7:ContactMobile.dc.html:6a6e45c102"
+    ],
+    "locs": [
+      {
+        "element": "22:1/1/0/4/0",
+        "file": "Contact.dc.html",
+        "key": "UX-7:Contact.dc.html:5dca9f3626"
+      },
+      {
+        "element": "23:1/2/0/4/0",
+        "file": "ContactMobile.dc.html",
+        "key": "UX-7:ContactMobile.dc.html:6a6e45c102"
+      }
+    ],
+    "n": 47,
+    "priority": "P2",
+    "title": "Champ téléphone rigide",
+    "locators": [
+      "`Contact.dc.html` › Form",
+      "`ContactMobile.dc.html` › Form"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [
+      "H6",
+      "SLOP-10"
+    ],
+    "fix": "compteur « 1 / n »",
+    "id": "UX-8",
+    "key": "UX-8:Projects.dc.html:f9ffad4b2e",
+    "keys": [
+      "UX-8:Projects.dc.html:f9ffad4b2e",
+      "UX-8:ProjectsMobile.dc.html:338068b9d3"
+    ],
+    "locs": [
+      {
+        "element": "16:1/1/0/1/0/0/0",
+        "file": "Projects.dc.html",
+        "key": "UX-8:Projects.dc.html:f9ffad4b2e"
+      },
+      {
+        "element": "24:1/2/0/1/0/0/0",
+        "file": "ProjectsMobile.dc.html",
+        "key": "UX-8:ProjectsMobile.dc.html:338068b9d3"
+      }
+    ],
+    "n": 48,
+    "priority": "P2",
+    "title": "Projets : aucun repère de quantité",
+    "locators": [
+      "`Projects.dc.html` › Title",
+      "`ProjectsMobile.dc.html` › Title"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [],
+    "fix": "autocomplete : given-name, family-name, email, tel",
+    "id": "UX-9",
+    "key": "UX-9:Contact.dc.html:5dca9f3626",
+    "keys": [
+      "UX-9:Contact.dc.html:5dca9f3626",
+      "UX-9:ContactMobile.dc.html:6a6e45c102"
+    ],
+    "locs": [
+      {
+        "element": "22:1/1/0/4/0",
+        "file": "Contact.dc.html",
+        "key": "UX-9:Contact.dc.html:5dca9f3626"
+      },
+      {
+        "element": "23:1/2/0/4/0",
+        "file": "ContactMobile.dc.html",
+        "key": "UX-9:ContactMobile.dc.html:6a6e45c102"
+      }
+    ],
+    "n": 49,
+    "priority": "P2",
+    "title": "Pas de remplissage automatique des coordonnées",
+    "locators": [
+      "`Contact.dc.html` › Form",
+      "`ContactMobile.dc.html` › Form"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [],
+    "fix": "pages légales et lien permanent",
+    "id": "LEGAL-3",
+    "key": "LEGAL-3:canvas.json:-:expected/site/legal-pages",
+    "keys": [
+      "LEGAL-3:canvas.json:-:expected/site/legal-pages"
+    ],
+    "locs": [
+      {
+        "element": null,
+        "file": "canvas.json",
+        "key": "LEGAL-3:canvas.json:-:expected/site/legal-pages"
+      }
+    ],
+    "n": 50,
+    "priority": "P2",
+    "title": "Écran attendu absent : mentions légales et politique de confidentialité — à dessiner, ou hors périmètre ?",
+    "locators": [
+      "canevas"
+    ],
+    "status": "ouvert"
+  },
+  {
+    "also": [],
+    "fix": "↗ réservé aux liens externes",
+    "id": "SLOP-12",
+    "key": "SLOP-12:JobsAndEducations.dc.html:e1bd9d3f04",
+    "keys": [
+      "SLOP-12:JobsAndEducations.dc.html:e1bd9d3f04",
+      "SLOP-12:JobsAndEducationsMobile.dc.html:9f2df92dfe",
+      "SLOP-12:Profile.dc.html:e0ec3e4cc8",
+      "SLOP-12:ProfileMobile.dc.html:8eb2b1471e"
+    ],
+    "locs": [
+      {
+        "element": "16:1/1/0/1/0/0/0",
+        "file": "JobsAndEducations.dc.html",
+        "key": "SLOP-12:JobsAndEducations.dc.html:e1bd9d3f04"
+      },
+      {
+        "element": "23:1/2/0/1/0/0",
+        "file": "JobsAndEducationsMobile.dc.html",
+        "key": "SLOP-12:JobsAndEducationsMobile.dc.html:9f2df92dfe"
+      },
+      {
+        "element": "16:1/1/0/2/0",
+        "file": "Profile.dc.html",
+        "key": "SLOP-12:Profile.dc.html:e0ec3e4cc8"
+      },
+      {
+        "element": "25:1/2/0/3/0",
+        "file": "ProfileMobile.dc.html",
+        "key": "SLOP-12:ProfileMobile.dc.html:8eb2b1471e"
+      }
+    ],
+    "n": 51,
+    "priority": "P3",
+    "title": "Flèche ↗ sur des liens internes",
+    "locators": [
+      "`JobsAndEducations.dc.html` › Timeline",
+      "`JobsAndEducationsMobile.dc.html` › Timeline",
+      "`Profile.dc.html` › ContactMe",
+      "`ProfileMobile.dc.html` › ContactMe"
+    ],
+    "status": "ouvert"
+  }
+]
