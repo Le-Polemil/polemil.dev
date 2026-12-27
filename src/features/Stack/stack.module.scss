@@ -81,22 +81,15 @@
   }
 }
 
-// The wheel turns too fast: the disc looks like the eye of a dizzy dog.
+// The wheel turns too fast: the disc becomes a spiral.
 .spiral {
   position: absolute;
   inset: 0;
   opacity: 0;
 
-  circle {
-    fill: #b4b5c3;
-  }
-
+  // As if cut out of the disc.
   path {
-    fill: none;
-    stroke: #1c1917;
-    stroke-width: 12;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    fill: var(--page-bg);
   }
 
   @include motion {

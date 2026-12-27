@@ -140,9 +140,9 @@
 
 .halo {
   position: absolute;
-  top: -7%;
-  left: 37%;
-  width: 77%;
+  top: 8%;
+  left: 57%;
+  width: 36%;
   overflow: visible;
   rotate: -6deg;
   pointer-events: none;
@@ -150,7 +150,7 @@
   transition: translate 0.18s ease-out;
 
   &[data-low] {
-    translate: 4% 50%;
+    translate: 9% 110%;
   }
 }
 
