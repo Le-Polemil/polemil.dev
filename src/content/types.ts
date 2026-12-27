@@ -133,7 +133,7 @@ export type EggKey =
   | "ball"
   | "legal"
   | "wheel"
-  | "steps"
+  | "hello"
   | "cap"
   | "versions"
   | "bark"

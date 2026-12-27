@@ -129,7 +129,7 @@ export const EGGS: Egg[] = [
       stay("rest", 7, 180),
     ],
   },
-  { key: "steps", pose: "sit", anchor: "steps", loop: Array(8).fill(100) },
+  { key: "hello", pose: "sit", anchor: "hello", loop: Array(8).fill(100) },
   {
     key: "cap",
     pose: "sit",

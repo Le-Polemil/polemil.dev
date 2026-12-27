@@ -1,7 +1,6 @@
-import { type CSSProperties, useRef } from "react"
+import { type CSSProperties } from "react"
 
 import { type Pages } from "@/content/types"
-import { useEasterEggs } from "@/features/EasterEggs"
 import { cN } from "@/lib"
 import Step from "./Step"
 import css from "./workflow.module.scss"
@@ -13,17 +12,6 @@ export default function Workflow({ page }: { page: Pages["workflow"] }) {
   const { label, title, harness, expertise, tools, diagram, me, ai } = page
   const steps = Object.entries(page.steps)
   const longestLine = Math.max(...title.map((line) => line.length))
-
-  // Clicking the steps in their order brings out a dog.
-  const { reveal } = useEasterEggs()
-  const nextStep = useRef(0)
-  function follow(index: number) {
-    nextStep.current =
-      index === nextStep.current ? index + 1 : index === 0 ? 1 : 0
-    if (nextStep.current < steps.length) return
-    nextStep.current = 0
-    reveal("steps")
-  }
 
   return (
     <main className={css.main}>
@@ -48,7 +36,6 @@ export default function Workflow({ page }: { page: Pages["workflow"] }) {
               index={index}
               isLast={index === steps.length - 1}
               labels={{ me, ai }}
-              onClick={() => follow(index)}
             />
           ))}
         </ol>

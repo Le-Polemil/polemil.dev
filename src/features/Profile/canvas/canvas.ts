@@ -141,6 +141,8 @@ interface Options {
     wake: () => Promise<unknown>
     /** The photo was there, in the window. Resolves once he is caught or gone. */
     steal: (from: DOMRect) => Promise<void> | undefined
+    /** The visitor wrote his name on the page: he comes and waves. */
+    call: () => void
   }
   openContact: () => void
 }
@@ -162,6 +164,8 @@ const IDLE_DRAG = {
   d0: 0,
   big: 1,
 }
+/** The name of the dog, with or without its accent. */
+const DOG = /fl[oó]ki|флоки/i
 const FONTS = ["Archivo", "RubikBold", "Bukhari"]
 
 const ARROW = (c: string) =>
@@ -438,6 +442,7 @@ export default function createCanvas(
   // ---------- tools ----------
   const bar = el("div", { className: "tools" })
   bar.role = "toolbar"
+  bar.dataset.egg = "hello"
   bar.ariaLabel = words.label
   bar.dataset.on = ""
   const need = (f: (it: Item) => void) => () => {
@@ -1595,6 +1600,7 @@ export default function createCanvas(
       t.contentEditable = "false"
       spread(t.it)
       react("text", t.it)
+      if (DOG.test(t.textContent || "")) dog.call()
     }
   })
   on(
