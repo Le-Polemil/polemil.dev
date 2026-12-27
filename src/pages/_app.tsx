@@ -37,6 +37,7 @@ import "@fontsource/material-icons-rounded"
 // is still visible under the next one. Loaded here, they stay.
 import "@/components/BlocksPage/blocksPage.module.scss"
 import "@/components/Header/header.module.scss"
+import "@/components/Logo/logo.module.scss"
 import "@/features/Contact/Helper/helper.module.scss"
 import "@/features/EasterEggs/easterEggs.module.scss"
 import "@/features/Experience/experience.module.scss"
@@ -128,7 +129,7 @@ function MyApp({ Component, pageProps, router }: AppPropsWithHeader) {
                 exit={stay}
               >
                 <div className="flex justify-between lg:hidden sticky z-30">
-                  <Logo />
+                  <Logo className="text-3xl md:text-5xl" />
 
                   <Counter className="ml-auto -mr-1 max-lg:flex-col max-lg:!gap-0 max-lg:!text-xs" />
                   <LanguageSwitcher className="ml-auto mr-4 [button+&]:ml-0 [button+&]:mr-1" />
@@ -163,7 +164,7 @@ function MyApp({ Component, pageProps, router }: AppPropsWithHeader) {
                 </div>
 
                 <div className="flex items-center gap-x-12 lg:w-full absolute left-0 right-0 bottom-0 lg:sticky z-30 mb-4 md:mb-2 lg:mb-0">
-                  <Logo className="hidden lg:flex" />
+                  <Logo className="hidden lg:flex text-5xl" />
                   <div className="flex-1">
                     <Tabs />
                   </div>
