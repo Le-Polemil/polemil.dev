@@ -9,9 +9,9 @@ interface ITicksProps {
 }
 
 /** Angle, in degrees, of the last tick. The first one is at the opposite. */
-const END = 74
+const END = 36
 /** Ends of a tick, the radius of the disc being 100. */
-const INNER = 89
+const INNER = 91
 const OUTER = 94
 /** Ticks that fade out at the top, and as many at the bottom. */
 const FADED = 6
