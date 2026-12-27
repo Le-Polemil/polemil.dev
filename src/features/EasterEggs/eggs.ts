@@ -2,7 +2,9 @@ import { type EggKey } from "@/content/types"
 
 type Pose = "head" | "sit" | "run"
 
-interface Step {
+export interface Step {
+  /** Its line of drawings, <key>-<line>.webp: see LINES. */
+  line: keyof typeof LINES
   /** Which drawing of the line. */
   frame: number
   /** How long it stays, in milliseconds. */
@@ -29,17 +31,34 @@ export interface Egg {
    * how long each one stays, in milliseconds.
    */
   loop?: number[]
-  /** Crosses the window on foot, with the frames of <key>-loop.webp. */
+  /** The frame each time of `loop` shows, when they are not played in order. */
+  frames?: number[]
+  /**
+   * Comes in on foot from the left and repeats this walk, until it reaches the
+   * first third of the window. See route.ts.
+   */
   walk?: Step[]
+  /** What it does there. */
+  stop?: Step[]
+  /** Then this, again and again, until it is caught. */
+  rest?: Step[]
 }
 
 /** The eight drawings of a step, from the one numbered `first`. */
 const walk = (first: number, count: number): Step[] =>
   Array.from({ length: count }, (_, i) => ({
+    line: "loop",
     frame: (first + i) % 8,
     ms: 80,
     go: 0.075,
   }))
+
+const stay = (line: Step["line"], frame: number, ms: number): Step => ({
+  line,
+  frame,
+  ms,
+  go: 0,
+})
 
 /**
  * The hidden dogs. To add one: a line here, its texts in
@@ -57,10 +76,43 @@ export const EGGS: Egg[] = [
     // The other drawings are where the walk leaves off.
     walk: [
       ...walk(2, 12),
-      { frame: 8, ms: 170, go: 0.14 },
+      { line: "loop", frame: 8, ms: 170, go: 0.14 },
       ...walk(7, 7),
-      { frame: 9, ms: 240, go: 0 },
-      { frame: 10, ms: 200, go: 0 },
+      stay("loop", 9, 240),
+      stay("loop", 10, 200),
+    ],
+    // All that spinning: her cheeks swell, and out comes a rainbow.
+    stop: [
+      stay("rainbow", 0, 420),
+      stay("rainbow", 1, 340),
+      stay("rainbow", 2, 240),
+      stay("rainbow", 1, 200),
+      stay("rainbow", 2, 380),
+      stay("rainbow", 3, 100),
+      ...Array.from({ length: 12 }, (_, i) =>
+        stay("rainbow", 4 + (i % 2), 120)
+      ),
+      stay("rainbow", 6, 600),
+      stay("rainbow", 7, 900),
+      // She shakes her head to come to her senses. It nearly works.
+      stay("shake", 0, 420),
+      // From one side to the other and back. Not drawing 4: its tongue flickers.
+      ...[1, 2, 3, 2, 1, 2, 3, 2, 1].map((frame) => stay("shake", frame, 80)),
+      stay("shake", 5, 750),
+      stay("shake", 6, 1100),
+      stay("shake", 7, 700),
+      // She lies down.
+      stay("rest", 0, 260),
+      stay("rest", 1, 520),
+      stay("rest", 2, 170),
+      stay("rest", 3, 420),
+    ],
+    // She pants, her eyes still spinning.
+    rest: [
+      stay("rest", 4, 320),
+      stay("rest", 5, 180),
+      stay("rest", 6, 380),
+      stay("rest", 7, 180),
     ],
   },
   { key: "steps", pose: "sit", anchor: "steps", loop: Array(8).fill(100) },
@@ -77,8 +129,22 @@ export const EGGS: Egg[] = [
     anchor: "versions",
     loop: [480, 190, 190, 580, 190, 190, 390, 190],
   },
-  { key: "bark", pose: "head", anchor: "bark" },
-  { key: "lost", pose: "sit", anchor: "lost" },
+  {
+    key: "bark",
+    pose: "head",
+    anchor: "bark",
+    // One short bark, then she wonders why she bothered. Her mouth goes
+    // through 6 before and after 5, where it is wide open.
+    frames: [0, 1, 2, 3, 6, 5, 6, 4, 8, 9, 10, 11],
+    loop: [600, 140, 260, 70, 70, 190, 90, 100, 190, 330, 900, 700],
+  },
+  {
+    key: "lost",
+    pose: "sit",
+    anchor: "lost",
+    // He looks one way, turns round, looks the other way, and gives up.
+    loop: [700, 350, 200, 550, 200, 650, 260, 450, 650, 300, 900, 550],
+  },
   {
     key: "letter",
     pose: "sit",
@@ -92,18 +158,16 @@ export const EGGS: Egg[] = [
 /** In the pictures of heads, the paws hang below the wall by this much. */
 export const PAWS = 44 / 320
 
-/** How many drawings there are in the line of a dog that walks. */
-export const WALK_FRAMES = 11
+/** The lines of drawings of a dog that walks: how many there are in each. */
+export const LINES = { loop: 11, rainbow: 8, shake: 8, rest: 8 }
 
 /** Sitting on an edge, the front paws hang a little over it. */
 export const SEAT = 0.05
 
 export const getPicture = (key: EggKey) => `/images/dogs/${key}.webp`
 
-export const getLoop = (key: EggKey) => `/images/dogs/${key}-loop.webp`
-
 /** For a picture that must be there as soon as it is needed. */
-export const loadPicture = (name: "gallop" | "smoke") => {
+export const loadPicture = (name: string) => {
   const image = new Image()
   image.src = `/images/dogs/${name}.webp`
   return image.decode().catch(() => {})
