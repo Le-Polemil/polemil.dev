@@ -120,7 +120,13 @@ export const EGGS: Egg[] = [
     anchor: "versions",
     loop: [480, 190, 190, 580, 190, 190, 390, 190],
   },
-  { key: "bark", pose: "head", anchor: "bark" },
+  {
+    key: "bark",
+    pose: "head",
+    anchor: "bark",
+    // She answers, then wonders why she bothered.
+    loop: [110, 200, 240, 130, 900, 520, 800, 130],
+  },
   { key: "lost", pose: "sit", anchor: "lost" },
   {
     key: "letter",
