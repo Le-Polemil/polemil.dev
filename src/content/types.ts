@@ -128,6 +128,31 @@ export interface WorkflowStep {
   text: string
 }
 
+/** The hidden dogs, see features/EasterEggs/eggs.ts. */
+export type EggKey =
+  | "ball"
+  | "languages"
+  | "wheel"
+  | "steps"
+  | "cap"
+  | "versions"
+  | "bark"
+  | "lost"
+  | "letter"
+  | "photo"
+
+export interface EasterEggsTexts {
+  /** `{found}` and `{total}` stand for numbers. */
+  counter: string
+  title: string
+  intro: string
+  done: string
+  catch: string
+  restart: string
+  close: string
+  eggs: Record<EggKey, { title: string; hint: string }>
+}
+
 export interface ProfileItem {
   label: string
   /** Name of the block in the code card. */
@@ -163,6 +188,8 @@ export type ProfileLines = Record<
   | "text"
   | "deleted"
   | "dogDeleted"
+  | "photoGone"
+  | "stolen"
   | "notOnDog"
   | "copy"
   | "detached"
@@ -381,6 +408,34 @@ export interface Pages {
       resendButton: string
     }
     said: ContactLines
+  }
+  /** Polémil highlights what is between ** ** in the texts. */
+  legal: {
+    headTitle: string
+    /** One entry per line. */
+    title: string[]
+    /** Text of the link to this page. */
+    link: string
+    site: {
+      title: string
+      text: string
+      host: string
+      /** Name, address and phone number of the host, one per line. */
+      hostDetails: string[]
+    }
+    count: Record<
+      | "title"
+      | "text"
+      | "counted"
+      | "refused"
+      | "byBrowser"
+      | "refuse"
+      | "accept",
+      string
+    >
+    form: { title: string; text: string }
+    browser: { title: string; text: string }
+    rights: { title: string; text: string }
   }
   "404": { title: string; subTitle: string }
 }

@@ -2,6 +2,7 @@ import PageTitle from "@/components/PageTitle"
 import PageTransition from "@/components/PageTransition"
 import Title from "@/components/Title"
 import { staticProps } from "@/content/staticProps"
+import { useEasterEggs } from "@/features/EasterEggs"
 import { cN } from "@/lib"
 import { type IPageProps } from "@/types"
 import { motion as m } from "framer-motion"
@@ -13,6 +14,7 @@ export default function Error404({
   page,
 }: IPageProps & InferGetStaticPropsType<typeof getStaticProps>) {
   const router = useRouter()
+  const { reveal } = useEasterEggs()
 
   return (
     <PageTransition
@@ -76,7 +78,11 @@ export default function Error404({
           />
           <meta itemProp="width" content="640" />
           <meta itemProp="height" content="640" />
-          <div className="aspect-square max-h-[50vh] max-w-[50vh]">
+          <div
+            data-egg="lost"
+            className="aspect-square max-h-[50vh] max-w-[50vh]"
+            onClick={() => reveal("lost")}
+          >
             <video
               width="833"
               height="833"

@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 import { type Pages, type Project } from "@/content/types"
+import { useEasterEggs } from "@/features/EasterEggs"
 import ProjectList from "./ProjectList"
 import ProjectPage from "./ProjectPage"
 import { OpenProjectContext } from "./ProjectLink"
@@ -28,6 +29,21 @@ export default function Projects({ page, projects, project }: IProjectsProps) {
     onOpen: setShownKey,
   })
 
+  // Looking at the versions of this site from the oldest to the newest brings
+  // out a dog, in the showcase, in the sheet or from page to page.
+  const { reveal } = useEasterEggs()
+  const seen = useRef<string[]>([])
+  const { list } = page.personal.versions
+  const handleSee = useCallback(
+    (key: string) => {
+      const versions = list.map((version) => version.key).reverse()
+      seen.current = [...seen.current, key].slice(-versions.length)
+      if (seen.current.join() === versions.join()) reveal("versions")
+    },
+    [list, reveal]
+  )
+  useEffect(() => handleSee(shownKey), [handleSee, shownKey])
+
   return (
     <div
       ref={root}
@@ -44,6 +60,7 @@ export default function Projects({ page, projects, project }: IProjectsProps) {
             byKey={byKey}
             shown={byKey[shownKey]}
             onShow={setShownKey}
+            onSee={handleSee}
           />
         )}
       </OpenProjectContext.Provider>
