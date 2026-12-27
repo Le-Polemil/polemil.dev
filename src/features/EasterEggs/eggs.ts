@@ -2,6 +2,15 @@ import { type EggKey } from "@/content/types"
 
 type Pose = "head" | "sit" | "run"
 
+interface Step {
+  /** Which drawing of the line. */
+  frame: number
+  /** How long it stays, in milliseconds. */
+  ms: number
+  /** How far the dog goes meanwhile, in widths of the dog. */
+  go: number
+}
+
 export interface Egg {
   key: EggKey
   pose: Pose
@@ -11,6 +20,8 @@ export interface Egg {
    * comes out from the bottom of the window.
    */
   anchor?: string
+  /** Already there when it is revealed: something was hiding it. */
+  isThere?: boolean
   /** Crosses the whole window with public/images/dogs/gallop.webp, 7 frames. */
   gallops?: boolean
   /**
@@ -18,7 +29,17 @@ export interface Egg {
    * how long each one stays, in milliseconds.
    */
   loop?: number[]
+  /** Crosses the window on foot, with the frames of <key>-loop.webp. */
+  walk?: Step[]
 }
+
+/** The eight drawings of a step, from the one numbered `first`. */
+const walk = (first: number, count: number): Step[] =>
+  Array.from({ length: count }, (_, i) => ({
+    frame: (first + i) % 8,
+    ms: 80,
+    go: 0.075,
+  }))
 
 /**
  * The hidden dogs. To add one: a line here, its texts in
@@ -29,11 +50,24 @@ export interface Egg {
 export const EGGS: Egg[] = [
   { key: "ball", pose: "run", gallops: true },
   { key: "languages", pose: "head" },
-  { key: "wheel", pose: "run" },
+  {
+    key: "wheel",
+    pose: "run",
+    // Dizzy: she nearly falls forward, brakes and finds her balance.
+    // The other drawings are where the walk leaves off.
+    walk: [
+      ...walk(2, 12),
+      { frame: 8, ms: 170, go: 0.14 },
+      ...walk(7, 7),
+      { frame: 9, ms: 240, go: 0 },
+      { frame: 10, ms: 200, go: 0 },
+    ],
+  },
   { key: "steps", pose: "sit", anchor: "steps", loop: Array(8).fill(100) },
   {
     key: "cap",
     pose: "sit",
+    isThere: true,
     anchor: "cap",
     loop: [900, 160, 500, 700, 800, 160, 240, 500],
   },
@@ -58,14 +92,20 @@ export const EGGS: Egg[] = [
 /** In the pictures of heads, the paws hang below the wall by this much. */
 export const PAWS = 44 / 320
 
+/** How many drawings there are in the line of a dog that walks. */
+export const WALK_FRAMES = 11
+
+/** Sitting on an edge, the front paws hang a little over it. */
+export const SEAT = 0.05
+
 export const getPicture = (key: EggKey) => `/images/dogs/${key}.webp`
 
 export const getLoop = (key: EggKey) => `/images/dogs/${key}-loop.webp`
 
-/** So that he is there as soon as he leaps out of the photo. */
-export const loadThief = () => {
+/** For a picture that must be there as soon as it is needed. */
+export const loadPicture = (name: "gallop" | "smoke") => {
   const image = new Image()
-  image.src = "/images/dogs/gallop.webp"
+  image.src = `/images/dogs/${name}.webp`
   return image.decode().catch(() => {})
 }
 

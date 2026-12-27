@@ -2137,7 +2137,7 @@ export default function createCanvas(
     said.classList.add("off")
     him.classList.add("unborn")
     await theft
-    await pause(dog.isIn() ? 2500 : 600) // caught, he gives him back at once
+    await pause(dog.isIn() ? 2500 : 1300) // caught, he gives him back once the smoke is gone
     if (dead) return
     await born(px, py)
     for (const line of lines.stolen) {

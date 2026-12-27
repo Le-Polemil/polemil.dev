@@ -39,7 +39,6 @@ export default function Experience({
         ))}
         <li
           className={cN(css.block, css.diplomas)}
-          data-egg="cap"
           style={{ "--i": jobs.length } as CSSProperties}
         >
           <Diplomas title={labels.diplomas} educations={educations} />

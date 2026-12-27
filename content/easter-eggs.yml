@@ -1,4 +1,4 @@
-# Les chiens cachés du site. `hint` : l'indice, `title` : ce qui s'affiche une fois le chien trouvé.
+# Les chiens cachés du site, avec leur nom une fois trouvés. Aucun indice à l’écran.
 counter: "Chiens trouvés : {found} sur {total}"
 title: Chiens trouvés
 intro: Certains gestes font sortir un chien de sa cachette. Cliquez dessus pour l'attraper.
@@ -6,34 +6,15 @@ done: Vous les avez tous trouvés. Bon chien !
 catch: Attraper le chien
 restart: Tout recommencer
 close: Fermer
+hidden: Pas encore trouvé
 eggs:
-  ball:
-    title: Flóki et la baballe
-    hint: Taquinez le point du logo, jusqu'à ce qu'il lâche.
-  languages:
-    title: Grishka la polyglotte
-    hint: Elle comprend les trois langues du site.
-  wheel:
-    title: Grishka a le tournis
-    hint: Faites tourner la roue des compétences d'un bout à l'autre, très vite.
-  steps:
-    title: Flóki le bien dressé
-    hint: Il suit ma façon de travailler, étape par étape, du doigt.
-  cap:
-    title: Grishka la diplômée
-    hint: À la remise des diplômes, on lance sa toque.
-  versions:
-    title: Flóki le nostalgique
-    hint: Regardez ce site grandir, version après version.
-  bark:
-    title: Grishka la bavarde
-    hint: Écrivez-moi dans sa langue.
-  lost:
-    title: Flóki le sauveteur
-    hint: Perdez-vous, puis aidez celui qui est encore plus perdu.
-  letter:
-    title: Flóki le facteur
-    hint: "Il ne porte que le vrai courrier : envoyez-moi un message."
-  photo:
-    title: Flóki le voleur
-    hint: Sur l’accueil, un chien pose sur une photo. Supprimez-la.
+  ball: Flóki et la baballe
+  languages: Grishka la polyglotte
+  wheel: Grishka a le tournis
+  steps: Flóki le bien dressé
+  cap: Grishka la diplômée
+  versions: Flóki le nostalgique
+  bark: Grishka la bavarde
+  lost: Flóki le sauveteur
+  letter: Flóki le facteur
+  photo: Flóki le voleur
