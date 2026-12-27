@@ -94,7 +94,8 @@ export const EGGS: Egg[] = [
       stay("rainbow", 7, 900),
       // She shakes her head to come to her senses. It nearly works.
       stay("shake", 0, 420),
-      ...Array.from({ length: 9 }, (_, i) => stay("shake", 1 + (i % 4), 80)),
+      // From one side to the other and back. Not drawing 4: its tongue flickers.
+      ...[1, 2, 3, 2, 1, 2, 3, 2, 1].map((frame) => stay("shake", frame, 80)),
       stay("shake", 5, 750),
       stay("shake", 6, 1100),
       stay("shake", 7, 700),
