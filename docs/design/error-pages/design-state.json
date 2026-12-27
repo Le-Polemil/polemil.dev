@@ -1,7 +1,72 @@
 {
+  "archived": [
+    {
+      "at": "2026-12-27T22:18:42Z",
+      "files": [],
+      "group": "page",
+      "path": "docs/design/error-pages/archive/page/",
+      "reason": "rejected"
+    },
+    {
+      "at": "2026-12-27T22:18:42Z",
+      "files": [
+        "ErrorPagesP1Error404Desktop.dc.html",
+        "ErrorPagesP1Error404FlokiDesktop.dc.html",
+        "ErrorPagesP1Error404FlokiMobile.dc.html",
+        "ErrorPagesP1Error404Mobile.dc.html",
+        "ErrorPagesP1Error500Desktop.dc.html",
+        "ErrorPagesP1Error500Mobile.dc.html"
+      ],
+      "group": "piste-1",
+      "path": "docs/design/error-pages/archive/piste-1/",
+      "reason": "rejected"
+    },
+    {
+      "at": "2026-12-27T22:18:42Z",
+      "files": [
+        "ErrorPagesP2Error404Desktop.dc.html",
+        "ErrorPagesP2Error404FlokiDesktop.dc.html",
+        "ErrorPagesP2Error404FlokiMobile.dc.html",
+        "ErrorPagesP2Error404Mobile.dc.html",
+        "ErrorPagesP2Error500Desktop.dc.html",
+        "ErrorPagesP2Error500Mobile.dc.html"
+      ],
+      "group": "piste-2",
+      "path": "docs/design/error-pages/archive/piste-2/",
+      "reason": "rejected"
+    },
+    {
+      "at": "2026-12-27T22:18:42Z",
+      "files": [
+        "ErrorPagesP4Error404Desktop.dc.html",
+        "ErrorPagesP4Error404FlokiDesktop.dc.html",
+        "ErrorPagesP4Error404FlokiMobile.dc.html",
+        "ErrorPagesP4Error404Mobile.dc.html",
+        "ErrorPagesP4Error500Desktop.dc.html",
+        "ErrorPagesP4Error500Mobile.dc.html"
+      ],
+      "group": "piste-4",
+      "path": "docs/design/error-pages/archive/piste-4/",
+      "reason": "rejected"
+    }
+  ],
   "canvas": "https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1",
-  "chosen": null,
+  "chosen": {
+    "artboards": {
+      "ErrorPagesP3Error404Desktop.dc.html": "fc23d5b2459dd154302200078c598c729741df2d5a2b0459d9f1fbbac86f2046",
+      "ErrorPagesP3Error404FlokiDesktop.dc.html": "664bd2f85211d4016dfbb0ad347b4cdeda7ca89c2d6f6d1742438d483da5ab7f",
+      "ErrorPagesP3Error404FlokiMobile.dc.html": "30163731d10a54464b2991a05dc64c49fa814da075bb2068a3a04d99c313d21c",
+      "ErrorPagesP3Error404Mobile.dc.html": "31ddf7140bf480e1ce3d445d88502e780f86474c4aeded42b0999e693d1271b0",
+      "ErrorPagesP3Error500Desktop.dc.html": "2b9574736068ffde6bedcdf1beb994d64abb4fdbc8a848b3366195a635cb49bb",
+      "ErrorPagesP3Error500Mobile.dc.html": "c208231abd558f61a1da54781c18a58f18e24b8c55fe756bce1997eafee85b7c"
+    },
+    "at": "2026-12-27T22:18:11Z",
+    "canvas_version": "1798409835-e38d",
+    "key": "piste-3-les-objets-trouves",
+    "n": 3
+  },
   "comments": null,
+  "design_page": "suggestions-validees",
   "page_id": "error-pages",
   "pistes": [
     {
@@ -271,6 +336,19 @@
         "ErrorPagesP3Error404Mobile.dc.html"
       ],
       "version": "1798409835-e38d"
+    },
+    {
+      "at": "2026-12-27T22:18:42Z",
+      "by": "suggest",
+      "files": [
+        "ErrorPagesP3Error404Desktop.dc.html",
+        "ErrorPagesP3Error404FlokiDesktop.dc.html",
+        "ErrorPagesP3Error404FlokiMobile.dc.html",
+        "ErrorPagesP3Error404Mobile.dc.html",
+        "ErrorPagesP3Error500Desktop.dc.html",
+        "ErrorPagesP3Error500Mobile.dc.html"
+      ],
+      "version": "1798409915-506d"
     }
   ],
   "reviews": [],
