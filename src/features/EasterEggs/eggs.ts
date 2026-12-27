@@ -144,9 +144,7 @@ export const SEAT = 0.05
 export const getPicture = (key: EggKey) => `/images/dogs/${key}.webp`
 
 /** For a picture that must be there as soon as it is needed. */
-export const loadPicture = (
-  name: "gallop" | "smoke" | "wheel-rainbow" | "wheel-rest" | "puddle"
-) => {
+export const loadPicture = (name: string) => {
   const image = new Image()
   image.src = `/images/dogs/${name}.webp`
   return image.decode().catch(() => {})
