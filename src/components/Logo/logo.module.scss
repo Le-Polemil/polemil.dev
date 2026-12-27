@@ -1,0 +1,117 @@
+@use "../../styles/blocks" as *;
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    translate: 3.6vw -15rem;
+  }
+  15% {
+    opacity: 1;
+    translate: 3vw 0;
+  }
+  30% {
+    translate: 2.4vw -1.5rem;
+  }
+  45% {
+    translate: 1.8vw 0;
+  }
+  60% {
+    translate: 1.2vw -0.5rem;
+  }
+  80% {
+    translate: 0.6vw 0;
+  }
+}
+
+.logo {
+  --dot: 0.2em;
+  --gap: 0.267em; // between the word and its dot
+  --below: 0.267em; // from the word to the bottom of the bar
+  --short: 0.533em; // the bar stops before the end
+  --pivot: -0.33em; // the dot turns around it
+  --turn: 115deg;
+
+  font-family: Bukhari;
+
+  @media (min-width: 768px) {
+    --dot: 0.167em;
+    --gap: 0.25em;
+    --below: 0.167em;
+    --short: 0.333em;
+    --pivot: -0.15em;
+    --turn: 134deg;
+  }
+}
+
+.word {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  line-height: 1;
+
+  // The bar, which the dot becomes.
+  &::before {
+    content: "";
+    position: absolute;
+    right: var(--short);
+    bottom: calc(-1 * var(--below));
+    width: calc(100% - var(--short));
+    height: var(--dot);
+    border-radius: 100vw;
+    background: var(--logo-dot, #fafaf9);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease-out;
+  }
+}
+
+.seat {
+  position: relative;
+  width: var(--dot);
+  height: var(--dot);
+  margin-left: var(--gap);
+
+  @include motion {
+    animation: bounceIn 0.65s ease-out;
+  }
+
+  // Large enough for a finger.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -1.25rem -1rem -0.75rem -0.375rem;
+  }
+}
+
+.dot {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--logo-dot, #fafaf9);
+  transform-origin: var(--pivot) bottom;
+  transition:
+    transform 0s,
+    opacity 0.3s 0.55s;
+}
+
+// Without its dot, the word has nothing to make a bar with.
+.logo[data-off] .seat {
+  visibility: hidden;
+  animation: none; // it bounces again when it comes back
+}
+
+.logo:not([data-off]):hover {
+  .word::before {
+    transform: scaleX(1);
+    transform-origin: right;
+    transition: transform 0.2s ease-out 0.25s;
+  }
+
+  .dot {
+    opacity: 0;
+    transform: rotate(var(--turn));
+    transition:
+      transform 0.2s,
+      opacity 0s 0.55s;
+  }
+}

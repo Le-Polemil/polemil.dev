@@ -1,4 +1,9 @@
-import { motion as m, useIsPresent, useReducedMotion } from "framer-motion"
+import {
+  AnimatePresence,
+  motion as m,
+  useIsPresent,
+  useReducedMotion,
+} from "framer-motion"
 import { useEffect, useState } from "react"
 import { useIsomorphicLayoutEffect } from "usehooks-ts"
 
@@ -7,11 +12,16 @@ import {
   type Egg,
   findAnchor,
   GALLOP_SPEED,
-  getLoop,
   getPicture,
   getSize,
+  LINES,
+  loadPicture,
   PAWS,
+  SEAT,
 } from "./eggs"
+import Halo from "./Halo"
+import { getLength, getRoute, LOW_HEAD } from "./route"
+import useCatch from "./useCatch"
 
 interface IHiddenDogProps {
   egg: Egg
@@ -42,6 +52,33 @@ export default function HiddenDog({
   // Without motion, it sits beside its ball.
   const crosses = egg.gallops && !isStill
   const isPresent = useIsPresent()
+  const { isCaught, onClick, exit, smoke, visibility } = useCatch(
+    box?.size ?? 0,
+    onCatch
+  )
+  const [route] = useState(
+    () => egg.walk && getRoute(egg, window.innerWidth / getSize())
+  )
+  // It stops as soon as it is caught.
+  const index = useFrames(
+    route?.steps.map(({ ms }) => ms) ?? egg.loop,
+    route?.loopFrom,
+    isCaught || !!isStill
+  )
+  const step = route?.steps[index]
+  const walks = step && !isStill
+  /** Where the left of the dog is, in its widths, after that many steps. */
+  const getX = (steps: number) =>
+    route ? getLength(route.steps.slice(0, steps)) - 1 : 0
+
+  useEffect(() => {
+    if (!egg.stop) return
+    void loadPicture("dizzy-halo")
+    void loadPicture("wheel-rainbow")
+    void loadPicture("wheel-shake")
+    void loadPicture("wheel-rest")
+    void loadPicture("puddle")
+  }, [egg.stop])
 
   useIsomorphicLayoutEffect(() => {
     const place = () => {
@@ -61,7 +98,11 @@ export default function HiddenDog({
         // The paws of a head hang in front of what it hides behind.
         top:
           Math.max(MARGIN, Math.min(innerHeight, line) - size) +
-          (hasPaws ? size * PAWS : 0),
+          (hasPaws
+            ? size * PAWS
+            : anchor && egg.pose === "sit"
+              ? size * SEAT
+              : 0),
       })
     }
 
@@ -92,39 +133,69 @@ export default function HiddenDog({
           size={size * BALL}
         />
       )}
-      <m.div
+      {walks && index >= route.puddle.from && (
+        <m.div
+          className={css.puddle}
+          data-dry={index >= route.puddle.to ? "" : undefined}
+          style={{ fontSize: size, left: getX(route.puddle.from) * size }}
+          exit={{ opacity: 0 }}
+        />
+      )}
+      <div
         className={css.hidingPlace}
         data-pose={egg.pose}
-        style={{ left, top, width: size, height: size }}
-        // Out of its box, the dog can jump of joy.
-        exit={{ overflow: "visible", transition: { duration: 0 } }}
+        style={{
+          left,
+          top,
+          width: size,
+          height: size,
+          // The smoke goes out of its box.
+          overflow: isCaught ? "visible" : undefined,
+        }}
       >
         <m.button
           type="button"
           aria-label={label}
           className={css.dog}
-          onClick={onCatch}
-          initial={hidden}
-          animate={{ x: crosses ? window.innerWidth - left : 0, y: 0 }}
-          onAnimationComplete={() => crosses && isPresent && onEscape()}
-          exit={{
-            y: [0, -size * 0.4, -size * 0.3],
-            scale: [1, 1.15, 0.4],
-            opacity: [1, 1, 0],
-            transition: { duration: 0.5 },
+          onClick={onClick}
+          style={{ visibility }}
+          initial={egg.isThere ? false : hidden}
+          animate={{
+            x: crosses
+              ? window.innerWidth - left
+              : walks
+                ? getX(index + 1) * size - left
+                : 0,
+            y: 0,
           }}
+          onAnimationComplete={() => crosses && isPresent && onEscape()}
+          exit={exit}
           transition={
             crosses
               ? { duration: distance / speed, delay: 0.3, ease: "linear" }
-              : isRunning
-                ? { duration: 1.4, delay: 0.3, ease: "easeOut" }
-                : { type: "spring", stiffness: 260, damping: 18 }
+              : walks
+                ? { duration: step.ms / 1000, ease: "linear" }
+                : isRunning
+                  ? { duration: 1.4, delay: 0.3, ease: "easeOut" }
+                  : { type: "spring", stiffness: 260, damping: 18 }
           }
         >
           {crosses ? (
             <span className={css.gallop} />
+          ) : step ? (
+            <Drawing
+              name={`${egg.key}-${step.line}`}
+              frame={step.frame}
+              count={LINES[step.line]}
+              // Room for the rainbow.
+              width={step.line === "rainbow" ? "110%" : undefined}
+            />
           ) : egg.loop ? (
-            <Loop src={getLoop(egg.key)} durations={egg.loop} />
+            <Drawing
+              name={`${egg.key}-loop`}
+              frame={egg.frames?.[index] ?? index}
+              count={egg.frames ? Math.max(...egg.frames) + 1 : egg.loop.length}
+            />
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -133,37 +204,58 @@ export default function HiddenDog({
               draggable={false}
             />
           )}
+          <AnimatePresence>
+            {walks && index < route.haloTo && (
+              <Halo isLow={step.line === "loop" && step.frame === LOW_HEAD} />
+            )}
+          </AnimatePresence>
         </m.button>
-      </m.div>
+        {smoke}
+      </div>
     </>
   )
 }
 
-/** A drawn animation, whose frames do not all last the same time. */
-function Loop({ src, durations }: { src: string; durations: number[] }) {
-  const [frame, setFrame] = useState(0)
-  const isStill = useReducedMotion()
-  const last = durations.length - 1
+interface IDrawingProps {
+  /** Its line of drawings in public/images/dogs. */
+  name: string
+  frame: number
+  count: number
+  width?: string
+}
 
-  useEffect(() => {
-    if (isStill) return
-    const timer = setTimeout(
-      () => setFrame(frame === last ? 0 : frame + 1),
-      durations[frame]
-    )
-    return () => clearTimeout(timer)
-  }, [frame, isStill, durations, last])
-
+function Drawing({ name, frame, count, width }: IDrawingProps) {
   return (
     <span
       className={css.loop}
       style={{
-        backgroundImage: `url(${src})`,
-        backgroundSize: `${durations.length * 100}% 100%`,
-        backgroundPositionX: `${(frame * 100) / last}%`,
+        width,
+        backgroundImage: `url(/images/dogs/${name}.webp)`,
+        backgroundSize: `${count * 100}% 100%`,
+        backgroundPositionX: `${(frame * 100) / (count - 1)}%`,
       }}
     />
   )
+}
+
+/**
+ * Plays drawings that do not all last the same time, then starts again from the
+ * one numbered `loopFrom`. Returns the number of the current one.
+ */
+function useFrames(durations: number[] = [], loopFrom = 0, isStopped: boolean) {
+  const [index, setIndex] = useState(0)
+  const { length } = durations
+  const duration = durations[index]
+
+  useEffect(() => {
+    if (isStopped || !duration) return
+    const timer = setTimeout(() => {
+      setIndex(index + 1 < length ? index + 1 : loopFrom)
+    }, duration)
+    return () => clearTimeout(timer)
+  }, [index, isStopped, duration, length, loopFrom])
+
+  return index
 }
 
 /** The dot of the logo falls, bounces and rolls to `left`. */
@@ -182,20 +274,23 @@ function Ball({
     findAnchor("ball")?.getBoundingClientRect().toJSON()
   )
   if (!start) return null
+  // From the middle of the dot, at its size.
+  const x = start.left + (start.width - size) / 2
+  const y = start.top + (start.height - size) / 2
   const end = floor - size
-  const duration = (left - start.left) / speed
+  const duration = (left - x) / speed
   // It rolls without sliding.
-  const turns = (left - start.left) / (Math.PI * size)
+  const turns = (left - x) / (Math.PI * size)
 
   return (
     <m.svg
       viewBox="0 0 36 36"
       className={css.ball}
       style={{ width: size, height: size }}
-      initial={{ x: start.left, y: start.bottom - size, scale: 0.4 }}
+      initial={{ x, y, scale: start.width / size }}
       animate={{
         x: left,
-        y: [start.bottom - size, end, end - 120, end, end - 40, end],
+        y: [y, end, end - 120, end, end - 40, end],
         scale: 1,
       }}
       exit={{ opacity: 0 }}

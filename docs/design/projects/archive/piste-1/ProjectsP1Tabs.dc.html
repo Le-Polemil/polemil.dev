@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Piste 1 — Vitrine à sommaire · Tabs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="ds/polemil-dev/fonts.css">
+<style>body{margin:0;background:var(--color-purplish-800)}
+a{color:inherit}a:hover{color:inherit}
+h1,h2,h3,p,ul,dl,dd,dt{margin:0;padding:0}ul{list-style:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--color-beige-300)!important;outline-offset:3px}
+.plate a:focus-visible,.plate button:focus-visible{outline-color:#292524!important}
+.nom:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.fam:hover .lib{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.lien:hover{text-decoration:underline!important;text-decoration-thickness:2px;text-underline-offset:4px}
+.mi{font-family:"Material Icons Rounded";font-style:normal;font-weight:400;line-height:1;white-space:nowrap;font-feature-settings:"liga"}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.logo a{padding:4px 0}
+.onbeige:focus-visible{outline-color:#292524!important;outline-offset:-6px}</style>
+</helmet>
+<div data-nav='{"/": {"prop": "href-home", "label": "Profil"}, "/stack": {"prop": "href-stack", "label": "Compétences"}, "/timeline": {"prop": "href-timeline", "label": "Exp. Pros"}, "/projects": {"prop": "href-projects", "label": "Projets"}, "/contact": {"prop": "href-contact", "label": "M&#39;écrire"}}' style="{{ root }}">
+<sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+<div style="box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; width: 1210px; height: 56px; color: #fafaf9; font-family: var(--font-rubikreg)">
+<div class="logo"><dc-import name="Logo" bare="{{ true }}" device="desktop" animate="{{ false }}" href-home="{{ home }}" hint-size="190px,56px"></dc-import></div>
+<nav aria-label="Navigation principale">
+<ul style="display: flex; gap: 40px">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="4"><li><a href="{{ it.href }}" aria-current="{{ it.current }}" style="box-sizing: border-box; display: flex; align-items: center; gap: 10px; height: 56px; padding: 4px 4px 0; border-bottom: 4px dashed transparent; border-color: {{ it.line }}; color: {{ it.color }}; font-size: 18px; line-height: 24px; text-decoration: none"><span class="mi" aria-hidden="true" style="font-size: 32px">{{ it.icon }}</span><span>{{ it.text }}</span></a></li></sc-for>
+</ul>
+</nav>
+<ul aria-label="Langue" style="display: flex; gap: 0; font-family: var(--font-rubikbold); font-size: 18px; line-height: 24px">
+<sc-for list="{{ langs }}" as="l" hint-placeholder-count="3"><li><button type="button" lang="{{ l.code }}" aria-label="{{ l.nom }}" aria-pressed="{{ l.on }}" style="box-sizing: border-box; min-width: 44px; height: 44px; padding: 4px 6px 0; border: 0; border-bottom: 4px dashed transparent; border-color: {{ l.line }}; background: transparent; color: {{ l.color }}; font: inherit; cursor: pointer">{{ l.sigle }}</button></li></sc-for>
+</ul>
+</div>
+</sc-if>
+<sc-if value="{{ head }}" hint-placeholder-val="{{ false }}">
+<div style="box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; width: 390px; height: 64px; padding: 8px 16px 0 24px; color: #fafaf9; font-family: var(--font-rubikreg)">
+<div class="logo"><dc-import name="Logo" bare="{{ true }}" device="mobile" animate="{{ false }}" href-home="{{ home }}" hint-size="110px,44px"></dc-import></div>
+<div style="display: flex; align-items: center">
+<ul aria-label="Langue" style="display: flex; gap: 0; font-family: var(--font-rubikbold); font-size: 18px; line-height: 24px">
+<sc-for list="{{ langs }}" as="l" hint-placeholder-count="3"><li><button type="button" lang="{{ l.code }}" aria-label="{{ l.nom }}" aria-pressed="{{ l.on }}" style="box-sizing: border-box; min-width: 44px; height: 44px; padding: 4px 6px 0; border: 0; border-bottom: 4px dashed transparent; border-color: {{ l.line }}; background: transparent; color: {{ l.color }}; font: inherit; cursor: pointer">{{ l.sigle }}</button></li></sc-for>
+</ul>
+<a href="{{ contact }}" aria-label="M'écrire" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #fafaf9; text-decoration: none"><span class="mi" aria-hidden="true" style="font-size: 32px">mail</span></a>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ bar }}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Navigation principale" style="box-sizing: border-box; width: 390px; height: 80px; padding: 0 8px; background: var(--color-beige-300); color: #292524; font-family: var(--font-rubikreg)">
+<ul style="display: flex; height: 80px">
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="4"><li style="flex: 1 1 0%; min-width: 0"><a class="onbeige" href="{{ it.href }}" aria-current="{{ it.current }}" style="box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 80px; border-top: 4px dashed transparent; border-color: {{ it.barline }}; color: #292524; font-family: {{ it.font }}; font-size: 14px; line-height: 18px; text-decoration: none"><span class="mi" aria-hidden="true" style="font-size: 26px">{{ it.icon }}</span><span>{{ it.text }}</span></a></li></sc-for>
+</ul>
+</nav>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"bare": {"editor": null, "default": false}, "device": {"editor": "enum", "options": ["desktop", "mobile"], "default": "desktop"}, "part": {"editor": null}, "hrefHome": {"editor": null}, "hrefStack": {"editor": null}, "hrefTimeline": {"editor": null}, "hrefProjects": {"editor": null}, "hrefContact": {"editor": null}, "$preview": {"width": 1440, "height": 160}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const bare = p.bare === true;
+    const device = p.device ?? 'desktop';
+    const part = p.part ?? 'all';
+    const mobile = device === 'mobile';
+    const projects = p.hrefProjects ?? (mobile ? 'ProjectsP1ProjectsMobile.dc.html' : 'ProjectsP1ProjectsDesktop.dc.html');
+    const items = [
+      ['Profil', 'face', p.hrefHome], ['Compétences', 'lightbulb', p.hrefStack],
+      ['Exp. Pros', 'work', p.hrefTimeline], ['Projets', 'construction', projects]
+    ].map((t) => {
+      const on = t[0] === 'Projets';
+      return { text: t[0], icon: t[1], href: t[2] ?? '#', current: on ? 'page' : undefined,
+        color: on ? '#fafaf9' : 'var(--color-beige-300)', line: on ? '#fafaf9' : 'transparent',
+        barline: on ? '#292524' : 'transparent', font: on ? 'var(--font-rubikbold)' : 'var(--font-rubikreg)' };
+    });
+    const langs = [['FR', 'Français', 'fr'], ['EN', 'English', 'en'], ['RU', 'Русский', 'ru']].map((l) => {
+      const on = l[0] === 'FR';
+      return { sigle: l[0], nom: l[0] + ', ' + l[1], code: l[2], on: on, color: on ? '#fafaf9' : 'var(--color-beige-300)', line: on ? '#fafaf9' : 'transparent' };
+    });
+    return {
+      desktop: !mobile, head: mobile && part !== 'bar', bar: mobile && part !== 'head',
+      items: items, langs: langs, home: p.hrefHome ?? '#', contact: p.hrefContact ?? '#',
+      root: bare ? { display: 'block' } : { boxSizing: 'border-box', width: '1440px', minHeight: '160px', padding: '48px 115px', display: 'flex', flexDirection: 'column', gap: '32px', background: 'var(--color-purplish-800)' }
+    };
+  }
+}
+</script>
+</body>
+</html>

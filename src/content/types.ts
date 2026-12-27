@@ -150,7 +150,9 @@ export interface EasterEggsTexts {
   catch: string
   restart: string
   close: string
-  eggs: Record<EggKey, { title: string; hint: string }>
+  /** Read aloud in place of the name of a dog still in hiding. */
+  hidden: string
+  eggs: Record<EggKey, string>
 }
 
 export interface ProfileItem {
