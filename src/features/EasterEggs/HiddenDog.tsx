@@ -62,11 +62,13 @@ export default function HiddenDog({
   // It stops as soon as it is caught.
   const index = useFrames(
     route?.steps.map(({ ms }) => ms) ?? egg.loop,
-    route?.loopFrom,
+    route?.loopFrom ?? egg.loopFrom,
     isCaught || !!isStill
   )
   const step = route?.steps[index]
   const walks = step && !isStill
+  // Shy: her drawings make her come up little by little.
+  const peeps = !!egg.loopFrom && !isStill
   /** Where the left of the dog is, in its widths, after that many steps. */
   const getX = (steps: number) =>
     route ? getLength(route.steps.slice(0, steps)) - 1 : 0
@@ -151,6 +153,11 @@ export default function HiddenDog({
           height: size,
           // The smoke goes out of its box.
           overflow: isCaught ? "visible" : undefined,
+          // Her ears come from behind the edge, not from the room of her paws.
+          clipPath:
+            peeps && index === 0 && !isCaught
+              ? `inset(0 0 ${PAWS * 100}%)`
+              : undefined,
         }}
       >
         <m.button
@@ -177,7 +184,7 @@ export default function HiddenDog({
                 ? { duration: step.ms / 1000, ease: "linear" }
                 : isRunning
                   ? { duration: 1.4, delay: 0.3, ease: "easeOut" }
-                  : { type: "spring", stiffness: 260, damping: 18 }
+                  : { duration: 0.45, ease: "easeOut" }
           }
         >
           {crosses ? (
@@ -193,7 +200,11 @@ export default function HiddenDog({
           ) : egg.loop ? (
             <Drawing
               name={`${egg.key}-loop`}
-              frame={egg.frames?.[index] ?? index}
+              frame={
+                isStill && egg.loopFrom
+                  ? egg.loopFrom
+                  : (egg.frames?.[index] ?? index)
+              }
               count={egg.frames ? Math.max(...egg.frames) + 1 : egg.loop.length}
             />
           ) : (

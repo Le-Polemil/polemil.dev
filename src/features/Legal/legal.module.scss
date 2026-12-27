@@ -11,7 +11,9 @@ $paper: #fafaf9;
   position: relative;
   // The strokes stay behind the text, but over the background.
   isolation: isolate;
-  padding: 1.25rem 1.25rem 6.5rem;
+  padding: 1.25rem 1.25rem 11rem;
+  // The box of the cursor goes past the edge on a phone, not his name.
+  overflow-x: clip;
 
   @include desktop {
     padding: u(36px) u(40px) u(120px);
@@ -126,6 +128,32 @@ $paper: #fafaf9;
   display: block;
 }
 
+.edge {
+  position: absolute;
+  bottom: 2.25rem;
+  left: 4.5rem;
+  width: 11rem;
+  height: 1.75rem;
+
+  @include desktop {
+    bottom: u(36px);
+    left: u(800px);
+    width: u(260px);
+    height: u(32px);
+  }
+
+  mark,
+  span {
+    display: block;
+    height: 100%;
+  }
+
+  // The top of a stroke wavers: no gap under her chin.
+  mark {
+    translate: 0 -16%;
+  }
+}
+
 .choice {
   display: flex;
   flex-wrap: wrap;
@@ -186,11 +214,6 @@ $paper: #fafaf9;
     font-size: 14px;
     line-height: 1.2;
     white-space: nowrap;
-    transition: opacity 0.15s;
-  }
-
-  &[data-writing="true"] > span {
-    opacity: 0;
   }
 }
 

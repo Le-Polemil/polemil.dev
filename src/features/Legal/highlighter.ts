@@ -4,12 +4,14 @@
  * With reduced motion nothing runs: the marks have a plain yellow background.
  */
 
-interface IElements {
+interface IOptions {
   /** The page, which holds the marks. Its parent scrolls. */
   sheet: HTMLElement
   /** Where the strokes go. */
   ink: HTMLElement
   him: HTMLElement
+  /** The last words have been highlighted, or seen with reduced motion. */
+  onEnd: () => void
 }
 
 type Point = { x: number; y: number }
@@ -23,6 +25,8 @@ const DELAY_MS = 500
 const SIGHT = 0.86
 /** More phrases waiting than this, and he hurries. */
 const MANY = 2
+/** Between his name and the right edge of the page. */
+const NAME_MARGIN = 8
 const SVG = "http://www.w3.org/2000/svg"
 
 const easeOut = (p: number) => 1 - (1 - p) ** 3
@@ -56,11 +60,24 @@ function reveal({ el }: Stroke, part: number) {
 }
 
 /** Returns the function that stops it. */
-export default function createHighlighter({ sheet, ink, him }: IElements) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {}
+export default function createHighlighter({
+  sheet,
+  ink,
+  him,
+  onEnd,
+}: IOptions) {
+  const marks = Array.from(sheet.querySelectorAll("mark"))
+
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver(
+      ([{ isIntersecting }]) => isIntersecting && onEnd()
+    )
+    observer.observe(marks[marks.length - 1])
+    return () => observer.disconnect()
+  }
 
   const scroller = sheet.parentElement!
-  const phrases = Array.from(sheet.querySelectorAll("mark")).map(
+  const phrases = marks.map(
     (mark): Phrase => ({ mark, strokes: [], isDone: false })
   )
   let isReady = false
@@ -69,6 +86,9 @@ export default function createHighlighter({ sheet, ink, him }: IElements) {
   let speed = 1
   let frame = 0
   let at: Point = { x: 0, y: 0 }
+  const name = him.querySelector("span")!
+  let sheetWidth = 0
+  let himWidth = 0
 
   const toBox = (rect: DOMRect): Box => {
     const origin = sheet.getBoundingClientRect()
@@ -83,10 +103,15 @@ export default function createHighlighter({ sheet, ink, him }: IElements) {
   function move(to: Point) {
     at = to
     him.style.transform = `translate(${to.x}px, ${to.y}px)`
+    // Near the right edge, his name slides under the arrow to stay in the page.
+    const room = sheetWidth - NAME_MARGIN - to.x - himWidth
+    name.style.transform = `translateX(${Math.min(0, room)}px)`
   }
 
   /** One stroke per line of text. */
   function measure() {
+    sheetWidth = sheet.clientWidth
+    himWidth = him.offsetWidth
     ink.replaceChildren()
     phrases.forEach((phrase, i) => {
       const range = document.createRange()
@@ -182,8 +207,6 @@ export default function createHighlighter({ sheet, ink, him }: IElements) {
 
   async function highlight(phrase: Phrase) {
     const isBig = !!phrase.mark.closest("h1")
-    // His name would hide the next line.
-    him.dataset.writing = `${!isBig}`
     for (const stroke of phrase.strokes) {
       // Left behind by a quick scroll.
       if (getBottom(phrase) < scroller.scrollTop - sheet.offsetTop) break
@@ -209,8 +232,8 @@ export default function createHighlighter({ sheet, ink, him }: IElements) {
       if (!next) await go(getRest(phrase), 300)
       phrase = next ?? getNext()
     }
-    him.dataset.writing = "false"
     isBusy = false
+    if (phrases.every(({ isDone }) => isDone)) onEnd()
   }
 
   /** After a change of size: a stroke under way starts again. */
@@ -222,7 +245,6 @@ export default function createHighlighter({ sheet, ink, him }: IElements) {
     measure()
     const done = phrases.filter(({ isDone }) => isDone)
     if (done.length) move(getRest(done[done.length - 1]))
-    him.dataset.writing = "false"
     look()
   }
 

@@ -31,6 +31,8 @@ export interface Egg {
    * how long each one stays, in milliseconds.
    */
   loop?: number[]
+  /** Where `loop` starts again: what comes before is played only once. */
+  loopFrom?: number
   /** The frame each time of `loop` shows, when they are not played in order. */
   frames?: number[]
   /**
@@ -68,7 +70,19 @@ const stay = (line: Step["line"], frame: number, ms: number): Step => ({
  */
 export const EGGS: Egg[] = [
   { key: "ball", pose: "run", gallops: true },
-  { key: "languages", pose: "head" },
+  {
+    key: "legal",
+    pose: "head",
+    anchor: "legal",
+    loop: [
+      // She peeps out, meets the visitor's eyes, blushes and hides.
+      ...[500, 300, 550, 500],
+      ...[160, 90, 90, 750, 450, 1400, 800, 380, 900],
+      // Then she stays hidden, and keeps watch.
+      ...[1000, 750, 500, 800, 130, 750, 650, 480, 320, 1300, 700, 900],
+    ],
+    loopFrom: 13,
+  },
   {
     key: "wheel",
     pose: "run",

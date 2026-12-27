@@ -131,7 +131,7 @@ export interface WorkflowStep {
 /** The hidden dogs, see features/EasterEggs/eggs.ts. */
 export type EggKey =
   | "ball"
-  | "languages"
+  | "legal"
   | "wheel"
   | "steps"
   | "cap"
