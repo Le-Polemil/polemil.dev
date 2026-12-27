@@ -1,0 +1,106 @@
+{
+  "canvas": "https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1",
+  "chosen": null,
+  "comments": null,
+  "page_id": "error-pages",
+  "pistes": [
+    {
+      "created": "2026-12-27",
+      "files": [
+        "ErrorPagesP1Error404Desktop.dc.html",
+        "ErrorPagesP1Error404FlokiDesktop.dc.html",
+        "ErrorPagesP1Error404FlokiMobile.dc.html",
+        "ErrorPagesP1Error404Mobile.dc.html",
+        "ErrorPagesP1Error500Desktop.dc.html",
+        "ErrorPagesP1Error500Mobile.dc.html"
+      ],
+      "key": "piste-1-l-avis-de-recherche",
+      "n": 1,
+      "name": "L'avis de recherche",
+      "source": "suggest"
+    },
+    {
+      "created": "2026-12-27",
+      "files": [
+        "ErrorPagesP2Error404Desktop.dc.html",
+        "ErrorPagesP2Error404FlokiDesktop.dc.html",
+        "ErrorPagesP2Error404FlokiMobile.dc.html",
+        "ErrorPagesP2Error404Mobile.dc.html",
+        "ErrorPagesP2Error500Desktop.dc.html",
+        "ErrorPagesP2Error500Mobile.dc.html"
+      ],
+      "key": "piste-2-le-plan-de-ligne",
+      "n": 2,
+      "name": "Le plan de ligne",
+      "source": "suggest"
+    },
+    {
+      "created": "2026-12-27",
+      "files": [
+        "ErrorPagesP3Error404Desktop.dc.html",
+        "ErrorPagesP3Error404FlokiDesktop.dc.html",
+        "ErrorPagesP3Error404FlokiMobile.dc.html",
+        "ErrorPagesP3Error404Mobile.dc.html",
+        "ErrorPagesP3Error500Desktop.dc.html",
+        "ErrorPagesP3Error500Mobile.dc.html"
+      ],
+      "key": "piste-3-les-objets-trouves",
+      "n": 3,
+      "name": "Les objets trouvés",
+      "source": "suggest"
+    },
+    {
+      "created": "2026-12-27",
+      "files": [
+        "ErrorPagesP4Error404Desktop.dc.html",
+        "ErrorPagesP4Error404FlokiDesktop.dc.html",
+        "ErrorPagesP4Error404FlokiMobile.dc.html",
+        "ErrorPagesP4Error404Mobile.dc.html",
+        "ErrorPagesP4Error500Desktop.dc.html",
+        "ErrorPagesP4Error500Mobile.dc.html"
+      ],
+      "key": "piste-4-l-epreuve-corrigee",
+      "n": 4,
+      "name": "L'épreuve corrigée",
+      "source": "suggest"
+    }
+  ],
+  "prototype": null,
+  "publishes": [
+    {
+      "at": "2026-12-27T01:31:47Z",
+      "by": "suggest",
+      "files": [
+        "ErrorPagesP1Error404Desktop.dc.html",
+        "ErrorPagesP1Error404FlokiDesktop.dc.html",
+        "ErrorPagesP1Error404FlokiMobile.dc.html",
+        "ErrorPagesP1Error404Mobile.dc.html",
+        "ErrorPagesP1Error500Desktop.dc.html",
+        "ErrorPagesP1Error500Mobile.dc.html",
+        "ErrorPagesP2Error404Desktop.dc.html",
+        "ErrorPagesP2Error404FlokiDesktop.dc.html",
+        "ErrorPagesP2Error404FlokiMobile.dc.html",
+        "ErrorPagesP2Error404Mobile.dc.html",
+        "ErrorPagesP2Error500Desktop.dc.html",
+        "ErrorPagesP2Error500Mobile.dc.html",
+        "ErrorPagesP3Error404Desktop.dc.html",
+        "ErrorPagesP3Error404FlokiDesktop.dc.html",
+        "ErrorPagesP3Error404FlokiMobile.dc.html",
+        "ErrorPagesP3Error404Mobile.dc.html",
+        "ErrorPagesP3Error500Desktop.dc.html",
+        "ErrorPagesP3Error500Mobile.dc.html",
+        "ErrorPagesP4Error404Desktop.dc.html",
+        "ErrorPagesP4Error404FlokiDesktop.dc.html",
+        "ErrorPagesP4Error404FlokiMobile.dc.html",
+        "ErrorPagesP4Error404Mobile.dc.html",
+        "ErrorPagesP4Error500Desktop.dc.html",
+        "ErrorPagesP4Error500Mobile.dc.html"
+      ],
+      "version": "1798335097-4767"
+    }
+  ],
+  "reviews": [],
+  "schema": 1,
+  "slug": "error-pages",
+  "title": "Pages d'erreur"
+}
