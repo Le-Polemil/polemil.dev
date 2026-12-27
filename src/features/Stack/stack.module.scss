@@ -61,7 +61,7 @@
   width: calc(2 * var(--radius));
   height: calc(2 * var(--radius));
   // Centres the text between the edge of the screen and the ticks.
-  padding: 0 calc(var(--radius) * 0.11) 0 calc(var(--radius) - var(--x));
+  padding: 0 calc(var(--radius) * 0.09) 0 calc(var(--radius) - var(--x));
   border-radius: 50%;
   background: #1c1917;
   color: #fafaf9;
@@ -103,13 +103,13 @@
 
   line {
     stroke: currentColor;
-    stroke-width: 2px;
+    stroke-width: 1.5px;
     stroke-opacity: 0.35;
     vector-effect: non-scaling-stroke;
     transition: stroke-opacity 0.15s;
 
     @include desktop {
-      stroke-width: 4px;
+      stroke-width: 2.5px;
     }
 
     &[data-current] {
