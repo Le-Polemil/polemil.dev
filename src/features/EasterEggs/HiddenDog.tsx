@@ -1,4 +1,9 @@
-import { motion as m, useIsPresent, useReducedMotion } from "framer-motion"
+import {
+  AnimatePresence,
+  motion as m,
+  useIsPresent,
+  useReducedMotion,
+} from "framer-motion"
 import { useEffect, useState } from "react"
 import { useIsomorphicLayoutEffect } from "usehooks-ts"
 
@@ -7,13 +12,15 @@ import {
   type Egg,
   findAnchor,
   GALLOP_SPEED,
-  getLoop,
   getPicture,
   getSize,
+  LINES,
+  loadPicture,
   PAWS,
   SEAT,
-  WALK_FRAMES,
 } from "./eggs"
+import Halo from "./Halo"
+import { getLength, getRoute, LOW_HEAD } from "./route"
 import useCatch from "./useCatch"
 
 interface IHiddenDogProps {
@@ -49,23 +56,29 @@ export default function HiddenDog({
     box?.size ?? 0,
     onCatch
   )
+  const [route] = useState(
+    () => egg.walk && getRoute(egg, window.innerWidth / getSize())
+  )
   // It stops as soon as it is caught.
-  const { index, turns } = useFrames(
-    egg.walk?.map(({ ms }) => ms) ?? egg.loop,
+  const index = useFrames(
+    route?.steps.map(({ ms }) => ms) ?? egg.loop,
+    route?.loopFrom,
     isCaught || !!isStill
   )
-  const step = egg.walk?.[index]
+  const step = route?.steps[index]
   const walks = step && !isStill
-  /** Widths of the dog since the left edge, at the end of this step. */
-  const walked = egg.walk
-    ? turns * sumOf(egg.walk) + sumOf(egg.walk.slice(0, index + 1))
-    : 0
-  const isGone = !!walks && !!box && (walked - 1) * box.size > window.innerWidth
-  const drawings = egg.walk ? WALK_FRAMES : egg.loop?.length
+  /** Where the left of the dog is, in its widths, after that many steps. */
+  const getX = (steps: number) =>
+    route ? getLength(route.steps.slice(0, steps)) - 1 : 0
 
   useEffect(() => {
-    if (isGone && isPresent) onEscape()
-  }, [isGone, isPresent]) // eslint-disable-line react-hooks/exhaustive-deps
+    if (!egg.stop) return
+    void loadPicture("dizzy-halo")
+    void loadPicture("wheel-rainbow")
+    void loadPicture("wheel-shake")
+    void loadPicture("wheel-rest")
+    void loadPicture("puddle")
+  }, [egg.stop])
 
   useIsomorphicLayoutEffect(() => {
     const place = () => {
@@ -120,6 +133,14 @@ export default function HiddenDog({
           size={size * BALL}
         />
       )}
+      {walks && index >= route.puddle.from && (
+        <m.div
+          className={css.puddle}
+          data-dry={index >= route.puddle.to ? "" : undefined}
+          style={{ fontSize: size, left: getX(route.puddle.from) * size }}
+          exit={{ opacity: 0 }}
+        />
+      )}
       <div
         className={css.hidingPlace}
         data-pose={egg.pose}
@@ -143,7 +164,7 @@ export default function HiddenDog({
             x: crosses
               ? window.innerWidth - left
               : walks
-                ? (walked - 1) * size - left
+                ? getX(index + 1) * size - left
                 : 0,
             y: 0,
           }}
@@ -161,14 +182,19 @@ export default function HiddenDog({
         >
           {crosses ? (
             <span className={css.gallop} />
-          ) : drawings ? (
-            <span
-              className={css.loop}
-              style={{
-                backgroundImage: `url(${getLoop(egg.key)})`,
-                backgroundSize: `${drawings * 100}% 100%`,
-                backgroundPositionX: `${((step?.frame ?? index) * 100) / (drawings - 1)}%`,
-              }}
+          ) : step ? (
+            <Drawing
+              name={`${egg.key}-${step.line}`}
+              frame={step.frame}
+              count={LINES[step.line]}
+              // Room for the rainbow.
+              width={step.line === "rainbow" ? "110%" : undefined}
+            />
+          ) : egg.loop ? (
+            <Drawing
+              name={`${egg.key}-loop`}
+              frame={egg.frames?.[index] ?? index}
+              count={egg.frames ? Math.max(...egg.frames) + 1 : egg.loop.length}
             />
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
@@ -178,6 +204,11 @@ export default function HiddenDog({
               draggable={false}
             />
           )}
+          <AnimatePresence>
+            {walks && index < route.haloTo && (
+              <Halo isLow={step.line === "loop" && step.frame === LOW_HEAD} />
+            )}
+          </AnimatePresence>
         </m.button>
         {smoke}
       </div>
@@ -185,25 +216,46 @@ export default function HiddenDog({
   )
 }
 
-const sumOf = (steps: { go: number }[]) =>
-  steps.reduce((total, { go }) => total + go, 0)
+interface IDrawingProps {
+  /** Its line of drawings in public/images/dogs. */
+  name: string
+  frame: number
+  count: number
+  width?: string
+}
 
-/** Plays a drawn animation, whose frames do not all last the same time. */
-function useFrames(durations: number[] = [], isStopped: boolean) {
-  const [count, setCount] = useState(0)
-  const index = durations.length ? count % durations.length : 0
+function Drawing({ name, frame, count, width }: IDrawingProps) {
+  return (
+    <span
+      className={css.loop}
+      style={{
+        width,
+        backgroundImage: `url(/images/dogs/${name}.webp)`,
+        backgroundSize: `${count * 100}% 100%`,
+        backgroundPositionX: `${(frame * 100) / (count - 1)}%`,
+      }}
+    />
+  )
+}
+
+/**
+ * Plays drawings that do not all last the same time, then starts again from the
+ * one numbered `loopFrom`. Returns the number of the current one.
+ */
+function useFrames(durations: number[] = [], loopFrom = 0, isStopped: boolean) {
+  const [index, setIndex] = useState(0)
+  const { length } = durations
   const duration = durations[index]
 
   useEffect(() => {
     if (isStopped || !duration) return
-    const timer = setTimeout(() => setCount(count + 1), duration)
+    const timer = setTimeout(() => {
+      setIndex(index + 1 < length ? index + 1 : loopFrom)
+    }, duration)
     return () => clearTimeout(timer)
-  }, [count, isStopped, duration])
+  }, [index, isStopped, duration, length, loopFrom])
 
-  return {
-    index,
-    turns: durations.length ? (count - index) / durations.length : 0,
-  }
+  return index
 }
 
 /** The dot of the logo falls, bounces and rolls to `left`. */
