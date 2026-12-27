@@ -16,6 +16,8 @@ interface IBlocksPageProps {
   background: string
   /** Colour of the text on `background`. */
   color: string
+  /** Colour of the dot of the logo, when white does not show on `background`. */
+  dot?: string
 }
 
 /**
@@ -29,6 +31,7 @@ export default function BlocksPage({
   headTitle,
   background,
   color,
+  dot,
 }: IBlocksPageProps) {
   const isPresent = useIsPresent()
   const origin = useSweepOrigin(previousRoute)
@@ -37,7 +40,13 @@ export default function BlocksPage({
     <m.div
       className={cN(css.page, !isPresent && css.leaving)}
       data-from={origin}
-      style={{ "--page-bg": background, "--page-ink": color } as CSSProperties}
+      style={
+        {
+          "--page-bg": background,
+          "--page-ink": color,
+          "--logo-dot": dot,
+        } as CSSProperties
+      }
       exit={stay}
     >
       <PageHead title={headTitle} />
