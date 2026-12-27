@@ -15,7 +15,8 @@ function getSource() {
 
 /** Counts the pages seen, the time spent, the scroll and the links followed. */
 export default function useVisits({ pathname, asPath, locale = "" }: Router) {
-  const path = pathname === "/404" ? pathname : asPath.split(/[?#]/)[0]
+  const isError = pathname === "/404" || pathname === "/500"
+  const path = isError ? pathname : asPath.split(/[?#]/)[0]
   const lastPath = useRef<string>()
   /** Furthest part of the page already counted, in percent. */
   const scrolled = useRef(0)

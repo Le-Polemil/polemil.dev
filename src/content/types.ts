@@ -140,6 +140,7 @@ export type EggKey =
   | "lost"
   | "letter"
   | "photo"
+  | "mirror"
 
 export interface EasterEggsTexts {
   /** `{found}` and `{total}` stand for numbers. */
@@ -439,5 +440,24 @@ export interface Pages {
     browser: { title: string; text: string }
     rights: { title: string; text: string }
   }
-  "404": { title: string; subTitle: string }
+  "404": {
+    headTitle: string
+    title: string
+    /** What Polémil, the lost arrow, says. */
+    lost: string
+    /** Written on the counter. */
+    counter: string
+    bell: string
+  }
+  "500": {
+    headTitle: string
+    title: string
+    text: string
+    retry: string
+    trying: string
+    /** After a new attempt. */
+    still: string
+    home: string
+    counter: string
+  }
 }

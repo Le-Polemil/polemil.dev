@@ -18,6 +18,12 @@ interface IBlocksPageProps {
   color: string
   /** Colour of the dot of the logo, when white does not show on `background`. */
   dot?: string
+  /**
+   * The page is one drawing, and its links are in it: the header lies over it,
+   * without the menu.
+   */
+  isScene?: boolean
+  className?: string
 }
 
 /**
@@ -32,13 +38,15 @@ export default function BlocksPage({
   background,
   color,
   dot,
+  isScene,
+  className,
 }: IBlocksPageProps) {
   const isPresent = useIsPresent()
   const origin = useSweepOrigin(previousRoute)
 
   return (
     <m.div
-      className={cN(css.page, !isPresent && css.leaving)}
+      className={cN(css.page, !isPresent && css.leaving, className)}
       data-from={origin}
       style={
         {
@@ -54,8 +62,8 @@ export default function BlocksPage({
       <div className={css.background} />
 
       <div className={cN(css.scroller, "no-scrollbar")}>
-        <div className={css.header}>
-          <Header />
+        <div className={cN(css.header, isScene && css.over)}>
+          <Header isBare={isScene} />
         </div>
         {children}
       </div>

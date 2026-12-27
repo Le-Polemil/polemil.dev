@@ -23,6 +23,8 @@ interface IEasterEggsContext {
   isFound: (key: EggKey) => boolean
   /** Brings a dog out of hiding, unless it was already caught. */
   reveal: (key: EggKey) => void
+  /** For a dog caught where it was, in the page itself. */
+  keep: (key: EggKey) => void
   /**
    * Flóki leaps out of the photo, which was at this place in the window, and
    * runs off with the cursor. Resolves once he is caught or gone. Nothing
@@ -42,6 +44,7 @@ const EasterEggsContext = createContext<IEasterEggsContext>({
   found: [],
   isFound: () => true,
   reveal: () => {},
+  keep: () => {},
   flee: () => undefined,
   openCollection: () => {},
 })
@@ -81,6 +84,12 @@ export default function EasterEggs({ texts, children }: IEasterEggsProps) {
     [isFound]
   )
 
+  const keep = useCallback(
+    (key: EggKey) =>
+      setSaved((keys) => (keys.includes(key) ? keys : [...keys, key])),
+    [setSaved]
+  )
+
   const flee = useCallback(
     (from: DOMRect) =>
       isFound("photo")
@@ -97,8 +106,8 @@ export default function EasterEggs({ texts, children }: IEasterEggsProps) {
   useEffect(() => setOut(undefined), [pathname])
 
   const context = useMemo(
-    () => ({ found, texts, isFound, reveal, flee, openCollection }),
-    [found, texts, isFound, reveal, flee, openCollection]
+    () => ({ found, texts, isFound, reveal, keep, flee, openCollection }),
+    [found, texts, isFound, reveal, keep, flee, openCollection]
   )
   const egg = EGGS.find(({ key }) => key === out?.key)
   const dog = egg &&

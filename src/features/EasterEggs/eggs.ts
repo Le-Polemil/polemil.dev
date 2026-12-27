@@ -22,6 +22,11 @@ export interface Egg {
    * comes out from the bottom of the window.
    */
   anchor?: string
+  /**
+   * Jumps onto its anchor: from behind the top edge of that element, down to its
+   * bottom edge.
+   */
+  hops?: boolean
   /** Already there when it is revealed: something was hiding it. */
   isThere?: boolean
   /** Crosses the whole window with public/images/dogs/gallop.webp, 7 frames. */
@@ -156,6 +161,7 @@ export const EGGS: Egg[] = [
     key: "lost",
     pose: "sit",
     anchor: "lost",
+    hops: true,
     // He looks one way, turns round, looks the other way, and gives up.
     loop: [700, 350, 200, 550, 200, 650, 260, 450, 650, 300, 900, 550],
   },
@@ -167,6 +173,8 @@ export const EGGS: Egg[] = [
   },
   // This one runs away from the photo of the home page, see Thief.tsx.
   { key: "photo", pose: "run" },
+  // This one is only a reflection, see features/LostAndFound.
+  { key: "mirror", pose: "sit" },
 ]
 
 /** In the pictures of heads, the paws hang below the wall by this much. */

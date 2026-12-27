@@ -6,12 +6,28 @@ import LanguageSwitcher from "@/components/LanguageSwitcher"
 import Logo from "@/components/Logo"
 import { Counter } from "@/features/EasterEggs"
 import useNavigation, { getSection } from "@/hooks/useNavigation"
+import { cN } from "@/lib"
 import css from "./header.module.scss"
 
+interface IHeaderProps {
+  /** Without the menu: the page has its own way out. */
+  isBare?: boolean
+}
+
 /** Menu of the block pages, in the colours of the page. */
-export default function Header() {
+export default function Header({ isBare }: IHeaderProps) {
   const menu = useRef<HTMLDialogElement>(null)
   const closeMenu = () => menu.current?.close()
+
+  if (isBare) {
+    return (
+      <header className={cN(css.header, css.bare)}>
+        <Logo className={css.logo} />
+        <Counter className={css.counter} />
+        <Languages className={css.edge} />
+      </header>
+    )
+  }
 
   return (
     <header className={css.header}>
@@ -21,7 +37,7 @@ export default function Header() {
         <Links />
       </nav>
       <Counter className={css.counter} />
-      <Languages className={css.languages} />
+      <Languages className={cN(css.languages, css.edge)} />
 
       <button
         type="button"

@@ -73,3 +73,10 @@
     }
   }
 }
+
+.over {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 6;
+  background: none;
+}

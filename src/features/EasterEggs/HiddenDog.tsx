@@ -4,7 +4,7 @@ import {
   useIsPresent,
   useReducedMotion,
 } from "framer-motion"
-import { useEffect, useState } from "react"
+import { type CSSProperties, useEffect, useState } from "react"
 import { useIsomorphicLayoutEffect } from "usehooks-ts"
 
 import css from "./easterEggs.module.scss"
@@ -38,6 +38,13 @@ const MIN_CROSSING = 2
 /** Width of the ball, with its cream edge, for a dog of 1. */
 const BALL = 0.14
 
+/** Up from behind the edge, then down onto it: in step with the styles. */
+const HOP = {
+  duration: 0.62,
+  times: [0, 0.62, 1],
+  ease: ["easeOut", "easeIn"],
+}
+
 /** A dog out of its hiding place, waiting to be clicked. */
 export default function HiddenDog({
   egg,
@@ -45,7 +52,13 @@ export default function HiddenDog({
   onCatch,
   onEscape,
 }: IHiddenDogProps) {
-  const [box, setBox] = useState<{ left: number; top: number; size: number }>()
+  const [box, setBox] = useState<{
+    left: number
+    top: number
+    size: number
+    /** How far below the edge it jumps from it lands. */
+    drop: number
+  }>()
   const isRunning = egg.pose === "run"
   const hasPaws = egg.pose === "head"
   const isStill = useReducedMotion()
@@ -90,9 +103,11 @@ export default function HiddenDog({
       const centre = anchor ? anchor.left + anchor.width / 2 : innerWidth / 2
       // The line the dog stands on, or hides behind.
       const line = anchor ? anchor.top : innerHeight
+      const drop = egg.hops && anchor ? anchor.height : 0
 
       setBox({
         size,
+        drop,
         left: Math.max(
           MARGIN,
           Math.min(innerWidth - size - MARGIN, centre - size / 2)
@@ -102,9 +117,8 @@ export default function HiddenDog({
           Math.max(MARGIN, Math.min(innerHeight, line) - size) +
           (hasPaws
             ? size * PAWS
-            : anchor && egg.pose === "sit"
-              ? size * SEAT
-              : 0),
+            : drop ||
+              (anchor && egg.pose === "sit" ? size * SEAT : 0)),
       })
     }
 
@@ -116,10 +130,11 @@ export default function HiddenDog({
       window.removeEventListener("resize", place)
       window.removeEventListener("scroll", place, { capture: true })
     }
-  }, [egg.anchor, hasPaws])
+  }, [egg, hasPaws])
 
   if (!box) return null
-  const { size, left, top } = box
+  const { size, left, top, drop } = box
+  const hops = drop > 0 && !isStill
   const hidden = isRunning ? { x: -left - size } : { y: size }
   // The ball and the dog go at the same speed: it never catches up with it.
   const distance = window.innerWidth + size
@@ -146,7 +161,9 @@ export default function HiddenDog({
       <div
         className={css.hidingPlace}
         data-pose={egg.pose}
+        data-hops={hops || undefined}
         style={{
+          "--drop": `${drop}px`,
           left,
           top,
           width: size,
@@ -158,8 +175,9 @@ export default function HiddenDog({
             peeps && index === 0 && !isCaught
               ? `inset(0 0 ${PAWS * 100}%)`
               : undefined,
-        }}
+        } as CSSProperties}
       >
+        {hops && !isCaught && <span className={css.shade} />}
         <m.button
           type="button"
           aria-label={label}
@@ -173,7 +191,7 @@ export default function HiddenDog({
               : walks
                 ? getX(index + 1) * size - left
                 : 0,
-            y: 0,
+            y: hops ? [size, -0.26 * size, 0] : 0,
           }}
           onAnimationComplete={() => crosses && isPresent && onEscape()}
           exit={exit}
@@ -184,7 +202,9 @@ export default function HiddenDog({
                 ? { duration: step.ms / 1000, ease: "linear" }
                 : isRunning
                   ? { duration: 1.4, delay: 0.3, ease: "easeOut" }
-                  : { duration: 0.45, ease: "easeOut" }
+                  : hops
+                    ? HOP
+                    : { duration: 0.45, ease: "easeOut" }
           }
         >
           {crosses ? (
