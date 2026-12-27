@@ -71,7 +71,7 @@ const stay = (line: Step["line"], frame: number, ms: number): Step => ({
 export const EGGS: Egg[] = [
   { key: "ball", pose: "run", gallops: true },
   {
-    key: "languages",
+    key: "legal",
     pose: "head",
     loop: [
       // She peeps out, meets the visitor's eyes, blushes and hides.

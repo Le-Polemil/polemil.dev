@@ -1,6 +1,10 @@
 import { type CSSProperties, useEffect, useRef, useState } from "react"
 
+import { useEventCallback } from "usehooks-ts"
+
 import { type Pages } from "@/content/types"
+import { useEasterEggs } from "@/features/EasterEggs"
+import { loadPicture } from "@/features/EasterEggs/eggs"
 import { AUTHOR } from "@/lib"
 import { ARROW_PATH } from "@/lib/popArrow"
 import { hasRefused, isRefusedByBrowser, setRefused } from "@/lib/visits"
@@ -35,7 +39,17 @@ export default function Legal({ page }: { page: Pages["legal"] }) {
   const ink = useRef<HTMLDivElement>(null)
   const him = useRef<HTMLDivElement>(null)
 
+  const { isFound, reveal } = useEasterEggs()
+  const isDogFound = isFound("legal")
+  // The shy dog felt safe down there: nobody reads this page to the end.
+  const onEnd = useEventCallback(() => reveal("legal"))
+
   useEffect(() => setStatus(getStatus()), [])
+
+  // Her first drawings are shown only once: they must be there in time.
+  useEffect(() => {
+    if (!isDogFound) void loadPicture("legal-loop")
+  }, [isDogFound])
 
   useEffect(
     () =>
@@ -43,8 +57,9 @@ export default function Legal({ page }: { page: Pages["legal"] }) {
         sheet: sheet.current!,
         ink: ink.current!,
         him: him.current!,
+        onEnd,
       }),
-    [page]
+    [page, onEnd]
   )
 
   function toggle() {
