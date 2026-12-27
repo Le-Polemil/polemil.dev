@@ -2,10 +2,11 @@ title: Mes compétences
 heading: Mes compétences, de la plus utilisée à la moins utilisée
 previous: Compétence précédente
 next: Compétence suivante
-# Le premier cran de la roue. Les outils viennent de workflow.yml.
+# Le premier cran de la roue : les outils de workflow.yml. Les projets faits avec l'IA,
+# par leur nom de fichier dans content/projects ; les cinq premiers sont écrits.
+# `zozios` compte aussi chacune de ses applications.
 ai:
-  name: L'IA
-  text: J'écris le brief, elle code, je relis.
+  projects: [unaya, panneaupocket, rix, zozios, gemstone, foodemotion, cv3, boardgame, bhuumi, krowns]
 # Le dernier cran : les compétences qu'aucun projet ne cite.
 rest:
   name: Le reste

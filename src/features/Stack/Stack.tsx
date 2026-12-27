@@ -6,6 +6,7 @@ import { useEasterEggs } from "@/features/EasterEggs"
 import css from "./stack.module.scss"
 import useDizziness from "./useDizziness"
 import useWheel from "./useWheel"
+import Ticks from "./Ticks"
 
 interface IStackProps {
   page: Pages["stack"]
@@ -73,15 +74,10 @@ export default function Stack({ page, items }: IStackProps) {
           ))}
         </svg>
         <div className={css.hub}>
-          {"text" in hub ? (
-            <p>{hub.text}</p>
-          ) : (
-            <>
-              <strong>{hub.count}</strong>
-              <span>{hub.label}</span>
-            </>
-          )}
+          <strong>{hub.count}</strong>
+          <span>{hub.label}</span>
         </div>
+        <Ticks count={items.length} current={current} onPick={turnTo} />
       </div>
 
       <ul className={css.names}>
@@ -105,7 +101,7 @@ export default function Stack({ page, items }: IStackProps) {
       </p>
 
       <p className="sr-only" aria-live="polite">
-        {name}, {"text" in hub ? hub.text : `${hub.count} ${hub.label}`}
+        {name}, {hub.count} {hub.label}
       </p>
 
       <div className={css.arrows}>
