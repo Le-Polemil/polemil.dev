@@ -51,6 +51,13 @@
   }
 }
 
+@keyframes halo {
+  to {
+    // Eight widths, of the seven that stick out.
+    background-position-x: calc(800% / 7);
+  }
+}
+
 @keyframes tilt {
   0%,
   60%,
@@ -121,9 +128,54 @@
   }
 }
 
+// Ten frames side by side.
+.smoke {
+  position: absolute;
+  background: url("/images/dogs/smoke.webp") 0 0 / 1000% 100%;
+}
+
 .loop {
   display: block;
   height: 100%;
+}
+
+.halo {
+  position: absolute;
+  top: 3%;
+  left: 55%;
+  width: 38.7%;
+  aspect-ratio: 260 / 116;
+  background: url("/images/dogs/dizzy-halo.webp") 0 0 / 800% 100%;
+  pointer-events: none;
+  // Always a little late on the head.
+  transition: translate 0.18s ease-out;
+
+  @include motion {
+    // A third of a turn: each star takes the place of the next one.
+    animation: halo 0.56s steps(8) infinite;
+  }
+
+  &[data-low] {
+    translate: 8% 85%;
+  }
+}
+
+// Beside her paws in the drawings of the rainbow; 1em is the width of the dog.
+.puddle {
+  position: fixed;
+  bottom: 0;
+  z-index: 60;
+  width: 0.35em;
+  height: 0.15em;
+  margin-left: 0.75em;
+  background: url("/images/dogs/puddle.webp") 0 0 / 100% 100%;
+  pointer-events: none;
+  transition: scale 0.8s ease-in;
+  transform-origin: 50% 80%;
+
+  &[data-dry] {
+    scale: 0;
+  }
 }
 
 .thief {
@@ -249,22 +301,18 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
     @media (min-width: 768px) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
 
   li {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding: 1rem;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
     background: #e7e5e4;
-    font-size: 0.875rem;
-    line-height: 1.4;
 
     img {
-      width: 5rem;
-      height: 5rem;
+      width: 72%;
       // Only its shadow, until it is caught.
       filter: brightness(0);
       opacity: 0.15;
@@ -278,12 +326,6 @@
         opacity: 1;
       }
     }
-  }
-
-  strong {
-    font-family: RubikBold;
-    font-size: 1rem;
-    font-weight: 400;
   }
 }
 

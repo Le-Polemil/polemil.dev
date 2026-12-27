@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Piste 4 — Mur d&#x27;images · Tabs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="ds/polemil-dev/fonts.css">
+<style>body{margin:0}
+.p4-t{color:#292524;text-decoration:none}
+.p4-t:hover .p4-n{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid #292524;outline-offset:4px}
+.p4-inv:focus-visible{outline-color:#fafaf9;outline-offset:-7px}</style>
+</helmet>
+<div data-nav='{"/": {"prop": "href-home", "label": "Profil"}, "/stack": {"prop": "href-stack", "label": "Compétences"}, "/timeline": {"prop": "href-timeline", "label": "Exp. Pros"}, "/projects": {"prop": "href-projects", "label": "Projets"}, "/contact": {"prop": "href-contact", "label": "Me contacter par mail"}}' style="{{ rootStyle }}">
+<sc-if value="{{ desk }}" hint-placeholder-val="{{ true }}"><div style="display:flex;align-items:center;justify-content:space-between;width:100%"><nav aria-label="Navigation principale"><ul style="display:flex;gap:48px;margin:0;padding:0;list-style:none"><li><a class="p4-t" href="{{ hrefHome }}" style="box-sizing:border-box;display:flex;align-items:center;height:44px;font-size:18px;line-height:24px;font-family:var(--font-rubikreg)"><span class="p4-n" style="padding-bottom:2px;border-bottom:4px solid transparent">Profil</span></a></li><li><a class="p4-t" href="{{ hrefStack }}" style="box-sizing:border-box;display:flex;align-items:center;height:44px;font-size:18px;line-height:24px;font-family:var(--font-rubikreg)"><span class="p4-n" style="padding-bottom:2px;border-bottom:4px solid transparent">Compétences</span></a></li><li><a class="p4-t" href="{{ hrefTimeline }}" style="box-sizing:border-box;display:flex;align-items:center;height:44px;font-size:18px;line-height:24px;font-family:var(--font-rubikreg)"><span class="p4-n" style="padding-bottom:2px;border-bottom:4px solid transparent">Exp. Pros</span></a></li><li><a class="p4-t" href="{{ hrefProjects }}" aria-current="page" style="box-sizing:border-box;display:flex;align-items:center;height:44px;font-size:18px;line-height:24px;font-family:var(--font-rubikbold)"><span class="p4-n" style="padding-bottom:2px;border-bottom:4px solid #292524">Projets</span></a></li></ul></nav><ul aria-label="Langue" style="display:flex;margin:0;padding:0;list-style:none"><li><button type="button" lang="fr" aria-label="FR, Français" aria-pressed="true" style="min-width:44px;height:44px;padding:0 4px;border:0;background:transparent;color:#292524;font-size:16px;line-height:24px;cursor:pointer;font-family:var(--font-rubikbold)"><span style="border-bottom:3px solid #292524">FR</span></button></li><li><button type="button" lang="en" aria-label="EN, English" aria-pressed="false" style="min-width:44px;height:44px;padding:0 4px;border:0;background:transparent;color:#292524;font-size:16px;line-height:24px;cursor:pointer;font-family:var(--font-rubikreg)"><span style="border-bottom:3px solid transparent">EN</span></button></li><li><button type="button" lang="ru" aria-label="RU, Русский" aria-pressed="false" style="min-width:44px;height:44px;padding:0 4px;border:0;background:transparent;color:#292524;font-size:16px;line-height:24px;cursor:pointer;font-family:var(--font-rubikreg)"><span style="border-bottom:3px solid transparent">RU</span></button></li></ul></div></sc-if>
+<sc-if value="{{ top }}" hint-placeholder-val="{{ true }}"><div style="{{ topBox }}"><div style="display:flex;align-items:center;justify-content:flex-end;gap:4px"><ul aria-label="Langue" style="display:flex;margin:0;padding:0;list-style:none"><li><button type="button" lang="fr" aria-label="FR, Français" aria-pressed="true" style="min-width:44px;height:44px;padding:0 4px;border:0;background:transparent;color:#292524;font-size:16px;line-height:24px;cursor:pointer;font-family:var(--font-rubikbold)"><span style="border-bottom:3px solid #292524">FR</span></button></li><li><button type="button" lang="en" aria-label="EN, English" aria-pressed="false" style="min-width:44px;height:44px;padding:0 4px;border:0;background:transparent;color:#292524;font-size:16px;line-height:24px;cursor:pointer;font-family:var(--font-rubikreg)"><span style="border-bottom:3px solid transparent">EN</span></button></li><li><button type="button" lang="ru" aria-label="RU, Русский" aria-pressed="false" style="min-width:44px;height:44px;padding:0 4px;border:0;background:transparent;color:#292524;font-size:16px;line-height:24px;cursor:pointer;font-family:var(--font-rubikreg)"><span style="border-bottom:3px solid transparent">RU</span></button></li></ul><a href="{{ hrefContact }}" aria-label="Me contacter par mail" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#292524"><svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true"><path d="M0 0h28v3L14 12 0 3zM0 6.5l14 9 14-9V22H0z" fill="currentColor"></path></svg></a></div></div></sc-if>
+<sc-if value="{{ bot }}" hint-placeholder-val="{{ true }}"><div style="{{ botBox }}"><nav aria-label="Navigation principale" style="background:#292524"><ul style="display:flex;margin:0;padding:0;list-style:none"><li style="flex:70 1 0%"><a class="p4-inv" href="{{ hrefHome }}" style="box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:64px;font-size:15px;line-height:20px;text-decoration:none;color:#fafaf9;font-family:var(--font-rubikreg)">Profil</a></li><li style="flex:112 1 0%"><a class="p4-inv" href="{{ hrefStack }}" style="box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:64px;font-size:15px;line-height:20px;text-decoration:none;color:#fafaf9;font-family:var(--font-rubikreg)">Compétences</a></li><li style="flex:92 1 0%"><a class="p4-inv" href="{{ hrefTimeline }}" style="box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:64px;font-size:15px;line-height:20px;text-decoration:none;color:#fafaf9;font-family:var(--font-rubikreg)">Exp. Pros</a></li><li style="flex:92 1 0%"><a class="p4-cur" href="{{ hrefProjects }}" aria-current="page" style="box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:64px;font-size:15px;line-height:20px;text-decoration:none;background:var(--color-greenish-400);color:#292524;border:4px solid #292524;outline-offset:-10px;font-family:var(--font-rubikbold)">Projets</a></li></ul></nav></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"bare": {"editor": null, "default": false}, "device": {"editor": "enum", "options": ["desktop", "mobile"], "default": "desktop"}, "part": {"editor": null, "default": "onglets"}, "hrefHome": {"editor": null}, "hrefStack": {"editor": null}, "hrefTimeline": {"editor": null}, "hrefProjects": {"editor": null}, "hrefContact": {"editor": null}, "$preview": {"width": 1440, "height": 300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const bare = p.bare === true;
+    const mobile = p.device === 'mobile';
+    const top = p.part === 'langues';
+    return {
+      desk: !mobile, top: mobile && (!bare || top), bot: mobile && (!bare || !top),
+      topBox: bare ? {} : { boxSizing: 'border-box', width: '390px', padding: '0 16px' },
+      botBox: bare ? {} : { width: '390px', marginTop: '40px' },
+      hrefHome: p.hrefHome ?? '#', hrefStack: p.hrefStack ?? '#', hrefTimeline: p.hrefTimeline ?? '#',
+      hrefProjects: p.hrefProjects ?? 'ProjectsP4ProjectsDesktop.dc.html', hrefContact: p.hrefContact ?? '#',
+      rootStyle: bare ? { width: '100%', color: '#292524' } : { boxSizing: 'border-box', width: '1440px', minHeight: '300px', padding: '40px', background: 'var(--color-greenish-400)', color: '#292524' }
+    };
+  }
+}
+</script>
+</body>
+</html>

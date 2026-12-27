@@ -142,38 +142,6 @@
   }
 }
 
-@keyframes bounceIn {
-  0% {
-    transform: translate(3.6vw, -15rem);
-    opacity: 0;
-  }
-  15% {
-    transform: translate(3vw, 0);
-    opacity: 1;
-  }
-  30% {
-    transform: translate(2.4vw, -1.5rem);
-  }
-  45% {
-    transform: translate(1.8vw, 0);
-  }
-  60% {
-    transform: translate(1.2vw, -0.5rem);
-  }
-  80% {
-    transform: translate(0.6vw, 0);
-  }
-  100% {
-    transform: translate(0, 0);
-    opacity: 1;
-  }
-}
-.bounce-in {
-  opacity: 0;
-  transform: translate(3.6vw, -15rem);
-  animation: bounceIn 0.65s ease-out forwards;
-}
-
 @keyframes fadeAndSlideFromTop {
 }
 
