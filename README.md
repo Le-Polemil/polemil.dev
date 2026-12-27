@@ -16,6 +16,7 @@ The site is split into distinct, color-coded sections that you navigate through 
 - **Hobbies** — a circular carousel of the things I enjoy outside of code (worldbuilding, writing, music, drawing, cooking...)
 - **Contact** — a form to reach me directly
 - **Legal notice** (`/legal`, linked from Contact) — publisher, host, what is counted, and a button to refuse it
+- **Error pages** (404 and 500) — a lost property office: the objects on the shelves lead to the other pages, and its shutter is down when the site is broken
 
 Every page has its own personality — background color, layout, and animations.
 

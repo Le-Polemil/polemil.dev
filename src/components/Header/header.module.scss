@@ -24,6 +24,26 @@
   }
 }
 
+.bare {
+  @include mobile {
+    height: u(56px);
+    padding-block: 0;
+
+    // Room for the languages, and for the counter once a dog is caught.
+    .logo {
+      font-size: min(2.25rem, 8.5vw);
+    }
+    .counter {
+      margin-right: 0.25rem;
+    }
+
+    .link {
+      min-width: 2.75rem;
+      text-align: center;
+    }
+  }
+}
+
 .logo {
   padding-block: 0.375rem;
   font-size: 2.25rem;
@@ -44,7 +64,7 @@
   gap: u(32px);
 }
 
-.languages {
+.edge {
   // Lines up the last letter with the edge of the content.
   margin-right: -0.375rem;
 }

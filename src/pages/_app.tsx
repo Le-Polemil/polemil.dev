@@ -42,6 +42,7 @@ import "@/features/Contact/Helper/helper.module.scss"
 import "@/features/EasterEggs/easterEggs.module.scss"
 import "@/features/Experience/experience.module.scss"
 import "@/features/Legal/legal.module.scss"
+import "@/features/LostAndFound/lostAndFound.module.scss"
 import "@/features/Profile/profile.module.scss"
 import "@/features/Projects/projects.module.scss"
 import "@/features/Stack/stack.module.scss"
@@ -53,6 +54,10 @@ type AppPageProps = IPageProps & {
   site?: Site
   easterEggs?: EasterEggsTexts
 }
+
+/** These have no address of their own. */
+const isErrorPage = (pathname: string) =>
+  pathname === "/404" || pathname === "/500"
 
 const getUrl = (locale: string, pathname: string) =>
   SITE_URL + (locale === DEFAULT_LOCALE ? "" : `/${locale}`) + pathname
@@ -78,7 +83,7 @@ function MyApp({ Component, pageProps, router }: AppPropsWithHeader) {
         <meta name="keywords" content={site?.keywords} />
 
         {/* La même page dans les autres langues */}
-        {pathname !== "/404" &&
+        {!isErrorPage(pathname) &&
           LOCALES.map((lang: Locale) => (
             <link
               key={lang}
