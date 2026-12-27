@@ -31,6 +31,8 @@ export interface Egg {
    * how long each one stays, in milliseconds.
    */
   loop?: number[]
+  /** The frame each time of `loop` shows, when they are not played in order. */
+  frames?: number[]
   /**
    * Comes in on foot from the left and repeats this walk, until it reaches the
    * first third of the window. See route.ts.
@@ -131,8 +133,15 @@ export const EGGS: Egg[] = [
     key: "bark",
     pose: "head",
     anchor: "bark",
-    // Two short barks, then she wonders why she bothered.
-    loop: [600, 190, 140, 140, 140, 350, 900, 700],
+    // Two short barks, then she wonders why she bothered. Her mouth goes
+    // through 6 before and after 5, where it is wide open.
+    // prettier-ignore
+    frames: [0, 1, 2, 3, 6, 5, 6, 3, 2, 3, 6, 5, 6, 4, 8, 9, 10, 11],
+    // prettier-ignore
+    loop: [
+      600, 110, 200, 45, 45, 110, 55, 55, 110, 45, 45, 110, 60, 70, 150, 300,
+      900, 700,
+    ],
   },
   {
     key: "lost",

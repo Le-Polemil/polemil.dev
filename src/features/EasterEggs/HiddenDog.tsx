@@ -193,8 +193,8 @@ export default function HiddenDog({
           ) : egg.loop ? (
             <Drawing
               name={`${egg.key}-loop`}
-              frame={index}
-              count={egg.loop.length}
+              frame={egg.frames?.[index] ?? index}
+              count={egg.frames ? Math.max(...egg.frames) + 1 : egg.loop.length}
             />
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
