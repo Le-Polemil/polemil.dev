@@ -137,6 +137,8 @@ export default function useWheel(
     let drag: { y: number; from: number; isMoving: boolean } | null = null
     function onPointerDown(event: PointerEvent) {
       if (event.button) return
+      const isOnTicks = (event.target as Element).closest("[data-ticks]")
+      if (isOnTicks && event.pointerType !== "touch") return // see Ticks
       drag = { y: event.clientY, from: position, isMoving: false }
     }
     function onPointerMove(event: PointerEvent) {

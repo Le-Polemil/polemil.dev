@@ -60,8 +60,8 @@
   place-items: center;
   width: calc(2 * var(--radius));
   height: calc(2 * var(--radius));
-  // Centres the text between the edge of the screen and the curve.
-  padding: 0 calc(var(--radius) * 0.025) 0 calc(var(--radius) - var(--x));
+  // Centres the text between the edge of the screen and the ticks.
+  padding: 0 calc(var(--radius) * 0.11) 0 calc(var(--radius) - var(--x));
   border-radius: 50%;
   background: #1c1917;
   color: #fafaf9;
@@ -79,7 +79,7 @@
   strong {
     display: block;
     font-family: Archivo;
-    font-size: calc(var(--radius) * 0.6);
+    font-size: calc(var(--radius) * 0.56);
     font-weight: 400;
     line-height: 0.9;
   }
@@ -91,6 +91,43 @@
     font-family: RubikBold;
     font-size: max(1rem, calc(var(--radius) * 0.12));
     line-height: 1.3;
+  }
+}
+
+// `opacity` on a tick is the fade at both ends, set by Ticks.
+.ticks {
+  position: absolute;
+  inset: 0;
+  // Only the ticks: the svg covers the whole disc.
+  pointer-events: none;
+
+  line {
+    stroke: currentColor;
+    stroke-width: 2px;
+    stroke-opacity: 0.35;
+    vector-effect: non-scaling-stroke;
+    transition: stroke-opacity 0.15s;
+
+    @include desktop {
+      stroke-width: 4px;
+    }
+
+    &[data-current] {
+      stroke-opacity: 1;
+      opacity: 1;
+    }
+  }
+
+  &:hover line:not([data-current]) {
+    stroke-opacity: 0.55;
+  }
+
+  path {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 18;
+    pointer-events: stroke;
+    cursor: pointer;
   }
 }
 
