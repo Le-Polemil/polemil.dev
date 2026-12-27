@@ -62,7 +62,7 @@ export default function HiddenDog({
   // It stops as soon as it is caught.
   const index = useFrames(
     route?.steps.map(({ ms }) => ms) ?? egg.loop,
-    route?.loopFrom,
+    route?.loopFrom ?? egg.loopFrom,
     isCaught || !!isStill
   )
   const step = route?.steps[index]
@@ -193,7 +193,11 @@ export default function HiddenDog({
           ) : egg.loop ? (
             <Drawing
               name={`${egg.key}-loop`}
-              frame={egg.frames?.[index] ?? index}
+              frame={
+                isStill && egg.loopFrom
+                  ? egg.loopFrom
+                  : (egg.frames?.[index] ?? index)
+              }
               count={egg.frames ? Math.max(...egg.frames) + 1 : egg.loop.length}
             />
           ) : (

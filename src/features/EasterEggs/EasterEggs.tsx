@@ -17,7 +17,7 @@ import { type EasterEggsTexts, type EggKey } from "@/content/types"
 import Collection from "./Collection"
 import HiddenDog from "./HiddenDog"
 import Thief from "./Thief"
-import { EGGS } from "./eggs"
+import { EGGS, loadPicture } from "./eggs"
 
 interface IEasterEggsContext {
   found: EggKey[]
@@ -102,6 +102,9 @@ export default function EasterEggs({ texts, children }: IEasterEggsProps) {
   const spoken = useRef(new Set<string>())
   useEffect(() => {
     if (locale) spoken.current.add(locale)
+    // She must be there from her first drawing, which is shown only once.
+    if (spoken.current.size === LOCALES.length - 1)
+      void loadPicture("languages-loop")
     if (spoken.current.size < LOCALES.length) return
     spoken.current = new Set()
     reveal("languages")
