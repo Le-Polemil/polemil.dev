@@ -1,0 +1,416 @@
+{
+  "canvas": "https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1",
+  "kind": "pages",
+  "page_id": "pages",
+  "publishes": [
+    {
+      "at": "2026-12-22T13:33:10Z",
+      "by": "studio:init",
+      "version": "1797946379-f812"
+    }
+  ],
+  "router": "next-pages",
+  "routes": [
+    {
+      "canvas_page": "pages",
+      "deps": {
+        "src/animations/pageContainer.ts": "30e36351a18e195dbdbafe931e822ca92bf96ac82b694fd16532e626e65986ba",
+        "src/components/DashBorder/DashBorder.tsx": "d6f939da4e3fc2cdd30cec74b02745107d7b17ffecf4ad55f0efac39bc6e27e1",
+        "src/components/PageTitle/PageTitle.tsx": "1f283c4436031f7cb67a4c03f41279e167c90bbbe7d9948289fb00adc197a8a2",
+        "src/components/PageTitle/index.ts": "bb1cb30d66a0b89970ffe28238ef4af3d73ddbccd07b459e937fdeb6ecd2d166",
+        "src/components/PageTransition/PageTransition.tsx": "031d101944042e97900a79d3e907d13d615ca3da0bb5fe722509a1cdd31fb3b8",
+        "src/components/PageTransition/index.ts": "603a9e3efa8b031df68a800264b4aec2c445475a08d3678bd65b4a1cfbf425a6",
+        "src/components/TextWithTooltip/TextWithTooltip.tsx": "c3fa0adc427e86db8b5216b92bb3aca9f2932632bc4f67a181ad8e2b792a53c3",
+        "src/components/TextWithTooltip/index.ts": "73b27e15aedb22b559bf6c76358737a3b5917dd562faba8081a05bb17c106d93",
+        "src/components/Title/Title.tsx": "628ac820cd188cdf6ed60ccac4c698f9e655f12206e15c04757ed6f81df94b61",
+        "src/components/Title/index.tsx": "1d8758a35040844afe169919a2e4bb7511773b98c14390d655d5701bcdc3fbe4",
+        "src/components/svg/FranceFlag/FranceFlag.tsx": "8ea3f54640da490e47404764c645ade7f476f122393f4dd30cf31c69f2bb1b9b",
+        "src/components/svg/FranceFlag/index.ts": "e976e058f3d53a4c74e6a69ab569e5a0df55e62519580c263e4efedf6a321eec",
+        "src/components/svg/Github/Github.tsx": "eab53652a316b5112c519a61508ba31938a6814825936ea0c5064e2146b78c1a",
+        "src/components/svg/Github/index.ts": "dfcf185d31ba7f3afcd7ada7d01efac0f1a1e8669748cfda7fa637d688911bcf",
+        "src/components/svg/GreatBritainFlag/GreatBritainFlag.tsx": "19861cbdf099cf2c838991fc82694faa43b0b498d86c38947ad9be2d41aa48f7",
+        "src/components/svg/GreatBritainFlag/index.ts": "1a0696d731ccf2c61eb367153e53f7a1c761e6b53ddb31a4ac06f22a5c121d4b",
+        "src/components/svg/Linkedin/Linkedin.tsx": "c2cb10df32f19c6d48e86df65b00876ab732efe7ca6dce062fc146f85d14f7dd",
+        "src/components/svg/Linkedin/index.ts": "b123cc9d1916398a0f8c958d967570458a41fce02ada37627ee5649278a28ea2",
+        "src/components/svg/RussiaFlag/RussiaFlag.tsx": "f8e14e769182ba699f56c67bcaef43a61e5cc0de46619646e551cd81e13137ac",
+        "src/components/svg/RussiaFlag/index.ts": "c9a5826ecfffa68ef0ef586f8618940c9d4aac28a265cbb26c742577b1c6709d",
+        "src/components/svg/ZigZagArrow/index.tsx": "4f90db00351f17b1e5c59102b662aedc2f3e752b1a64488b63a11b166c7482fd",
+        "src/components/svg/index.ts": "4cf77e48f149a45d0732c55e23454a7c2de5f6c2e6d683ccfc611a1e1b7d0efe",
+        "src/constants/index.ts": "5779d6f016fe488598793956083ae38ae8fa3819f687b4d7ae22af01d6be6cf1",
+        "src/features/Profile/ContactMe/ContactMe.tsx": "a712aacc0856ce8de3939756e421aed6614f4fea05a089254cfcb1defec17849",
+        "src/features/Profile/ContactMe/index.ts": "eaf734a253540a20bac8d2001506680421aa69ed3f2d0e7b08e6ad1565b3c493",
+        "src/features/Profile/Digest/Digest.tsx": "a780b6233581ca2e3bbd51edec35015554c218a31ecc80d661b67acb69d555f8",
+        "src/features/Profile/Digest/index.ts": "0789a2c8d62c11837547e38c97466a79113d110eac1471907ac9ff2bc251f728",
+        "src/features/Profile/Languages/Languages.tsx": "cb059ba89a82fb891768dc02c0a1e31e1c245fbfe7fcaa78389ff9379989e451",
+        "src/features/Profile/Languages/index.ts": "e50a9d1536363f1d0b79dc5baf99e9760caa7a77463074115d5f011402f1848f",
+        "src/features/Profile/Links/Links.tsx": "1bac95cc98113f37b45ded6d54ba2afbd2602b56595763466038d1064309ca67",
+        "src/features/Profile/Links/index.ts": "7e2e484c44f82af70a5d2fedb571f010019afe42458815337e7305e66c25a1fb",
+        "src/features/Profile/Picture/Picture.tsx": "c04568e5ba85de3db1a3a8f20a53475857a5478ede13260230c51a916a386117",
+        "src/features/Profile/Picture/index.ts": "36dc2fbc9420d1f80c79d1c34a46edc48dfa3b09976428ca3bbb1e95f665e2a2",
+        "src/features/Profile/Stacks/Other.tsx": "ce00238fd17fb31bda9a9dc2c5ec30d27639366903394328a02426ccf454da0a",
+        "src/features/Profile/Stacks/Prefered.tsx": "048d21045b2f194c3673164947d9d0148aa60c9ab9924c1d0112568504e96c19",
+        "src/features/Profile/Stacks/index.ts": "5ab22fb36a40325018fafffd33dba1e15c5fa373cc00ecd50c208571cf0bb1c7",
+        "src/features/Profile/Stats/Stat.tsx": "0b08749810f8d785d7c5db74a394a72cee961114fce12433f00412ab53b4ed1b",
+        "src/features/Profile/Stats/Stats.tsx": "de966251fcd56be32d600b11da9f189e8c665b851272d1b67406013c427a66e8",
+        "src/features/Profile/Stats/index.ts": "285a3bc869737cf9fcf3bdbd8a4f34fe5d92ce313e395974168354b33b57064e",
+        "src/features/Profile/index.ts": "0063cad0278c4235a2c7e3a536773b7b51b86dc1c671b238e98ef77254cde1f6",
+        "src/hooks/useAnimatePageProps.ts": "717046343ca285fba22afe765bc2418df17b3c4474fd3b90c0b14e6ba21ae5b0",
+        "src/lib/SSP.ts": "40c3d519af822b32390b469b6f941b2ca205e8044536122fbd7968332203951c",
+        "src/lib/classNames.ts": "6d45add32f4f8a64e1e4dd4b292bba5fcd697ff83f23729c368928e966eccc4d",
+        "src/lib/config.ts": "71d7b53e13f20162f88db73c58c5d80919bed99c325fe71eb86b13599097a86c",
+        "src/lib/diff.ts": "1f852186721e112c5700845655074f7b41d5bc95fd293d85765568f55b1a3260",
+        "src/lib/index.ts": "235bad8352c6af2a1323491075060600ad2675d277900e84804502afa324dd2d",
+        "src/queries/tabs.ts": "4932af8e606cf99449a2f62256416830525a7e820715ca1db5082a59d23e6ae6",
+        "src/types/index.ts": "62dc01c682fa9d324466be597243941e411f92febe8e112df8d860754303b474"
+      },
+      "history": [
+        {
+          "at": "2026-12-22T13:08:04Z",
+          "by": "init",
+          "note": "registered from the router",
+          "status": "missing"
+        },
+        {
+          "at": "2026-12-22T13:30:54Z",
+          "by": "studio:init",
+          "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+          "reference": "Profile.dc.html",
+          "status": "current"
+        }
+      ],
+      "name": "Profile",
+      "reference": "Profile.dc.html",
+      "route": "/",
+      "source": "src/pages/index.tsx",
+      "source_sha256": "35059deceda4aac4c1eda0bf0068812a3cec6a07a727bcbabd35ba63bc27d547",
+      "status": "current",
+      "variants": [
+        "ProfileMobile.dc.html"
+      ],
+      "verified_commit": "68d714028cfa32d10ff843531a49aa3f563e8198"
+    },
+    {
+      "canvas_page": "pages",
+      "deps": {
+        "src/animations/pageContainer.ts": "30e36351a18e195dbdbafe931e822ca92bf96ac82b694fd16532e626e65986ba",
+        "src/components/PageTitle/PageTitle.tsx": "1f283c4436031f7cb67a4c03f41279e167c90bbbe7d9948289fb00adc197a8a2",
+        "src/components/PageTitle/index.ts": "bb1cb30d66a0b89970ffe28238ef4af3d73ddbccd07b459e937fdeb6ecd2d166",
+        "src/components/PageTransition/PageTransition.tsx": "031d101944042e97900a79d3e907d13d615ca3da0bb5fe722509a1cdd31fb3b8",
+        "src/components/PageTransition/index.ts": "603a9e3efa8b031df68a800264b4aec2c445475a08d3678bd65b4a1cfbf425a6",
+        "src/components/Title/Title.tsx": "628ac820cd188cdf6ed60ccac4c698f9e655f12206e15c04757ed6f81df94b61",
+        "src/components/Title/index.tsx": "1d8758a35040844afe169919a2e4bb7511773b98c14390d655d5701bcdc3fbe4",
+        "src/constants/index.ts": "5779d6f016fe488598793956083ae38ae8fa3819f687b4d7ae22af01d6be6cf1",
+        "src/hooks/useAnimatePageProps.ts": "717046343ca285fba22afe765bc2418df17b3c4474fd3b90c0b14e6ba21ae5b0",
+        "src/lib/SSP.ts": "40c3d519af822b32390b469b6f941b2ca205e8044536122fbd7968332203951c",
+        "src/lib/classNames.ts": "6d45add32f4f8a64e1e4dd4b292bba5fcd697ff83f23729c368928e966eccc4d",
+        "src/lib/config.ts": "71d7b53e13f20162f88db73c58c5d80919bed99c325fe71eb86b13599097a86c",
+        "src/lib/diff.ts": "1f852186721e112c5700845655074f7b41d5bc95fd293d85765568f55b1a3260",
+        "src/lib/index.ts": "235bad8352c6af2a1323491075060600ad2675d277900e84804502afa324dd2d",
+        "src/queries/tabs.ts": "4932af8e606cf99449a2f62256416830525a7e820715ca1db5082a59d23e6ae6",
+        "src/types/index.ts": "62dc01c682fa9d324466be597243941e411f92febe8e112df8d860754303b474"
+      },
+      "history": [
+        {
+          "at": "2026-12-22T13:08:04Z",
+          "by": "init",
+          "note": "registered from the router",
+          "status": "missing"
+        },
+        {
+          "at": "2026-12-22T13:30:53Z",
+          "by": "studio:init",
+          "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+          "reference": "Error404.dc.html",
+          "status": "current"
+        }
+      ],
+      "name": "Error404",
+      "reference": "Error404.dc.html",
+      "route": "/404",
+      "source": "src/pages/404.tsx",
+      "source_sha256": "51e6ae9e812bbbc813fe956e5fed5eac6d5e0158a6763b0069a1f46c58a5459b",
+      "status": "current",
+      "variants": [
+        "Error404Mobile.dc.html"
+      ],
+      "verified_commit": "68d714028cfa32d10ff843531a49aa3f563e8198"
+    },
+    {
+      "canvas_page": "pages",
+      "deps": {
+        "src/animations/pageContainer.ts": "30e36351a18e195dbdbafe931e822ca92bf96ac82b694fd16532e626e65986ba",
+        "src/components/Button/Button.tsx": "b03094e21007c3aed84b11a388a55253ce8fd7f80f27159919c3786673895e53",
+        "src/components/Button/index.ts": "f3f07ce0b71c7f3e0ff2b752c5ef24ae1ff967353fb9f8da347ba3e55fcc80b2",
+        "src/components/PageTitle/PageTitle.tsx": "1f283c4436031f7cb67a4c03f41279e167c90bbbe7d9948289fb00adc197a8a2",
+        "src/components/PageTitle/index.ts": "bb1cb30d66a0b89970ffe28238ef4af3d73ddbccd07b459e937fdeb6ecd2d166",
+        "src/components/PageTransition/PageTransition.tsx": "031d101944042e97900a79d3e907d13d615ca3da0bb5fe722509a1cdd31fb3b8",
+        "src/components/PageTransition/index.ts": "603a9e3efa8b031df68a800264b4aec2c445475a08d3678bd65b4a1cfbf425a6",
+        "src/components/Title/Title.tsx": "628ac820cd188cdf6ed60ccac4c698f9e655f12206e15c04757ed6f81df94b61",
+        "src/components/Title/index.tsx": "1d8758a35040844afe169919a2e4bb7511773b98c14390d655d5701bcdc3fbe4",
+        "src/components/inputs/InputText/InputText.tsx": "ae4d8f5f45c06094af21ce34fdc9ba176398d994ebdedddac3264d0b187a3d77",
+        "src/components/inputs/InputText/index.ts": "db5ab5a490504615fc6448191a6f65ff20a5a64fe47125ecfe02f6b0e1080de7",
+        "src/components/inputs/TextArea/TextArea.tsx": "7e77bb1c803204c40d94bb5951c0841b756e366160071d4d483d4ce72f9274fc",
+        "src/components/inputs/TextArea/index.ts": "8ba3fbfda0fc4fefc34595d2f33489df9049b8290a474f143300c412982c7134",
+        "src/components/inputs/index.ts": "55d0a99159d7d6b4ba740cc22d15cd9c7a0f5123f55d8a0b5c7cc82524fe5e65",
+        "src/constants/index.ts": "5779d6f016fe488598793956083ae38ae8fa3819f687b4d7ae22af01d6be6cf1",
+        "src/features/Contact/Form/Form.tsx": "e75608d1b4a0aff70c7e278273a8d48e84a6a51f9c159641ea4579ed122c315c",
+        "src/features/Contact/Form/index.ts": "0d099a8aa82504ccee0c5a62b4f5cadffd0647de9d96e9e6c6afbc153350d6b6",
+        "src/features/Contact/index.ts": "c5c575995bd62cd86c99c3fc2d4389108799211cb577994644f2e6f75e1cd0a1",
+        "src/hooks/useAnimatePageProps.ts": "717046343ca285fba22afe765bc2418df17b3c4474fd3b90c0b14e6ba21ae5b0",
+        "src/lib/SSP.ts": "40c3d519af822b32390b469b6f941b2ca205e8044536122fbd7968332203951c",
+        "src/lib/classNames.ts": "6d45add32f4f8a64e1e4dd4b292bba5fcd697ff83f23729c368928e966eccc4d",
+        "src/lib/config.ts": "71d7b53e13f20162f88db73c58c5d80919bed99c325fe71eb86b13599097a86c",
+        "src/lib/diff.ts": "1f852186721e112c5700845655074f7b41d5bc95fd293d85765568f55b1a3260",
+        "src/lib/index.ts": "235bad8352c6af2a1323491075060600ad2675d277900e84804502afa324dd2d",
+        "src/queries/contact.ts": "969ef4fdf22232908a768e9e98a1df591cd5ff456078470f40336cf7a19ed636",
+        "src/queries/tabs.ts": "4932af8e606cf99449a2f62256416830525a7e820715ca1db5082a59d23e6ae6",
+        "src/types/index.ts": "62dc01c682fa9d324466be597243941e411f92febe8e112df8d860754303b474"
+      },
+      "history": [
+        {
+          "at": "2026-12-22T13:08:04Z",
+          "by": "init",
+          "note": "registered from the router",
+          "status": "missing"
+        },
+        {
+          "at": "2026-12-22T13:30:53Z",
+          "by": "studio:init",
+          "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+          "reference": "Contact.dc.html",
+          "status": "current"
+        }
+      ],
+      "name": "Contact",
+      "reference": "Contact.dc.html",
+      "route": "/contact",
+      "source": "src/pages/contact.tsx",
+      "source_sha256": "3eab16d72ccf0ba896a42db2623d0eeb5dfc73fd4fb6ddfa3fd7322d13e82ac1",
+      "status": "current",
+      "variants": [
+        "ContactMobile.dc.html"
+      ],
+      "verified_commit": "68d714028cfa32d10ff843531a49aa3f563e8198"
+    },
+    {
+      "canvas_page": "pages",
+      "deps": {
+        "src/animations/pageContainer.ts": "30e36351a18e195dbdbafe931e822ca92bf96ac82b694fd16532e626e65986ba",
+        "src/components/CircularCarousel/index.tsx": "5c3ce90131be92f70bf5834348cd2fe1445073027469ffe9b67e35e3cdc0fa46",
+        "src/components/PageTitle/PageTitle.tsx": "1f283c4436031f7cb67a4c03f41279e167c90bbbe7d9948289fb00adc197a8a2",
+        "src/components/PageTitle/index.ts": "bb1cb30d66a0b89970ffe28238ef4af3d73ddbccd07b459e937fdeb6ecd2d166",
+        "src/components/PageTransition/PageTransition.tsx": "031d101944042e97900a79d3e907d13d615ca3da0bb5fe722509a1cdd31fb3b8",
+        "src/components/PageTransition/index.ts": "603a9e3efa8b031df68a800264b4aec2c445475a08d3678bd65b4a1cfbf425a6",
+        "src/components/Title/Title.tsx": "628ac820cd188cdf6ed60ccac4c698f9e655f12206e15c04757ed6f81df94b61",
+        "src/components/Title/index.tsx": "1d8758a35040844afe169919a2e4bb7511773b98c14390d655d5701bcdc3fbe4",
+        "src/constants/index.ts": "5779d6f016fe488598793956083ae38ae8fa3819f687b4d7ae22af01d6be6cf1",
+        "src/hooks/useAnimatePageProps.ts": "717046343ca285fba22afe765bc2418df17b3c4474fd3b90c0b14e6ba21ae5b0",
+        "src/lib/SSP.ts": "40c3d519af822b32390b469b6f941b2ca205e8044536122fbd7968332203951c",
+        "src/lib/classNames.ts": "6d45add32f4f8a64e1e4dd4b292bba5fcd697ff83f23729c368928e966eccc4d",
+        "src/lib/config.ts": "71d7b53e13f20162f88db73c58c5d80919bed99c325fe71eb86b13599097a86c",
+        "src/lib/diff.ts": "1f852186721e112c5700845655074f7b41d5bc95fd293d85765568f55b1a3260",
+        "src/lib/index.ts": "235bad8352c6af2a1323491075060600ad2675d277900e84804502afa324dd2d",
+        "src/queries/tabs.ts": "4932af8e606cf99449a2f62256416830525a7e820715ca1db5082a59d23e6ae6",
+        "src/types/index.ts": "62dc01c682fa9d324466be597243941e411f92febe8e112df8d860754303b474"
+      },
+      "history": [
+        {
+          "at": "2026-12-22T13:08:04Z",
+          "by": "init",
+          "note": "registered from the router",
+          "status": "missing"
+        },
+        {
+          "at": "2026-12-22T13:30:53Z",
+          "by": "studio:init",
+          "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+          "reference": "Hobbies.dc.html",
+          "status": "current"
+        }
+      ],
+      "name": "Hobbies",
+      "reference": "Hobbies.dc.html",
+      "route": "/hobbies",
+      "source": "src/pages/hobbies.tsx",
+      "source_sha256": "c04bf055c3e0092488352c362dccd41b582ad9c373db766185ebc6142d74d28d",
+      "status": "current",
+      "variants": [
+        "HobbiesMobile.dc.html"
+      ],
+      "verified_commit": "68d714028cfa32d10ff843531a49aa3f563e8198"
+    },
+    {
+      "canvas_page": "pages",
+      "deps": {
+        "src/animations/pageContainer.ts": "30e36351a18e195dbdbafe931e822ca92bf96ac82b694fd16532e626e65986ba",
+        "src/components/Button/Button.tsx": "b03094e21007c3aed84b11a388a55253ce8fd7f80f27159919c3786673895e53",
+        "src/components/Button/index.ts": "f3f07ce0b71c7f3e0ff2b752c5ef24ae1ff967353fb9f8da347ba3e55fcc80b2",
+        "src/components/Card/Card.tsx": "636b90e215b2ccc1c6f545bdc307cf8b18f7f7a439c718a9ccaa3f1ddd9162ea",
+        "src/components/Card/index.ts": "19384c2cd089ddcdada91586b91e4a8dc3d786b335bd896f1ad86582cc3af4a3",
+        "src/components/PageTitle/PageTitle.tsx": "1f283c4436031f7cb67a4c03f41279e167c90bbbe7d9948289fb00adc197a8a2",
+        "src/components/PageTitle/index.ts": "bb1cb30d66a0b89970ffe28238ef4af3d73ddbccd07b459e937fdeb6ecd2d166",
+        "src/components/PageTransition/PageTransition.tsx": "031d101944042e97900a79d3e907d13d615ca3da0bb5fe722509a1cdd31fb3b8",
+        "src/components/PageTransition/index.ts": "603a9e3efa8b031df68a800264b4aec2c445475a08d3678bd65b4a1cfbf425a6",
+        "src/components/Title/Title.tsx": "628ac820cd188cdf6ed60ccac4c698f9e655f12206e15c04757ed6f81df94b61",
+        "src/components/Title/index.tsx": "1d8758a35040844afe169919a2e4bb7511773b98c14390d655d5701bcdc3fbe4",
+        "src/components/svg/FranceFlag/FranceFlag.tsx": "8ea3f54640da490e47404764c645ade7f476f122393f4dd30cf31c69f2bb1b9b",
+        "src/components/svg/FranceFlag/index.ts": "e976e058f3d53a4c74e6a69ab569e5a0df55e62519580c263e4efedf6a321eec",
+        "src/components/svg/Github/Github.tsx": "eab53652a316b5112c519a61508ba31938a6814825936ea0c5064e2146b78c1a",
+        "src/components/svg/Github/index.ts": "dfcf185d31ba7f3afcd7ada7d01efac0f1a1e8669748cfda7fa637d688911bcf",
+        "src/components/svg/GreatBritainFlag/GreatBritainFlag.tsx": "19861cbdf099cf2c838991fc82694faa43b0b498d86c38947ad9be2d41aa48f7",
+        "src/components/svg/GreatBritainFlag/index.ts": "1a0696d731ccf2c61eb367153e53f7a1c761e6b53ddb31a4ac06f22a5c121d4b",
+        "src/components/svg/Linkedin/Linkedin.tsx": "c2cb10df32f19c6d48e86df65b00876ab732efe7ca6dce062fc146f85d14f7dd",
+        "src/components/svg/Linkedin/index.ts": "b123cc9d1916398a0f8c958d967570458a41fce02ada37627ee5649278a28ea2",
+        "src/components/svg/RussiaFlag/RussiaFlag.tsx": "f8e14e769182ba699f56c67bcaef43a61e5cc0de46619646e551cd81e13137ac",
+        "src/components/svg/RussiaFlag/index.ts": "c9a5826ecfffa68ef0ef586f8618940c9d4aac28a265cbb26c742577b1c6709d",
+        "src/components/svg/ZigZagArrow/index.tsx": "4f90db00351f17b1e5c59102b662aedc2f3e752b1a64488b63a11b166c7482fd",
+        "src/components/svg/index.ts": "4cf77e48f149a45d0732c55e23454a7c2de5f6c2e6d683ccfc611a1e1b7d0efe",
+        "src/constants/index.ts": "5779d6f016fe488598793956083ae38ae8fa3819f687b4d7ae22af01d6be6cf1",
+        "src/features/Projects/Carousel/Carousel.tsx": "b27f649e58454cc15658dbf6232eb0c789f833532f67361ce0eb8f26c9e646f1",
+        "src/features/Projects/Carousel/index.ts": "215008f6ac35a7e0abde38de4e211a006f3242af7c61e0b3245368e21c66cbe5",
+        "src/features/Projects/Details/Details.tsx": "7f3cead32424f11b9a9c953cdc982ee912c306e8ce810421fe581a2f72d2ac75",
+        "src/features/Projects/Details/index.ts": "cb9e343e410c7e1cde87dee10aa90b44d156a8903bbbb88eae2cbf93f026f953",
+        "src/features/Projects/index.ts": "9c1d5e05932f08c2fe3c0977aeccbd3633c7d99a90358ef8c3fc3a31670b137a",
+        "src/hooks/useAnimatePageProps.ts": "717046343ca285fba22afe765bc2418df17b3c4474fd3b90c0b14e6ba21ae5b0",
+        "src/lib/SSP.ts": "40c3d519af822b32390b469b6f941b2ca205e8044536122fbd7968332203951c",
+        "src/lib/classNames.ts": "6d45add32f4f8a64e1e4dd4b292bba5fcd697ff83f23729c368928e966eccc4d",
+        "src/lib/config.ts": "71d7b53e13f20162f88db73c58c5d80919bed99c325fe71eb86b13599097a86c",
+        "src/lib/diff.ts": "1f852186721e112c5700845655074f7b41d5bc95fd293d85765568f55b1a3260",
+        "src/lib/index.ts": "235bad8352c6af2a1323491075060600ad2675d277900e84804502afa324dd2d",
+        "src/queries/index.ts": "3aebf430e2432cb00d709a4e8d90b2fce82db29970c1f08239ac9b90ba76a7d4",
+        "src/queries/projects.ts": "c1fc828c382b6d9eba4fae591823a2aab94432f28aaa4ea1f694631de5bb4274",
+        "src/queries/tabs.ts": "4932af8e606cf99449a2f62256416830525a7e820715ca1db5082a59d23e6ae6",
+        "src/types/index.ts": "62dc01c682fa9d324466be597243941e411f92febe8e112df8d860754303b474"
+      },
+      "history": [
+        {
+          "at": "2026-12-22T13:08:04Z",
+          "by": "init",
+          "note": "registered from the router",
+          "status": "missing"
+        },
+        {
+          "at": "2026-12-22T13:30:55Z",
+          "by": "studio:init",
+          "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+          "reference": "Projects.dc.html",
+          "status": "current"
+        }
+      ],
+      "name": "Projects",
+      "reference": "Projects.dc.html",
+      "route": "/projects",
+      "source": "src/pages/projects.tsx",
+      "source_sha256": "6dc14380acf68c599b941c8fac97a560172becca0a024288694cad12053df91b",
+      "status": "current",
+      "variants": [
+        "ProjectsMobile.dc.html"
+      ],
+      "verified_commit": "68d714028cfa32d10ff843531a49aa3f563e8198"
+    },
+    {
+      "canvas_page": "pages",
+      "deps": {
+        "src/animations/pageContainer.ts": "30e36351a18e195dbdbafe931e822ca92bf96ac82b694fd16532e626e65986ba",
+        "src/components/Button/Button.tsx": "b03094e21007c3aed84b11a388a55253ce8fd7f80f27159919c3786673895e53",
+        "src/components/Button/index.ts": "f3f07ce0b71c7f3e0ff2b752c5ef24ae1ff967353fb9f8da347ba3e55fcc80b2",
+        "src/components/PageTitle/PageTitle.tsx": "1f283c4436031f7cb67a4c03f41279e167c90bbbe7d9948289fb00adc197a8a2",
+        "src/components/PageTitle/index.ts": "bb1cb30d66a0b89970ffe28238ef4af3d73ddbccd07b459e937fdeb6ecd2d166",
+        "src/components/PageTransition/PageTransition.tsx": "031d101944042e97900a79d3e907d13d615ca3da0bb5fe722509a1cdd31fb3b8",
+        "src/components/PageTransition/index.ts": "603a9e3efa8b031df68a800264b4aec2c445475a08d3678bd65b4a1cfbf425a6",
+        "src/components/Title/Title.tsx": "628ac820cd188cdf6ed60ccac4c698f9e655f12206e15c04757ed6f81df94b61",
+        "src/components/Title/index.tsx": "1d8758a35040844afe169919a2e4bb7511773b98c14390d655d5701bcdc3fbe4",
+        "src/constants/index.ts": "5779d6f016fe488598793956083ae38ae8fa3819f687b4d7ae22af01d6be6cf1",
+        "src/features/Stack/Techs/Techs.tsx": "803ffc37045d3dacbbe9d2d07185084e666fcd27de671b56e1f82327f871bbf3",
+        "src/features/Stack/Techs/index.ts": "7f6dd14d9df97f22292484b615fdd013e5bd9e9700df7e812898b262cd1b2b02",
+        "src/features/Stack/index.ts": "a1f860ed18e7d2d593f786e76752b1ae2ea242cecb5ee42d80ffd476e64814c6",
+        "src/hooks/useAnimatePageProps.ts": "717046343ca285fba22afe765bc2418df17b3c4474fd3b90c0b14e6ba21ae5b0",
+        "src/lib/SSP.ts": "40c3d519af822b32390b469b6f941b2ca205e8044536122fbd7968332203951c",
+        "src/lib/classNames.ts": "6d45add32f4f8a64e1e4dd4b292bba5fcd697ff83f23729c368928e966eccc4d",
+        "src/lib/config.ts": "71d7b53e13f20162f88db73c58c5d80919bed99c325fe71eb86b13599097a86c",
+        "src/lib/diff.ts": "1f852186721e112c5700845655074f7b41d5bc95fd293d85765568f55b1a3260",
+        "src/lib/index.ts": "235bad8352c6af2a1323491075060600ad2675d277900e84804502afa324dd2d",
+        "src/queries/stack.ts": "69b3717d9b91a7e57f4de2aabe07622fcbe036e53d9b1165deb9074b5a925e39",
+        "src/queries/tabs.ts": "4932af8e606cf99449a2f62256416830525a7e820715ca1db5082a59d23e6ae6",
+        "src/types/index.ts": "62dc01c682fa9d324466be597243941e411f92febe8e112df8d860754303b474"
+      },
+      "history": [
+        {
+          "at": "2026-12-22T13:08:04Z",
+          "by": "init",
+          "note": "registered from the router",
+          "status": "missing"
+        },
+        {
+          "at": "2026-12-22T13:30:55Z",
+          "by": "studio:init",
+          "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+          "reference": "Stack.dc.html",
+          "status": "current"
+        }
+      ],
+      "name": "Stack",
+      "reference": "Stack.dc.html",
+      "route": "/stack",
+      "source": "src/pages/stack.tsx",
+      "source_sha256": "8b1d9f225513b6f7fc0423ee904228d09748152fd2263fcc1ec9969f1ed86b05",
+      "status": "current",
+      "variants": [
+        "StackMobile.dc.html"
+      ],
+      "verified_commit": "68d714028cfa32d10ff843531a49aa3f563e8198"
+    },
+    {
+      "canvas_page": "pages",
+      "deps": {
+        "src/animations/pageContainer.ts": "30e36351a18e195dbdbafe931e822ca92bf96ac82b694fd16532e626e65986ba",
+        "src/components/Button/Button.tsx": "b03094e21007c3aed84b11a388a55253ce8fd7f80f27159919c3786673895e53",
+        "src/components/Button/index.ts": "f3f07ce0b71c7f3e0ff2b752c5ef24ae1ff967353fb9f8da347ba3e55fcc80b2",
+        "src/components/PageTitle/PageTitle.tsx": "1f283c4436031f7cb67a4c03f41279e167c90bbbe7d9948289fb00adc197a8a2",
+        "src/components/PageTitle/index.ts": "bb1cb30d66a0b89970ffe28238ef4af3d73ddbccd07b459e937fdeb6ecd2d166",
+        "src/components/PageTransition/PageTransition.tsx": "031d101944042e97900a79d3e907d13d615ca3da0bb5fe722509a1cdd31fb3b8",
+        "src/components/PageTransition/index.ts": "603a9e3efa8b031df68a800264b4aec2c445475a08d3678bd65b4a1cfbf425a6",
+        "src/components/Title/Title.tsx": "628ac820cd188cdf6ed60ccac4c698f9e655f12206e15c04757ed6f81df94b61",
+        "src/components/Title/index.tsx": "1d8758a35040844afe169919a2e4bb7511773b98c14390d655d5701bcdc3fbe4",
+        "src/constants/index.ts": "5779d6f016fe488598793956083ae38ae8fa3819f687b4d7ae22af01d6be6cf1",
+        "src/features/Timeline/Timeline.tsx": "278723aa100d34b5cbcc4c10cd025683eb28e5078d1dcf821710d2b7b134c751",
+        "src/features/Timeline/TimelineItem.tsx": "2f21bbec6f61113a9d5e73d9caec99e4fb75ffbf3df6362e2037c04c835a440b",
+        "src/features/Timeline/index.ts": "2c59a006e0e51bc4ba79a1f8b09a7d4882328a267911eccb340461262b4d221a",
+        "src/hooks/useAnimatePageProps.ts": "717046343ca285fba22afe765bc2418df17b3c4474fd3b90c0b14e6ba21ae5b0",
+        "src/lib/SSP.ts": "40c3d519af822b32390b469b6f941b2ca205e8044536122fbd7968332203951c",
+        "src/lib/classNames.ts": "6d45add32f4f8a64e1e4dd4b292bba5fcd697ff83f23729c368928e966eccc4d",
+        "src/lib/config.ts": "71d7b53e13f20162f88db73c58c5d80919bed99c325fe71eb86b13599097a86c",
+        "src/lib/diff.ts": "1f852186721e112c5700845655074f7b41d5bc95fd293d85765568f55b1a3260",
+        "src/lib/index.ts": "235bad8352c6af2a1323491075060600ad2675d277900e84804502afa324dd2d",
+        "src/queries/tabs.ts": "4932af8e606cf99449a2f62256416830525a7e820715ca1db5082a59d23e6ae6",
+        "src/types/index.ts": "62dc01c682fa9d324466be597243941e411f92febe8e112df8d860754303b474"
+      },
+      "history": [
+        {
+          "at": "2026-12-22T13:08:04Z",
+          "by": "init",
+          "note": "registered from the router",
+          "status": "missing"
+        },
+        {
+          "at": "2026-12-22T13:30:56Z",
+          "by": "studio:init",
+          "commit": "68d714028cfa32d10ff843531a49aa3f563e8198",
+          "reference": "JobsAndEducations.dc.html",
+          "status": "current"
+        }
+      ],
+      "name": "JobsAndEducations",
+      "reference": "JobsAndEducations.dc.html",
+      "route": "/timeline",
+      "source": "src/pages/timeline.tsx",
+      "source_sha256": "1b71b8eadd0e866fb568759088500186ed1aba8f44b99ff6f837897552735c92",
+      "status": "current",
+      "variants": [
+        "JobsAndEducationsMobile.dc.html"
+      ],
+      "verified_commit": "68d714028cfa32d10ff843531a49aa3f563e8198"
+    }
+  ],
+  "schema": 1
+}

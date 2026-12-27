@@ -5,6 +5,9 @@ interface ITextAreaText extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string
 }
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#TextArea.dc.html
+ */
 export default function TextArea({
   label = "Label",
   className,

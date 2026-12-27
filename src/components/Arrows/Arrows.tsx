@@ -12,6 +12,9 @@ const isEditable = (target: EventTarget | null) =>
   target instanceof HTMLElement &&
   (target.isContentEditable || target.matches("input, textarea, select"))
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Arrows.dc.html
+ */
 export default function Arrows() {
   const [scrollQty, setScrollQty] = useState(0)
   const { previousTab, currentTab, nextTab } = useTabs()

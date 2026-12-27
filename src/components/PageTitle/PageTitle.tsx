@@ -29,6 +29,9 @@ const COUNTER_ANIMATIONS = [
   { normal: appearFromRight, counter: appearFromLeft },
 ]
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#PageTitle.dc.html
+ */
 export default function PageTitle({
   className,
   children,

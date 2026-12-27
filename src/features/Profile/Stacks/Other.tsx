@@ -4,6 +4,9 @@ import { WithClassNameProps } from "@/types"
 import { motion as m } from "framer-motion"
 import { useTranslation } from "react-i18next"
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Other.dc.html
+ */
 export default function Other({ className }: WithClassNameProps) {
   const [t] = useTranslation()
 

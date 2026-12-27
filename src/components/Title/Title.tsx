@@ -27,6 +27,9 @@ const TITLE_SIZE = {
   [Tags.h6]: "text-base lg:text-xl",
 }
 
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Title.dc.html
+ */
 export default function Title({
   tag = Tags.h1,
   className,

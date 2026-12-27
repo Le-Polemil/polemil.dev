@@ -11,6 +11,9 @@ interface IForm {
   onSubmit: FormEventHandler<HTMLFormElement>
   className?: string
 }
+/**
+ * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#Form.dc.html
+ */
 export default function Form({ className, onSubmit, loading = false }: IForm) {
   const [t] = useTranslation()
   return (
