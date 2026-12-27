@@ -144,6 +144,12 @@ export default function Legal({ page }: { page: Pages["legal"] }) {
           <a href={`mailto:${AUTHOR.email}`}>
             <mark>{AUTHOR.email}</mark>
           </a>
+          {/* One last stroke under the page, for the shy dog to hide behind. */}
+          <div className={css.edge} data-egg="legal" aria-hidden>
+            <mark>
+              <span />
+            </mark>
+          </div>
         </div>
       </section>
 

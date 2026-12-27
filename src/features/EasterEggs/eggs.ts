@@ -73,6 +73,7 @@ export const EGGS: Egg[] = [
   {
     key: "legal",
     pose: "head",
+    anchor: "legal",
     loop: [
       // She peeps out, meets the visitor's eyes, blushes and hides.
       ...[500, 300, 550, 600, 750, 450, 1400, 800, 380, 900],
