@@ -133,15 +133,10 @@ export const EGGS: Egg[] = [
     key: "bark",
     pose: "head",
     anchor: "bark",
-    // Two short barks, then she wonders why she bothered. Her mouth goes
+    // One short bark, then she wonders why she bothered. Her mouth goes
     // through 6 before and after 5, where it is wide open.
-    // prettier-ignore
-    frames: [0, 1, 2, 3, 6, 5, 6, 3, 2, 3, 6, 5, 6, 4, 8, 9, 10, 11],
-    // prettier-ignore
-    loop: [
-      600, 110, 200, 45, 45, 110, 55, 55, 110, 45, 45, 110, 60, 70, 150, 300,
-      900, 700,
-    ],
+    frames: [0, 1, 2, 3, 6, 5, 6, 4, 8, 9, 10, 11],
+    loop: [600, 110, 200, 45, 45, 130, 60, 70, 150, 300, 900, 700],
   },
   {
     key: "lost",
