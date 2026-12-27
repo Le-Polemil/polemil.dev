@@ -1,9 +1,10 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { type PointerEvent, useEffect, useRef, useState } from "react"
+import { useRef } from "react"
 
 import LanguageSwitcher from "@/components/LanguageSwitcher"
-import { Counter, useEasterEggs } from "@/features/EasterEggs"
+import Logo from "@/components/Logo"
+import { Counter } from "@/features/EasterEggs"
 import useNavigation, { getSection } from "@/hooks/useNavigation"
 import css from "./header.module.scss"
 
@@ -14,7 +15,7 @@ export default function Header() {
 
   return (
     <header className={css.header}>
-      <Logo />
+      <Logo className={css.logo} />
 
       <nav aria-label="Menu" className={css.nav}>
         <Links />
@@ -41,7 +42,7 @@ export default function Header() {
         }
       >
         <div className={css.dialogHeader}>
-          <Logo />
+          <Logo className={css.logo} />
           <button
             type="button"
             aria-label="Menu"
@@ -58,64 +59,6 @@ export default function Header() {
         <Languages />
       </dialog>
     </header>
-  )
-}
-
-/** This many visits of the pointer in this time knock the dot of the logo off. */
-const SHAKES = 4
-const SHAKE_MS = 2500
-/** Time without the dot, before it grows back. */
-const DOTLESS_MS = 6000
-
-/**
- * The dot hops when the pointer comes. Shaken too much, it falls, and a hidden
- * dog wants it. On a touch screen, a tap on the dot is enough.
- */
-function Logo() {
-  const { isFound, reveal } = useEasterEggs()
-  const [isOff, setIsOff] = useState(false)
-  const visits = useRef<number[]>([])
-
-  useEffect(() => {
-    if (!isOff) return
-    const timer = setTimeout(() => setIsOff(false), DOTLESS_MS)
-    return () => clearTimeout(timer)
-  }, [isOff])
-
-  function drop() {
-    reveal("ball") // reads the place of the dot, so before it goes
-    setIsOff(true)
-  }
-
-  function handlePointerEnter(event: PointerEvent) {
-    if (event.pointerType !== "mouse" || isOff || isFound("ball")) return
-    const { timeStamp } = event
-    visits.current = [
-      ...visits.current.filter((visit) => timeStamp - visit < SHAKE_MS),
-      timeStamp,
-    ]
-    if (visits.current.length < SHAKES) return
-    visits.current = []
-    drop()
-  }
-
-  return (
-    <Link href="/" className={css.logo} onPointerEnter={handlePointerEnter}>
-      Polémil
-      <span
-        data-egg="ball"
-        className={css.dot}
-        data-off={isOff || undefined}
-        onClick={(event) => {
-          const isTouch = window.matchMedia("(hover: none)").matches
-          if (!isTouch || isOff || isFound("ball")) return
-          event.preventDefault() // the link goes to the home page
-          drop()
-        }}
-      >
-        <i>.</i>
-      </span>
-    </Link>
   )
 }
 
