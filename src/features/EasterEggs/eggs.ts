@@ -136,7 +136,7 @@ export const EGGS: Egg[] = [
     // One short bark, then she wonders why she bothered. Her mouth goes
     // through 6 before and after 5, where it is wide open.
     frames: [0, 1, 2, 3, 6, 5, 6, 4, 8, 9, 10, 11],
-    loop: [600, 110, 200, 45, 45, 130, 60, 70, 150, 300, 900, 700],
+    loop: [600, 140, 260, 70, 70, 190, 90, 100, 190, 330, 900, 700],
   },
   {
     key: "lost",
