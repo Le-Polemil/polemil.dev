@@ -5,6 +5,7 @@ import { cN } from "@/lib"
 import { useEasterEggs } from "@/features/EasterEggs"
 import css from "./stack.module.scss"
 import useWheel from "./useWheel"
+import Ticks from "./Ticks"
 
 interface IStackProps {
   page: Pages["stack"]
@@ -41,6 +42,7 @@ export default function Stack({ page, items }: IStackProps) {
           <strong>{hub.count}</strong>
           <span>{hub.label}</span>
         </div>
+        <Ticks count={items.length} current={current} onPick={turnTo} />
       </div>
 
       <ul className={css.names}>
