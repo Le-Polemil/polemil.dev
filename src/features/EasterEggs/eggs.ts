@@ -130,8 +130,8 @@ export const EGGS: Egg[] = [
     key: "bark",
     pose: "head",
     anchor: "bark",
-    // She answers, then wonders why she bothered.
-    loop: [110, 200, 240, 130, 900, 520, 800, 130],
+    // Two short barks, then she wonders why she bothered.
+    loop: [600, 170, 120, 40, 150, 120, 40, 260, 900, 700],
   },
   { key: "lost", pose: "sit", anchor: "lost" },
   {
