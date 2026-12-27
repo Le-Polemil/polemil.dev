@@ -7,17 +7,15 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react"
 import { useLocalStorage } from "usehooks-ts"
 
-import { LOCALES } from "@/content/locales"
 import { type EasterEggsTexts, type EggKey } from "@/content/types"
 import Collection from "./Collection"
 import HiddenDog from "./HiddenDog"
 import Thief from "./Thief"
-import { EGGS, loadPicture } from "./eggs"
+import { EGGS } from "./eggs"
 
 interface IEasterEggsContext {
   found: EggKey[]
@@ -58,7 +56,7 @@ interface IEasterEggsProps {
 
 /** The hunt: which dogs are caught, and the one that is out. See eggs.ts. */
 export default function EasterEggs({ texts, children }: IEasterEggsProps) {
-  const { pathname, locale } = useRouter()
+  const { pathname } = useRouter()
   const [saved, setSaved] = useLocalStorage<string[]>("easterEggs", [], {
     initializeWithValue: false,
   })
@@ -97,18 +95,6 @@ export default function EasterEggs({ texts, children }: IEasterEggsProps) {
 
   // A dog that was not caught goes back into hiding with its page.
   useEffect(() => setOut(undefined), [pathname])
-
-  // This one is about the whole site, so it is watched from here.
-  const spoken = useRef(new Set<string>())
-  useEffect(() => {
-    if (locale) spoken.current.add(locale)
-    // She must be there from her first drawing, which is shown only once.
-    if (spoken.current.size === LOCALES.length - 1)
-      void loadPicture("languages-loop")
-    if (spoken.current.size < LOCALES.length) return
-    spoken.current = new Set()
-    reveal("languages")
-  }, [locale, reveal])
 
   const context = useMemo(
     () => ({ found, texts, isFound, reveal, flee, openCollection }),

@@ -4,12 +4,14 @@
  * With reduced motion nothing runs: the marks have a plain yellow background.
  */
 
-interface IElements {
+interface IOptions {
   /** The page, which holds the marks. Its parent scrolls. */
   sheet: HTMLElement
   /** Where the strokes go. */
   ink: HTMLElement
   him: HTMLElement
+  /** The last words have been highlighted, or seen with reduced motion. */
+  onEnd: () => void
 }
 
 type Point = { x: number; y: number }
@@ -56,11 +58,24 @@ function reveal({ el }: Stroke, part: number) {
 }
 
 /** Returns the function that stops it. */
-export default function createHighlighter({ sheet, ink, him }: IElements) {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {}
+export default function createHighlighter({
+  sheet,
+  ink,
+  him,
+  onEnd,
+}: IOptions) {
+  const marks = Array.from(sheet.querySelectorAll("mark"))
+
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver(
+      ([{ isIntersecting }]) => isIntersecting && onEnd()
+    )
+    observer.observe(marks[marks.length - 1])
+    return () => observer.disconnect()
+  }
 
   const scroller = sheet.parentElement!
-  const phrases = Array.from(sheet.querySelectorAll("mark")).map(
+  const phrases = marks.map(
     (mark): Phrase => ({ mark, strokes: [], isDone: false })
   )
   let isReady = false
@@ -211,6 +226,7 @@ export default function createHighlighter({ sheet, ink, him }: IElements) {
     }
     him.dataset.writing = "false"
     isBusy = false
+    if (phrases.every(({ isDone }) => isDone)) onEnd()
   }
 
   /** After a change of size: a stroke under way starts again. */
