@@ -182,20 +182,23 @@ function Ball({
     findAnchor("ball")?.getBoundingClientRect().toJSON()
   )
   if (!start) return null
+  // From the middle of the dot, at its size.
+  const x = start.left + (start.width - size) / 2
+  const y = start.top + (start.height - size) / 2
   const end = floor - size
-  const duration = (left - start.left) / speed
+  const duration = (left - x) / speed
   // It rolls without sliding.
-  const turns = (left - start.left) / (Math.PI * size)
+  const turns = (left - x) / (Math.PI * size)
 
   return (
     <m.svg
       viewBox="0 0 36 36"
       className={css.ball}
       style={{ width: size, height: size }}
-      initial={{ x: start.left, y: start.bottom - size, scale: 0.4 }}
+      initial={{ x, y, scale: start.width / size }}
       animate={{
         x: left,
-        y: [start.bottom - size, end, end - 120, end, end - 40, end],
+        y: [y, end, end - 120, end, end - 40, end],
         scale: 1,
       }}
       exit={{ opacity: 0 }}
