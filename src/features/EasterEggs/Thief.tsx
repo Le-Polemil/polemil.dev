@@ -1,5 +1,5 @@
 import { motion as m, useIsPresent, useReducedMotion } from "framer-motion"
-import { useEffect, useState } from "react"
+import { type CSSProperties, useEffect, useState } from "react"
 
 import { ARROW_PATH } from "@/lib/popArrow"
 import css from "./easterEggs.module.scss"
@@ -90,7 +90,7 @@ export default function Thief({ from, label, onCatch, onEscape }: IThiefProps) {
             className={css.stolen}
             data-still={isStill || undefined}
             // Until then, the cursor of the page is still there.
-            style={{ animationDelay: `${BITE}s` }}
+            style={{ "--bite": `${BITE}s` } as CSSProperties}
           >
             <svg viewBox="0 0 24 24">
               <path d={ARROW_PATH} />

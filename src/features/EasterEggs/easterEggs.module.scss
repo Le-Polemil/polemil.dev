@@ -31,29 +31,35 @@
   }
 }
 
-// Where his mouth is in each frame of the gallop.
+// Where his mouth is in each frame of the gallop, in parts of his box.
 @keyframes mouth {
   0% {
-    translate: 0 0;
+    top: 57.9%;
+    left: 88.1%;
   }
-  14.28% {
-    translate: 0 -0.8em;
+  14.29% {
+    top: 51.2%;
+    left: 87.1%;
   }
   28.57% {
-    translate: 0 -0.5em;
+    top: 54.4%;
+    left: 88.3%;
   }
-  42.85% {
-    translate: 0.3em 0.2em;
+  42.86% {
+    top: 61%;
+    left: 89.2%;
   }
   57.14% {
-    translate: 0.2em 1.1em;
+    top: 65.8%;
+    left: 89.8%;
   }
-  71.42% {
-    translate: 0.2em 1.6em;
+  71.43% {
+    top: 69.4%;
+    left: 89.2%;
   }
-  85.71%,
-  100% {
-    translate: -0.1em -0.1em;
+  85.71% {
+    top: 56.5%;
+    left: 88.1%;
   }
 }
 
@@ -230,19 +236,18 @@
 // The cursor of Polémil, held by its arrow.
 .stolen {
   position: absolute;
-  top: 53%;
-  left: 80%;
+  // The middle of the arrow is between his teeth.
+  margin: -12px 0 0 -12px;
   color: #fafaf9;
   font-family: RubikBold;
   font-size: 0.75rem;
   line-height: 1;
   white-space: nowrap;
-  animation: taken 0s backwards;
 
   &[data-still] {
-    animation: none;
     top: 42%;
     left: 38%;
+    margin: 0;
   }
 
   svg {
@@ -267,8 +272,11 @@
 
   @include motion {
     &:not([data-still]) {
-      // In step with the frames.
-      animation: mouth 0.42s step-end infinite;
+      // In step with the frames, so its delay must stay at 0. The other one is
+      // for when he takes it, see leap.ts.
+      animation:
+        mouth 0.42s step-end infinite,
+        taken 0s var(--bite) backwards;
     }
   }
 }

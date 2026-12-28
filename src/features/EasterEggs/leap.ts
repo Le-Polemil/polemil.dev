@@ -9,8 +9,10 @@ export const fall = (part: number) => part * part
 /** Seconds after he starts: his mouth closes on the cursor, beside the photo. */
 export const BITE = 0.3
 
-/** The tip of the cursor in his mouth, in widths of the dog. */
-const MOUTH = { x: 0.8, y: 0.53 }
+/** His mouth at that moment, in widths of the dog: see `mouth` in the styles. */
+const MOUTH = { x: 0.892, y: 0.694 }
+/** Half of the arrow of the cursor, in pixels: he takes it by the middle. */
+const ARROW = 12
 
 /** The way of Flóki out of the photo, which was at `from` in the window. */
 export function getLeap(from: DOMRect) {
@@ -36,8 +38,8 @@ export function getLeap(from: DOMRect) {
     floor,
     /** Where the cursor is when he takes it. */
     bite: {
-      x: start + size * (goesLeft ? 1 - MOUTH.x - run : MOUTH.x + run),
-      y: peak + (floor - peak) * fallen + size * MOUTH.y,
+      x: start + size * (goesLeft ? 1 - MOUTH.x - run : MOUTH.x + run) - ARROW,
+      y: peak + (floor - peak) * fallen + size * MOUTH.y - ARROW,
     },
   }
 }
