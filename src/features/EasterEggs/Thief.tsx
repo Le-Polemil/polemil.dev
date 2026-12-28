@@ -3,7 +3,8 @@ import { useEffect, useState } from "react"
 
 import { ARROW_PATH } from "@/lib/popArrow"
 import css from "./easterEggs.module.scss"
-import { GALLOP_SPEED, getPicture, getSize } from "./eggs"
+import { GALLOP_SPEED, getPicture } from "./eggs"
+import { BITE, fall, getLeap, HOP, LEAP } from "./leap"
 import useCatch from "./useCatch"
 
 interface IThiefProps {
@@ -14,8 +15,6 @@ interface IThiefProps {
   onEscape: () => void
 }
 
-/** Seconds: his leap down to the bottom of the window. */
-const LEAP = 0.7
 /** Without motion, he sits there this long. */
 const STAY = 8
 
@@ -26,21 +25,11 @@ const STAY = 8
 export default function Thief({ from, label, onCatch, onEscape }: IThiefProps) {
   const isStill = useReducedMotion()
   const isPresent = useIsPresent()
-  const [{ size, width, height }] = useState(() => ({
-    size: getSize(),
-    width: window.innerWidth,
-    height: window.innerHeight,
-  }))
+  const [{ size, goesLeft, start, exit, top, floor }] = useState(() =>
+    getLeap(from)
+  )
 
   const { onClick, exit: leave, smoke, visibility } = useCatch(size, onCatch)
-
-  const middle = from.left + from.width / 2
-  const goesLeft = middle > width / 2
-  const exit = goesLeft ? -size : width
-
-  const start = Math.max(0, Math.min(width - size, middle - size / 2))
-  const top = Math.max(0, Math.min(height, from.bottom) - size)
-  const floor = height - size
 
   const seconds = Math.abs(exit - start) / (size * GALLOP_SPEED)
 
@@ -70,7 +59,7 @@ export default function Thief({ from, label, onCatch, onEscape }: IThiefProps) {
             ? { scale: 1 }
             : {
                 x: exit,
-                y: [top, top - size * 0.25, floor],
+                y: [top, top - size * HOP.height, floor],
                 scale: 1,
               }
         }
@@ -79,8 +68,8 @@ export default function Thief({ from, label, onCatch, onEscape }: IThiefProps) {
           x: { duration: seconds, ease: "linear" },
           y: {
             duration: LEAP,
-            times: [0, 0.3, 1],
-            ease: ["easeOut", "easeIn"],
+            times: [0, HOP.until, 1],
+            ease: ["easeOut", fall],
           },
           scale: { duration: 0.2 },
         }}
@@ -97,7 +86,12 @@ export default function Thief({ from, label, onCatch, onEscape }: IThiefProps) {
           ) : (
             <span className={css.gallop} />
           )}
-          <span className={css.stolen} data-still={isStill || undefined}>
+          <span
+            className={css.stolen}
+            data-still={isStill || undefined}
+            // Until then, the cursor of the page is still there.
+            style={{ animationDelay: `${BITE}s` }}
+          >
             <svg viewBox="0 0 24 24">
               <path d={ARROW_PATH} />
             </svg>

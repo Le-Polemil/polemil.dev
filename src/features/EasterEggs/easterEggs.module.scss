@@ -6,6 +6,12 @@
   }
 }
 
+@keyframes taken {
+  from {
+    visibility: hidden;
+  }
+}
+
 @keyframes breathe {
   50% {
     scale: 1.015 0.975;
@@ -231,8 +237,10 @@
   font-size: 0.75rem;
   line-height: 1;
   white-space: nowrap;
+  animation: taken 0s backwards;
 
   &[data-still] {
+    animation: none;
     top: 42%;
     left: 38%;
   }
