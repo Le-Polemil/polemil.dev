@@ -290,6 +290,8 @@
   --shelves: url("/images/lost-and-found/shelves.webp");
   --counter: url("/images/lost-and-found/counter.webp");
   --board: url("/images/lost-and-found/sign.webp");
+  --shutter: url("/images/lost-and-found/shutter.webp");
+  --rails: url("/images/lost-and-found/rail.webp");
 
   @include portrait {
     // On a low window, the page scrolls rather than being too small to read.
@@ -301,6 +303,8 @@
     --shelves: url("/images/lost-and-found/shelves-tall.webp");
     --counter: url("/images/lost-and-found/counter-tall.webp");
     --board: url("/images/lost-and-found/sign-tall.webp");
+    --shutter: url("/images/lost-and-found/shutter-tall.webp");
+    --rails: url("/images/lost-and-found/rail-tall.webp");
   }
 }
 
@@ -1114,7 +1118,7 @@ $steel: #6f84a6;
     height: u(788px);
   }
 
-  // The rails, on both sides.
+  // The rails, on both sides: the two halves of one image.
   &::before,
   &::after {
     content: "";
@@ -1122,45 +1126,34 @@ $steel: #6f84a6;
     top: 0;
     z-index: 1;
     width: u(22px);
-    height: 100%;
-    background: $steel;
+    height: u(598px);
+    background: var(--rails) 0 0 / #{u(44px)} 100%;
 
     @include portrait {
-      width: u(8.3px);
+      width: u(15.5px);
+      height: u(728px);
+      background-size: u(31px) 100%;
     }
   }
   &::before {
     left: 0;
-    border-right: u(4px) solid $dark;
   }
   &::after {
     right: 0;
-    border-left: u(4px) solid $dark;
+    background-position-x: 100%;
   }
 }
 
 .shutter {
-  --slat: #{u(54px)};
-
   position: relative;
   height: u(598px);
-  border-top: u(3px) solid $dark;
-  background: repeating-linear-gradient(
-    to top,
-    #465878 0 3%,
-    $steel 3% 24%,
-    #9db0cc 24% 66%,
-    #c3d1e4 66% 86%,
-    #9db0cc 86% 97%,
-    #465878 97% 100%
-  );
-  background-size: 100% var(--slat);
-  background-position: 0 calc(100% - #{u(32px)});
+  // Both ends keep their proportions, only the plain middle is stretched.
+  border: 0 solid;
+  border-image: var(--shutter) 0 558 0 354 fill / 0 #{u(299px)} 0 #{u(190px)};
 
   @include portrait {
-    --slat: #{u(38px)};
     height: u(728px);
-    background-position-y: calc(100% - #{u(22px)});
+    border-image-width: 0 u(211px) 0 u(134px);
   }
 
   @include motion {
@@ -1170,22 +1163,6 @@ $steel: #6f84a6;
     [data-attempt="trying"] > & {
       transform: translateY(u(-60px));
       transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.3, 1);
-    }
-  }
-
-  // The bar at the bottom.
-  &::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: u(32px);
-    border: solid $dark;
-    border-width: u(4px) 0;
-    background: linear-gradient(#c3d1e4 u(5px), #8297b8 0);
-
-    @include portrait {
-      height: u(22px);
-      border-width: u(2.5px) 0;
     }
   }
 }
