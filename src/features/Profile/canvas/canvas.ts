@@ -15,6 +15,7 @@ import { el } from "./dom"
 import { popArrow } from "@/lib/popArrow"
 import { type Block, type CareerJob } from "./items"
 import { BASE, LAYOUTS, type Mode, type Place } from "./layouts"
+import createPane, { type Pane } from "./shatter"
 import { noise, tone } from "@/lib/sound"
 
 /*
@@ -139,6 +140,8 @@ interface Options {
     isIn: () => boolean
     /** Loads his pictures. */
     wake: () => Promise<unknown>
+    /** Where he takes the cursor when he leaps out, and how long after. */
+    bite: (from: DOMRect) => { x: number; y: number; ms: number }
     /** The photo was there, in the window. Resolves once he is caught or gone. */
     steal: (from: DOMRect) => Promise<void> | undefined
     /** The visitor wrote his name on the page: he comes and waves. */
@@ -806,6 +809,7 @@ export default function createCanvas(
     need((it) => {
       if (it.d.image && !doomed && !alert?.stolen && dog.isIn())
         return void robbery(it)
+      if (it.d.image) return void smash(it)
       takeOut(it)
       noise(0.08, 900, 0.25)
       react("delete", it)
@@ -2106,7 +2110,21 @@ export default function createCanvas(
     tone(420, 170, 0.11, 0.25, "sawtooth")
   }
 
-  // The photo is deleted while its dog is in: he drops everything and runs to it, shouting. The dog leaps out and takes him away.
+  const glaze = (it: Item): Promise<Pane | null> =>
+    createPane(it.e, it.e.querySelector("img")!).catch(() => null)
+  // The photo is deleted without its dog: it breaks at once.
+  async function smash(it: Item) {
+    const pane = calm ? null : await glaze(it)
+    if (!dead && items.includes(it)) {
+      pane?.burst()
+      takeOut(it)
+      noise(0.25, 2600, 0.5)
+      react("delete", it)
+    }
+    pane?.remove()
+  }
+
+  // The photo is deleted while its dog is in: he drops everything and runs round it in a panic, shouting, while it cracks. The dog breaks out and takes him away.
   async function robbery(it: Item) {
     const pause = (ms: number) => new Promise((r) => setTimeout(r, ms)), // to be read, even without motion
       load = dog.wake()
@@ -2122,8 +2140,11 @@ export default function createCanvas(
     excuseOn = null
     speak(turn("photoGone", lines.photoGone))
     tone(620, 900, 0.09, 0.07)
-    await runTo(it, 1200)
-    await Promise.all([pause(300), Promise.race([load, pause(1500)])])
+    const glass = calm ? null : glaze(it)
+    let pane: Pane | null = null
+    void glass?.then((p) => (pane = p))
+    await panic(it, (part) => pane?.crack(part))
+    await Promise.all([calm && pause(1500), Promise.race([load, pause(1500)])])
     if (dead) return
     him.classList.remove("gasp")
     const theft =
@@ -2132,15 +2153,21 @@ export default function createCanvas(
       dog.steal(it.e.getBoundingClientRect())
     doomed = null
     if (!theft) {
+      void glass?.then((p) => p?.remove())
       alert = null // the visitor changed their mind
       return
     }
     // The dog is drawn on the next frame: the photo leaves then, not before.
     await new Promise(requestAnimationFrame)
     if (drag?.it === it) drag = null
+    const { ms } = dog.bite(it.e.getBoundingClientRect())
+    ;(pane as Pane | null)?.burst()
     takeOut(it)
-    noise(0.08, 900, 0.25)
+    void glass?.then((p) => p?.remove())
+    noise(0.25, 2600, 0.5)
+    tone(1900, 700, 0.12, 0.12, "triangle")
     said.classList.add("off")
+    if (!calm) await pause(ms)
     him.classList.add("unborn")
     await theft
     await pause(dog.isIn() ? 2500 : 1300) // caught, he gives him back once the smoke is gone
@@ -2154,24 +2181,67 @@ export default function createCanvas(
     alert = null
     rest = performance.now() + 1200
   }
-  // Runs to an item, wherever the visitor takes it, unless they hold him.
-  function runTo(it: Item, ms: number) {
-    let [x0, y0] = [px, py],
+  // Darts round an item, wherever the visitor takes it, unless they hold him. Ends up in the way of the dog.
+  function panic(it: Item, onCrack: (part: number) => void) {
+    // From the centre of the item, in halves of its size: always outside.
+    const around = [
+      [1.15, 0.1],
+      [-1.2, -0.3],
+      [-0.5, -1.12],
+      [1.2, -0.5],
+      [0.9, 0.75],
+      [-1.2, 0.5],
+    ]
+    let cracks = 0
+    let from: Point = [px, py],
+      leg = 0,
       t0 = performance.now()
+    const begin = t0
     return new Promise<void>((done) => {
       const f = (n: number) => {
         if (dead || doomed !== it) return done()
+        const r = it.e.getBoundingClientRect(),
+          o = root.getBoundingClientRect(),
+          last = calm || leg >= around.length,
+          bite = dog.bite(r),
+          [ax, ay] = around[Math.min(leg, around.length - 1)]
+        let to: Point = last
+          ? [bite.x, bite.y]
+          : [
+              r.left + (r.width / 2) * (1 + ax),
+              r.top + (r.height / 2) * (1 + ay),
+            ]
+        to = [
+          Math.max(8, Math.min(o.width - 32, to[0] - o.left)),
+          Math.max(8, Math.min(o.height - 32, to[1] - o.top)),
+        ]
+        // The glass gives way in jerks, more and more.
+        const part = Math.min(1, (n - begin - 350) / 2000),
+          jerk = Math.floor(part * 9) / 9
+        if (jerk > cracks) {
+          cracks = jerk
+          onCrack(jerk ** 1.4)
+          noise(0.04, 3200 + 1500 * Math.random(), 0.2 + jerk * 0.2)
+        }
         if (caught) {
-          ;[x0, y0, t0] = [px, py, n]
+          ;[from, t0] = [[px, py], n]
           return requestAnimationFrame(f)
         }
-        const t = Math.max(0, Math.min(1, (n - t0) / ms)),
+        // The first run is the longest.
+        const t = Math.max(0, Math.min(1, (n - t0) / (leg ? 270 : 480))),
           s = calm ? 1 : t * t * (3 - 2 * t),
-          [x, y] = mid(it)
-        px = x0 + (board.offsetLeft + x * k - x0) * s
-        py = y0 + (board.offsetTop + y * k - y0) * s
-        him.style.transform = `translate(${px}px,${py}px)`
-        t < 1 ? requestAnimationFrame(f) : done()
+          shake = calm ? 0 : 2.5
+        px = from[0] + (to[0] - from[0]) * s
+        py = from[1] + (to[1] - from[1]) * s
+        him.style.transform = `translate(${px + shake * Math.sin(n / 11)}px,${py + shake * Math.cos(n / 8)}px)`
+        if (t === 1 && !last) {
+          leg++
+          from = [px, py]
+          t0 = n
+        }
+        // He freezes there, trembling, just long enough to see it coming.
+        if (last && (calm || n - t0 > 270 + 450)) return done()
+        requestAnimationFrame(f)
       }
       requestAnimationFrame(f)
     })
