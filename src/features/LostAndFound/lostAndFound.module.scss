@@ -256,27 +256,63 @@
   }
 }
 
+// The drawings of bell.webp: at rest, pressed, to the right, to the left.
 @keyframes ring {
-  20% {
-    transform: rotate(-5deg);
+  0% {
+    background-position-x: 33.333%;
   }
-  45% {
-    transform: rotate(4deg);
+  14% {
+    background-position-x: 66.667%;
   }
-  70% {
-    transform: rotate(-2deg);
+  28% {
+    background-position-x: 0%;
+  }
+  36% {
+    background-position-x: 100%;
+  }
+  50% {
+    background-position-x: 0%;
+  }
+  59% {
+    background-position-x: 66.667%;
+  }
+  71% {
+    background-position-x: 0%;
+  }
+  81% {
+    background-position-x: 100%;
+  }
+  92%,
+  100% {
+    background-position-x: 0%;
   }
 }
 
-@keyframes show {
+// A note: it comes out of the bell, goes up, and fades.
+@keyframes rise {
   from {
-    visibility: visible;
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(calc(0.2 * var(--drift)), calc(-34 * var(--b)));
+  }
+  72% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--drift), calc(-165 * var(--b)));
   }
 }
 
-@keyframes hide {
+@keyframes sway {
   from {
-    visibility: hidden;
+    transform: translateX(calc(-7 * var(--b))) rotate(-13deg);
+  }
+  to {
+    transform: translateX(calc(7 * var(--b))) rotate(13deg);
   }
 }
 
@@ -290,6 +326,9 @@
   --shelves: url("/images/lost-and-found/shelves.webp");
   --counter: url("/images/lost-and-found/counter.webp");
   --board: url("/images/lost-and-found/sign.webp");
+  --shutter: url("/images/lost-and-found/shutter.webp");
+  --rails: url("/images/lost-and-found/rail.webp");
+  --panel: url("/images/lost-and-found/panel.webp");
 
   @include portrait {
     // On a low window, the page scrolls rather than being too small to read.
@@ -301,6 +340,9 @@
     --shelves: url("/images/lost-and-found/shelves-tall.webp");
     --counter: url("/images/lost-and-found/counter-tall.webp");
     --board: url("/images/lost-and-found/sign-tall.webp");
+    --shutter: url("/images/lost-and-found/shutter-tall.webp");
+    --rails: url("/images/lost-and-found/rail-tall.webp");
+    --panel: url("/images/lost-and-found/panel-tall.webp");
   }
 }
 
@@ -1051,51 +1093,79 @@
     inset: 0;
   }
 
-  .up,
-  .down {
+  .art {
     position: absolute;
-    left: calc(-5.8 * var(--b));
+    top: calc(-12.8 * var(--b));
+    left: calc(-9.9 * var(--b));
+    width: calc(112.7 * var(--b));
+    height: calc(86.4 * var(--b));
+    background: url("/images/lost-and-found/bell.webp") 0 0 / 400% 100%;
   }
-  .up {
-    top: calc(-8.7 * var(--b));
-    width: calc(105 * var(--b));
-    height: calc(79.5 * var(--b));
-  }
-  .down {
-    top: calc(-3.2 * var(--b));
-    width: calc(104.1 * var(--b));
-    height: calc(74.1 * var(--b));
-    visibility: hidden;
-  }
-
-  &:active {
-    .up {
-      visibility: hidden;
-    }
-    .down {
-      visibility: visible;
-    }
+  &:active .art {
+    background-position-x: 33.333%;
   }
 
   @include motion {
-    &[data-ringing] {
-      > span {
-        animation: ring 0.4s linear;
-      }
-      .up {
-        animation: hide 0.16s step-end;
-      }
-      .down {
-        animation: show 0.16s step-end;
-      }
+    &[data-ringing] .art {
+      animation: ring 0.8s step-end;
     }
+  }
+}
+
+.notes {
+  display: none;
+  pointer-events: none;
+
+  @include motion {
+    display: block;
+  }
+
+  > span {
+    position: absolute;
+    top: calc(-22 * var(--b));
+    left: calc(21 * var(--b));
+    opacity: 0;
+    animation: rise 1.5s cubic-bezier(0.2, 0.6, 0.5, 1);
+
+    &:nth-child(1) {
+      --drift: calc(-46 * var(--b));
+      animation-delay: 0.12s;
+    }
+    &:nth-child(2) {
+      --drift: calc(40 * var(--b));
+      animation-delay: 0.34s;
+    }
+    &:nth-child(3) {
+      --drift: calc(-8 * var(--b));
+      animation-delay: 0.58s;
+    }
+  }
+
+  // Every other time, they go to the other side.
+  &[data-mirrored] > span {
+    &:nth-child(1) {
+      --drift: calc(46 * var(--b));
+    }
+    &:nth-child(2) {
+      --drift: calc(-40 * var(--b));
+    }
+    &:nth-child(3) {
+      --drift: calc(10 * var(--b));
+    }
+  }
+
+  i {
+    display: block;
+    width: calc(51 * var(--b));
+    height: calc(46.4 * var(--b));
+    background: url("/images/lost-and-found/notes.webp") 0 0 / 400% 100%;
+    animation: sway 0.42s ease-in-out infinite alternate;
   }
 }
 
 // ------------------------------------------------- The shutter, when closed
 
 $dark: #2b120c;
-$cream: #fbeed3;
 $steel: #6f84a6;
 
 .opening {
@@ -1114,7 +1184,7 @@ $steel: #6f84a6;
     height: u(788px);
   }
 
-  // The rails, on both sides.
+  // The rails, on both sides: the two halves of one image.
   &::before,
   &::after {
     content: "";
@@ -1122,45 +1192,34 @@ $steel: #6f84a6;
     top: 0;
     z-index: 1;
     width: u(22px);
-    height: 100%;
-    background: $steel;
+    height: u(598px);
+    background: var(--rails) 0 0 / #{u(44px)} 100%;
 
     @include portrait {
-      width: u(8.3px);
+      width: u(15.5px);
+      height: u(728px);
+      background-size: u(31px) 100%;
     }
   }
   &::before {
     left: 0;
-    border-right: u(4px) solid $dark;
   }
   &::after {
     right: 0;
-    border-left: u(4px) solid $dark;
+    background-position-x: 100%;
   }
 }
 
 .shutter {
-  --slat: #{u(54px)};
-
   position: relative;
   height: u(598px);
-  border-top: u(3px) solid $dark;
-  background: repeating-linear-gradient(
-    to top,
-    #465878 0 3%,
-    $steel 3% 24%,
-    #9db0cc 24% 66%,
-    #c3d1e4 66% 86%,
-    #9db0cc 86% 97%,
-    #465878 97% 100%
-  );
-  background-size: 100% var(--slat);
-  background-position: 0 calc(100% - #{u(32px)});
+  // Both ends keep their proportions, only the plain middle is stretched.
+  border: 0 solid;
+  border-image: var(--shutter) 0 558 0 354 fill / 0 #{u(299px)} 0 #{u(190px)};
 
   @include portrait {
-    --slat: #{u(38px)};
     height: u(728px);
-    background-position-y: calc(100% - #{u(22px)});
+    border-image-width: 0 u(211px) 0 u(134px);
   }
 
   @include motion {
@@ -1172,50 +1231,23 @@ $steel: #6f84a6;
       transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.3, 1);
     }
   }
-
-  // The bar at the bottom.
-  &::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: u(32px);
-    border: solid $dark;
-    border-width: u(4px) 0;
-    background: linear-gradient(#c3d1e4 u(5px), #8297b8 0);
-
-    @include portrait {
-      height: u(22px);
-      border-width: u(2.5px) 0;
-    }
-  }
 }
 
 .handle {
   position: absolute;
-  bottom: u(12px);
-  left: calc(50% + #{u(454px)});
+  bottom: u(3px);
+  left: calc(50% + #{u(508px)});
   z-index: 1;
-  width: u(109px);
-  height: u(38px);
-  border: u(17px) solid $dark;
-  border-bottom: 0;
-  border-radius: u(22px) u(22px) u(6px) u(6px);
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: u(-13px) u(-13px) u(4px);
-    border: u(9px) solid #e5484d;
-    border-bottom: 0;
-    border-radius: u(18px) u(18px) u(3px) u(3px);
-  }
+  width: u(171px);
+  height: u(61.6px);
+  background: url("/images/lost-and-found/handle.webp") 0 0 / 100% 100%;
+  translate: -50% 0;
 
   @include portrait {
-    bottom: u(8px);
-    left: calc(50% + #{u(121px)});
-    transform: scale(0.65);
-    transform-origin: 50% 100%;
-    translate: -50% 0;
+    bottom: u(2px);
+    left: calc(50% + #{u(116px)});
+    width: u(111px);
+    height: u(40px);
   }
 }
 
@@ -1225,26 +1257,36 @@ $steel: #6f84a6;
   left: 50%;
   width: u(560px);
   height: u(446px);
-  padding: u(32px) u(48px) 0;
-  border: u(4px) solid $dark;
-  border-radius: u(14px);
-  background: #b3202c;
-  box-shadow:
-    inset u(-14px) u(-14px) 0 #861521,
-    0 0 0 u(4px) $cream,
-    u(14px) u(12px) 0 u(4px) $steel;
+  padding: u(36px) u(52px) 0;
+  isolation: isolate;
   translate: -50% 0;
+
+  // The drawing, with its string and its cream edge, is larger than the panel.
+  &::before {
+    content: "";
+    position: absolute;
+    top: u(-47.7px);
+    left: u(-5.9px);
+    z-index: -1;
+    width: u(571.7px);
+    height: u(500.9px);
+    background: var(--panel) 0 0 / 100% 100%;
+    filter: drop-shadow(u(12px) u(10px) 0 $steel);
+
+    @include portrait {
+      top: u(-40.9px);
+      left: u(-5px);
+      width: u(350.5px);
+      height: u(416.7px);
+      filter: drop-shadow(u(7px) u(6px) 0 $steel);
+    }
+  }
 
   @include portrait {
     top: u(79px);
     width: u(340px);
     height: u(376px);
-    padding: u(34px) u(24px) 0;
-    border-width: u(2.5px);
-    box-shadow:
-      inset u(-8px) u(-8px) 0 #861521,
-      0 0 0 u(3.5px) $cream,
-      u(8px) u(7px) 0 u(3.5px) $steel;
+    padding: u(36.5px) u(26.5px) 0;
   }
 
   h1 {
@@ -1277,30 +1319,6 @@ $steel: #6f84a6;
     @include portrait {
       font-size: text(17px);
     }
-  }
-}
-
-.wire {
-  position: absolute;
-  top: u(-34px);
-  left: calc(50% - #{u(170px)});
-  width: u(340px);
-  overflow: visible;
-  fill: #c6d2e4;
-  stroke: $dark;
-  stroke-width: 4;
-
-  // A cream string, with a dark edge.
-  path {
-    fill: none;
-    stroke: $cream;
-    filter: drop-shadow(0 1.5px 0 $dark) drop-shadow(0 -1.5px 0 $dark);
-  }
-
-  @include portrait {
-    top: u(-36px);
-    left: calc(50% - #{u(110px)});
-    width: u(220px);
   }
 }
 
@@ -1378,14 +1396,14 @@ $steel: #6f84a6;
 
 .guard {
   top: u(580px);
-  left: u(1050px);
+  left: u(1026px);
   width: u(112px);
   height: u(112px);
   transform: rotate(118deg);
 
   @include portrait {
     top: u(712px);
-    left: u(176px);
+    left: u(158px);
     width: u(92px);
     height: u(92px);
   }
@@ -1396,10 +1414,10 @@ $steel: #6f84a6;
 
   // He looks under the shutter.
   &[data-attempt="trying"] {
-    transform: translate(u(120px), u(6px)) rotate(42deg);
+    transform: translate(u(144px), u(6px)) rotate(42deg);
 
     @include portrait {
-      transform: translate(u(94px), 0) rotate(42deg);
+      transform: translate(u(107px), 0) rotate(42deg);
     }
   }
 }
