@@ -1,0 +1,484 @@
+@use "../../../styles/blocks" as *;
+
+@include keyframes;
+
+$rule: #3f7390;
+$ink: #1d4a61;
+$red: #b3322a;
+
+@keyframes drop {
+  from {
+    translate: 0 -120vh;
+  }
+}
+@keyframes slam {
+  from {
+    opacity: 0;
+    transform: rotate(4deg) scale(3);
+  }
+}
+@keyframes glue {
+  from {
+    opacity: 0;
+    translate: -60px;
+  }
+}
+
+.desk {
+  position: absolute;
+  background: #9c5a24;
+
+  @include desktop {
+    inset: u(634px) -100vw auto;
+    height: 100vh;
+  }
+  @include mobile {
+    display: none;
+  }
+}
+
+.sheet {
+  @include desktop {
+    position: absolute;
+    top: u(84px);
+    left: u(110px);
+    width: u(1290px);
+    height: u(532px);
+    background: #dbeaf0;
+    box-shadow: inset 0 0 0 u(3px) $rule;
+
+    > * {
+      position: absolute;
+    }
+  }
+  @include mobile {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 2px solid $rule;
+    background: #dbeaf0;
+  }
+
+  @include motion {
+    animation: drop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) 0.3s backwards;
+  }
+}
+
+.title {
+  color: $ink;
+  font-family: Archivo, RubikBold;
+  text-transform: uppercase;
+
+  @include desktop {
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: u(1020px);
+    height: u(181px);
+    font-size: u(126px);
+    line-height: 1;
+
+    [lang="ru"] & {
+      font-size: u(132px);
+    }
+  }
+  @include mobile {
+    grid-column: 1 / -1;
+    padding: 0.75rem 1rem;
+    font-size: min(10vw, 4rem);
+    line-height: 1.1;
+  }
+}
+
+.cell {
+  > span {
+    display: block;
+    color: #24566f;
+    font-family: RubikBold;
+    font-size: text(16px);
+    line-height: 1.5;
+  }
+
+  @include desktop {
+    left: u(690px);
+    height: u(96px);
+    padding: u(9px) u(18px);
+    border-left: u(2px) solid $rule;
+  }
+  @include mobile {
+    padding: 0.5rem 1rem;
+    border-top: 2px solid $rule;
+  }
+
+  input {
+    width: 100%;
+    height: u(44px);
+    padding: u(4px) u(10px) 0;
+    background: #fffdf4;
+    font-size: u(27px);
+    line-height: u(40px);
+
+    &:focus {
+      outline: 3px solid $red;
+    }
+
+    @include mobile {
+      height: 2.75rem;
+      padding: 0.25rem 0.75rem 0;
+      font-size: 1.25rem;
+    }
+  }
+}
+
+.words,
+.price {
+  font-size: u(38px);
+  line-height: 1.3;
+
+  @include desktop {
+    left: u(1020px);
+    width: u(270px);
+    height: u(91px);
+    border-bottom: u(2px) solid $rule;
+  }
+  @include mobile {
+    font-size: 1.75rem;
+  }
+}
+.price {
+  @include desktop {
+    top: u(91px);
+    height: u(92px);
+  }
+  @include mobile {
+    border-left: 2px solid $rule;
+  }
+}
+
+.firstname,
+.lastname,
+.reach {
+  @include desktop {
+    top: u(181px);
+    height: u(99px);
+    border-top: u(3px) solid $rule;
+    border-bottom: u(3px) solid $rule;
+  }
+  @include mobile {
+    grid-column: 1 / -1;
+  }
+}
+.firstname {
+  @include desktop {
+    left: 0;
+    width: u(330px);
+    border-left: 0;
+  }
+}
+.lastname {
+  @include desktop {
+    left: u(330px);
+    width: u(360px);
+  }
+}
+.reach {
+  @include desktop {
+    left: u(690px);
+    width: u(600px);
+  }
+}
+.firstname,
+.lastname,
+.message {
+  input,
+  textarea {
+    text-transform: uppercase;
+
+    &::placeholder {
+      text-transform: none;
+    }
+  }
+}
+
+.text {
+  > span:first-child {
+    display: block;
+    color: #24566f;
+    font-family: RubikBold;
+    font-size: text(16px);
+    line-height: 1.5;
+  }
+
+  @include desktop {
+    --size: #{u(36px)};
+    --lead: #{u(48px)};
+    --min: #{u(144px)};
+    --max: #{u(192px)};
+    top: u(288px);
+    left: u(18px);
+    width: u(960px);
+
+    [data-size="1"] & {
+      --size: #{u(30px)};
+      --lead: #{u(40px)};
+      --min: #{u(160px)};
+      --max: #{u(200px)};
+    }
+    [data-size="2"] & {
+      --size: #{u(23px)};
+      --lead: #{u(33px)};
+      --min: #{u(165px)};
+      --max: #{u(198px)};
+    }
+  }
+  @include mobile {
+    --size: 1.25rem;
+    --lead: 2.25rem;
+    --min: 9rem;
+    --max: 18rem;
+    grid-column: 1 / -1;
+    padding: 0.5rem 1rem 1rem;
+    border-top: 2px solid $rule;
+  }
+}
+
+// One strip of white for each line.
+.message {
+  margin-top: 0.25rem;
+  padding: 0 u(14px);
+  background: repeating-linear-gradient(
+    #fffdf4 0 calc(var(--lead) - 7px),
+    transparent calc(var(--lead) - 7px) var(--lead)
+  );
+  font-size: var(--size);
+  line-height: var(--lead);
+  text-transform: uppercase;
+
+  &:focus-within {
+    outline: 3px solid $red;
+    outline-offset: 2px;
+  }
+}
+
+.links {
+  color: $ink;
+
+  // On the line of the label, so that a long message never covers them.
+  @include desktop {
+    top: u(288px);
+    left: u(18px);
+    justify-content: flex-end;
+    width: u(960px);
+    pointer-events: none;
+
+    > * {
+      min-height: 0;
+      line-height: 1.4;
+      pointer-events: auto;
+    }
+  }
+  @include mobile {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0 1rem 0.5rem;
+  }
+}
+
+.answer {
+  font-size: u(44px);
+  line-height: 1.05;
+
+  p {
+    display: table;
+    margin-bottom: u(12px);
+    padding: u(10px) u(18px) 0;
+    background: #fffdf4;
+    text-transform: uppercase;
+    rotate: -0.8deg;
+
+    @include motion {
+      animation: glue 0.3s ease-out 0.7s backwards;
+    }
+
+    & + p {
+      rotate: 0.5deg;
+      animation-delay: 1s;
+    }
+  }
+  button {
+    margin-top: u(18px);
+    background: $ink;
+  }
+
+  @include desktop {
+    top: u(302px);
+    left: u(30px);
+    width: u(940px);
+  }
+  @include mobile {
+    grid-column: 1 / -1;
+    padding: 1.25rem 1rem 6rem;
+    border-top: 2px solid $rule;
+    font-size: 1.75rem;
+
+    p {
+      margin-bottom: 0.75rem;
+      padding: 0.5rem 0.75rem 0;
+    }
+  }
+}
+
+.stamp {
+  position: absolute;
+  z-index: 6;
+  padding: u(22px) u(34px);
+  border: u(10px) solid $red;
+  border-radius: u(10px);
+  outline: u(3px) solid $red;
+  outline-offset: u(-22px);
+  color: $red;
+  font-family: Archivo, RubikBold;
+  font-size: u(72px);
+  line-height: 1;
+  text-transform: uppercase;
+  transform: rotate(-9deg);
+
+  @include desktop {
+    top: u(320px);
+    right: u(290px);
+  }
+  @include mobile {
+    --u: 0.45px;
+    right: 1rem;
+    bottom: 1.5rem;
+  }
+
+  @include motion {
+    animation: slam 0.32s cubic-bezier(0.6, 0, 1, 0.6) 0.15s backwards;
+  }
+}
+
+.strip {
+  overflow: hidden;
+  background: #fffdf4;
+
+  @include desktop {
+    position: absolute;
+    top: u(634px);
+    right: -100vw;
+    left: -100vw;
+    height: u(40px);
+  }
+  @include mobile {
+    --u: 0.6px;
+    position: relative;
+    height: 1.75rem;
+    margin: 1.25rem -1.25rem 0;
+  }
+
+  // It comes out of the machine, on the left.
+  div {
+    position: absolute;
+    top: 0;
+    right: calc(100vw + #{u(590px)});
+    display: flex;
+    gap: u(18px);
+    align-items: center;
+    height: 100%;
+
+    @include mobile {
+      right: 58%;
+    }
+  }
+  span {
+    display: flex;
+    flex: none;
+    gap: u(8px);
+    min-width: u(26px);
+  }
+  i {
+    width: u(9px);
+    height: u(9px);
+    border-radius: u(5px);
+    background: #1f2a2e;
+
+    &[data-long="true"] {
+      width: u(27px);
+    }
+  }
+}
+
+.key {
+  z-index: 2;
+  overflow: visible;
+
+  @include desktop {
+    position: absolute;
+    top: u(590px);
+    left: u(512px);
+    width: u(520px);
+    height: u(190px);
+  }
+  @include mobile {
+    position: relative;
+    align-self: center;
+    width: 13rem;
+    margin-top: -2.75rem;
+  }
+}
+
+.arm {
+  transform: rotate(-1deg);
+  transform-origin: 252px 78px;
+  transition: transform 0.06s;
+
+  [data-beat] & {
+    transform: rotate(3.2deg);
+  }
+}
+
+.send {
+  background: $red;
+  box-shadow: 0 u(7px) 0 #6e1711;
+  color: #fffdf4;
+  font-size: u(32px);
+  transition:
+    translate 0.1s,
+    box-shadow 0.1s;
+
+  &:hover {
+    translate: 0 u(3px);
+    box-shadow: 0 u(4px) 0 #6e1711;
+  }
+
+  [data-state="sent"] & {
+    display: none;
+  }
+
+  @include desktop {
+    position: absolute;
+    z-index: 3;
+    top: u(690px);
+    left: u(1100px);
+    width: u(300px);
+    height: u(72px);
+    padding-top: u(8px);
+  }
+  @include mobile {
+    margin-top: 1.25rem;
+    padding-top: 0.375rem;
+    font-size: 1.5rem;
+  }
+}
+
+.seat {
+  position: absolute;
+  top: 0;
+  right: calc(100vw + #{u(130px)});
+
+  @include mobile {
+    right: 15%;
+  }
+}

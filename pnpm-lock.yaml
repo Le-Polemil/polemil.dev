@@ -8,18 +8,36 @@ importers:
 
   .:
     dependencies:
+      '@fontsource/courier-prime':
+        specifier: '5'
+        version: 5.3.1
+      '@fontsource/handjet':
+        specifier: '5'
+        version: 5.3.2
+      '@fontsource/kalam':
+        specifier: '5'
+        version: 5.3.1
       '@fontsource/material-icons':
         specifier: ^5.0.18
         version: 5.2.7
       '@fontsource/material-icons-rounded':
         specifier: ^4.5.4
         version: 4.5.4
+      '@fontsource/pangolin':
+        specifier: '5'
+        version: 5.3.1
+      '@fontsource/pt-mono':
+        specifier: '5'
+        version: 5.3.1
+      '@fontsource/special-elite':
+        specifier: '5'
+        version: 5.3.1
+      '@fontsource/vt323':
+        specifier: '5'
+        version: 5.3.1
       framer-motion:
         specifier: ^11.3.21
         version: 11.18.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      lottie-react:
-        specifier: ^2.4.0
-        version: 2.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       next:
         specifier: ^14.2.5
         version: 14.2.35(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(sass@1.97.3)
@@ -112,12 +130,33 @@ packages:
     resolution: {integrity: sha512-d9zaMRSTIKDLhctzH12MtXvJKSSUhaHcjV+2Z+GK+EEY7XKpP5yR4x+N3TAcHTcu963nIr+TMcCb4DBCYX1z6Q==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
 
+  '@fontsource/courier-prime@5.3.1':
+    resolution: {integrity: sha512-IsBDcWOzJV5BeOjIN/kv0/DMTLWgRNidVXoR6lceeKNnUzQxQQ3vPgituqXqCAjts3iicyE9KT/hWBV6+JwdAw==}
+
+  '@fontsource/handjet@5.3.2':
+    resolution: {integrity: sha512-PSYkkBpwPnQEt6Dw/RoWDLKbaCyV+oJmdbjfxwPn7tHVSDwuzE9TzNQ8U6NYxhP/FuKiEyqYJ4cQrcmK3Ib99Q==}
+
+  '@fontsource/kalam@5.3.1':
+    resolution: {integrity: sha512-QpaS1JPtB6h3nSMars+m4XQzTmPFzIjLbpufaRO1V3CuLLbYFkCnw2T75BoHvGsvAveIM/0FMV9K9NnayEDtZw==}
+
   '@fontsource/material-icons-rounded@4.5.4':
     resolution: {integrity: sha512-zBrzaDzj//EJiuz9+yaL3uvYhqGcGXxewrwWy0fqHibOivNE9mlYtIjgibNRjEmS0eRXUu9h3TNmahlLwj3JvQ==}
     deprecated: Package moved to @fontsource/material-icons-round
 
   '@fontsource/material-icons@5.2.7':
     resolution: {integrity: sha512-crPmK0L34lPGmS5GSGLasKpRGQzl95SxMsLM+QhBHPgR9uxSsyI5CUTb0cgoMpjtR+Bf1bC9QOe6pavoybbBwg==}
+
+  '@fontsource/pangolin@5.3.1':
+    resolution: {integrity: sha512-Efuq4GC6DaqJt50cNjgg11dFWicI/P1vi/Qjkhs0JgW0SkjeKqpljKtFObbQd/7uNuGtMb7dRssGgcs6Orafiw==}
+
+  '@fontsource/pt-mono@5.3.1':
+    resolution: {integrity: sha512-z1NCY/2NsJGYKCge6xEdtez3GZOhQbxc+ermvVfvGCDkXsUw+c3tpMG1u49cl3FYLaQYhui+ffkhV2mVP+L4Fg==}
+
+  '@fontsource/special-elite@5.3.1':
+    resolution: {integrity: sha512-FhXVJhNc+h6NCekbrLItM74x7maX1qg0PxCYVjJ9E20a5O6qqXJcH9BMvzoZlt3Cha9+y0Yio7rTsGerK5eTQA==}
+
+  '@fontsource/vt323@5.3.1':
+    resolution: {integrity: sha512-UM/neITYKqD6cuuc12as+f0EMMWmBSGkMJJKkqvdknrV/GMccu7fgb/2oxKJbK5N/HV9Euln7FM1X65dPeAH0Q==}
 
   '@humanwhocodes/config-array@0.13.0':
     resolution: {integrity: sha512-DZLEEqFWQFiyK6h5YIeynKx7JlvCYWL0cImfSRXZ9l4Sg2efkFGTuFf6vzXjK1cq6IYkU+Eg/JizXw+TD2vRNw==}
@@ -1425,15 +1464,6 @@ packages:
     resolution: {integrity: sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==}
     hasBin: true
 
-  lottie-react@2.4.1:
-    resolution: {integrity: sha512-LQrH7jlkigIIv++wIyrOYFLHSKQpEY4zehPicL9bQsrt1rnoKRYCYgpCUe5maqylNtacy58/sQDZTkwMcTRxZw==}
-    peerDependencies:
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-
-  lottie-web@5.13.0:
-    resolution: {integrity: sha512-+gfBXl6sxXMPe8tKQm7qzLnUy5DUPJPKIyRHwtpCpyUEYjHYRJC/5gjUvdkuO2c3JllrPtHXH5UJJK8LRYl5yQ==}
-
   lru-cache@10.4.3:
     resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
 
@@ -2125,9 +2155,23 @@ snapshots:
 
   '@eslint/js@8.57.1': {}
 
+  '@fontsource/courier-prime@5.3.1': {}
+
+  '@fontsource/handjet@5.3.2': {}
+
+  '@fontsource/kalam@5.3.1': {}
+
   '@fontsource/material-icons-rounded@4.5.4': {}
 
   '@fontsource/material-icons@5.2.7': {}
+
+  '@fontsource/pangolin@5.3.1': {}
+
+  '@fontsource/pt-mono@5.3.1': {}
+
+  '@fontsource/special-elite@5.3.1': {}
+
+  '@fontsource/vt323@5.3.1': {}
 
   '@humanwhocodes/config-array@0.13.0':
     dependencies:
@@ -3504,14 +3548,6 @@ snapshots:
   loose-envify@1.4.0:
     dependencies:
       js-tokens: 4.0.0
-
-  lottie-react@2.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
-    dependencies:
-      lottie-web: 5.13.0
-      react: 18.3.1
-      react-dom: 18.3.1(react@18.3.1)
-
-  lottie-web@5.13.0: {}
 
   lru-cache@10.4.3: {}
 

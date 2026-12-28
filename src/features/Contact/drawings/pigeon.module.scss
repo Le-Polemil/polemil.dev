@@ -1,0 +1,686 @@
+@use "../../../styles/blocks" as *;
+
+@include keyframes;
+
+$line: #23284d;
+// The flight of the pigeon, once the message is sent.
+$trip: 4s;
+
+@keyframes hang {
+  0% {
+    transform: translateY(-120vh);
+  }
+  35% {
+    transform: rotate(2.2deg);
+  }
+  55% {
+    transform: rotate(-1.4deg);
+  }
+  75% {
+    transform: rotate(0.7deg);
+  }
+}
+
+@keyframes openRod {
+  from {
+    top: 0;
+  }
+}
+
+@keyframes openSheet {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes land {
+  from {
+    transform: translate(#{u(420px)}, #{u(240px)});
+  }
+}
+
+@keyframes late {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+// Shown, or hidden, until the very end.
+@keyframes shown {
+  0%,
+  99% {
+    opacity: 1;
+  }
+}
+@keyframes hidden {
+  0%,
+  99% {
+    opacity: 0;
+  }
+}
+
+@keyframes beat {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+// The scroll swings with the feet of the pigeon, drawing by drawing.
+@keyframes feet {
+  0% {
+    transform: none;
+  }
+  12.5% {
+    transform: translateY(#{u(-4px)});
+  }
+  25%,
+  75% {
+    transform: translateY(#{u(-13px)});
+  }
+  37.5%,
+  50% {
+    transform: translateY(#{u(-29px)});
+  }
+  62.5% {
+    transform: translateY(#{u(-16px)});
+  }
+  87.5% {
+    transform: translateY(#{u(-5px)});
+  }
+}
+
+@keyframes tied {
+  0%,
+  20% {
+    opacity: 0;
+    transform: translateY(#{u(58px)});
+  }
+  20.1% {
+    opacity: 1;
+    transform: translateY(#{u(58px)});
+  }
+  25% {
+    transform: translateY(#{u(-34px)});
+  }
+  29%,
+  43.9% {
+    opacity: 1;
+    transform: none;
+  }
+  44%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes fetch {
+  0%,
+  24% {
+    transform: none;
+    animation-timing-function: ease-in-out;
+  }
+  28% {
+    transform: translateY(#{u(5px)});
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  }
+  44% {
+    transform: translate(var(--to-scroll));
+    animation-timing-function: ease-in;
+  }
+  56% {
+    transform: translate(#{u(-420px)}, #{u(170px)}) rotate(10deg);
+    animation-timing-function: linear;
+  }
+  74% {
+    transform: translate(#{u(20px)}, #{u(330px)}) rotate(-4deg);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translate(100vw, #{u(-60px)}) rotate(-22deg);
+  }
+}
+
+@keyframes turnRound {
+  0%,
+  42% {
+    transform: scaleX(-1);
+  }
+  46%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes grab {
+  0% {
+    opacity: 0;
+  }
+  44%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes takeOff {
+  0% {
+    opacity: 0;
+  }
+  28%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes leave {
+  0% {
+    opacity: 1;
+  }
+  28%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.title {
+  z-index: 3;
+  font-family: inherit;
+  font-weight: 700;
+
+  @include desktop {
+    position: absolute;
+    top: u(86px);
+    left: u(200px);
+    font-size: u(74px);
+    line-height: u(90px);
+    white-space: nowrap;
+  }
+  @include mobile {
+    font-size: 2.5rem;
+    line-height: 2.75rem;
+  }
+}
+
+.links {
+  font-size: text(18px);
+
+  @include desktop {
+    position: absolute;
+    z-index: 3;
+    top: u(678px);
+    left: u(550px);
+  }
+  @include mobile {
+    order: 3;
+  }
+}
+
+// Everything that hangs from the wire or stands on it.
+.line {
+  @include mobile {
+    --u: calc((100vw - 2.5rem) / 760);
+    position: relative;
+    margin-top: 9.5rem;
+  }
+}
+
+.wire {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: u(1440px);
+  height: u(300px);
+  overflow: visible;
+  fill: none;
+  stroke: $line;
+  stroke-width: 5;
+  transition: transform 0.1s;
+
+  @include mobile {
+    // Its lowest point is on the pegs.
+    --u: 0.6px;
+    top: -8.5rem;
+    left: calc(50% - #{u(720px)});
+  }
+
+  // Each letter makes it tremble.
+  [data-beat="0"] & {
+    transform: translateY(#{u(-2px)});
+  }
+  [data-beat="1"] & {
+    transform: translateY(#{u(2px)});
+  }
+  [data-chore="wire"] & {
+    transform: translateY(#{u(12px)});
+  }
+}
+
+.paper {
+  transform-origin: 50% u(-20px);
+
+  @include desktop {
+    position: absolute;
+    z-index: 2;
+    top: u(234px);
+    left: u(200px);
+    width: u(760px);
+    height: u(396px);
+  }
+  @include mobile {
+    position: relative;
+    z-index: 2;
+    padding-block: 0.5rem;
+  }
+
+  @include motion {
+    animation: hang 1.5s ease-out 0.3s backwards;
+  }
+
+  [data-state="sent"] & {
+    visibility: hidden;
+    transition: visibility 0s 0.8s;
+  }
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  border: solid $line;
+  border-width: 0 max(3px, #{u(4px)});
+  background: #fff3d6;
+  clip-path: inset(0);
+
+  @include desktop {
+    --size: #{u(28px)};
+    --lead: #{u(36px)};
+    --min: #{u(108px)};
+    --max: #{u(144px)};
+    position: absolute;
+    top: u(16px);
+    left: 0;
+    gap: u(14px);
+    width: u(760px);
+    height: u(364px);
+    padding: u(36px) u(52px) 0;
+
+    [data-size="1"] & {
+      --size: #{u(22px)};
+      --lead: #{u(29px)};
+      --min: #{u(116px)};
+      --max: #{u(145px)};
+    }
+    [data-size="2"] & {
+      --size: #{u(18px)};
+      --lead: #{u(24px)};
+      --min: #{u(144px)};
+    }
+  }
+  @include mobile {
+    --size: 1.25rem;
+    --lead: 1.75rem;
+    --min: 7rem;
+    --max: 50vh;
+    gap: 0.875rem;
+    padding: 1.75rem 1.25rem 1.5rem;
+  }
+
+  @include motion {
+    animation: openSheet 0.7s cubic-bezier(0.3, 0.9, 0.4, 1) 0.7s backwards;
+  }
+
+  [data-state="sent"] & {
+    clip-path: inset(0 0 100%);
+    transition: clip-path 0.6s cubic-bezier(0.6, 0, 0.7, 1);
+  }
+
+  input {
+    flex: none;
+    height: u(44px);
+    border-bottom: max(2px, #{u(3px)}) solid $line;
+    font-size: u(27px);
+    font-weight: 700;
+    line-height: u(40px);
+
+    &:focus {
+      border-color: #c9462f;
+    }
+
+    @include mobile {
+      height: 2.75rem;
+      font-size: 1.25rem;
+      line-height: 2.25rem;
+    }
+  }
+}
+
+.names {
+  display: flex;
+  gap: u(28px);
+
+  input {
+    flex: 1;
+  }
+
+  @include mobile {
+    gap: 1rem;
+  }
+}
+
+.message {
+  margin-top: u(4px);
+  font-size: var(--size);
+  line-height: var(--lead);
+}
+
+.rod {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: u(-20px);
+  width: calc(100% + #{u(40px)});
+  height: u(28px);
+  margin-top: u(4px);
+  border: u(4px) solid $line;
+  border-radius: u(14px);
+  background: #b9743f;
+  transition: transform 0.22s ease-in 0.58s;
+
+  // The paper rolled around it.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: u(-8px) u(16px);
+    border: u(4px) solid $line;
+    border-radius: u(10px);
+    background: linear-gradient(#fff3d6 62%, #ecd09a 62%);
+  }
+
+  @include mobile {
+    --u: 0.6px;
+    height: 1.125rem;
+    border-width: 3px;
+
+    &::after {
+      inset: -5px 8px;
+      border-width: 3px;
+    }
+  }
+
+  [data-state="sent"] & {
+    transform: scaleX(0.18);
+  }
+
+  & + & {
+    top: calc(100% - #{u(36px)});
+
+    @include motion {
+      animation: openRod 0.7s cubic-bezier(0.3, 0.9, 0.4, 1) 0.7s backwards;
+    }
+
+    [data-state="sent"] & {
+      top: 0;
+      opacity: 0;
+      transform: none;
+      transition:
+        top 0.6s cubic-bezier(0.6, 0, 0.7, 1),
+        opacity 0s 0.6s;
+    }
+  }
+}
+
+.peg {
+  position: absolute;
+  z-index: 3;
+  top: u(-36px);
+  left: u(120px);
+  width: u(30px);
+  height: u(66px);
+  overflow: visible;
+  fill: none;
+  stroke: $line;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  & + & {
+    left: u(610px);
+  }
+
+  @include mobile {
+    --u: 0.6px;
+    left: 18%;
+
+    & + & {
+      left: 74%;
+    }
+  }
+
+  [data-state="sent"] & {
+    transform: translateY(100vh) rotate(160deg);
+    transition: transform 0.8s cubic-bezier(0.4, -0.3, 0.9, 0.6) 0.55s;
+
+    & + & {
+      transform: translateY(100vh) rotate(-200deg);
+      transition-delay: 0.62s;
+    }
+  }
+}
+
+.scroll {
+  position: absolute;
+  z-index: 2;
+  top: u(176px);
+  left: u(508px);
+  width: u(144px);
+  height: u(39px);
+  overflow: visible;
+  opacity: 0;
+
+  @include mobile {
+    --u: 0.6px;
+    top: -1.5rem;
+    left: 20%;
+  }
+
+  @include motion {
+    [data-state="sent"] & {
+      animation: tied $trip linear both;
+    }
+  }
+}
+
+.pigeon {
+  --to-scroll: #{u(-562px)}, #{u(-41px)};
+  position: absolute;
+  z-index: 3;
+  top: u(21px);
+  left: u(1051px);
+  width: u(210px);
+  height: u(236px);
+  pointer-events: none;
+
+  @include mobile {
+    --u: 0.6px;
+    --to-scroll: -42vw, #{u(-41px)};
+    top: -9.4rem;
+    right: 0;
+    left: auto;
+  }
+
+  @include motion {
+    animation: land 1s cubic-bezier(0.2, 0.7, 0.4, 1) 0.9s backwards;
+
+    [data-state="sent"] & {
+      animation: fetch $trip both;
+    }
+  }
+
+  // Without motion, he is simply gone.
+  @media (prefers-reduced-motion: reduce) {
+    [data-state="sent"] & {
+      visibility: hidden;
+    }
+  }
+}
+
+.held {
+  position: absolute;
+  top: u(196px);
+  left: u(19px);
+  width: u(144px);
+  height: u(39px);
+  overflow: visible;
+  opacity: 0;
+
+  @include motion {
+    [data-state="sent"] & {
+      animation:
+        grab $trip step-end both,
+        feet 0.52s step-end infinite;
+    }
+  }
+}
+
+// He looks to the left, at the form.
+.bird {
+  height: 100%;
+  transform: scaleX(-1);
+
+  @include motion {
+    [data-state="sent"] & {
+      animation: turnRound $trip linear both;
+    }
+  }
+}
+
+.perched,
+.flying {
+  position: absolute;
+  inset: 0;
+}
+
+.perched {
+  background: url(/images/contact/pigeon.webp) 0 0 / 100% 100%;
+  transition: translate 0.12s;
+
+  [data-chore="cap"] & {
+    translate: 0 u(-10px);
+  }
+  [data-chore="wire"] & {
+    translate: 0 u(12px);
+  }
+
+  @include motion {
+    animation: hidden 1.85s;
+
+    [data-state="sent"] & {
+      animation: leave $trip step-end both;
+    }
+  }
+}
+
+.flying {
+  overflow: hidden;
+  opacity: 0;
+
+  // Eight drawings side by side.
+  i {
+    display: block;
+    width: 800%;
+    height: 100%;
+    background: url(/images/contact/pigeon-flight.webp) 0 0 / 100% 100%;
+  }
+
+  @include motion {
+    animation: shown 1.85s;
+
+    [data-state="sent"] & {
+      animation: takeOff $trip step-end both;
+    }
+
+    i {
+      animation: beat 0.52s steps(8) infinite;
+    }
+  }
+}
+
+.send {
+  border-radius: 3em;
+  background: $line;
+  color: #fff3d6;
+  font-size: u(30px);
+  font-weight: 700;
+  transition: scale 0.12s;
+
+  &:hover {
+    scale: 1.04;
+  }
+
+  [data-state="sent"] & {
+    display: none;
+  }
+
+  @include desktop {
+    position: absolute;
+    z-index: 4;
+    top: u(664px);
+    left: u(200px);
+    min-width: u(300px);
+    height: u(72px);
+    padding: 0 u(32px);
+  }
+  @include mobile {
+    margin-top: 1.5rem;
+    font-size: 1.5rem;
+  }
+}
+
+.answer {
+  @include desktop {
+    position: absolute;
+    z-index: 6;
+    top: u(300px);
+    left: u(200px);
+    width: u(1100px);
+  }
+  @include mobile {
+    order: -1;
+    margin-bottom: 4rem;
+  }
+
+  @include motion {
+    animation: late 0.45s 2.6s backwards;
+  }
+
+  p {
+    margin-bottom: 1.5rem;
+    font-size: u(124px);
+    font-weight: 700;
+    line-height: 1.12;
+
+    @include mobile {
+      font-size: 3.5rem;
+    }
+  }
+  span {
+    display: block;
+    color: #a3263f;
+  }
+  button {
+    border-radius: 3em;
+  }
+}
+
+// On the wire, where the pigeon was.
+.seat {
+  position: absolute;
+  top: u(213px);
+  left: u(1156px);
+
+  @include mobile {
+    top: -1rem;
+    left: 80%;
+  }
+}

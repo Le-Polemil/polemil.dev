@@ -223,42 +223,36 @@ export type ProfileLines = Record<
   width: { wide: string[]; mid: string[]; tall: string[] }
 }
 
-/** What Polémil says beside the contact form. He takes the sentences in turn. */
+/** What Polémil says on the Contact page. He takes the sentences in turn. */
 export type ContactLines = Record<
   | "welcome"
-  | "email"
-  /** Same, once the first name is known: it replaces `{name}`. */
-  | "emailTo"
-  | "badEmail"
-  /** `{name}` stands for the address probably meant. */
-  | "typo"
-  | "phone"
-  /** The e-mail is already there. */
-  | "phoneToo"
-  /** There is a number and no e-mail. */
-  | "phoneOnly"
-  | "badPhone"
+  | "reach"
   | "message"
-  | "short"
   | "job"
   | "project"
-  | "when"
   | "long"
-  | "erased"
-  | "grow"
-  | "shrink"
-  | "ready"
+  /** There is a number and no e-mail. */
+  | "phoneOnly"
+  | "badReach"
+  /** `{name}` stands for the address probably meant. */
+  | "typo"
+  /** The visitor is about to send, and a field is empty. */
   | "notYet"
+  | "firstname"
+  | "lastname"
+  | "noReach"
   | "copy"
-  | "leave"
-  | "sent"
-  | "failed"
-  /** The visitor comes back after writing. */
-  | "again",
+  | "failed",
   string[]
-> & {
-  missing: Record<"firstname" | "lastname" | "email", string[]>
-}
+>
+
+export type ContactField = "firstname" | "lastname" | "reach" | "message"
+
+/** The words written on a device of the Contact page. */
+type ContactDevice<Words extends string> = Record<
+  "name" | "message" | "send" | Words,
+  string
+>
 
 /** One entry per file of content/pages. */
 export interface Pages {
@@ -387,29 +381,63 @@ export interface Pages {
   hobbies: { title: string; subTitle: string; detailPlaceholder: string }
   contact: {
     title: string
+    /** `{email}` stands for the address. */
     copyEmail: string
     emailCopied: string
     mailSubject: string
     error: string
-    or: string
-    form: {
-      title: string
-      titleMobile: string
-      firstname: string
-      lastname: string
-      email: string
-      /** Tells that one of the two is enough. */
-      reach: string
-      phone: string
-      message: string
-      submit: string
+    fields: Record<ContactField, string>
+    /** `{name}` stands for the first name of the visitor. */
+    thanks: string
+    soon: string
+    again: string
+    change: string
+    typewriter: ContactDevice<
+      "title" | "from" | "to" | "firstname" | "lastname" | "reach"
+    > & {
+      /** One entry per row of keys. */
+      keyboard: string[]
     }
-    thanks: {
-      message: string
-      questions: string[]
-      resend: string
-      resendButton: string
-    }
+    pigeon: ContactDevice<"title">
+    telegram: ContactDevice<
+      "title" | "words" | "price" | "free" | "to" | "text" | "stop" | "stamp"
+    >
+    sms: ContactDevice<
+      | "title"
+      | "from"
+      | "to"
+      | "firstname"
+      | "lastname"
+      | "reach"
+      | "sent"
+      | "network"
+    >
+    discord: ContactDevice<
+      | "channel"
+      | "topic"
+      | "welcome"
+      | "start"
+      | "firstname"
+      | "lastname"
+      | "reach"
+      | "fix"
+      | "members"
+      | "you"
+      | "online"
+      | "muted"
+      | "reading"
+      | "writing"
+    > & { ask: Record<ContactField, string> }
+    minitel: ContactDevice<
+      | "cost"
+      | "paid"
+      | "firstname"
+      | "lastname"
+      | "reach"
+      | "text"
+      | "then"
+      | "over"
+    >
     said: ContactLines
   }
   /** Polémil highlights what is between ** ** in the texts. */

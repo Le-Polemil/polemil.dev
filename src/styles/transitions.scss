@@ -55,8 +55,7 @@
   transform-origin: left;
 }
 
-.group .nav-email,
-.contact-title {
+.group .nav-email {
   position: relative;
   display: flex;
   justify-content: center;
@@ -104,8 +103,7 @@
   }
 }
 
-.group:hover .nav-email,
-.contact-title:hover {
+.group:hover .nav-email {
   &:before {
     font-size: 2rem;
     opacity: 1;

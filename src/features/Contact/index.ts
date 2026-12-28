@@ -1,8 +1,3 @@
-import Form from "./Form"
-import Helper from "./Helper"
+import Contact from "./Contact"
 
-const Contact = {
-  Form,
-  Helper,
-}
 export default Contact

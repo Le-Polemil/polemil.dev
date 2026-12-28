@@ -1,0 +1,399 @@
+@use "../../../styles/blocks" as *;
+
+@include keyframes;
+
+// The paper goes up line by line, as if the roller was turned.
+@keyframes feed {
+  from {
+    translate: 0 var(--feed);
+  }
+}
+
+.desk {
+  position: absolute;
+  inset: auto 0 0;
+  height: u(96px);
+  background: #7d5fb8;
+
+  @include desktop {
+    // The whole width of the window, down to its bottom.
+    inset: u(684px) -100vw auto;
+    height: 100vh;
+  }
+  @include mobile {
+    display: none;
+  }
+}
+
+.title {
+  font-family: inherit;
+  font-weight: 700;
+
+  @include desktop {
+    position: absolute;
+    top: u(112px);
+    left: u(40px);
+    width: u(340px);
+    font-size: u(54px);
+    line-height: u(58px);
+  }
+  @include mobile {
+    font-size: 2rem;
+    line-height: 2.375rem;
+  }
+}
+
+.links {
+  @include desktop {
+    position: absolute;
+    z-index: 4;
+    top: calc(#{u(112px)} + 2.4 * #{u(58px)});
+    left: u(40px);
+    flex-direction: column;
+    width: u(340px);
+
+    [lang="ru"] & {
+      top: u(310px);
+    }
+  }
+  @include mobile {
+    order: 3;
+  }
+}
+
+.slot {
+  @include desktop {
+    position: absolute;
+    z-index: 2;
+    top: u(-900px);
+    right: 0;
+    left: 0;
+    height: u(1398px);
+    overflow: clip;
+    pointer-events: none;
+  }
+  @include mobile {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+    overflow: clip;
+    overflow-clip-margin: 0.75rem;
+  }
+}
+
+.feed {
+  @include desktop {
+    position: absolute;
+    top: u(900px);
+    left: 0;
+    width: u(1440px);
+    height: u(780px);
+  }
+  @include mobile {
+    position: relative;
+  }
+
+  @include motion {
+    --feed: #{u(460px)};
+    animation: feed 0.8s steps(10) 0.3s backwards;
+  }
+}
+
+.sheet {
+  background: linear-gradient(100deg, #fffefb 60%, #f1ecf7);
+  box-shadow:
+    0 -2px 0 #fff,
+    u(14px) u(6px) 0 rgb(70 40 120 / 0.22);
+  font-size: var(--size);
+  line-height: var(--lead);
+
+  @include desktop {
+    --size: #{u(25px)};
+    --lead: #{u(38px)};
+    --min: #{u(114px)};
+    --max: #{u(224px)};
+    position: absolute;
+    bottom: u(282px);
+    left: u(410px);
+    width: u(620px);
+    padding: u(30px) u(44px) u(44px);
+    pointer-events: auto;
+
+    [data-size="1"] & {
+      --size: #{u(23px)};
+      --lead: #{u(33px)};
+      --min: #{u(99px)};
+    }
+    [data-size="2"] & {
+      --size: #{u(20px)};
+      --lead: #{u(28px)};
+      --min: #{u(84px)};
+    }
+  }
+
+  @include mobile {
+    --size: 1.0625rem;
+    --lead: 1.875rem;
+    --min: 5.625rem;
+    --max: 50vh;
+    padding: 1.25rem 1.25rem 2rem;
+  }
+
+  input {
+    height: var(--lead);
+  }
+  input,
+  textarea {
+    line-height: var(--lead);
+    caret-color: #b3261a;
+
+    &:hover {
+      background: rgb(125 95 184 / 0.1);
+    }
+  }
+  input {
+    flex: 1;
+    width: 100%;
+
+    &:focus {
+      box-shadow: 0 3px 0 #b3261a;
+    }
+  }
+}
+
+.line {
+  display: flex;
+  gap: 0.6em;
+  align-items: baseline;
+
+  b {
+    flex: none;
+    color: #b3261a;
+  }
+
+  .firstname {
+    flex: none;
+    width: var(--first);
+  }
+}
+
+.message {
+  margin-top: var(--lead);
+}
+
+// Torn from the machine, then the answer comes up.
+.letter {
+  transition:
+    transform 0.5s cubic-bezier(0.5, 0, 0.8, 0.4),
+    visibility 0s 0.5s;
+
+  [data-state="sent"] & {
+    transform: translate(#{u(120px)}, #{u(-900px)}) rotate(9deg);
+    visibility: hidden;
+
+    @include mobile {
+      position: absolute;
+      inset: 0;
+      transform: translateY(-120vh) rotate(9deg);
+    }
+  }
+}
+
+.answer {
+  display: flex;
+  flex-direction: column;
+  gap: u(20px);
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: u(330px);
+
+  @include motion {
+    --feed: 105%;
+    animation: feed 0.8s steps(9) 0.5s backwards;
+  }
+
+  p {
+    font-size: u(52px);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  span {
+    display: block;
+    color: #b3261a;
+  }
+
+  @include mobile {
+    gap: 1.5rem;
+    min-height: 15rem;
+
+    p {
+      font-size: 2.25rem;
+    }
+  }
+}
+
+.machine {
+  @include desktop {
+    position: absolute;
+    z-index: 3;
+    top: u(484px);
+    left: u(220px);
+    width: u(1000px);
+    height: u(330px);
+  }
+  @include mobile {
+    // The drawing takes the whole width, and the keys continue its red.
+    --u: calc(100vw / 1000);
+    position: relative;
+    z-index: 3;
+    margin: 0 -1.25rem;
+    padding-top: u(130px);
+  }
+
+  @include motion {
+    --rise: #{u(330px)};
+    animation: rise 0.5s $ease-out backwards;
+  }
+}
+
+.body {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: u(1000px);
+  height: u(330px);
+  overflow: visible;
+
+  @include mobile {
+    clip-path: inset(-5rem 0 #{u(200px)});
+  }
+}
+
+.lever {
+  transform-origin: 96px 20px;
+  transition: transform 0.25s;
+
+  [data-chore="roll"] & {
+    transform: rotate(38deg);
+  }
+}
+
+.brand {
+  position: absolute;
+  top: u(86px);
+  left: u(104px);
+  color: #fff3d6;
+  font-family: Bukhari;
+  font-size: u(36px);
+  line-height: 1.3;
+}
+
+.keyboard {
+  kbd {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: var(--key);
+    height: var(--key);
+    border: 3px solid var(--page-ink);
+    border-radius: 50%;
+    background: #fff3d6;
+    box-shadow: 0 u(5px) 0 #6d160c;
+    font-family: inherit;
+    font-size: calc(var(--key) / 2);
+    font-weight: 700;
+    line-height: 1;
+
+    &[data-down="true"] {
+      translate: 0 u(5px);
+      background: #ffb39f;
+      box-shadow: none;
+    }
+  }
+
+  @include desktop {
+    --key: #{u(44px)};
+
+    div {
+      position: absolute;
+      top: u(144px);
+      left: calc(var(--left) * var(--u));
+      display: flex;
+      gap: u(17px);
+
+      &:nth-child(2) {
+        top: u(192px);
+      }
+      &:nth-child(3) {
+        top: u(240px);
+      }
+    }
+  }
+
+  @include mobile {
+    --key: 7.6vw;
+    display: grid;
+    gap: 0.625rem;
+    padding: 0.875rem 0 0.75rem;
+    background: #b02c1b;
+
+    div {
+      display: flex;
+      gap: 1.4vw;
+      justify-content: center;
+    }
+    kbd {
+      border-width: 2px;
+      box-shadow: 0 3px 0 #6d160c;
+    }
+  }
+}
+
+.send {
+  border: 3px solid var(--page-ink);
+  border-radius: u(22px);
+  background: #fff3d6;
+  box-shadow: 0 u(8px) 0 #6d160c;
+  font-size: u(27px);
+  font-weight: 700;
+  transition:
+    translate 0.08s,
+    box-shadow 0.08s;
+
+  &:hover {
+    translate: 0 u(3px);
+    box-shadow: 0 u(5px) 0 #6d160c;
+  }
+  &:active {
+    translate: 0 u(8px);
+    box-shadow: none;
+  }
+
+  @include desktop {
+    position: absolute;
+    top: u(152px);
+    left: u(742px);
+    width: u(170px);
+    height: u(112px);
+  }
+  @include mobile {
+    --u: 1px;
+    width: 100%;
+    border-width: 0.25rem 1.25rem 1.25rem;
+    border-color: #b02c1b;
+    border-radius: 0;
+    box-shadow: none;
+    background-clip: padding-box;
+    background-color: #fff3d6;
+    min-height: 5rem;
+  }
+}
+
+// On the roller, right of the button.
+.seat {
+  position: absolute;
+  top: u(4px);
+  left: u(730px);
+}

@@ -28,17 +28,34 @@ import Tabs from "@/components/Tabs"
 import "@/styles/_globals.scss"
 import "@/styles/animations.scss"
 import "@/styles/fonts.scss"
-import "@/styles/inputs.scss"
 import "@/styles/pages.scss"
 import "@/styles/transitions.scss"
 import "@fontsource/material-icons-rounded"
+
+// The devices of the Contact page. The last three only bring their Cyrillic
+// letters, that the others do not have. Loaded when a text needs them.
+import "@fontsource/courier-prime/latin-400.css"
+import "@fontsource/courier-prime/latin-700.css"
+import "@fontsource/kalam/latin-400.css"
+import "@fontsource/kalam/latin-700.css"
+import "@fontsource/special-elite/latin-400.css"
+import "@fontsource/vt323/latin-400.css"
+import "@fontsource/pangolin/cyrillic-400.css"
+import "@fontsource/handjet/cyrillic-400.css"
+import "@fontsource/pt-mono/cyrillic-400.css"
 
 // Next.js removes the styles of a page as soon as you leave it, while the page
 // is still visible under the next one. Loaded here, they stay.
 import "@/components/BlocksPage/blocksPage.module.scss"
 import "@/components/Header/header.module.scss"
 import "@/components/Logo/logo.module.scss"
-import "@/features/Contact/Helper/helper.module.scss"
+import "@/features/Contact/contact.module.scss"
+import "@/features/Contact/drawings/discord.module.scss"
+import "@/features/Contact/drawings/minitel.module.scss"
+import "@/features/Contact/drawings/pigeon.module.scss"
+import "@/features/Contact/drawings/sms.module.scss"
+import "@/features/Contact/drawings/telegram.module.scss"
+import "@/features/Contact/drawings/typewriter.module.scss"
 import "@/features/EasterEggs/easterEggs.module.scss"
 import "@/features/Experience/experience.module.scss"
 import "@/features/Legal/legal.module.scss"
@@ -139,33 +156,18 @@ function MyApp({ Component, pageProps, router }: AppPropsWithHeader) {
                   <Counter className="ml-auto -mr-1 max-lg:flex-col max-lg:!gap-0 max-lg:!text-xs" />
                   <LanguageSwitcher className="ml-auto mr-4 [button+&]:ml-0 [button+&]:mr-1" />
 
-                  <AnimatePresence initial={false}>
-                    {router.pathname !== "/contact" && (
-                      <m.span
-                        key="email"
-                        className="group"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1, transition: { duration: 0.25 } }}
-                        exit={{
-                          opacity: 0,
-                          transition: { delay: 0.45, duration: 0.15 },
-                        }}
+                  <span className="group flex items-center justify-center">
+                    <Link href="/contact">
+                      <span
+                        className={cN(
+                          "nav-email relative w-10 h-10 text-4xl",
+                          "group-hover:rotate-[30deg] group-hover:translate-y-3 transition-all duration-500"
+                        )}
                       >
-                        <div className="flex items-center justify-center relative h-full w-full">
-                          <Link href="/contact">
-                            <span
-                              className={cN(
-                                "nav-email relative w-10 h-10 text-4xl",
-                                "group-hover:rotate-[30deg] group-hover:translate-y-3 transition-all duration-500"
-                              )}
-                            >
-                              <span className="material-icons z-10">mail</span>
-                            </span>
-                          </Link>
-                        </div>
-                      </m.span>
-                    )}
-                  </AnimatePresence>
+                        <span className="material-icons z-10">mail</span>
+                      </span>
+                    </Link>
+                  </span>
                 </div>
 
                 <div className="flex items-center gap-x-12 lg:w-full absolute left-0 right-0 bottom-0 lg:sticky z-30 mb-4 md:mb-2 lg:mb-0">

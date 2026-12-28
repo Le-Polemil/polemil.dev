@@ -1,0 +1,417 @@
+@use "../../styles/blocks" as *;
+
+// The behaviour and the layout common to all the devices. Each of them has its
+// drawing in ./drawings, and gives its look to the common pieces here.
+
+@include keyframes;
+
+.page {
+  --paper: #fffefb;
+  --accent: var(--page-ink);
+  --on-accent: #fff;
+  --round: 1;
+  --speech: 18;
+}
+
+.typewriter {
+  --font: "Courier Prime", "PT Mono", monospace;
+  --accent: #e2452f;
+}
+.pigeon {
+  --font: Kalam, Pangolin, cursive;
+  --paper: #fff3d6;
+  --on-accent: #fff3d6;
+}
+.telegram {
+  --font: "Special Elite", "PT Mono", monospace;
+  --paper: #fffdf4;
+  --accent: #b3322a;
+  --round: 0;
+}
+.sms {
+  --font: VT323, Handjet, monospace;
+  --paper: #a9c96b;
+  --on-accent: #a9c96b;
+  --round: 0;
+  --speech: 26;
+}
+.discord {
+  --font: RubikReg;
+  --paper: #1e1f22;
+  --accent: #5865f2;
+}
+.minitel {
+  --font: VT323, Handjet, monospace;
+  --paper: #0b0b18;
+  --accent: #5cff7a;
+  --on-accent: #0b0b18;
+  --round: 0;
+}
+
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 6;
+  background: none;
+
+  // It has its own menu there.
+  .discord & {
+    @include desktop {
+      display: none;
+    }
+  }
+}
+
+.main {
+  position: relative;
+  flex: 1 0 auto;
+  // The stage is wider than some windows.
+  overflow: clip;
+  font-family: var(--font);
+
+  input,
+  textarea {
+    box-sizing: border-box;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    outline: none;
+
+    &::placeholder {
+      color: inherit;
+      opacity: 0.72;
+    }
+  }
+
+  button,
+  a {
+    &:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 4px;
+    }
+  }
+}
+
+.stage {
+  @include desktop {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: u(1440px);
+    height: u(780px);
+    margin: u(-390px) 0 0 u(-720px);
+  }
+
+  @include mobile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    // Below the menu, a line is kept for Polémil.
+    padding: 9.25rem 1.25rem 1.25rem;
+
+    .discord &,
+    .minitel & {
+      padding-top: 5.5rem;
+    }
+  }
+}
+
+.form {
+  @include mobile {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  &[aria-busy="true"] {
+    cursor: wait;
+  }
+}
+
+.trap {
+  display: none;
+}
+
+// ---------- the common pieces ----------
+
+.message {
+  display: grid;
+
+  > * {
+    grid-area: 1 / 1;
+    width: 100%;
+    min-height: var(--min);
+    max-height: var(--max);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  > span {
+    visibility: hidden;
+    overflow: hidden;
+  }
+  > textarea {
+    display: block;
+    height: 100%;
+    resize: none;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+}
+
+.send {
+  cursor: pointer;
+
+  [aria-busy="true"] & {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  @include mobile {
+    min-height: 3.5rem;
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5em;
+  font-size: text(17px);
+  font-weight: 700;
+
+  > * {
+    display: flex;
+    align-items: center;
+    min-height: max(2.75rem, #{u(44px)});
+    text-align: left;
+    text-decoration: underline 2px;
+    text-underline-offset: 0.3em;
+
+    &:hover {
+      text-decoration-thickness: 3px;
+    }
+  }
+
+  @include mobile {
+    margin-top: 0.75rem;
+  }
+}
+
+.thanks {
+  outline: none;
+}
+
+.again {
+  cursor: pointer;
+  min-height: max(2.75rem, #{u(52px)});
+  padding: 0 1.3em;
+  background: var(--page-ink);
+  color: var(--paper);
+  font-size: text(18px);
+  font-weight: 700;
+}
+
+.failure {
+  position: absolute;
+  z-index: 9;
+  bottom: u(110px);
+  left: 50%;
+  width: min(36rem, 90%);
+  padding: 1rem 1.25rem;
+  translate: -50%;
+  background: #fafaf9;
+  box-shadow: 0 0 0 3px #1c1917;
+  color: #1c1917;
+  font-family: RubikReg;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  text-align: center;
+
+  a {
+    font-family: RubikBold;
+    text-decoration: underline;
+  }
+
+  @include mobile {
+    position: static;
+    order: -1;
+    width: auto;
+    margin-bottom: 1rem;
+    translate: none;
+  }
+}
+
+// ---------- the choice of the device ----------
+
+.picker {
+  z-index: 8;
+  display: flex;
+  gap: u(2px);
+  padding: u(6px);
+  border-radius: calc(var(--round) * #{u(29px)});
+  background: var(--paper);
+
+  .sms & {
+    box-shadow: 0 0 0 u(3px) var(--page-ink);
+  }
+  .minitel & {
+    box-shadow: 0 0 0 u(3px) #fff;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: u(46px);
+    height: u(46px);
+    border-radius: calc(var(--round) * #{u(24px)});
+    color: var(--page-ink);
+    transition: scale 0.12s;
+
+    &:hover {
+      scale: 1.12;
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+  }
+
+  svg {
+    width: u(26px);
+    height: u(26px);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @include desktop {
+    position: absolute;
+    top: u(450px);
+    left: u(22px);
+    flex-direction: column;
+  }
+
+  @include mobile {
+    --u: 1px;
+    align-self: center;
+    margin-top: 1.5rem;
+  }
+}
+
+// ---------- Polémil ----------
+
+.polemil {
+  position: absolute;
+  z-index: 7;
+  pointer-events: none;
+
+  &[data-state="away"] {
+    visibility: hidden;
+  }
+
+  > svg {
+    display: block;
+    width: 1.875rem;
+    height: 1.875rem;
+    overflow: visible;
+    rotate: var(--turn);
+    transform-origin: 52% 52%;
+    fill: #1c1917;
+    stroke: #fffdf8;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    transition: rotate 0.25s;
+  }
+
+  > span {
+    padding: 0.25rem 0.625rem;
+    border-radius: 3px 12px 12px;
+    background: #1c1917;
+    color: #fffdf8;
+    font-family: RubikBold;
+    font-size: 0.875rem;
+    line-height: 1.0625rem;
+    transition: opacity 0.2s;
+  }
+
+  &:not([data-state="here"]) > span {
+    opacity: 0;
+  }
+
+  > p {
+    border-radius: 14px;
+    background: #fffdf8;
+    color: #1c1917;
+    font-size: max(0.875rem, calc(var(--speech) * var(--u)));
+    font-weight: 700;
+    line-height: 1.25;
+    transition: opacity 0.25s;
+
+    &[data-on="false"] {
+      opacity: 0;
+    }
+  }
+
+  @include desktop {
+    top: 0;
+    left: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    translate: calc(var(--x) * var(--u)) calc(var(--y) * var(--u));
+    transition: translate 0.5s $ease-out;
+
+    > span,
+    > p {
+      position: absolute;
+    }
+    > span {
+      top: 1.375rem;
+      left: 1.375rem;
+    }
+    > p {
+      top: 3.375rem;
+      left: -0.25rem;
+      width: max-content;
+      max-width: u(250px);
+      padding: 0.625rem 0.875rem;
+    }
+    &[data-side="left"] > p {
+      right: -4.5rem;
+      left: auto;
+    }
+    &[data-above] > p {
+      top: auto;
+      bottom: 2rem;
+    }
+  }
+
+  @include mobile {
+    top: 5.25rem;
+    right: 1.25rem;
+    left: 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    height: 3.25rem;
+
+    > span {
+      margin: 1.375rem 0 0 -0.375rem;
+    }
+    > p {
+      margin-left: 0.75rem;
+      padding: 0.5rem 0.75rem;
+      font-size: 1rem;
+    }
+    .sms & > p {
+      font-size: 1.25rem;
+      line-height: 1.25rem;
+    }
+  }
+}
