@@ -269,9 +269,7 @@ function Bell({ label, onRing }: { label: string; onRing: () => void }) {
     >
       <span key={count}>
         {isRinging && <Notes count={count} />}
-        <Drawing className={css.base} src={getDrawing("bell-base")} />
-        <Drawing className={css.dome} src={getDrawing("bell-dome")} />
-        <Drawing className={css.down} src={getDrawing("bell-down")} />
+        <span className={css.art} />
       </span>
     </button>
   )
