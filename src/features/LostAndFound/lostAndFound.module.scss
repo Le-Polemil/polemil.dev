@@ -292,6 +292,7 @@
   --board: url("/images/lost-and-found/sign.webp");
   --shutter: url("/images/lost-and-found/shutter.webp");
   --rails: url("/images/lost-and-found/rail.webp");
+  --panel: url("/images/lost-and-found/panel.webp");
 
   @include portrait {
     // On a low window, the page scrolls rather than being too small to read.
@@ -305,6 +306,7 @@
     --board: url("/images/lost-and-found/sign-tall.webp");
     --shutter: url("/images/lost-and-found/shutter-tall.webp");
     --rails: url("/images/lost-and-found/rail-tall.webp");
+    --panel: url("/images/lost-and-found/panel-tall.webp");
   }
 }
 
@@ -1099,7 +1101,6 @@
 // ------------------------------------------------- The shutter, when closed
 
 $dark: #2b120c;
-$cream: #fbeed3;
 $steel: #6f84a6;
 
 .opening {
@@ -1169,30 +1170,19 @@ $steel: #6f84a6;
 
 .handle {
   position: absolute;
-  bottom: u(12px);
-  left: calc(50% + #{u(454px)});
+  bottom: u(3px);
+  left: calc(50% + #{u(508px)});
   z-index: 1;
-  width: u(109px);
-  height: u(38px);
-  border: u(17px) solid $dark;
-  border-bottom: 0;
-  border-radius: u(22px) u(22px) u(6px) u(6px);
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: u(-13px) u(-13px) u(4px);
-    border: u(9px) solid #e5484d;
-    border-bottom: 0;
-    border-radius: u(18px) u(18px) u(3px) u(3px);
-  }
+  width: u(171px);
+  height: u(61.6px);
+  background: url("/images/lost-and-found/handle.webp") 0 0 / 100% 100%;
+  translate: -50% 0;
 
   @include portrait {
-    bottom: u(8px);
-    left: calc(50% + #{u(121px)});
-    transform: scale(0.65);
-    transform-origin: 50% 100%;
-    translate: -50% 0;
+    bottom: u(2px);
+    left: calc(50% + #{u(116px)});
+    width: u(111px);
+    height: u(40px);
   }
 }
 
@@ -1202,26 +1192,36 @@ $steel: #6f84a6;
   left: 50%;
   width: u(560px);
   height: u(446px);
-  padding: u(32px) u(48px) 0;
-  border: u(4px) solid $dark;
-  border-radius: u(14px);
-  background: #b3202c;
-  box-shadow:
-    inset u(-14px) u(-14px) 0 #861521,
-    0 0 0 u(4px) $cream,
-    u(14px) u(12px) 0 u(4px) $steel;
+  padding: u(36px) u(52px) 0;
+  isolation: isolate;
   translate: -50% 0;
+
+  // The drawing, with its string and its cream edge, is larger than the panel.
+  &::before {
+    content: "";
+    position: absolute;
+    top: u(-47.7px);
+    left: u(-5.9px);
+    z-index: -1;
+    width: u(571.7px);
+    height: u(500.9px);
+    background: var(--panel) 0 0 / 100% 100%;
+    filter: drop-shadow(u(12px) u(10px) 0 $steel);
+
+    @include portrait {
+      top: u(-40.9px);
+      left: u(-5px);
+      width: u(350.5px);
+      height: u(416.7px);
+      filter: drop-shadow(u(7px) u(6px) 0 $steel);
+    }
+  }
 
   @include portrait {
     top: u(79px);
     width: u(340px);
     height: u(376px);
-    padding: u(34px) u(24px) 0;
-    border-width: u(2.5px);
-    box-shadow:
-      inset u(-8px) u(-8px) 0 #861521,
-      0 0 0 u(3.5px) $cream,
-      u(8px) u(7px) 0 u(3.5px) $steel;
+    padding: u(36.5px) u(26.5px) 0;
   }
 
   h1 {
@@ -1254,30 +1254,6 @@ $steel: #6f84a6;
     @include portrait {
       font-size: text(17px);
     }
-  }
-}
-
-.wire {
-  position: absolute;
-  top: u(-34px);
-  left: calc(50% - #{u(170px)});
-  width: u(340px);
-  overflow: visible;
-  fill: #c6d2e4;
-  stroke: $dark;
-  stroke-width: 4;
-
-  // A cream string, with a dark edge.
-  path {
-    fill: none;
-    stroke: $cream;
-    filter: drop-shadow(0 1.5px 0 $dark) drop-shadow(0 -1.5px 0 $dark);
-  }
-
-  @include portrait {
-    top: u(-36px);
-    left: calc(50% - #{u(110px)});
-    width: u(220px);
   }
 }
 
@@ -1355,14 +1331,14 @@ $steel: #6f84a6;
 
 .guard {
   top: u(580px);
-  left: u(1050px);
+  left: u(1026px);
   width: u(112px);
   height: u(112px);
   transform: rotate(118deg);
 
   @include portrait {
     top: u(712px);
-    left: u(176px);
+    left: u(158px);
     width: u(92px);
     height: u(92px);
   }
@@ -1373,10 +1349,10 @@ $steel: #6f84a6;
 
   // He looks under the shutter.
   &[data-attempt="trying"] {
-    transform: translate(u(120px), u(6px)) rotate(42deg);
+    transform: translate(u(144px), u(6px)) rotate(42deg);
 
     @include portrait {
-      transform: translate(u(94px), 0) rotate(42deg);
+      transform: translate(u(107px), 0) rotate(42deg);
     }
   }
 }

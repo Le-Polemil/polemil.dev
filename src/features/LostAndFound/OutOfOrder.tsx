@@ -79,12 +79,6 @@ export default function OutOfOrder({ page, previousRoute }: IOutOfOrderProps) {
         <div className={css.shutter}>
           <div className={css.handle} />
           <div className={css.panel}>
-            <svg viewBox="0 0 340 48" className={css.wire} aria-hidden>
-              <path d="M170 0L0 44M170 0L340 44" />
-              <circle cx="170" cy="0" r="11" />
-              <circle cx="0" cy="44" r="7" />
-              <circle cx="340" cy="44" r="7" />
-            </svg>
             <h1>
               <span className={css.code}>500</span> <span>{page.title}</span>
             </h1>
