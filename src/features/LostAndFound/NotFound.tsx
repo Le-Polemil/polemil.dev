@@ -28,8 +28,14 @@ const loadFilm = (thing: Thing) => {
   return image.decode()
 }
 
-/** How long the bell shakes, in milliseconds: see the styles. */
-const RING_MS = 420
+/** How long the bell and its notes last, in milliseconds: see the styles. */
+const RING_MS = 2100
+/** The dog comes once the bell has rung, not on top of it. */
+const DOG_MS = 750
+
+/** The drawings of notes.webp, side by side. */
+const NOTES = 4
+const NOTES_PER_RING = 3
 
 interface INotFoundProps {
   page: Pages["404"]
@@ -236,11 +242,21 @@ function Bell({ label, onRing }: { label: string; onRing: () => void }) {
   const [count, setCount] = useState(0)
   const [isRinging, setIsRinging] = useState(false)
 
+  const ring = useRef(onRing)
+  ring.current = onRing
+
   useEffect(() => {
     if (!count) return
     setIsRinging(true)
-    const timer = setTimeout(() => setIsRinging(false), RING_MS)
-    return () => clearTimeout(timer)
+    const isStill = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+    const dog = setTimeout(() => ring.current(), isStill ? 0 : DOG_MS)
+    const end = setTimeout(() => setIsRinging(false), RING_MS)
+    return () => {
+      clearTimeout(dog)
+      clearTimeout(end)
+    }
   }, [count])
 
   return (
@@ -249,15 +265,30 @@ function Bell({ label, onRing }: { label: string; onRing: () => void }) {
       aria-label={label}
       className={css.bell}
       data-ringing={isRinging || undefined}
-      onClick={() => {
-        setCount(count + 1)
-        onRing()
-      }}
+      onClick={() => setCount(count + 1)}
     >
       <span key={count}>
-        <Drawing className={css.up} src={getDrawing("bell")} />
+        {isRinging && <Notes count={count} />}
+        <Drawing className={css.base} src={getDrawing("bell-base")} />
+        <Drawing className={css.dome} src={getDrawing("bell-dome")} />
         <Drawing className={css.down} src={getDrawing("bell-down")} />
       </span>
     </button>
   )
 }
+
+/** What comes out of the bell: not the same notes from one time to the next. */
+const Notes = ({ count }: { count: number }) => (
+  <span className={css.notes} data-mirrored={count % 2 === 0 || undefined}>
+    {Array.from({ length: NOTES_PER_RING }, (_, index) => {
+      const note = (count * NOTES_PER_RING + index) % NOTES
+      return (
+        <span key={index}>
+          <i
+            style={{ backgroundPositionX: `${(note * 100) / (NOTES - 1)}%` }}
+          />
+        </span>
+      )
+    })}
+  </span>
+)

@@ -256,15 +256,50 @@
   }
 }
 
+// The dome of the bell, once the button is up again.
 @keyframes ring {
-  20% {
-    transform: rotate(-5deg);
+  12% {
+    transform: rotate(-6deg);
   }
-  45% {
-    transform: rotate(4deg);
+  30% {
+    transform: rotate(5.5deg);
   }
-  70% {
-    transform: rotate(-2deg);
+  48% {
+    transform: rotate(-4deg);
+  }
+  66% {
+    transform: rotate(2.5deg);
+  }
+  84% {
+    transform: rotate(-1deg);
+  }
+}
+
+// A note: it comes out of the bell, goes up, and fades.
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(calc(0.2 * var(--drift)), calc(-34 * var(--b)));
+  }
+  72% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--drift), calc(-165 * var(--b)));
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: translateX(calc(-7 * var(--b))) rotate(-13deg);
+  }
+  to {
+    transform: translateX(calc(7 * var(--b))) rotate(13deg);
   }
 }
 
@@ -1057,15 +1092,21 @@
     inset: 0;
   }
 
-  .up,
+  // The base and the dome make the bell at rest, "down" is all of it.
+  .base,
+  .dome,
   .down {
     position: absolute;
     left: calc(-5.8 * var(--b));
   }
-  .up {
+  .base,
+  .dome {
     top: calc(-8.7 * var(--b));
     width: calc(105 * var(--b));
     height: calc(79.5 * var(--b));
+  }
+  .dome {
+    transform-origin: 50% 69%;
   }
   .down {
     top: calc(-3.2 * var(--b));
@@ -1075,7 +1116,8 @@
   }
 
   &:active {
-    .up {
+    .base,
+    .dome {
       visibility: hidden;
     }
     .down {
@@ -1085,16 +1127,69 @@
 
   @include motion {
     &[data-ringing] {
-      > span {
-        animation: ring 0.4s linear;
+      .base {
+        animation: hide 0.11s step-end;
       }
-      .up {
-        animation: hide 0.16s step-end;
+      .dome {
+        animation:
+          hide 0.11s step-end,
+          ring 0.85s 0.11s ease-in-out;
       }
       .down {
-        animation: show 0.16s step-end;
+        animation: show 0.11s step-end;
       }
     }
+  }
+}
+
+.notes {
+  display: none;
+  pointer-events: none;
+
+  @include motion {
+    display: block;
+  }
+
+  > span {
+    position: absolute;
+    top: calc(-22 * var(--b));
+    left: calc(25.6 * var(--b));
+    opacity: 0;
+    animation: rise 1.5s cubic-bezier(0.2, 0.6, 0.5, 1);
+
+    &:nth-child(1) {
+      --drift: calc(-46 * var(--b));
+      animation-delay: 0.12s;
+    }
+    &:nth-child(2) {
+      --drift: calc(40 * var(--b));
+      animation-delay: 0.34s;
+    }
+    &:nth-child(3) {
+      --drift: calc(-8 * var(--b));
+      animation-delay: 0.58s;
+    }
+  }
+
+  // Every other time, they go to the other side.
+  &[data-mirrored] > span {
+    &:nth-child(1) {
+      --drift: calc(46 * var(--b));
+    }
+    &:nth-child(2) {
+      --drift: calc(-40 * var(--b));
+    }
+    &:nth-child(3) {
+      --drift: calc(10 * var(--b));
+    }
+  }
+
+  i {
+    display: block;
+    width: calc(41.8 * var(--b));
+    height: calc(43.4 * var(--b));
+    background: url("/images/lost-and-found/notes.webp") 0 0 / 400% 100%;
+    animation: sway 0.42s ease-in-out infinite alternate;
   }
 }
 
