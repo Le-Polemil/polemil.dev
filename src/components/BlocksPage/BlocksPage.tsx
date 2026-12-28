@@ -24,6 +24,8 @@ interface IBlocksPageProps {
    */
   isScene?: boolean
   className?: string
+  /** To lay the menu over the page, or to hide it. */
+  headerClassName?: string
 }
 
 /**
@@ -40,6 +42,7 @@ export default function BlocksPage({
   dot,
   isScene,
   className,
+  headerClassName,
 }: IBlocksPageProps) {
   const isPresent = useIsPresent()
   const origin = useSweepOrigin(previousRoute)
@@ -62,7 +65,7 @@ export default function BlocksPage({
       <div className={css.background} />
 
       <div className={cN(css.scroller, "no-scrollbar")}>
-        <div className={cN(css.header, isScene && css.over)}>
+        <div className={cN(css.header, isScene && css.over, headerClassName)}>
           <Header isBare={isScene} />
         </div>
         {children}

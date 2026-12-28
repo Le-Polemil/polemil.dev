@@ -1,0 +1,546 @@
+@use "../../../styles/blocks" as *;
+
+@include keyframes;
+
+$grey: #c4c9d0;
+$yellow: #ffcf6b;
+$blurple: #5865f2;
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+}
+
+// It fills the window, unlike the other devices.
+.app {
+  color: #f2f3f5;
+
+  @include desktop {
+    position: absolute;
+    top: calc(50% - 50vh);
+    left: calc(50% - 50vw);
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+  }
+  @include mobile {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  b,
+  strong {
+    font-family: RubikBold;
+    font-weight: 400;
+  }
+}
+
+.servers,
+.channels,
+.members {
+  @include desktop {
+    flex: none;
+
+    @include motion {
+      --slide: -100% 0;
+      animation: slide 0.5s $ease-out 0.25s backwards;
+    }
+  }
+}
+
+.servers {
+  background: #1e1f22;
+
+  @include desktop {
+    // The buttons of the devices are on it, wherever the mockup starts.
+    width: calc(50vw - #{u(616px)});
+  }
+}
+
+.channels {
+  background: #2b2d31;
+
+  @include desktop {
+    display: flex;
+    flex-direction: column;
+    width: u(270px);
+  }
+  @include mobile {
+    display: none;
+  }
+
+  nav {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: u(4px);
+    padding: u(18px) u(12px);
+  }
+  nav a {
+    padding: u(9px) u(12px);
+    border-radius: u(6px);
+    color: $grey;
+    font-size: text(18px);
+    line-height: 1.35;
+
+    &:hover {
+      background: #35373c;
+    }
+    &[aria-current] {
+      background: #404249;
+      color: #fff;
+      font-family: RubikBold;
+    }
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  height: u(72px);
+  padding: 0 u(24px);
+  border-bottom: 2px solid #1e1f22;
+  color: #fff;
+  font-size: u(36px);
+}
+
+.settings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: u(12px);
+  background: #232428;
+}
+
+.languages {
+  font-size: text(16px);
+
+  a[aria-current] {
+    text-decoration: underline 3px;
+    text-underline-offset: 0.5em;
+  }
+}
+
+.channel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+
+  @include motion {
+    animation: appear 0.3s 0.3s backwards;
+  }
+}
+
+.title {
+  display: flex;
+  flex: none;
+  gap: 0.6em;
+  align-items: baseline;
+  height: u(72px);
+  padding: 0 u(28px);
+  border-bottom: 2px solid #232428;
+  font-family: RubikBold;
+  font-size: u(24px);
+  line-height: u(70px);
+  white-space: nowrap;
+
+  span {
+    overflow: hidden;
+    color: $grey;
+    font-family: RubikReg;
+    font-size: text(17px);
+    text-overflow: ellipsis;
+  }
+
+  @include mobile {
+    height: auto;
+    margin: 0 -1.25rem;
+    padding: 0.5rem 1.25rem;
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+}
+
+.feed {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: u(16px);
+  min-height: 0;
+  padding: u(14px) u(28px) u(20px);
+  overflow: hidden auto;
+  scrollbar-width: none;
+
+  @include mobile {
+    gap: 1rem;
+    padding: 1.25rem 0;
+  }
+}
+
+.welcome {
+  // The conversation starts from the bottom.
+  margin-top: auto;
+  margin-bottom: u(14px);
+
+  span {
+    display: grid;
+    place-items: center;
+    width: u(104px);
+    height: u(104px);
+    border-radius: 50%;
+    background: $blurple;
+    font-family: RubikBold;
+    font-size: u(72px);
+    line-height: 1;
+  }
+  p {
+    margin-top: u(18px);
+    font-family: RubikBold;
+    font-size: u(50px);
+    line-height: 1.25;
+  }
+  p + p {
+    margin-top: u(4px);
+    color: $grey;
+    font-family: RubikReg;
+    font-size: text(20px);
+  }
+
+  @include mobile {
+    span {
+      width: 4rem;
+      height: 4rem;
+      font-size: 2.75rem;
+    }
+    p {
+      margin-top: 0.75rem;
+      font-size: 1.75rem;
+    }
+    p + p {
+      margin-top: 0.25rem;
+      font-size: 1rem;
+    }
+  }
+}
+
+.exchange {
+  display: contents;
+}
+
+.post {
+  display: flex;
+  gap: u(16px);
+
+  @include motion {
+    animation: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+
+  > div {
+    flex: 1;
+    min-width: 0;
+    font-size: u(20px);
+    line-height: 1.4;
+  }
+  button:not(:disabled):hover {
+    text-decoration: underline;
+  }
+  button {
+    max-width: 100%;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  @include mobile {
+    gap: 0.75rem;
+
+    > div {
+      font-size: 1.0625rem;
+    }
+  }
+}
+
+.polemil,
+.visitor {
+  font-family: RubikBold;
+  font-size: text(17px);
+}
+.polemil {
+  color: $yellow;
+}
+.visitor {
+  color: #ffa6dc;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: u(48px);
+  height: u(48px);
+  border-radius: 50%;
+  background: #c2348c;
+  color: #fff;
+  font-family: RubikBold;
+  font-size: u(20px);
+
+  svg {
+    width: 62%;
+    overflow: visible;
+    fill: #1c1917;
+    stroke: #fff;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+    transition: rotate 0.25s;
+  }
+
+  @include mobile {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.125rem;
+  }
+}
+
+.his {
+  background: #f2c14e;
+}
+
+.sent {
+  max-height: 7em;
+  overflow: hidden;
+  font-size: text(18px);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.reaction {
+  display: inline-flex;
+  gap: 0.5em;
+  align-items: center;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid #7983f5;
+  border-radius: 10px;
+  background: #3b3f66;
+  font-family: RubikBold;
+  font-size: text(16px);
+
+  svg {
+    width: 1.1em;
+    fill: $yellow;
+  }
+
+  @include motion {
+    animation: pop 0.3s 0.8s backwards;
+  }
+}
+
+.answer {
+  @include motion {
+    animation: pop 0.45s 1.5s backwards;
+  }
+
+  .polemil + p {
+    margin: 0.125rem 0 0.875rem;
+    font-family: RubikBold;
+    font-size: u(44px);
+    line-height: 1.2;
+
+    @include mobile {
+      font-size: 1.75rem;
+    }
+  }
+  button {
+    border-radius: 8px;
+    background: #4752c4;
+    color: #fff;
+    font-family: RubikBold;
+    font-weight: 400;
+  }
+}
+
+.bottom {
+  padding: 0 u(28px) u(6px);
+
+  @include mobile {
+    padding: 0;
+  }
+}
+
+.composer {
+  display: flex;
+  gap: u(12px);
+  align-items: flex-end;
+  padding: u(10px) u(10px) u(10px) u(20px);
+  border-radius: u(12px);
+  background: #383a40;
+  font-size: var(--size);
+  line-height: var(--lead);
+
+  @include desktop {
+    --size: #{u(20px)};
+    --lead: #{u(32px)};
+    --min: #{u(32px)};
+    --max: #{u(160px)};
+
+    [data-size="1"] & {
+      --lead: #{u(30px)};
+    }
+    [data-size="2"] & {
+      --size: max(0.875rem, #{u(18px)});
+      --lead: #{u(27px)};
+      --max: #{u(162px)};
+    }
+  }
+  @include mobile {
+    --size: 1.0625rem;
+    --lead: 1.625rem;
+    --min: 1.625rem;
+    --max: 40vh;
+    gap: 0.75rem;
+    padding: 0.5rem 0.5rem 0.5rem 1rem;
+    border-radius: 12px;
+  }
+
+  &:focus-within {
+    outline: 3px solid $yellow;
+  }
+
+  input,
+  .message {
+    flex: 1;
+    min-width: 0;
+    margin-block: u(9px);
+
+    @include mobile {
+      margin-block: 0.5625rem;
+    }
+  }
+  input {
+    height: var(--lead);
+  }
+}
+
+.send {
+  flex: none;
+  height: u(50px);
+  padding: 0 u(26px);
+  border-radius: 8px;
+  background: $blurple;
+  color: #fff;
+  font-family: RubikBold;
+  font-size: text(18px);
+
+  &:hover {
+    background: #4752c4;
+  }
+
+  @include mobile {
+    height: 2.75rem;
+    min-height: 0;
+    padding: 0 1rem;
+    font-size: 1rem;
+  }
+}
+
+.hint {
+  height: u(34px);
+  color: $grey;
+  font-size: text(16px);
+  line-height: u(34px);
+  white-space: nowrap;
+
+  b {
+    margin-right: 0.25em;
+    color: $yellow;
+  }
+
+  @include mobile {
+    height: 1.75rem;
+    line-height: 1.75rem;
+  }
+}
+
+.members {
+  @include desktop {
+    display: flex;
+    flex-direction: column;
+    gap: u(18px);
+    width: u(250px);
+    padding: u(24px) u(18px);
+    background: #2b2d31;
+
+    @include motion {
+      --slide: 100% 0;
+    }
+  }
+
+  > p {
+    color: $grey;
+    font-family: RubikBold;
+    font-size: text(15px);
+  }
+
+  @include mobile {
+    > p {
+      display: none;
+    }
+  }
+}
+
+.member {
+  display: flex;
+  gap: u(12px);
+  align-items: center;
+
+  > div {
+    min-width: 0;
+  }
+  p {
+    overflow: hidden;
+    font-family: RubikBold;
+    font-size: text(17px);
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  p + p {
+    color: $grey;
+    font-family: RubikReg;
+    font-size: text(14px);
+  }
+
+  @include mobile {
+    display: none;
+  }
+}
+
+.links {
+  font-family: RubikBold;
+  font-size: text(16px);
+  font-weight: 400;
+
+  @include desktop {
+    flex-direction: column;
+    gap: u(8px);
+    margin-top: auto;
+  }
+  @include mobile {
+    margin: 0;
+  }
+}
+
+.seat {
+  align-self: center;
+
+  @include desktop {
+    margin-top: auto;
+
+    + .links {
+      margin-top: 0;
+    }
+  }
+}

@@ -1,0 +1,350 @@
+@use "../../../styles/blocks" as *;
+
+@include keyframes;
+
+$black: #0b0b18;
+$blue: #2b35ff;
+$cyan: #4af0f0;
+$green: #5cff7a;
+$yellow: #ffe94a;
+
+// 1200 bauds: the screen fills from the top.
+@keyframes baud {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@mixin receive($order) {
+  @include motion {
+    animation: baud 0.5s steps(8) #{0.3s + $order * 0.4s} backwards;
+  }
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  background: $blue;
+  @include receive(0);
+
+  h1 {
+    font-family: VT323;
+    font-size: u(150px);
+    font-weight: 400;
+    line-height: u(126px);
+    white-space: nowrap;
+  }
+  h1 span {
+    display: inline-block;
+    padding: 0 u(28px);
+    background: $yellow;
+    color: $black;
+  }
+  svg {
+    flex: none;
+    width: u(360px);
+    margin-right: u(18px);
+  }
+
+  @include desktop {
+    position: absolute;
+    top: u(84px);
+    left: u(104px);
+    width: u(1296px);
+    height: u(126px);
+  }
+  @include mobile {
+    h1 {
+      font-size: min(5rem, 17.5vw);
+      line-height: 1;
+    }
+    h1 span {
+      padding: 0 0.15em;
+    }
+    svg {
+      display: none;
+    }
+  }
+}
+
+.panel {
+  @include receive(1);
+
+  p {
+    padding: u(12px) u(20px);
+    background: #fff;
+    color: $black;
+    font-size: u(33px);
+    line-height: 1;
+  }
+
+  @include desktop {
+    position: absolute;
+    top: u(230px);
+    left: u(104px);
+    width: u(420px);
+    height: u(440px);
+
+    svg {
+      width: u(420px);
+      height: u(320px);
+    }
+    p {
+      height: u(120px);
+    }
+  }
+  @include mobile {
+    display: flex;
+    margin-top: 0.75rem;
+
+    svg {
+      flex: none;
+      width: 7.5rem;
+      margin: 0.5rem;
+    }
+    p {
+      flex: 1;
+      padding: 0.625rem 0.75rem;
+      font-size: 1.5rem;
+    }
+  }
+}
+
+.fields {
+  @include receive(2);
+
+  @include desktop {
+    --size: #{u(44px)};
+    --lead: #{u(46px)};
+    --min: #{u(138px)};
+    --max: #{u(184px)};
+    position: absolute;
+    top: u(230px);
+    left: u(560px);
+    width: u(840px);
+
+    [data-size="1"] & {
+      --size: #{u(36px)};
+      --lead: #{u(38px)};
+      --min: #{u(190px)};
+      --max: #{u(190px)};
+    }
+    [data-size="2"] & {
+      --size: #{u(28px)};
+      --lead: #{u(30px)};
+      --min: #{u(180px)};
+      --max: #{u(210px)};
+    }
+  }
+  @include mobile {
+    --size: 1.5rem;
+    --lead: 1.625rem;
+    --min: 6.5rem;
+    --max: 50vh;
+    margin-top: 1rem;
+  }
+
+  label > span:first-child {
+    color: $cyan;
+  }
+}
+
+.line {
+  display: flex;
+  gap: u(16px);
+  font-size: u(40px);
+  line-height: 1.15;
+
+  span {
+    flex: none;
+    width: u(150px);
+  }
+  input {
+    flex: 1;
+    height: u(48px);
+    // The dots to write on.
+    background: radial-gradient(circle, #fff 1.5px, transparent 2px) 0 100% /
+      14px 6px repeat-x;
+
+    &:focus {
+      background-color: $blue;
+    }
+  }
+
+  @include mobile {
+    gap: 0.75rem;
+    align-items: center;
+    font-size: 1.5rem;
+
+    span {
+      width: 5.75rem;
+    }
+    input {
+      height: 2.75rem;
+    }
+  }
+}
+
+.text {
+  display: block;
+  margin-top: u(14px);
+  font-size: u(40px);
+  line-height: 1.15;
+
+  @include mobile {
+    margin-top: 0.75rem;
+    font-size: 1.5rem;
+  }
+}
+
+.message {
+  color: $yellow;
+  font-size: var(--size);
+  line-height: var(--lead);
+
+  textarea:focus {
+    outline: 3px solid $cyan;
+    outline-offset: 2px;
+  }
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  @include receive(3);
+
+  @include desktop {
+    position: absolute;
+    top: u(692px);
+    left: u(104px);
+    gap: u(24px);
+    width: u(1296px);
+    height: u(64px);
+    font-size: u(36px);
+  }
+  @include mobile {
+    position: relative;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    font-size: 1.5rem;
+  }
+}
+
+.cost {
+  color: #ff8a8a;
+  white-space: nowrap;
+
+  @include desktop {
+    // Room for the longest price, so that nothing moves.
+    min-width: 6.4em;
+  }
+}
+
+.links {
+  font-size: max(1.125rem, #{u(26px)});
+  font-weight: 400;
+
+  @include desktop {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+  @include mobile {
+    order: 3;
+    width: 100%;
+    font-size: 1.25rem;
+  }
+}
+
+.then {
+  margin-left: auto;
+  color: $green;
+}
+
+.send {
+  background: $green;
+  color: $black;
+  font-size: u(58px);
+  line-height: 1;
+  text-transform: uppercase;
+
+  &:hover {
+    background: #fff;
+  }
+
+  @include desktop {
+    flex: none;
+    width: u(200px);
+    height: u(64px);
+  }
+  @include mobile {
+    margin-left: 0.75rem;
+    padding: 0 1.5rem;
+    font-size: 2.25rem;
+  }
+}
+
+.answer {
+  @include desktop {
+    top: u(246px);
+  }
+
+  p {
+    color: $yellow;
+    font-size: u(128px);
+    line-height: 0.875;
+  }
+  p span {
+    display: block;
+    color: $green;
+  }
+  p + p {
+    margin: u(22px) 0;
+    color: $cyan;
+    font-size: u(36px);
+    line-height: 1.1;
+  }
+  button {
+    background: #fff;
+    color: $black;
+    font-size: max(1.25rem, #{u(32px)});
+    font-weight: 400;
+  }
+
+  @include mobile {
+    p {
+      font-size: 3.75rem;
+    }
+    p + p {
+      margin: 1rem 0;
+      font-size: 1.5rem;
+    }
+  }
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  background: repeating-linear-gradient(
+    0deg,
+    rgb(0 0 0 / 0.22) 0 1px,
+    transparent 1px 3px
+  );
+  pointer-events: none;
+
+  @include desktop {
+    inset: calc(50% - 50vh) calc(50% - 50vw);
+    box-shadow: inset 0 0 140px rgb(0 0 0 / 0.7);
+  }
+}
+
+.seat {
+  position: absolute;
+  top: 0;
+  right: u(110px);
+}
