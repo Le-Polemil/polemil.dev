@@ -35,6 +35,7 @@ telegram:
   price: К оплате
   free: Даром
   to: Ответ на (почта или телефон)
+  recipient: Получатель
   text: Текст
   message: Ваше сообщение
   send: Передать

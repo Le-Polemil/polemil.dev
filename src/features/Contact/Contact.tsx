@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { useIsomorphicLayoutEffect, useReadLocalStorage } from "usehooks-ts"
 
 import BlocksPage from "@/components/BlocksPage"
-import { type Pages } from "@/content/types"
+import { type Pages, type Situation } from "@/content/types"
 import { AUTHOR, cN } from "@/lib"
 import { setSound } from "@/lib/sound"
 import css from "./contact.module.scss"
@@ -32,6 +32,9 @@ interface IContactProps {
   previousRoute: string
   /** Text of the link to the legal page. */
   legalLink: string
+  situation: Situation
+  /** "Lead front-end chez Elao_". */
+  job: string
 }
 
 /**
@@ -44,6 +47,8 @@ export default function Contact({
   page,
   previousRoute,
   legalLink,
+  situation,
+  job,
 }: IContactProps) {
   /** Unknown on the server, which makes the same page for everyone. */
   const [device, setDevice] = useState<DeviceKey>()
@@ -88,7 +93,7 @@ export default function Contact({
         </noscript>
 
         {look && Drawing && (
-          <ContactProvider value={{ ...contact, legalLink }}>
+          <ContactProvider value={{ ...contact, legalLink, situation, job }}>
             <div
               ref={stage}
               className={css.stage}

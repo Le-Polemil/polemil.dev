@@ -1,6 +1,16 @@
 import { type CSSProperties } from "react"
 
-import { Again, Field, Links, Message, Seat, Send, Thanks, useThanks } from "../parts"
+import {
+  Again,
+  Field,
+  Links,
+  Message,
+  Seat,
+  Send,
+  Situation,
+  Thanks,
+  useThanks,
+} from "../parts"
 import { useContactForm } from "../useContact"
 import css from "./sms.module.scss"
 
@@ -22,6 +32,8 @@ export default function Sms() {
       length / SNAKE.letters +
       (cursor.chore === "feed" ? SNAKE.meal : 0)
   )
+  /** Under the title, and still there once the message is gone. */
+  const card = <Situation className={css.card} />
   const count = `${length % PAGE}/${Math.floor(length / PAGE) + 1}`
 
   return (
@@ -60,6 +72,7 @@ export default function Sms() {
         <div className={css.screen}>
           <h1>{sms.title}</h1>
           <Links className={css.links} />
+          {card}
           <label className={css.line}>
             <span>{sms.from}</span>
             <Field
@@ -91,6 +104,7 @@ export default function Sms() {
           <Again />
         </Thanks>
       )}
+      {isSent && card}
 
       <Send className={css.send}>{sms.send}</Send>
       <p className={css.count} aria-hidden>

@@ -38,6 +38,9 @@ const ARM = (() => {
   return `M${[...outer, ...inner].join("L")}Z`
 })()
 
+/** The wheel also holds the AI tools and the unused skills, which are not counted here. */
+const NOT_COUNTED = ["ai", "rest"]
+
 /** A wheel of skills. The one facing right is written large. */
 export default function Stack({ page, items }: IStackProps) {
   const main = useRef<HTMLElement>(null)
@@ -59,64 +62,87 @@ export default function Stack({ page, items }: IStackProps) {
     <main ref={main} className={css.main}>
       <h1 className="sr-only">{page.heading}</h1>
 
-      <div
-        data-disc
-        className={css.disc}
-        style={{ "--dizzy": dizziness } as CSSProperties}
-      >
-        <svg viewBox="-100 -100 200 200" className={css.spiral} aria-hidden>
-          {ARMS.map((arm) => (
-            <path
-              key={arm}
-              d={ARM}
-              transform={`rotate(${(arm * 360) / ARMS.length})`}
-            />
-          ))}
-        </svg>
-        <div className={css.hub}>
-          <strong>{hub.count}</strong>
-          <span>{hub.label}</span>
+      <div className={css.wheel}>
+        <div
+          data-disc
+          className={css.disc}
+          style={{ "--dizzy": dizziness } as CSSProperties}
+        >
+          <svg viewBox="-100 -100 200 200" className={css.spiral} aria-hidden>
+            {ARMS.map((arm) => (
+              <path
+                key={arm}
+                d={ARM}
+                transform={`rotate(${(arm * 360) / ARMS.length})`}
+              />
+            ))}
+          </svg>
+          <div className={css.hub}>
+            <strong>{hub.count}</strong>
+            <span>{hub.label}</span>
+          </div>
+          <Ticks count={items.length} current={current} onPick={turnTo} />
         </div>
-        <Ticks count={items.length} current={current} onPick={turnTo} />
+
+        <ul className={css.names}>
+          {items.map((item, index) => (
+            <li key={item.key}>
+              <button
+                type="button"
+                data-name
+                aria-current={index === current}
+                onClick={() => turnTo(index)}
+              >
+                {item.name}
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <p data-proof className={css.proof}>
+          <span className={css.wide}>{proof}</span>
+          <span className={css.narrow}>{shortProof}</span>
+        </p>
+
+        <p className="sr-only" aria-live="polite">
+          {name}, {hub.count} {hub.label}
+        </p>
+
+        <div className={css.arrows}>
+          <Arrow
+            label={page.previous}
+            disabled={current === 0}
+            onClick={() => turnBy(-1)}
+          />
+          <Arrow
+            label={page.next}
+            disabled={current === items.length - 1}
+            onClick={() => turnBy(1)}
+            isDown
+          />
+        </div>
       </div>
 
-      <ul className={css.names}>
-        {items.map((item, index) => (
-          <li key={item.key}>
-            <button
-              type="button"
-              data-name
-              aria-current={index === current}
-              onClick={() => turnTo(index)}
-            >
-              {item.name}
-            </button>
-          </li>
-        ))}
+      <ul data-counts aria-label={page.counts} className={css.counts}>
+        {items.map(
+          (item, index) =>
+            !NOT_COUNTED.includes(item.key) && (
+              <li key={item.key}>
+                <button
+                  type="button"
+                  aria-current={index === current}
+                  onClick={() => turnTo(index)}
+                >
+                  <span>{item.name}</span>
+                  <span>{item.hub.count}</span>
+                  <span className={cN(index !== current && "sr-only")}>
+                    {item.hub.label}
+                  </span>
+                </button>
+              </li>
+            )
+        )}
       </ul>
-
-      <p data-proof className={css.proof}>
-        <span className={css.wide}>{proof}</span>
-        <span className={css.narrow}>{shortProof}</span>
-      </p>
-
-      <p className="sr-only" aria-live="polite">
-        {name}, {hub.count} {hub.label}
-      </p>
-
-      <div className={css.arrows}>
-        <Arrow
-          label={page.previous}
-          disabled={current === 0}
-          onClick={() => turnBy(-1)}
-        />
-        <Arrow
-          label={page.next}
-          disabled={current === items.length - 1}
-          onClick={() => turnBy(1)}
-          isDown
-        />
-      </div>
     </main>
   )
 }

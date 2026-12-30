@@ -34,6 +34,14 @@ items:
     why: "I write the spec and draw the mockup, AI writes the code, and I review it all."
   contact:
     { label: Contact me, tag: Button, why: That’s the button to write to me. }
+  situation:
+    label: My situation
+    tag: Tile
+    why: "Where, what contract, when: a recruiter’s first questions."
+  cv:
+    label: "CV as a PDF, to download"
+    tag: CV
+    why: "That’s my CV, to take away."
 
 career:
   title: 9 years

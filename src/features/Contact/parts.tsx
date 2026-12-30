@@ -92,6 +92,37 @@ export function Links({ className }: { className?: string }) {
   )
 }
 
+/**
+ * For recruiters: where, with which contract. Always there, written on an
+ * object of the device. `children` come first.
+ */
+export function Situation({
+  className,
+  children,
+}: {
+  className: string
+  children?: ReactNode
+}) {
+  const { situation, job } = useContactForm()
+  return (
+    <section
+      aria-label={situation.title}
+      className={cN(css.situation, className)}
+    >
+      {children}
+      <h2>{job}</h2>
+      <dl>
+        {Object.values(situation.list).map(({ label, text }) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
+
 /** What replaces the form once the message is gone. */
 export function Thanks({
   className,

@@ -9,7 +9,17 @@ import { Counter } from "@/features/EasterEggs"
 import useNavigation, { getSection } from "@/hooks/useNavigation"
 import { cN } from "@/lib"
 import { ARROW_PATH } from "@/lib/popArrow"
-import { Again, Field, Links, Message, Seat, Send, Thanks, useThanks } from "../parts"
+import {
+  Again,
+  Field,
+  Links,
+  Message,
+  Seat,
+  Send,
+  Situation,
+  Thanks,
+  useThanks,
+} from "../parts"
 import { useContactForm } from "../useContact"
 import css from "./discord.module.scss"
 
@@ -43,8 +53,12 @@ export default function Discord() {
     setAsked(next)
   }
 
+  // The box of the message takes room from the feed as it grows.
   useEffect(() => {
     if (feed.current) feed.current.scrollTop = feed.current.scrollHeight
+  }, [asked, isSent, values.message])
+
+  useEffect(() => {
     // On arrival, the keyboard of a phone must not hide the page.
     if (!hasMoved.current) return
     composer.current?.querySelector<HTMLElement>("input, textarea")?.focus()
@@ -123,6 +137,8 @@ export default function Discord() {
               </Thanks>
             </>
           )}
+          {/* Always under the last message, so that it stays in sight. */}
+          <Situation className={css.embed} />
         </div>
 
         {!isSent && (

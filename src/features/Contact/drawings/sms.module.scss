@@ -109,10 +109,9 @@ $lap: 24s;
     --lead: #{u(54px)};
     --min: #{u(162px)};
     --max: #{u(216px)};
-    position: absolute;
-    top: u(128px);
-    left: u(160px);
-    width: u(880px);
+    // Not positioned: the card, inside, has its place on the whole screen.
+    width: u(1040px);
+    padding: u(128px) 0 0 u(160px);
 
     [data-size="1"] & {
       --size: #{u(44px)};
@@ -169,6 +168,46 @@ $lap: 24s;
   }
   @include mobile {
     margin: 0.5rem 0;
+  }
+}
+
+.card {
+  border: 3px solid $ink;
+
+  h2 {
+    padding: 0.2em 0.5em 0.25em;
+    background: $ink;
+    color: #a9c96b;
+  }
+  dl {
+    row-gap: 2px;
+    padding: 0.35em 0.35em 0.4em 0.5em;
+  }
+
+  @include desktop {
+    --gap: #{u(15px)};
+    position: absolute;
+    top: u(262px);
+    left: u(1052px);
+    width: u(338px);
+    font-size: max(1rem, #{u(24px)});
+    line-height: 1.12;
+
+    // The screen would hide it until it is on.
+    @include motion {
+      animation: boot 0.5s steps(6) 0.8s backwards;
+    }
+  }
+  @include mobile {
+    --gap: 0.625rem;
+    margin: 0.5rem 0 0.75rem;
+    font-size: 1.4375rem;
+    line-height: 1.12;
+
+    // The dog comes under it.
+    [data-state="sent"] & {
+      margin: 1.5rem 0 9.5rem;
+    }
   }
 }
 
@@ -271,7 +310,8 @@ $lap: 24s;
     position: absolute;
     top: u(140px);
     left: u(112px);
-    width: u(1298px);
+    // The card is on the right.
+    width: u(940px);
   }
 
   svg {
@@ -336,11 +376,11 @@ $lap: 24s;
   }
 }
 
-// On the track of the snake.
+// On the track of the snake, beside the card.
 .seat {
   position: absolute;
   top: u(668px);
-  left: u(1220px);
+  left: calc(#{u(1052px)} - 4.8rem);
 
   @include mobile {
     position: static;

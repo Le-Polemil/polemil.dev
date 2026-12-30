@@ -123,18 +123,21 @@ const SHAPES = {
 export type Shape = keyof typeof SHAPES
 
 /** Side of a cell: the arrow needs smaller ones, to be seen turning. */
-const SHAPE_CELL = 24
+const SHAPE_CELL = 20
 const ARROW_CELL = 16
 
-/** The corners of the arrow, around its middle. */
+/** The corners of the arrow, around the point as far from its three tips. */
 const ARROW = [
-  [-9, -10],
-  [8, -1],
-  [0, 1],
-  [-3, 9],
+  [-6.5, -8.5],
+  [10.5, 0.5],
+  [2.5, 2.5],
+  [-0.5, 10.5],
 ]
 /** Units of the arrow in a cell: it fills the box whatever its direction. */
 const ARROW_SCALE = 1.42
+
+/** The part of the box that everything stays in, as a `viewBox`. */
+export const BOX = "-8 44 420 248"
 
 type Cell = [column: number, row: number]
 

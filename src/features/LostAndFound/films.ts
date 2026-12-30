@@ -6,7 +6,7 @@ export const THINGS: Record<string, Thing> = {
   profile: "mirror",
   stack: "tools",
   workflow: "book",
-  timeline: "case",
+  experiences: "case",
   projects: "boat",
   contact: "mail",
 }

@@ -1,6 +1,10 @@
 ---
 title: Lead front-end developer
 companyDetails: Web Agency in Lyon
+role:
+  - "I help full-stack developers get better at front-end."
+  - "I lead front-end and UX R&D, on AI in particular."
+  - "I set up plugins to turn Figma mockups into code, and to help developers who are less at ease with UX get better mockups from AI."
 missions:
   - "React/Symfony app to book medical appointments for non-native speakers"
   - "React/Supabase time-tracking app"

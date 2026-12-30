@@ -15,6 +15,8 @@ const SPIN = 8
 const prefersStill = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
+const isWide = () => window.matchMedia("(min-width: 1024px)").matches
+
 /**
  * Places the names around the disc and turns them with the mouse wheel, a drag,
  * the up and down keys, `turnTo` or `turnBy`. The names move without rendering React,
@@ -32,9 +34,7 @@ export default function useWheel(
     const root = main.current!
     const disc = root.querySelector<HTMLElement>("[data-disc]")!
     const proof = root.querySelector<HTMLElement>("[data-proof]")!
-    const names = Array.from(
-      root.querySelectorAll<HTMLElement>("[data-name]")
-    )
+    const names = Array.from(root.querySelectorAll<HTMLElement>("[data-name]"))
 
     let sizes: Array<{ width: number; height: number }> = []
     let layout = { radius: 0, gap: 0, room: 0, centre: 0, spread: 0 }
@@ -75,7 +75,6 @@ export default function useWheel(
     }
 
     function measure() {
-      const isWide = window.matchMedia("(min-width: 1024px)").matches
       const radius = disc.offsetWidth / 2
       const { paddingRight, columnGap } = getComputedStyle(root)
       const gap = parseFloat(columnGap)
@@ -90,7 +89,7 @@ export default function useWheel(
           gap -
           parseFloat(paddingRight),
         centre: disc.offsetTop,
-        spread: isWide ? SPREAD.wide : SPREAD.narrow,
+        spread: isWide() ? SPREAD.wide : SPREAD.narrow,
       }
       sizes = names.map((name) => ({
         width: name.offsetWidth,
@@ -120,10 +119,14 @@ export default function useWheel(
     const moveBy = (notches: number) => moveTo(Math.round(target) + notches)
     turn.current = { to: moveTo, by: moveBy }
 
+    /** On mobile, the page scrolls to read the counts, under the wheel. */
+    const isOnCounts = (event: Event) =>
+      !isWide() && !!(event.target as Element).closest("[data-counts]")
+
     let scrolled = 0
     let lastScroll = 0
     function onWheel(event: WheelEvent) {
-      if (event.ctrlKey) return // zoom
+      if (event.ctrlKey || isOnCounts(event)) return // zoom
       event.preventDefault()
       if (event.timeStamp - lastScroll > 250) scrolled = 0
       lastScroll = event.timeStamp
@@ -136,7 +139,7 @@ export default function useWheel(
 
     let drag: { y: number; from: number; isMoving: boolean } | null = null
     function onPointerDown(event: PointerEvent) {
-      if (event.button) return
+      if (event.button || isOnCounts(event)) return
       const isOnTicks = (event.target as Element).closest("[data-ticks]")
       if (isOnTicks && event.pointerType !== "touch") return // see Ticks
       drag = { y: event.clientY, from: position, isMoving: false }

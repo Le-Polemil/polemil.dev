@@ -10,6 +10,8 @@ const DELAY_MS = 900
 
 /** Right of this, on the mockup, his bubble would leave the page. */
 const MAX_X = 1186
+/** Left of this, he is beside the picker, at the bottom: it goes on his right. */
+const MIN_X = 110
 
 /**
  * Polémil, the cursor of the home page. He only helps with what the form
@@ -42,7 +44,7 @@ export default function Polemil() {
       aria-hidden
       className={css.polemil}
       data-state={state}
-      data-side={x > MAX_X ? "left" : undefined}
+      data-side={x > MAX_X ? "left" : x < MIN_X ? "right" : undefined}
       data-above={y > 600 || undefined}
       style={
         {

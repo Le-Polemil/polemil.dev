@@ -19,6 +19,7 @@ import {
   type Skill,
   type SkillCategory,
   type Site,
+  type Situation,
   type WheelItem,
 } from "./types"
 
@@ -130,6 +131,13 @@ export function getPage<Name extends keyof Pages>(name: Name, locale: Locale) {
 
 export const getSite = (locale: Locale) => read("site", "yml", locale) as Site
 
+/** Without its PDF in /public, the CV is null and nothing links to it. */
+export function getSituation(locale: Locale): Situation {
+  const { cv, ...situation } = read("situation", "yml", locale) as Situation
+  const file = cv && path.join(process.cwd(), "public", cv.file)
+  return { ...situation, cv: file && fs.existsSync(file) ? cv : null }
+}
+
 export const getEasterEggs = (locale: Locale) =>
   read("easter-eggs", "yml", locale) as EasterEggsTexts
 
@@ -206,7 +214,7 @@ function formatMonth(date: string, locale: Locale) {
 }
 
 function formatPeriod(job: Data, locale: Locale) {
-  const { since, period } = getPage("timeline", locale).dates
+  const { since, period } = getPage("experiences", locale).dates
   const label = (job.dateEnd ? period : since)
     .replace("{start}", formatMonth(job.dateStart, locale))
     .replace("{end}", job.dateEnd ? formatMonth(job.dateEnd, locale) : "")
@@ -217,10 +225,13 @@ function formatPeriod(job: Data, locale: Locale) {
 export function getJobs(locale: Locale): Job[] {
   return readFolder("jobs", ["company", "dateStart"], locale)
     .sort((a, b) => b.dateStart.localeCompare(a.dateStart))
-    .map(({ body, ...job }) => ({
+    .map(({ body, before, ...job }) => ({
       ...job,
       missions: job.missions ?? [],
       period: formatPeriod(job, locale),
+      ...(before && {
+        before: { title: before.title, period: formatPeriod(before, locale) },
+      }),
     })) as Job[]
 }
 

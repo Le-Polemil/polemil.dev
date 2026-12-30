@@ -35,6 +35,7 @@ telegram:
   price: To pay
   free: Free
   to: Reply to (e-mail or phone number)
+  recipient: Recipient
   text: Text
   message: Your message
   send: Transmit

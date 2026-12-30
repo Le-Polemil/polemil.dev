@@ -9,7 +9,8 @@ import css from "./workflow.module.scss"
  * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#BlocsTravail.dc.html
  */
 export default function Workflow({ page }: { page: Pages["workflow"] }) {
-  const { label, title, harness, expertise, tools, diagram, me, ai } = page
+  const { label, title, harness, expertise, tools, diagram, me, ai, reviewed } =
+    page
   const steps = Object.entries(page.steps)
   const longestLine = Math.max(...title.map((line) => line.length))
 
@@ -35,7 +36,7 @@ export default function Workflow({ page }: { page: Pages["workflow"] }) {
               step={step}
               index={index}
               isLast={index === steps.length - 1}
-              labels={{ me, ai }}
+              labels={{ me, ai, reviewed }}
             />
           ))}
         </ol>

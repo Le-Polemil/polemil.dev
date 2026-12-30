@@ -8,6 +8,13 @@ $coral: #e9594f;
 $indigo: #312e81;
 $petrol: #17506b;
 
+// The page of the CV is longer than the screen, which scrolls.
+@mixin phone {
+  @media (max-width: 700px) and (orientation: portrait) {
+    @content;
+  }
+}
+
 @mixin fine-pointer {
   @media (hover: hover) and (pointer: fine) {
     @content;
@@ -23,11 +30,20 @@ $petrol: #17506b;
   height: calc(100dvh - var(--header));
   min-height: 24rem;
   overflow: hidden;
+
   background: #e7e5e4 radial-gradient(#a8a29e 1px, transparent 1.4px) 0 0 / 22px
     22px;
   color: $ink;
   font-family: RubikReg;
   line-height: 1.35;
+
+  // The board at 360 x 820, 28px from both edges, and the toolbars around it.
+  @include phone {
+    height: max(
+      calc(100dvh - var(--header)),
+      calc((100vw - 56px) * 820 / 360 + 200px)
+    );
+  }
 
   // With the same movement as the background of the page.
   @include desktop {
@@ -98,7 +114,89 @@ $petrol: #17506b;
 }
 
 .sheet {
-  padding: 1.75rem;
+  padding: 1.5rem;
+
+  @include desktop {
+    padding: 1.5rem 1.75rem 1.75rem;
+  }
+}
+
+.situation {
+  display: grid;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: #fdba74;
+
+  @include desktop {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 1.375rem 1.5rem;
+    padding: 1.75rem;
+  }
+
+  dt {
+    font-family: RubikBold;
+  }
+
+  dl {
+    display: grid;
+    gap: 0.5rem;
+
+    @include desktop {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    @include mobile {
+      margin-top: -0.25rem;
+
+      > div {
+        display: grid;
+        grid-template-columns: 7.25rem minmax(0, 1fr);
+      }
+    }
+  }
+}
+
+.title {
+  h2 {
+    font-size: 1.875rem;
+    line-height: 1.1;
+
+    @include desktop {
+      font-size: 2.125rem;
+    }
+  }
+
+  p {
+    margin-top: 0.25rem;
+    font-family: RubikBold;
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+}
+
+.download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 1.375rem;
+  border-radius: 99px;
+  background: $ink;
+  color: $paper;
+  font-family: RubikBold;
+  font-size: 1.0625rem;
+  white-space: nowrap;
+
+  // On a phone, the first thing to reach.
+  @include mobile {
+    order: -1;
+  }
+  &:focus-visible {
+    outline: 3px solid $indigo;
+    outline-offset: 3px;
+  }
 }
 
 .sections {
@@ -144,7 +242,13 @@ $petrol: #17506b;
   overflow: hidden;
   user-select: none;
   touch-action: none;
+
   -webkit-tap-highlight-color: transparent;
+
+  // One finger scrolls the page, and moves the block once it is selected.
+  @include phone {
+    touch-action: pan-y;
+  }
 
   @include fine-pointer {
     // The visitor has a cursor of their own, drawn like his.
@@ -210,9 +314,16 @@ $petrol: #17506b;
       rotate: var(--r);
       cursor: grab;
       touch-action: none;
+
       transition:
         scale 0.18s,
         filter 0.18s;
+
+      @include phone {
+        &:not(.on) {
+          touch-action: pan-y;
+        }
+      }
 
       &:focus-visible {
         outline: 3px solid $indigo;
@@ -291,6 +402,83 @@ $petrol: #17506b;
       }
       &[style*="font-family: B"] b {
         font-family: Bukhari, RubikBold;
+      }
+    }
+
+    // Labels and values, one line each. The font size is the one of the values.
+    .facts {
+      width: 29.4em;
+      padding: 1.1em 1.25em;
+      border-radius: 0.6em;
+
+      b {
+        margin-bottom: 0.3em;
+        font-family: Archivo, RubikBold;
+        font-size: 1.75em;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 0.2em 0.7em;
+        line-height: 1.25;
+      }
+      dd {
+        font-family: RubikBold;
+      }
+    }
+
+    // A sheet of paper with a folded corner.
+    .sheet {
+      --fold: 1.3em;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      width: 5.6em;
+      height: 7.8em;
+      padding: 0.8em;
+      // Only the shape below it is painted, with the same colour.
+      background-clip: text !important;
+      filter: drop-shadow(0 0.3em 0.45em rgb(41 37 36 / 15%));
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+      }
+      &::before {
+        bottom: 0;
+        left: 0;
+        z-index: -1;
+        background: inherit;
+        background-clip: border-box;
+        clip-path: polygon(
+          0 0,
+          calc(100% - var(--fold)) 0,
+          100% var(--fold),
+          100% 100%,
+          0 100%
+        );
+      }
+      &::after {
+        width: var(--fold);
+        height: var(--fold);
+        background: rgb(41 37 36 / 12%);
+        clip-path: polygon(0 0, 100% 100%, 0 100%);
+      }
+
+      b {
+        font-family: Archivo, RubikBold;
+        font-size: 2.2em;
+      }
+      span {
+        margin-top: 0.2em;
+        font-family: RubikBold;
+        line-height: 1.2;
+        text-decoration: underline 0.1em;
+        text-underline-offset: 0.2em;
       }
     }
 
@@ -875,15 +1063,28 @@ $petrol: #17506b;
       }
       .hint {
         bottom: 112px;
+
+        @include phone {
+          position: fixed;
+          bottom: 16px;
+          z-index: 5;
+        }
       }
 
       // Colours on the first line, actions on the second.
+      // While a block is selected, they stay on the screen.
       .tools {
         flex-wrap: wrap;
         gap: 4px;
         justify-content: center;
         padding: 0 6px;
         overflow: visible;
+
+        @include phone {
+          &[data-on="1"] {
+            position: fixed;
+          }
+        }
 
         &::before {
           display: none;
@@ -951,6 +1152,18 @@ $petrol: #17506b;
     }
     .career {
       width: 22.3em;
+    }
+    .facts {
+      width: 20em;
+      padding: 0.9em;
+
+      b {
+        margin-bottom: 0.5em;
+        font-size: 1.25em;
+      }
+      dl {
+        gap: 0.35em 0.8em;
+      }
     }
     .tile b,
     .career b {

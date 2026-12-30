@@ -1,0 +1,8 @@
+title: My situation
+list:
+  place: { label: Where, text: "Lyon, Ambérieu-en-Bugey and nearby" }
+  contract: { label: Contract, text: Permanent (CDI) }
+  remote: { label: Remote, text: 3 to 4 days a week }
+  availability: { label: Availability, text: Currently employed }
+cv:
+  download: Download my CV as a PDF

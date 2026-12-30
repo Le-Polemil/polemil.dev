@@ -44,6 +44,14 @@ items:
     label: Me contacter
     tag: Bouton
     why: C’est le bouton pour m’écrire.
+  situation:
+    label: Situation
+    tag: Tuile
+    why: "Où, quel contrat, quand : les premières questions d’un recruteur."
+  cv:
+    label: "CV en PDF, à télécharger"
+    tag: CV
+    why: "C’est mon CV, à emporter."
 
 # Le bloc du parcours : l'ensemble, puis un texte par fichier de content/jobs.
 career:
