@@ -1,0 +1,86 @@
+{
+  "slug": "error-pages",
+  "at": "2026-12-27T01:25:00Z",
+  "mode": "headless",
+  "brief": "Il va falloir revoir les pages d'erreur ; Flóki me va",
+  "design_system": {
+    "title": "polemil.dev Design System",
+    "url": "https://claude.ai/artifact/LiUBRvr3sZKXQ6qwNbbXKE"
+  },
+  "topics": {
+    "audience": {
+      "value": [
+        "Visiteur arrivé par une mauvaise adresse, souvent un recruteur pressé"
+      ],
+      "source": "default"
+    },
+    "platforms": {
+      "value": [
+        "Mobile et desktop"
+      ],
+      "source": "previous"
+    },
+    "system": {
+      "value": [
+        "Explorer tout polemil.dev Design System"
+      ],
+      "source": "previous"
+    },
+    "screens": {
+      "value": [
+        "Error404",
+        "Error500"
+      ],
+      "source": "brief",
+      "routes": [
+        "/404",
+        null
+      ]
+    },
+    "tasks": {
+      "value": [
+        "Comprendre que la page demandée n'existe pas",
+        "Repartir vers une page du site",
+        "Comprendre que la panne vient du site et réessayer",
+        "Faire sortir Flóki perdu, puis l'attraper"
+      ],
+      "source": "default"
+    },
+    "hard_part": {
+      "value": [
+        "Le décor doit être lui-même le moyen de repartir, sans noyer les six liens"
+      ],
+      "source": "default"
+    },
+    "typography": {
+      "value": [
+        "familles du système"
+      ],
+      "source": "default"
+    },
+    "tone": {
+      "value": [],
+      "source": "default"
+    },
+    "loved": {
+      "value": [
+        "Les pages Contact du canevas",
+        "Le mème de Pulp Fiction"
+      ],
+      "source": "brief"
+    },
+    "hated": {
+      "value": [
+        "Les blocs emboîtés des autres pages",
+        "GIF et effets dessinés en code"
+      ],
+      "source": "brief"
+    },
+    "density": {
+      "value": [
+        "Équilibré"
+      ],
+      "source": "default"
+    }
+  }
+}

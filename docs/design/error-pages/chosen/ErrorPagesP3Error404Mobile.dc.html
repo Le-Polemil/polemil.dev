@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Page introuvable, les objets trouvés</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="ds/polemil-dev/fonts.css">
+<style>body{margin:0} ul{margin:0;padding:0;list-style:none} a,button{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:3px solid #fafaf9;outline-offset:3px;border-radius:6px}
+.page{position:absolute;display:block;color:#1c1917;text-decoration:none}
+.thing{position:absolute;left:50%;translate:-50% 0;transition:transform .2s cubic-bezier(.3,1.6,.6,1);animation:set .26s cubic-bezier(.5,0,1,.6) backwards}
+.tag{position:absolute;left:50%;width:max-content;translate:-50% 0;transform-origin:50% -8px;animation:swing .5s ease-out backwards}
+.page:focus-visible{outline:none}.page:focus-visible .tag b{outline:3px solid #fafaf9;outline-offset:3px}
+.page:hover .thing,.page:has(+ .grab:hover) .thing,.page:focus-visible .thing{transform:translateY(-4px)}
+.page:hover .tag b,.page:focus-visible .tag b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.big{transform-origin:50% 0;animation:swing .8s ease-out backwards}
+.him{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.art>i{position:absolute;left:-7.1px;top:-9.2px;width:81.3px;height:62.3px;background:url(assets/errors/sonnette-anim.webp) 0 0/400% 100%} .bell:active .ringer{background-position-x:33.333%} .bell.on .ringer{animation:ring .8s step-end} @media (prefers-reduced-motion:reduce){.bell.on .ringer{animation:none}}
+.notes{display:none;pointer-events:none} .bell.on .notes{display:block} @media (prefers-reduced-motion:reduce){.bell.on .notes{display:none}}
+.notes>span{position:absolute;left:15.1px;top:-15.9px;opacity:0;animation:note 1.5s cubic-bezier(.2,.6,.5,1)} .notes i{display:block;width:36.8px;height:33.5px;background:url(assets/errors/notes.webp) 0 0/400% 100%;animation:sway .42s ease-in-out infinite alternate}
+@keyframes note{0%{opacity:0;transform:translate(0,0) scale(.4)}14%{opacity:1;transform:translate(calc(.2*var(--drift)),-24.5px)}72%{opacity:1}100%{opacity:0;transform:translate(var(--drift),-119.0px)}} @keyframes sway{from{transform:translateX(-5.0px) rotate(-13deg)}to{transform:translateX(5.0px) rotate(13deg)}}
+.hop{animation:edge .62s backwards} .shade{animation:shade .62s backwards} .dog{animation:rise .62s backwards} .dog.got{animation:got .5s ease-in forwards} .hop:has(.got) .shade{animation:none;opacity:0}
+@keyframes set{from{transform:translateY(-34px)}} @keyframes swing{0%{transform:rotate(-7deg)}35%{transform:rotate(5deg)}65%{transform:rotate(-2.5deg)}85%{transform:rotate(1deg)}100%{transform:none}}
+         .do-tools .tools{animation:tools 2.19s step-end} @keyframes tools{0%{transform:translateX(-12.5%)}5.032%{transform:translateX(-25.0%)}10.950%{transform:translateX(-37.5%)}34.703%{transform:translateX(-50.0%)}56.621%{transform:translateX(-62.5%)}86.292%{transform:translateX(-75.0%)}94.073%{transform:translateX(-87.5%)}100%{transform:none}} .do-mail .howler{animation:howl 8s step-end} @keyframes howl{0%{transform:translateX(-6.6667%)}4.375%{transform:translateX(-13.3333%)}11.252%{transform:translateX(-20.0000%)}13.000%{transform:translateX(-33.3333%)}14.500%{transform:translateX(-20.0000%)}16.248%{transform:translateX(-46.6667%)}18.250%{transform:translateX(-40.0000%)}21.498%{transform:translateX(-53.3333%)}24.250%{transform:translateX(-60.0000%)}27.002%{transform:translateX(-53.3333%)}28.998%{transform:translateX(-60.0000%)}31.998%{transform:translateX(-33.3333%)}33.625%{transform:translateX(-20.0000%)}35.372%{transform:translateX(-26.6667%)}40.127%{transform:translateX(-46.6667%)}41.875%{transform:translateX(-40.0000%)}44.372%{transform:translateX(-60.0000%)}46.877%{transform:translateX(-53.3333%)}49.375%{transform:translateX(-13.3333%)}53.747%{transform:translateX(-66.6667%)}63.123%{transform:translateX(-73.3333%)}75.625%{transform:translateX(-80.0000%)}88.128%{transform:translateX(-86.6667%)}95.628%{transform:translateX(-93.3333%)}100%{transform:none}} .do-mail .fly{animation:fly 8s ease-in-out} @keyframes fly{0%{transform:translate(0.0px,0.0px) rotate(0deg)}1.503%{transform:translate(0.0px,0.0px) rotate(-2deg)}3.002%{transform:translate(0.0px,0.0px) rotate(2deg)}4.375%{transform:translate(0.0px,0.0px) rotate(0deg)}11.252%{transform:translate(-2.2px,-12.8px) rotate(5deg)}21.498%{transform:translate(-0.8px,-11.2px) rotate(3deg)}24.250%{transform:translate(-3.4px,-13.9px) rotate(2deg)}27.002%{transform:translate(0.0px,-12.0px) rotate(8deg)}28.998%{transform:translate(-3.4px,-13.5px) rotate(2deg)}31.998%{transform:translate(0.0px,-11.6px) rotate(8deg)}35.372%{transform:translate(-2.2px,-12.8px) rotate(5deg)}36.310%{transform:translate(-1.1px,-13.1px) rotate(6.5deg)}37.247%{transform:translate(-3.4px,-13.1px) rotate(3.5deg)}38.185%{transform:translate(-1.1px,-13.1px) rotate(6.5deg)}39.122%{transform:translate(-3.4px,-13.1px) rotate(3.5deg)}40.060%{transform:translate(-1.1px,-13.1px) rotate(6.5deg)}49.375%{transform:translate(-1.5px,-11.2px) rotate(4deg)}53.747%{transform:translate(-2.2px,-12.8px) rotate(5deg)}63.123%{transform:translate(-0.8px,-10.1px) rotate(10deg)}64.000%{transform:translate(-3.8px,-14.2px) rotate(2deg)}64.877%{transform:translate(-1.1px,-13.5px) rotate(6deg)}65.748%{transform:translate(-4.1px,-13.1px) rotate(2deg)}66.625%{transform:translate(-1.1px,-13.9px) rotate(6deg)}67.503%{transform:translate(-4.1px,-13.5px) rotate(2deg)}68.373%{transform:translate(-1.1px,-13.1px) rotate(6deg)}69.250%{transform:translate(-4.1px,-13.9px) rotate(2deg)}70.128%{transform:translate(-1.1px,-13.5px) rotate(6deg)}70.997%{transform:translate(-4.1px,-13.1px) rotate(2deg)}71.875%{transform:translate(-1.1px,-13.9px) rotate(6deg)}72.753%{transform:translate(-4.1px,-13.5px) rotate(2deg)}73.623%{transform:translate(-1.1px,-13.1px) rotate(6deg)}74.500%{transform:translate(-4.1px,-13.9px) rotate(2deg)}88.128%{transform:translate(-1.9px,-4.5px) rotate(6deg)}95.628%{transform:translate(-1.9px,-5.6px) rotate(3deg)}100%{transform:translate(0.0px,0.0px) rotate(0deg)}} .do-snap .case{animation:snap 4.65s step-end} @keyframes snap{0%{transform:translateX(-8.3333%)}2.791%{transform:translateX(0.0000%)}11.824%{transform:translateX(-83.3333%)}15.049%{transform:translateX(0.0000%)}23.230%{transform:translateX(-16.6667%)}26.237%{transform:translateX(0.0000%)}29.682%{transform:translateX(-75.0000%)}32.688%{transform:translateX(0.0000%)}39.140%{transform:translateX(-66.6667%)}44.727%{transform:translateX(0.0000%)}49.037%{transform:translateX(-16.6667%)}53.759%{transform:translateX(-58.3333%)}59.359%{transform:translateX(-50.0000%)}63.011%{transform:translateX(-25.0000%)}67.308%{transform:translateX(-41.6667%)}70.753%{transform:translateX(-33.3333%)}90.108%{transform:translateX(-91.6667%)}93.114%{transform:translateX(-33.3333%)}97.424%{transform:translateX(-41.6667%)}100%{transform:translateX(-33.3333%)}} .do-snap .bump{animation:snapup 4.65s linear} @keyframes snapup{0%{transform:none}1.398%{transform:translateY(-1.5px) rotate(-1deg)}2.791%{transform:none}11.824%{transform:none}13.333%{transform:translateY(-2.0px) rotate(-1.2deg)}15.049%{transform:none}23.230%{transform:none}24.727%{transform:translateY(-1.5px) rotate(1deg)}26.237%{transform:none}29.682%{transform:none}31.178%{transform:translateY(-2.5px) rotate(0deg)}32.688%{transform:none}39.140%{transform:none}40.649%{transform:translateY(-2.0px) rotate(0deg)}44.727%{transform:none}49.037%{transform:none}50.533%{transform:translateY(-1.5px) rotate(1deg)}53.759%{transform:none}59.359%{transform:none}60.856%{transform:translateY(-4.5px) rotate(-1.5deg)}63.011%{transform:none}63.011%{transform:none}64.520%{transform:translateY(-1.5px) rotate(-0.5deg)}67.308%{transform:none}67.308%{transform:none}68.817%{transform:translateY(-1.5px) rotate(-0.7deg)}70.753%{transform:none}90.108%{transform:none}91.617%{transform:translateY(-2.0px) rotate(-1deg)}93.114%{transform:none}97.424%{transform:none}98.714%{transform:translateY(-1.5px) rotate(-0.7deg)}100%{transform:none}} .do-knock .case{animation:knock 1.92s step-end} @keyframes knock{0%{transform:translateX(-41.6667%)}6.260%{transform:translateX(-33.3333%)}14.573%{transform:translateX(-91.6667%)}28.135%{transform:translateX(-33.3333%)}64.573%{transform:translateX(-41.6667%)}70.823%{transform:translateX(-33.3333%)}78.135%{transform:translateX(-91.6667%)}100%{transform:translateX(-33.3333%)}} .do-knock .bump{animation:knockup 1.92s linear} @keyframes knockup{0%{transform:none}3.135%{transform:translateY(-1.5px) rotate(-0.7deg)}6.260%{transform:none}14.573%{transform:none}18.229%{transform:translateY(-2.0px) rotate(-1deg)}28.135%{transform:none}64.573%{transform:none}67.698%{transform:translateY(-1.5px) rotate(-0.7deg)}70.823%{transform:none}78.135%{transform:none}81.760%{transform:translateY(-2.0px) rotate(-1deg)}100%{transform:none}} .do-over .book{animation:over 0.4s step-end} @keyframes over{0%{transform:translateX(-20%)}32.500%{transform:translateX(-40%)}62.500%{transform:translateX(-60%)}100%{transform:translateX(-80%)}} .do-back .book{animation:back 0.4s step-end} @keyframes back{0%{transform:translateX(-60%)}37.550%{transform:translateX(-40%)}67.550%{transform:translateX(-20%)}100%{transform:none}} .do-boat .boat{animation:gust 2.27s step-end} @keyframes gust{0%{transform:translateX(-10%)}7.057%{transform:translateX(-20%)}17.630%{transform:translateX(-10%)}22.916%{transform:translateX(-20%)}32.590%{transform:translateX(-80%)}38.326%{transform:translateX(-30%)}47.128%{transform:translateX(-40%)}61.242%{transform:translateX(-50%)}69.172%{transform:translateX(-90%)}77.974%{transform:translateX(-60%)}90.317%{transform:translateX(-70%)}100%{transform:none}} .undone .case{transform:translateX(-33.3333%)} .turned .book{transform:translateX(-80%)} @keyframes ring{0%{background-position-x:33.333%}14%{background-position-x:66.667%}28%{background-position-x:0%}36%{background-position-x:100%}50%{background-position-x:0%}59%{background-position-x:66.667%}71%{background-position-x:0%}81%{background-position-x:100%}92%,100%{background-position-x:0%}}
+@keyframes rise{0%{transform:translateY(100%);animation-timing-function:cubic-bezier(.2,.7,.4,1)}62%{transform:translateY(-26%);animation-timing-function:cubic-bezier(.6,0,.9,.6)}100%{transform:none}} @keyframes edge{0%,61%{clip-path:inset(-60% -20% var(--edge) -20%)}62%,100%{clip-path:inset(-60% -20% -20% -20%)}} @keyframes shade{0%,80%{opacity:0}100%{opacity:1}} @keyframes got{35%{transform:translateY(-40%)}100%{transform:translateY(-40%) scale(0)}}
+.shut{transition:transform .22s cubic-bezier(.6,0,1,.7)} .shut.up{transition:transform .55s cubic-bezier(.2,.8,.3,1)}
+.retry{transition:transform .08s,box-shadow .08s} .retry:hover{background:#ffe3e1!important} .retry:active{transform:translateY(5px);box-shadow:none!important} .retry:focus-visible{outline-offset:7px}
+@media (prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important} .shut{transform:none!important}}</style>
+</helmet>
+<main class="{{ acts }}" data-route="/404" ref="{{ root }}" style="position: relative; box-sizing: border-box; width: 390px; height: 844px; overflow: clip; background: #1d2a5b; color: #fafaf9; font-family: var(--font-rubikreg, RubikReg); font-size: 16px; line-height: 24px"><img alt="" src="assets/errors/meuble-mobile.webp" width="390" height="844" style="position: absolute; left: 0; top: 0; width: 390px; height: 844px"><header style="position: relative; z-index: 6; box-sizing: border-box; height: 56px; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; color: #fafaf9"><a href="#" style="font-family: var(--font-bukhari, Bukhari); font-size: 36px; line-height: 48px; color: #fafaf9; text-decoration: none">Polémil.</a><div role="group" aria-label="Langues" style="margin-right: -10px; display: flex; gap: 0px; font-family: var(--font-rubikbold, RubikBold); font-size: 16px"><a href="#" hreflang="fr" aria-current="true" style="display: flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; color: #fafaf9; text-decoration: none"><span style="text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px">FR</span></a><a href="#" hreflang="en" style="display: flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; color: #fafaf9; text-decoration: none"><span>EN</span></a><a href="#" hreflang="ru" style="display: flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; color: #fafaf9; text-decoration: none"><span>RU</span></a></div></header><div class="big" style="position: absolute; left: 35px; top: 64px; width: 320px; height: 168px"><span aria-hidden="true" style="position: absolute; inset: 0"><img alt="" src="assets/errors/panneau-mobile.webp" style="position: absolute; left: -1px; top: 11.5px; width: 321.9px; height: 154.2px; max-width: none; filter: drop-shadow(6px 4px 0 #070c20)"><img alt="" src="assets/errors/ficelle.webp" style="position: absolute; left: 148.5px; top: -25.9px; width: 32.9px; height: 73.1px; max-width: none; clip-path: inset(31.9px 0 0 0)"></span><div style="position: relative; box-sizing: border-box; padding: 42px 14px 0 14px; text-align: center; color: #1c1917"><h1 style="margin: 0; font-weight: 400"><span style="display: block; font-family: var(--font-archivo, Archivo); font-size: 68px; line-height: 60px">404</span> <span style="display: block; font-family: var(--font-rubikbold, RubikBold); font-size: 18px; line-height: 22px">Cette page n’existe pas.</span></h1><sc-if value="{{ hasAsked }}" hint-placeholder-val="{{ true }}"><p style="margin: 3px 0 0; font-family: var(--font-rubikreg, RubikReg); font-size: 15px; line-height: 17px; overflow-wrap: anywhere; color: #1c1917">{{ asked }}</p></sc-if></div></div><nav aria-label="Menu principal"><ul><li><a class="page" href="#" style="left: 9.5px; top: 252.8px; width: 170px; height: 122.2px" onMouseEnter="{{ look }}" onFocus="{{ look }}"><span class="thing" style="top: 0; animation-delay: 0.00s"><span aria-hidden="true" class="art" style="position: relative; display: block; width: 68px; height: 83.2px"><img alt="" src="assets/errors/profil.webp" style="position: absolute; left: 5.1px; top: 5.5px; width: 57.8px; height: 79.3px; filter: drop-shadow(4.5px 0 0 #131c42)"><span class="glass" style="position: absolute; left: 13.80px; top: 18.77px; width: 41.08px; height: 50.97px; background-image: url(assets/errors/profil-anim.webp); background-size: 2100% 100%; background-repeat: no-repeat; background-position: {{ glassAt }}"></span></span></span><span class="tag" style="top: 89.7px; z-index: 1; animation-delay: 0.18s"><b style="position: relative; display: block; box-sizing: border-box; height: 34.5px; padding: 0 11.1px 0 36.0px; font-family: var(--font-rubikbold, RubikBold); font-weight: 400; font-size: 15px; line-height: 34.5px; white-space: nowrap"><i aria-hidden="true" style="position: absolute; z-index: -1; inset: 6px 8px 8px; background: #fafaf6"></i><i aria-hidden="true" style="position: absolute; z-index: -1; inset: 0; border-style: solid; border-color: transparent; border-width: 0 13.0px 0 13.0px; border-image: url(assets/errors/etiquette.webp) 0 40 0 40 fill / 0 13.0px 0 13.0px"></i><i aria-hidden="true" style="position: absolute; z-index: -1; left: 0; top: 0; width: 15px; height: 34.5px; background: url(assets/errors/etiquette.webp) left top / auto 34.5px no-repeat"></i><i aria-hidden="true" style="position: absolute; z-index: -1; right: 0; top: 0; width: 15px; height: 34.5px; background: url(assets/errors/etiquette.webp) right top / auto 34.5px no-repeat"></i>Profil<img alt="" src="assets/errors/accroche-punaise.webp" style="position: absolute; z-index: -1; left: 8.5px; bottom: 0; width: 37.4px; height: 50.3px; max-width: none"></b></span></a><sc-if value="{{ her }}" hint-placeholder-val="{{ false }}"><button type="button" class="grab" aria-label="Attraper Grishka" onClick="{{ catchHer }}" onMouseEnter="{{ look }}" onFocus="{{ look }}" style="position: absolute; z-index: 4; left: 65.6px; top: 258.3px; width: 57.8px; height: 79.3px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer"></button></sc-if></li><li><a class="page" href="#" style="left: 210.5px; top: 259.2px; width: 170px; height: 115.8px" onMouseEnter="{{ look }}" onFocus="{{ look }}"><span class="thing" style="top: 0; animation-delay: 0.07s"><span aria-hidden="true" class="art" style="position: relative; display: block; width: 76px; height: 76.8px"><span class="film" style="position: absolute; left: 3.0px; top: 1.8px; width: 87.44px; height: 76.87px; filter: drop-shadow(4.5px 0 0 #131c42)"><span style="position: absolute; inset: 0; overflow: hidden"><img class="tools" alt="" src="assets/errors/competences-anim.webp" style="position: absolute; left: 0; top: 0; width: 800%; height: 100%; max-width: none"></span></span></span></span><span class="tag" style="top: 83.3px; z-index: 1; animation-delay: 0.25s"><b style="position: relative; display: block; box-sizing: border-box; height: 34.5px; padding: 0 27.1px 0 27.1px; font-family: var(--font-rubikbold, RubikBold); font-weight: 400; font-size: 15px; line-height: 34.5px; white-space: nowrap"><i aria-hidden="true" style="position: absolute; z-index: -1; inset: 6px 8px 8px; background: #fafaf6"></i><i aria-hidden="true" style="position: absolute; z-index: -1; inset: 0; border-style: solid; border-color: transparent; border-width: 0 26.0px 0 26.0px; border-image: url(assets/errors/etiquette-clous.webp) 0 82 0 82 fill / 0 26.0px 0 26.0px"></i><i aria-hidden="true" style="position: absolute; z-index: -1; left: 0; top: 0; width: 28px; height: 34.5px; background: url(assets/errors/etiquette-clous.webp) left top / auto 34.5px no-repeat"></i><i aria-hidden="true" style="position: absolute; z-index: -1; right: 0; top: 0; width: 28px; height: 34.5px; background: url(assets/errors/etiquette-clous.webp) right top / auto 34.5px no-repeat"></i>Compétences</b></span></a></li><li><a class="page" href="#" style="left: 9.5px; top: 380.72px; width: 170px; height: 116.28px" onMouseEnter="{{ look }}" onFocus="{{ look }}"><span class="thing" style="top: 0; animation-delay: 0.14s"><span aria-hidden="true" class="art" style="position: relative; display: block; width: 139.4px; height: 77.3px"><span class="leaf" style="position: absolute; left: 17.0px; top: 0.1px; width: 105.34px; height: 79.26px; filter: drop-shadow(4.5px 0 0 #131c42)"><span style="position: absolute; inset: 0; overflow: hidden"><img class="book" alt="" src="assets/errors/travail-anim.webp" style="position: absolute; left: 0; top: 0; width: 500%; height: 100%; max-width: none"></span></span></span></span><span class="tag" style="top: 83.8px; z-index: 1; animation-delay: 0.32s"><b style="position: relative; display: block; box-sizing: border-box; height: 34.5px; padding: 0 19.7px 0 11.1px; font-family: var(--font-rubikbold, RubikBold); font-weight: 400; font-size: 15px; line-height: 34.5px; white-space: nowrap"><i aria-hidden="true" style="position: absolute; z-index: -1; inset: 6px 8px 12px; background: #fafaf6"></i><i aria-hidden="true" style="position: absolute; z-index: -1; inset: 0; border-style: solid; border-color: transparent; border-width: 0 29.0px 0 13.0px; border-image: url(assets/errors/etiquette-coin.webp) 0 90 0 40 fill / 0 29.0px 0 13.0px"></i><i aria-hidden="true" style="position: absolute; z-index: -1; left: 0; top: 0; width: 15px; height: 34.5px; background: url(assets/errors/etiquette-coin.webp) left top / auto 34.5px no-repeat"></i><i aria-hidden="true" style="position: absolute; z-index: -1; right: 0; top: 0; width: 31px; height: 34.5px; background: url(assets/errors/etiquette-coin.webp) right top / auto 34.5px no-repeat"></i>Comment je travaille</b></span></a></li><li><a class="page" href="#" style="left: 210.5px; top: 379.56px; width: 170px; height: 117.44px" onMouseEnter="{{ look }}" onFocus="{{ look }}"><span class="thing" style="top: 0; animation-delay: 0.21s"><span aria-hidden="true" class="art" style="position: relative; display: block; width: 118.4px; height: 78.4px"><span class="bump" style="position: absolute; left: -1.6px; top: -6.7px; width: 126.99px; height: 87.44px; transform-origin: 45% 100%; filter: drop-shadow(4.5px 0 0 #131c42)"><span style="position: absolute; inset: 0; overflow: hidden"><img class="case" alt="" src="assets/errors/experience-anim.webp" style="position: absolute; left: 0; top: 0; width: 1200%; height: 100%; max-width: none"></span></span></span></span><span class="tag" style="top: 84.9px; z-index: 1; animation-delay: 0.39s"><b style="position: relative; display: block; box-sizing: border-box; height: 34.5px; padding: 0 11.1px 0 33.8px; font-family: var(--font-rubikbold, RubikBold); font-weight: 400; font-size: 15px; line-height: 34.5px; white-space: nowrap"><i aria-hidden="true" style="position: absolute; z-index: -1; inset: 6px 8px 8px; background: #fafaf6"></i><i aria-hidden="true" style="position: absolute; z-index: -1; inset: 0; border-style: solid; border-color: transparent; border-width: 0 13.0px 0 13.0px; border-image: url(assets/errors/etiquette.webp) 0 40 0 40 fill / 0 13.0px 0 13.0px"></i><i aria-hidden="true" style="position: absolute; z-index: -1; left: 0; top: 0; width: 15px; height: 34.5px; background: url(assets/errors/etiquette.webp) left top / auto 34.5px no-repeat"></i><i aria-hidden="true" style="position: absolute; z-index: -1; right: 0; top: 0; width: 15px; height: 34.5px; background: url(assets/errors/etiquette.webp) right top / auto 34.5px no-repeat"></i>Expérience pro<img alt="" src="assets/errors/accroche-corde.webp" style="position: absolute; z-index: -1; left: 11.4px; bottom: 0; width: 33.9px; height: 63.2px; max-width: none"></b></span></a></li><li><a class="page" href="#" style="left: 9.5px; top: 502.72px; width: 170px; height: 116.28px" onMouseEnter="{{ look }}" onFocus="{{ look }}"><span class="thing" style="top: 0; animation-delay: 0.28s"><span aria-hidden="true" class="art" style="position: relative; display: block; width: 76.4px; height: 77.3px"><span class="sail" style="position: absolute; left: 4.7px; top: -6.4px; width: 67.84px; height: 85.40px; filter: drop-shadow(4.5px 0 0 #131c42)"><span style="position: absolute; inset: 0; overflow: hidden"><img class="boat" alt="" src="assets/errors/projets-anim.webp" style="position: absolute; left: 0; top: 0; width: 1000%; height: 100%; max-width: none"></span></span></span></span><span class="tag" style="top: 83.8px; z-index: 1; animation-delay: 0.46s"><b style="position: relative; display: block; box-sizing: border-box; height: 34.5px; padding: 0 11.1px 0 31.0px; font-family: var(--font-rubikbold, RubikBold); font-weight: 400; font-size: 15px; line-height: 34.5px; white-space: nowrap"><i aria-hidden="true" style="position: absolute; z-index: -1; inset: 6px 8px 8px; background: #fafaf6"></i><i aria-hidden="true" style="position: absolute; z-index: -1; inset: 0; border-style: solid; border-color: transparent; border-width: 0 13.0px 0 13.0px; border-image: url(assets/errors/etiquette.webp) 0 40 0 40 fill / 0 13.0px 0 13.0px"></i><i aria-hidden="true" style="position: absolute; z-index: -1; left: 0; top: 0; width: 15px; height: 34.5px; background: url(assets/errors/etiquette.webp) left top / auto 34.5px no-repeat"></i><i aria-hidden="true" style="position: absolute; z-index: -1; right: 0; top: 0; width: 15px; height: 34.5px; background: url(assets/errors/etiquette.webp) right top / auto 34.5px no-repeat"></i>Projets<img alt="" src="assets/errors/accroche-pince.webp" style="position: absolute; z-index: -1; left: 9.9px; bottom: 0; width: 29.4px; height: 63.2px; max-width: none"></b></span></a></li><li><a class="page" href="#" style="left: 210.5px; top: 510.32px; width: 170px; height: 108.68px" onMouseEnter="{{ look }}" onFocus="{{ look }}"><span class="thing" style="top: 0; animation-delay: 0.35s"><span aria-hidden="true" class="art" style="position: relative; display: block; width: 99.8px; height: 69.7px; transform: rotate(-5deg)"><span class="fly" style="position: absolute; left: 13.8px; top: 19.4px; width: 71.93px; height: 53.69px; filter: drop-shadow(4.5px 0 0 #131c42)"><span style="position: absolute; inset: 0; overflow: hidden"><img class="howler" alt="" src="assets/errors/contact-anim.webp" style="position: absolute; left: 0; top: 0; width: 1500%; height: 100%; max-width: none"></span></span></span></span><span class="tag" style="top: 76.2px; z-index: 1; animation-delay: 0.53s"><b style="position: relative; display: block; box-sizing: border-box; height: 37.7px; padding: 0 11.1px 0 11.1px; font-family: var(--font-rubikbold, RubikBold); font-weight: 400; font-size: 15px; line-height: 34.5px; white-space: nowrap"><i aria-hidden="true" style="position: absolute; z-index: -1; inset: 6px 8px 8px; background: #fafaf6"></i><i aria-hidden="true" style="position: absolute; z-index: -1; inset: 0; border-style: solid; border-color: transparent; border-width: 0 13.0px 0 13.0px; border-image: url(assets/errors/etiquette-dechiree.webp) 0 40 0 40 fill / 0 13.0px 0 13.0px"></i><i aria-hidden="true" style="position: absolute; z-index: -1; left: 0; top: 0; width: 15px; height: 37.7px; background: url(assets/errors/etiquette-dechiree.webp) left top / auto 37.7px no-repeat"></i><i aria-hidden="true" style="position: absolute; z-index: -1; right: 0; top: 0; width: 15px; height: 37.7px; background: url(assets/errors/etiquette-dechiree.webp) right top / auto 37.7px no-repeat"></i>Contact</b></span></a></li></ul></nav><div aria-hidden="true" class="him" style="position: absolute; left: 8px; top: 716px; width: 76px; height: 76px; transform: {{ himTurn }}"><svg aria-hidden="true" width="76" height="76" viewBox="0 0 24 24" style="display: block; overflow: visible"><path d="M3 2l17 9-8 2-3 8z" fill="#1c1917" stroke="#fffdf8" stroke-width="1.2" stroke-linejoin="round"/></svg></div><p style="position: absolute; left: 90px; top: 652px; width: 116px; margin: 0; font-family: var(--font-rubikreg, RubikReg); font-size: 15px; line-height: 20px; color: #fafaf9">Personne ne me l’a rapportée.</p><sc-if value="{{ out }}" hint-placeholder-val="{{ false }}"><div class="hop" style="position: absolute; z-index: 5; left: 212px; top: 633px; width: 169px; height: 169px; --edge: 18px"><i aria-hidden="true" class="shade" style="position: absolute; left: 22%; bottom: 2px; width: 56%; height: 10px; border-radius: 50%; background: #c8672b"></i><button type="button" class="{{ dogClass }}" aria-label="Attraper le chien" onClick="{{ catchHim }}" style="position: relative; display: block; width: 169px; height: 169px; padding: 0; border: 0; cursor: pointer; background-color: transparent; background-image: url(assets/errors/lost-loop.webp); background-size: 1200% 100%; background-repeat: no-repeat; background-position: {{ dogAt }}; outline-offset: -4px"></button></div></sc-if><div data-egg="lost" style="position: absolute; z-index: 3; left: 0; top: 784px; width: 390px; height: 60px"><img alt="" src="assets/errors/comptoir-mobile.webp" style="position: absolute; left: 0; top: -2.1px; width: 390px; height: 62.3px; max-width: none"><p aria-hidden="true" style="position: absolute; left: 10px; top: -6px; box-sizing: border-box; width: 70px; height: 24px; margin: 0; border: 2.5px solid #2b120c; border-radius: 4px; background: #1d2a5b; box-shadow: 0 0 0 2px #fbeed3; color: #fafaf9; font-family: var(--font-rubikbold, RubikBold); font-size: 14px; line-height: 19px; text-align: center">Polémil</p><p style="position: absolute; z-index: 4; left: 0; width: 100%; top: 28px; margin: 0; text-align: center; font-family: var(--font-archivo, Archivo); font-size: 26px; line-height: 30px; color: #fafaf9; pointer-events: none">Objets trouvés</p><button type="button" class="{{ bellClass }}" aria-label="Sonnette du comptoir" onClick="{{ ring }}" style="position: absolute; z-index: 5; left: 160px; top: -33.12px; width: 66.96px; height: 48px; padding: 0; border: 0; background: none; cursor: pointer"><span aria-hidden="true" class="art" style="position: relative; display: block; width: 67px; height: 47.1px"><span class="notes"><span style="--drift: {{ drift1 }}; animation-delay: 0.12s"><i style="background-position: {{ note1 }} 0"></i></span><span style="--drift: {{ drift2 }}; animation-delay: 0.34s"><i style="background-position: {{ note2 }} 0"></i></span><span style="--drift: {{ drift3 }}; animation-delay: 0.58s"><i style="background-position: {{ note3 }} 0"></i></span></span><i class="ringer"></i></span></button></div></main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}, "floki": {"editor": "boolean", "default": false}, "adresse": {"editor": "text", "default": "polemil.dev/projets"}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { out: this.props.floki ?? false, got: false, ringing: false, frame: 0, glass: 0, seen: false, acts: '', turn: 52 };
+    this.root = null;
+    this.acts = {};
+    this.ends = {};
+    this.setRoot = (el) => { this.root = el; };
+  }
+  still() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  componentDidMount() { this.rest(5000); if (this.state.out) this.play(0); }
+  componentDidUpdate(before) {
+    if (before && before.floki !== this.props.floki) { if (this.props.floki) this.bringOut(); else this.putAway(); }
+  }
+  componentWillUnmount() { clearTimeout(this.pause); clearTimeout(this.over); Object.values(this.ends).forEach(clearTimeout); clearTimeout(this.glint); clearTimeout(this.loop); clearTimeout(this.leave); clearTimeout(this.quiet); clearTimeout(this.come); }
+  // One object at a time, ten seconds apart, in a new order each round.
+  queue() {
+    if (this.still()) return ['mirror'];
+    const all = ['tools', 'book', 'mirror', 'mail', 'boat', 'case'];
+    for (let i = all.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+    if (all[0] === this.last) all.push(all.shift());
+    // The strap holds for a while: in the first round the suitcase comes last.
+    if (!this.undone) { all.splice(all.indexOf('case'), 1); all.push('case'); }
+    return all;
+  }
+  rest(ms) { clearTimeout(this.pause); this.pause = setTimeout(() => this.next(), ms); }
+  next() {
+    if (document.hidden) { this.rest(10000); return; }
+    if (!this.round || !this.round.length) this.round = this.queue();
+    this.start(this.round.shift());
+  }
+  // The pointer has to stay on an object: sweeping across the shelves starts nothing.
+  // Then it waits for its turn: nothing starts during a film, nor in the five seconds after it.
+  stay(name) { this.away(); this.over = setTimeout(() => { this.wanted = name; this.serve(); }, 300); }
+  away() { clearTimeout(this.over); this.wanted = null; }
+  serve() {
+    if (!this.wanted || Object.keys(this.acts).length) return;
+    clearTimeout(this.over);
+    this.over = setTimeout(() => this.start(this.wanted), Math.max(0, (this.free || 0) - performance.now()));
+  }
+  start(name) {
+    if (!name || Object.keys(this.acts).length || (this.still() && name !== 'mirror')) return;
+    clearTimeout(this.pause);
+    this.away();
+    this.last = name;
+    let film = name;
+    if (name === 'case') { film = this.undone ? 'knock' : 'snap'; this.undone = true; }
+    if (name === 'book') { film = this.turned ? 'back' : 'over'; this.turned = !this.turned; }
+    this.acts[name] = film;
+    this.tell();
+    if (name === 'mirror') this.mirror(this.scene());
+    else this.ends[name] = setTimeout(() => this.finish(name), { tools: 2190, mail: 8000, snap: 4650, knock: 1920, over: 400, back: 400, boat: 2270 }[film]);
+  }
+  finish(name) {
+    delete this.acts[name];
+    this.tell();
+    this.free = performance.now() + 5000;
+    this.rest(10000);
+    this.serve();
+  }
+  tell() {
+    const acts = Object.values(this.acts).map((film) => 'do-' + film);
+    if (this.undone) acts.push('undone');
+    if (this.turned) acts.push('turned');
+    this.setState({ acts: acts.join(' ') });
+  }
+  // What the mirror shows: [drawing, milliseconds]. 0 is the visitor, 1 to 3 the glint
+  // that brings Grishka, 4 to 17 Grishka, 18 to 20 the glint that takes her away.
+  scene() {
+    return [[1, 100], [2, 100], [3, 130], [4, 1100], [5, 140], [4, 900], [6, 380], [4, 500], [7, 1100], [8, 1000], [9, 700],
+      [10, 950], [11, 450], [17, 700], [12, 1000], [13, 800], [14, 800], [15, 1200], [14, 300], [16, 900], [17, 600],
+      [18, 100], [19, 100], [20, 130]];
+  }
+  mirror(scene) {
+    clearTimeout(this.glint);
+    if (!scene.length) { this.show(0); this.setState({ seen: false }); this.finish('mirror'); return; }
+    this.show(scene[0][0]);
+    this.glint = setTimeout(() => this.mirror(scene.slice(1)), scene[0][1]);
+  }
+  show(drawing) {
+    // Without motion: no glint, one portrait or the other.
+    const glass = !this.still() ? drawing : drawing > 3 && drawing < 18 ? 17 : 0;
+    const grab = this.root && this.root.querySelector('.grab');
+    if (grab && grab === document.activeElement && !(glass > 3 && glass < 18)) grab.previousElementSibling.focus({ preventScroll: true });
+    if (glass !== this.state.glass) this.setState({ glass });
+  }
+  catchHer() {
+    if (this.state.seen) return;
+    clearTimeout(this.glint);
+    const grab = this.root && this.root.querySelector('.grab');
+    if (grab) grab.previousElementSibling.focus({ preventScroll: true });
+    this.setState({ seen: true });
+    this.mirror([[7, 700], [18, 100], [19, 100], [20, 130]]);
+  }
+  // Twelve drawings, each held for its own time.
+  play(frame) {
+    clearTimeout(this.loop);
+    if (this.still()) { this.setState({ frame: 3 }); return; }
+    const held = [700, 350, 200, 550, 200, 650, 260, 450, 650, 300, 900, 550];
+    this.setState({ frame });
+    this.loop = setTimeout(() => this.play((frame + 1) % held.length), held[frame]);
+  }
+  bringOut() {
+    if (this.state.out) return;
+    this.setState({ out: true, got: false });
+    this.play(0);
+  }
+  putAway() { clearTimeout(this.loop); this.setState({ out: false, got: false }); }
+  ring() {
+    clearTimeout(this.quiet);
+    clearTimeout(this.come);
+    // Off then on: the animation plays again, with other notes.
+    this.setState({ ringing: false, rung: (this.state.rung || 0) + 1 });
+    requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ ringing: true })));
+    this.quiet = setTimeout(() => this.setState({ ringing: false }), 2150);
+    this.come = setTimeout(() => this.bringOut(), this.still() ? 0 : 750);
+  }
+  catchHim() {
+    if (this.state.got) return;
+    clearTimeout(this.loop);
+    this.setState({ got: true });
+    const bell = this.root && this.root.querySelector('.bell');
+    if (bell) bell.focus({ preventScroll: true });
+    this.leave = setTimeout(() => this.putAway(), this.still() ? 0 : 500);
+  }
+  // The artboard may be zoomed: everything is measured in its own pixels.
+  turnTo(x, y) {
+    const root = this.root.getBoundingClientRect();
+    const k = root.width / this.root.offsetWidth || 1;
+    const turn = Math.round(Math.atan2((y - root.top) / k - 754, (x - root.left) / k - 46) * 180 / Math.PI + 132);
+    // The shortest way round, so that he never spins.
+    const near = turn + 360 * Math.round((this.state.turn - turn) / 360);
+    if (Math.abs(near - this.state.turn) > 4) this.setState({ turn: near });
+  }
+  renderVals() {
+    const s = this.state;
+    const asked = this.props.adresse ?? 'polemil.dev/projets';
+    return {
+      root: this.setRoot,
+      follow: (event) => this.turnTo(event.clientX, event.clientY),
+      look: (event) => { const r = event.currentTarget.getBoundingClientRect(); this.turnTo(r.left + r.width / 2, r.top + r.height / 2); },
+      himTurn: 'rotate(' + s.turn + 'deg)',
+      asked, hasAsked: asked !== '',
+      out: s.out,
+      acts: s.acts,
+      glassAt: s.glass * 5 + '% 0',
+      her: s.glass > 3 && s.glass < 18 && !s.seen,
+      catchHer: () => this.catchHer(),
+      ring: () => this.ring(),
+      ...[-46, 40, -8].reduce((all, drift, i) => {
+        const rung = s.rung || 0;
+        all['drift' + (i + 1)] = (rung % 2 ? drift : -drift) * 0.721 + 'px';
+        all['note' + (i + 1)] = ((rung * 3 + i) % 4) * 100 / 3 + '%';
+        return all;
+      }, {}),
+      bellClass: s.ringing ? 'bell on' : 'bell',
+      catchHim: () => this.catchHim(),
+      dogClass: s.got ? 'dog got' : 'dog',
+      dogAt: (s.frame * 100 / 11).toFixed(3) + '% 0',
+    };
+  }
+}
+</script>
+</body>
+</html>

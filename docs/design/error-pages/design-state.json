@@ -1,0 +1,358 @@
+{
+  "archived": [
+    {
+      "at": "2026-12-27T22:18:42Z",
+      "files": [],
+      "group": "page",
+      "path": "docs/design/error-pages/archive/page/",
+      "reason": "rejected"
+    },
+    {
+      "at": "2026-12-27T22:18:42Z",
+      "files": [
+        "ErrorPagesP1Error404Desktop.dc.html",
+        "ErrorPagesP1Error404FlokiDesktop.dc.html",
+        "ErrorPagesP1Error404FlokiMobile.dc.html",
+        "ErrorPagesP1Error404Mobile.dc.html",
+        "ErrorPagesP1Error500Desktop.dc.html",
+        "ErrorPagesP1Error500Mobile.dc.html"
+      ],
+      "group": "piste-1",
+      "path": "docs/design/error-pages/archive/piste-1/",
+      "reason": "rejected"
+    },
+    {
+      "at": "2026-12-27T22:18:42Z",
+      "files": [
+        "ErrorPagesP2Error404Desktop.dc.html",
+        "ErrorPagesP2Error404FlokiDesktop.dc.html",
+        "ErrorPagesP2Error404FlokiMobile.dc.html",
+        "ErrorPagesP2Error404Mobile.dc.html",
+        "ErrorPagesP2Error500Desktop.dc.html",
+        "ErrorPagesP2Error500Mobile.dc.html"
+      ],
+      "group": "piste-2",
+      "path": "docs/design/error-pages/archive/piste-2/",
+      "reason": "rejected"
+    },
+    {
+      "at": "2026-12-27T22:18:42Z",
+      "files": [
+        "ErrorPagesP4Error404Desktop.dc.html",
+        "ErrorPagesP4Error404FlokiDesktop.dc.html",
+        "ErrorPagesP4Error404FlokiMobile.dc.html",
+        "ErrorPagesP4Error404Mobile.dc.html",
+        "ErrorPagesP4Error500Desktop.dc.html",
+        "ErrorPagesP4Error500Mobile.dc.html"
+      ],
+      "group": "piste-4",
+      "path": "docs/design/error-pages/archive/piste-4/",
+      "reason": "rejected"
+    }
+  ],
+  "canvas": "https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1",
+  "chosen": {
+    "artboards": {
+      "ErrorPagesP3Error404Desktop.dc.html": "fc23d5b2459dd154302200078c598c729741df2d5a2b0459d9f1fbbac86f2046",
+      "ErrorPagesP3Error404FlokiDesktop.dc.html": "664bd2f85211d4016dfbb0ad347b4cdeda7ca89c2d6f6d1742438d483da5ab7f",
+      "ErrorPagesP3Error404FlokiMobile.dc.html": "30163731d10a54464b2991a05dc64c49fa814da075bb2068a3a04d99c313d21c",
+      "ErrorPagesP3Error404Mobile.dc.html": "31ddf7140bf480e1ce3d445d88502e780f86474c4aeded42b0999e693d1271b0",
+      "ErrorPagesP3Error500Desktop.dc.html": "2b9574736068ffde6bedcdf1beb994d64abb4fdbc8a848b3366195a635cb49bb",
+      "ErrorPagesP3Error500Mobile.dc.html": "c208231abd558f61a1da54781c18a58f18e24b8c55fe756bce1997eafee85b7c"
+    },
+    "at": "2026-12-27T22:18:11Z",
+    "canvas_version": "1798409835-e38d",
+    "key": "piste-3-les-objets-trouves",
+    "n": 3
+  },
+  "comments": null,
+  "design_page": "suggestions-validees",
+  "page_id": "error-pages",
+  "pistes": [
+    {
+      "created": "2026-12-27",
+      "files": [
+        "ErrorPagesP1Error404Desktop.dc.html",
+        "ErrorPagesP1Error404FlokiDesktop.dc.html",
+        "ErrorPagesP1Error404FlokiMobile.dc.html",
+        "ErrorPagesP1Error404Mobile.dc.html",
+        "ErrorPagesP1Error500Desktop.dc.html",
+        "ErrorPagesP1Error500Mobile.dc.html"
+      ],
+      "key": "piste-1-l-avis-de-recherche",
+      "n": 1,
+      "name": "L'avis de recherche",
+      "source": "suggest"
+    },
+    {
+      "created": "2026-12-27",
+      "files": [
+        "ErrorPagesP2Error404Desktop.dc.html",
+        "ErrorPagesP2Error404FlokiDesktop.dc.html",
+        "ErrorPagesP2Error404FlokiMobile.dc.html",
+        "ErrorPagesP2Error404Mobile.dc.html",
+        "ErrorPagesP2Error500Desktop.dc.html",
+        "ErrorPagesP2Error500Mobile.dc.html"
+      ],
+      "key": "piste-2-le-plan-de-ligne",
+      "n": 2,
+      "name": "Le plan de ligne",
+      "source": "suggest"
+    },
+    {
+      "created": "2026-12-27",
+      "files": [
+        "ErrorPagesP3Error404Desktop.dc.html",
+        "ErrorPagesP3Error404FlokiDesktop.dc.html",
+        "ErrorPagesP3Error404FlokiMobile.dc.html",
+        "ErrorPagesP3Error404Mobile.dc.html",
+        "ErrorPagesP3Error500Desktop.dc.html",
+        "ErrorPagesP3Error500Mobile.dc.html"
+      ],
+      "key": "piste-3-les-objets-trouves",
+      "n": 3,
+      "name": "Les objets trouvés",
+      "source": "suggest"
+    },
+    {
+      "created": "2026-12-27",
+      "files": [
+        "ErrorPagesP4Error404Desktop.dc.html",
+        "ErrorPagesP4Error404FlokiDesktop.dc.html",
+        "ErrorPagesP4Error404FlokiMobile.dc.html",
+        "ErrorPagesP4Error404Mobile.dc.html",
+        "ErrorPagesP4Error500Desktop.dc.html",
+        "ErrorPagesP4Error500Mobile.dc.html"
+      ],
+      "key": "piste-4-l-epreuve-corrigee",
+      "n": 4,
+      "name": "L'épreuve corrigée",
+      "source": "suggest"
+    }
+  ],
+  "prototype": null,
+  "publishes": [
+    {
+      "at": "2026-12-27T01:31:47Z",
+      "by": "suggest",
+      "files": [
+        "ErrorPagesP1Error404Desktop.dc.html",
+        "ErrorPagesP1Error404FlokiDesktop.dc.html",
+        "ErrorPagesP1Error404FlokiMobile.dc.html",
+        "ErrorPagesP1Error404Mobile.dc.html",
+        "ErrorPagesP1Error500Desktop.dc.html",
+        "ErrorPagesP1Error500Mobile.dc.html",
+        "ErrorPagesP2Error404Desktop.dc.html",
+        "ErrorPagesP2Error404FlokiDesktop.dc.html",
+        "ErrorPagesP2Error404FlokiMobile.dc.html",
+        "ErrorPagesP2Error404Mobile.dc.html",
+        "ErrorPagesP2Error500Desktop.dc.html",
+        "ErrorPagesP2Error500Mobile.dc.html",
+        "ErrorPagesP3Error404Desktop.dc.html",
+        "ErrorPagesP3Error404FlokiDesktop.dc.html",
+        "ErrorPagesP3Error404FlokiMobile.dc.html",
+        "ErrorPagesP3Error404Mobile.dc.html",
+        "ErrorPagesP3Error500Desktop.dc.html",
+        "ErrorPagesP3Error500Mobile.dc.html",
+        "ErrorPagesP4Error404Desktop.dc.html",
+        "ErrorPagesP4Error404FlokiDesktop.dc.html",
+        "ErrorPagesP4Error404FlokiMobile.dc.html",
+        "ErrorPagesP4Error404Mobile.dc.html",
+        "ErrorPagesP4Error500Desktop.dc.html",
+        "ErrorPagesP4Error500Mobile.dc.html"
+      ],
+      "version": "1798335097-4767"
+    },
+    {
+      "at": "2026-12-27T01:45:58Z",
+      "by": "suggest",
+      "files": [
+        "ErrorPagesP3Error404Desktop.dc.html",
+        "ErrorPagesP3Error404Mobile.dc.html",
+        "ErrorPagesP3Error404FlokiDesktop.dc.html",
+        "ErrorPagesP3Error404FlokiMobile.dc.html"
+      ],
+      "version": "1798335952-0a4c"
+    },
+    {
+      "at": "2026-12-27T02:09:05Z",
+      "by": "suggest",
+      "files": [
+        "ErrorPagesP3Error404Desktop.dc.html",
+        "ErrorPagesP3Error404FlokiDesktop.dc.html",
+        "ErrorPagesP3Error404FlokiMobile.dc.html",
+        "ErrorPagesP3Error404Mobile.dc.html",
+        "ErrorPagesP3Error500Desktop.dc.html",
+        "ErrorPagesP3Error500Mobile.dc.html"
+      ],
+      "version": "1798337333-b503"
+    },
+    {
+      "at": "2026-12-27T11:33:39Z",
+      "by": "suggest",
+      "files": [
+        "ErrorPagesP3Error404Desktop.dc.html",
+        "ErrorPagesP3Error404FlokiDesktop.dc.html",
+        "ErrorPagesP3Error404FlokiMobile.dc.html",
+        "ErrorPagesP3Error404Mobile.dc.html",
+        "ErrorPagesP3Error500Desktop.dc.html",
+        "ErrorPagesP3Error500Mobile.dc.html"
+      ],
+      "version": "1798371202-8ad9"
+    },
+    {
+      "at": "2026-12-27T12:14:04Z",
+      "by": "suggest",
+      "files": [
+        "ErrorPagesP3Error404Desktop.dc.html",
+        "ErrorPagesP3Error404FlokiDesktop.dc.html",
+        "ErrorPagesP3Error404FlokiMobile.dc.html",
+        "ErrorPagesP3Error404Mobile.dc.html",
+        "ErrorPagesP3Error500Desktop.dc.html",
+        "ErrorPagesP3Error500Mobile.dc.html"
+      ],
+      "version": "1798373615-8f6f"
+    },
+    {
+      "at": "2026-12-27T12:28:56Z",
+      "by": "suggest",
+      "files": [
+        "ErrorPagesP3Error404Desktop.dc.html",
+        "ErrorPagesP3Error404FlokiDesktop.dc.html",
+        "ErrorPagesP3Error404FlokiMobile.dc.html",
+        "ErrorPagesP3Error404Mobile.dc.html",
+        "ErrorPagesP3Error500Desktop.dc.html",
+        "ErrorPagesP3Error500Mobile.dc.html"
+      ],
+      "version": "1798374523-c8a8"
+    },
+    {
+      "at": "2026-12-27T12:42:00Z",
+      "by": "suggest",
+      "files": [
+        "ErrorPagesP3Error404Desktop.dc.html",
+        "ErrorPagesP3Error404FlokiDesktop.dc.html",
+        "ErrorPagesP3Error404FlokiMobile.dc.html",
+        "ErrorPagesP3Error404Mobile.dc.html",
+        "ErrorPagesP3Error500Desktop.dc.html",
+        "ErrorPagesP3Error500Mobile.dc.html"
+      ],
+      "version": "1798375312-f560"
+    },
+    {
+      "at": "2026-12-27T13:08:48Z",
+      "by": "suggest",
+      "files": [
+        "ErrorPagesP3Error404Desktop.dc.html",
+        "ErrorPagesP3Error404FlokiDesktop.dc.html",
+        "ErrorPagesP3Error404FlokiMobile.dc.html",
+        "ErrorPagesP3Error404Mobile.dc.html",
+        "ErrorPagesP3Error500Desktop.dc.html",
+        "ErrorPagesP3Error500Mobile.dc.html"
+      ],
+      "version": "1798376917-c935"
+    },
+    {
+      "at": "2026-12-27T13:15:49Z",
+      "by": "suggest",
+      "files": [
+        "ErrorPagesP3Error404Desktop.dc.html",
+        "ErrorPagesP3Error404FlokiDesktop.dc.html",
+        "ErrorPagesP3Error404FlokiMobile.dc.html",
+        "ErrorPagesP3Error404Mobile.dc.html",
+        "ErrorPagesP3Error500Desktop.dc.html",
+        "ErrorPagesP3Error500Mobile.dc.html"
+      ],
+      "version": "1798377337-db4d"
+    },
+    {
+      "at": "2026-12-27T13:18:51Z",
+      "by": "suggest",
+      "files": [
+        "ErrorPagesP3Error404Desktop.dc.html",
+        "ErrorPagesP3Error404FlokiDesktop.dc.html",
+        "ErrorPagesP3Error404FlokiMobile.dc.html",
+        "ErrorPagesP3Error404Mobile.dc.html",
+        "ErrorPagesP3Error500Desktop.dc.html",
+        "ErrorPagesP3Error500Mobile.dc.html"
+      ],
+      "version": "1798377521-7560"
+    },
+    {
+      "at": "2026-12-27T13:26:35Z",
+      "by": "suggest",
+      "files": [
+        "ErrorPagesP3Error404Desktop.dc.html",
+        "ErrorPagesP3Error404Mobile.dc.html",
+        "ErrorPagesP3Error404FlokiDesktop.dc.html",
+        "ErrorPagesP3Error404FlokiMobile.dc.html",
+        "ErrorPagesP3Error500Desktop.dc.html",
+        "ErrorPagesP3Error500Mobile.dc.html"
+      ],
+      "version": "1798377980-ae5c"
+    },
+    {
+      "at": "2026-12-27T13:28:58Z",
+      "by": "suggest",
+      "files": [
+        "ErrorPagesP3Error404Desktop.dc.html",
+        "ErrorPagesP3Error404Mobile.dc.html",
+        "ErrorPagesP3Error404FlokiDesktop.dc.html",
+        "ErrorPagesP3Error404FlokiMobile.dc.html",
+        "ErrorPagesP3Error500Desktop.dc.html",
+        "ErrorPagesP3Error500Mobile.dc.html"
+      ],
+      "version": "1798378129-27c9"
+    },
+    {
+      "at": "2026-12-27T14:10:09Z",
+      "by": "suggest",
+      "files": [
+        "ErrorPagesP3Error404Desktop.dc.html",
+        "ErrorPagesP3Error404Mobile.dc.html",
+        "ErrorPagesP3Error404FlokiDesktop.dc.html",
+        "ErrorPagesP3Error404FlokiMobile.dc.html"
+      ],
+      "version": "1798380602-f85a"
+    },
+    {
+      "at": "2026-12-27T14:11:43Z",
+      "by": "suggest",
+      "files": [
+        "ErrorPagesP3Error404Desktop.dc.html",
+        "ErrorPagesP3Error404Mobile.dc.html",
+        "ErrorPagesP3Error404FlokiDesktop.dc.html",
+        "ErrorPagesP3Error404FlokiMobile.dc.html"
+      ],
+      "version": "1798380696-b94b"
+    },
+    {
+      "at": "2026-12-27T22:17:23Z",
+      "by": "suggest",
+      "files": [
+        "ErrorPagesP3Error404Desktop.dc.html",
+        "ErrorPagesP3Error404FlokiDesktop.dc.html",
+        "ErrorPagesP3Error404FlokiMobile.dc.html",
+        "ErrorPagesP3Error404Mobile.dc.html"
+      ],
+      "version": "1798409835-e38d"
+    },
+    {
+      "at": "2026-12-27T22:18:42Z",
+      "by": "suggest",
+      "files": [
+        "ErrorPagesP3Error404Desktop.dc.html",
+        "ErrorPagesP3Error404FlokiDesktop.dc.html",
+        "ErrorPagesP3Error404FlokiMobile.dc.html",
+        "ErrorPagesP3Error404Mobile.dc.html",
+        "ErrorPagesP3Error500Desktop.dc.html",
+        "ErrorPagesP3Error500Mobile.dc.html"
+      ],
+      "version": "1798409915-506d"
+    }
+  ],
+  "reviews": [],
+  "schema": 1,
+  "slug": "error-pages",
+  "title": "Pages d'erreur"
+}
