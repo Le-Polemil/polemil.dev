@@ -14,6 +14,7 @@ tools:
 diagram: Diagram of how I work
 me: Me
 ai: AI
+reviewed: "AI, reviewed by me"
 steps:
   conception:
     title: Discovery

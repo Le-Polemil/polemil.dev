@@ -18,6 +18,8 @@ tools:
 diagram: Schéma de ma façon de travailler
 me: Moi
 ai: IA
+# Sur les étapes faites par l'IA seule.
+reviewed: IA, relu par moi
 # Les étapes, dans l'ordre. `who` : me, ai, ou les deux.
 steps:
   conception:

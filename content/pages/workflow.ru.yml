@@ -14,6 +14,7 @@ tools:
 diagram: Схема моей работы
 me: Я
 ai: ИИ
+reviewed: "ИИ, проверяю я"
 steps:
   conception:
     title: Анализ
