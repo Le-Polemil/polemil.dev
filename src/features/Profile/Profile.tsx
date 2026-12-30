@@ -2,7 +2,7 @@ import { useRouter } from "next/router"
 import { useEffect, useMemo, useRef } from "react"
 import { useLocalStorage } from "usehooks-ts"
 
-import { type Job, type Pages } from "@/content/types"
+import { type Job, type Pages, type Situation } from "@/content/types"
 import { useEasterEggs } from "@/features/EasterEggs"
 import { loadPicture } from "@/features/EasterEggs/eggs"
 import { BITE, getLeap } from "@/features/EasterEggs/leap"
@@ -15,6 +15,7 @@ import css from "./profile.module.scss"
 interface IProfileProps {
   page: Pages["profile"]
   jobs: Job[]
+  situation: Situation
 }
 
 /**
@@ -23,7 +24,7 @@ interface IProfileProps {
  *
  * @design https://claude.ai/artifact/4nNrae4B8PibTDkFpiUBQ1#profile
  */
-export default function Profile({ page, jobs }: IProfileProps) {
+export default function Profile({ page, jobs, situation }: IProfileProps) {
   const { header, links, sections, career } = page
   const root = useRef<HTMLDivElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -62,6 +63,7 @@ export default function Profile({ page, jobs }: IProfileProps) {
         blocks: getBlocks(
           page,
           careerJobs,
+          situation,
           [AUTHOR.firstname, AUTHOR.lastname],
           "/picture.jpg"
         ),
@@ -76,7 +78,7 @@ export default function Profile({ page, jobs }: IProfileProps) {
         },
         openContact: () => void latest.current.push("/contact"),
       }),
-    [page, careerJobs]
+    [page, careerJobs, situation]
   )
 
   return (
@@ -115,6 +117,26 @@ export default function Profile({ page, jobs }: IProfileProps) {
           event.target === event.currentTarget && event.currentTarget.close()
         }
       >
+        <section className={css.situation}>
+          <div className={css.title}>
+            <h2>{situation.title}</h2>
+            <p>{page.items.job.lines.join(" ")}</p>
+          </div>
+          {situation.cv && (
+            <a href={situation.cv.file} download className={css.download}>
+              {situation.cv.download}
+            </a>
+          )}
+          <dl>
+            {Object.entries(situation.list).map(([key, { label, text }]) => (
+              <div key={key}>
+                <dt>{label}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
         <div className={css.sheet}>
           <div className={css.sections}>
             {sections.map(({ title, list }) => (

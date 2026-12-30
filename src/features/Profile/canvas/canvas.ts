@@ -14,7 +14,7 @@ import { confetti } from "./confetti"
 import { el } from "./dom"
 import { popArrow } from "@/lib/popArrow"
 import { type Block, type CareerJob } from "./items"
-import { BASE, LAYOUTS, type Mode, type Place } from "./layouts"
+import { BASE, getHeight, LAYOUTS, type Mode, type Place } from "./layouts"
 import createPane, { type Pane } from "./shatter"
 import { noise, tone } from "@/lib/sound"
 
@@ -310,7 +310,7 @@ export default function createCanvas(
       tabIndex: 0,
     }) as unknown as ItemElement
     e.dataset.item = d.id
-    e.role = d.id === "contact" ? "button" : "group"
+    e.role = d.file ? "link" : d.id === "contact" ? "button" : "group"
     e.ariaLabel = d.label
     if (d.image)
       e.append(el("img", { src: d.image, alt: d.label, draggable: false }))
@@ -395,6 +395,8 @@ export default function createCanvas(
   }
   function pick(it: Item | null) {
     if (it !== sel || !it) open(null)
+    sel?.e.classList.remove("on")
+    it?.e.classList.add("on")
     sel = it
     frame.hidden = !it
     bar.dataset.on = it ? "1" : ""
@@ -991,7 +993,7 @@ export default function createCanvas(
     card.append(
       prop(codeWords.size, num("s", 0.15, 6, 160)),
       prop("x", num("x", 1, -200, 1300)),
-      prop("y", num("y", 1, -100, 700)),
+      prop("y", num("y", 1, -100, 900)),
       prop("angle", num("r", 0.5, -180, 180)),
       el("span", {}, el("b", {}, "/>"))
     )
@@ -1004,20 +1006,21 @@ export default function createCanvas(
       if (b.textContent !== v) b.textContent = v
     }
     const W = root.clientWidth,
-      H = root.clientHeight,
       w = card.offsetWidth,
       h = card.offsetHeight,
       a = sel.e.getBoundingClientRect(),
-      o = root.getBoundingClientRect()
+      o = root.getBoundingClientRect(),
+      // Read on the screen: on a phone, the toolbar does not scroll with the page.
+      bottom = bar.getBoundingClientRect().top - o.top
     if (card.matches(":active")) return // it stays under the finger while a number is being dragged
     if (W < 700) {
-      card.style.transform = `translate(${(W - w) / 2}px,${a.top - o.top > H / 2 ? 50 : bar.offsetTop - h - 8}px)`
+      card.style.transform = `translate(${(W - w) / 2}px,${a.top > innerHeight / 2 ? Math.max(50, 8 - o.top) : bottom - h - 8}px)`
       return
     }
     const right = a.right - o.left + 22,
       left = a.left - o.left - w - 22,
       x = right + w < W - 8 ? right : left > 8 ? left : W - w - 8
-    card.style.transform = `translate(${x}px,${Math.max(8, Math.min(bar.offsetTop - h - 8, a.top - o.top))}px)`
+    card.style.transform = `translate(${x}px,${Math.max(8, Math.min(bottom - h - 8, a.top - o.top))}px)`
   }
   let pinned: Item | null = null
   const stick = () => {
@@ -1029,7 +1032,7 @@ export default function createCanvas(
   // ---------- width of the page ----------
   function fit(w: number) {
     PW = w
-    PH = 600 + (40 * (w - 360)) / 840
+    PH = getHeight(w)
     mode = w >= 960 ? "wide" : w >= 520 ? "mid" : "tall"
     const [bw, bh] = BASE[mode]
     F = Math.min(PW / bw, PH / bh)
@@ -1542,12 +1545,19 @@ export default function createCanvas(
     if (!drag) return
     const { job, v, h } = drag
     const { it, moved, size: sz, big, turn: turned, again } = drag
+    // On a phone, the browser took the gesture to scroll the page.
+    const scrolls = e.type === "pointercancel" && !turned && !sz && !again
     it.touched = performance.now()
     it.e.classList.remove("up")
     gx.hidden = gy.hidden = true
     drag = null
     it.note = ""
-    if (turned) {
+    if (scrolls) {
+      const was = h!.l.find((o) => o.it === it)?.was
+      if (was) Object.assign(it, was)
+      put(it)
+      pick(null)
+    } else if (turned) {
       it.free = true
       it.stay = 0
     } else if (sz) react(big > 1.35 ? "bigger" : "size", it)
@@ -1558,7 +1568,8 @@ export default function createCanvas(
       if (job) career(it, +job)
       else if (it.d.id === "contact") {
         if (again) celebrate(it, openContact)
-      } else tap(it, e.timeStamp)
+      } else if (it.d.file) download(it.d)
+      else tap(it, e.timeStamp)
     }
   }
   on(root, "pointerup", release)
@@ -1584,6 +1595,11 @@ export default function createCanvas(
     const j = (e.target as HTMLElement).dataset?.job
     if (j && !e.detail) career(itemOf(e.target)!.it, +j)
   }) // keyboard
+  /** The CV leaves with the visitor at the first click. */
+  function download({ file }: Block) {
+    el("a", { href: file, download: "" }).click()
+    tone(420, 640, 0.08, 0.08, "triangle")
+  }
   let tapped = 0
   function tap(it: Item, t: number) {
     if (t - tapped < 380 && !it.d.image) {
@@ -1619,6 +1635,12 @@ export default function createCanvas(
         e.preventDefault()
         const { it } = e.target as ItemElement
         celebrate(it, openContact)
+        return
+      }
+      const { file } = (e.target as ItemElement).it?.d ?? {}
+      if (e.key === "Enter" && file) {
+        e.preventDefault()
+        download((e.target as ItemElement).it.d)
         return
       }
       if ((document.activeElement as HTMLElement | null)?.isContentEditable) {

@@ -1,0 +1,8 @@
+title: Условия
+list:
+  place: { label: Где, text: "Лион, Амберьё-ан-Бюже и окрестности" }
+  contract: { label: Договор, text: Бессрочный (CDI) }
+  remote: { label: Удалённо, text: 3–4 дня в неделю }
+  availability: { label: Статус, text: Сейчас работаю }
+cv:
+  download: Скачать резюме в PDF

@@ -1,0 +1,13 @@
+# Ma situation, pour les recruteurs. Affichée sur la page d'accueil et sur Contact.
+title: Situation
+list:
+  place: { label: Où, text: "Lyon, Ambérieu-en-Bugey et alentours" }
+  contract: { label: Contrat, text: CDI }
+  remote: { label: Télétravail, text: 3 à 4 jours par semaine }
+  availability: { label: Disponibilité, text: En poste }
+# Le CV en PDF, dans public/. Tant que le fichier n'existe pas, le site n'en parle pas.
+cv:
+  file: /cv-paul-emile-moreau.pdf
+  label: CV
+  format: PDF
+  download: Télécharger le CV en PDF

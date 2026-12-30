@@ -1,18 +1,29 @@
-import { type Job, type Pages } from "@/content/types"
-import { INDIGO, INK, PAPER } from "./colors"
+import { type Job, type Pages, type Situation } from "@/content/types"
+import { CORAL, INDIGO, ink, INK, PAPER } from "./colors"
 import { type ItemKey } from "./layouts"
 
 /** A block of the page, as it is before anyone changes it. */
 export interface Block {
   id: ItemKey
   /** Class of the block in profile.module.scss. */
-  look: "name" | "picture" | "job" | "tile" | "career" | "note" | "cta"
+  look:
+    | "name"
+    | "picture"
+    | "job"
+    | "facts"
+    | "sheet"
+    | "tile"
+    | "career"
+    | "note"
+    | "cta"
   label: string
   tag: string
   why: string
   html: string
   /** Address of the picture, for the only block that has no text. */
   image?: string
+  /** File that a click on the block downloads. */
+  file?: string
   /** A block without a background is a text laid on the page. */
   background?: string
   color?: string
@@ -60,6 +71,7 @@ export function getCareerJobs(
 export function getBlocks(
   { items, career }: Pages["profile"],
   jobs: CareerJob[],
+  situation: Situation,
   [firstname, lastname]: [string, string],
   image: string
 ): Block[] {
@@ -82,6 +94,27 @@ export function getBlocks(
     }),
     block("photo", { look: "picture", html: "", image }),
     block("job", { look: "job", html: items.job.lines.join("<br>") }),
+    block("situation", {
+      look: "facts",
+      html: `<b>${situation.title}</b><dl>${Object.values(situation.list)
+        .map(({ label, text }) => `<dt>${label}</dt><dd>${text}</dd>`)
+        .join("")}</dl>`,
+      background: CORAL,
+      color: ink(CORAL),
+    }),
+    // The layouts also hold without it.
+    ...(situation.cv
+      ? [
+          block("cv", {
+            look: "sheet",
+            html: `<b>${situation.cv.label}</b><span>${situation.cv.format}</span>`,
+            file: situation.cv.file,
+            background: PAPER,
+            color: INK,
+            tilt: 3,
+          }),
+        ]
+      : []),
     block("stack", {
       look: "tile",
       html: `<b>${items.stack.title}</b><span>${items.stack.text}</span>`,

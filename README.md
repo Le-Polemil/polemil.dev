@@ -11,8 +11,8 @@ The site is split into distinct, color-coded sections that you navigate through 
 - **Profile** — the home page: a CV to rearrange like a mockup, while a second cursor keeps tidying it up
 - **Projects** — client work, personal projects and articles around a showcase, and one page per project (`/projects/<key>`)
 - **How I work** (`/how-i-work`) — how I design products with AI, step by step
-- **Experience** (`/timeline`) — my jobs and diplomas, as a spiral of colour blocks
-- **Stack** — a wheel of technologies, from the most to the least used in the projects
+- **Experience** (`/experiences`) — my jobs and diplomas, as a spiral of colour blocks
+- **Stack** — a wheel of technologies, from the most to the least used in the projects, and the number of projects of each one
 - **Hobbies** — a circular carousel of the things I enjoy outside of code (worldbuilding, writing, music, drawing, cooking...)
 - **Contact** — a form to reach me directly
 - **Legal notice** (`/legal`, linked from Contact) — publisher, host, what is counted, and a button to refuse it
@@ -47,6 +47,7 @@ Edit a file in `content/`, commit, deploy. The pages are generated at build time
 | `content/projects/*.md` | One file per project | Markdown: a description, plus a few fields |
 | `content/hobbies/*.md` | One file per hobby | Markdown |
 | `content/jobs/*.md` | One file per job: company, dates and missions | Markdown |
+| `content/situation.yml` | For recruiters: where, contract, remote, availability, and the CV. Shown on the home page and on Contact | YAML |
 | `content/educations/*.md` | One file per diploma | Markdown |
 | `content/pages/*.yml` | One file per page: titles, labels, links | YAML: short labels, no prose |
 | `content/pages/projects.yml` | Also the projects on display, by family and in order | YAML |
@@ -63,6 +64,8 @@ Edit a file in `content/`, commit, deploy. The pages are generated at build time
 - **`details`** and **`missions`** are optional. The `missions` of a job are displayed; those of a project are not yet, nor are the `details`, nor the `level` of a skill.
 - **Add a job**: give its file name an area, colours and sizes in `src/features/Experience/experience.module.scss`. The page is one grid, made to fit the screen. For the career block of the home page, give it a text in `content/pages/profile.yml` and a colour in `src/features/Profile/canvas/items.ts`.
 - **`hidden: true`** keeps a hobby or a menu entry in the files but off the site. **`inTabs: false`** keeps a menu entry out of the tab bar of the older pages.
+- **A job can also hold** `role`, sentences behind a second button next to the missions, and `before`, a title and two dates for what came before it.
+- **Show the CV**: put the PDF in `public/cv-paul-emile-moreau.pdf` (the path is `cv.file` in `content/situation.yml`), then build. The home page then gets its CV block, and « Tout lire » its download button. Without the file, neither is displayed.
 - **Translations** go in `<name>.en.md` or `<name>.ru.yml`, with only the fields that differ from French. A field that is not translated is displayed in French. Names of technologies stay in English. In `navigation.yml`, `stack.yml` and `skills.yml`, the languages are side by side in the same file.
 
 The languages are listed in `src/content/locales.js`. Visitors arriving on the home page get their browser's language, or the last one they picked in the header.
