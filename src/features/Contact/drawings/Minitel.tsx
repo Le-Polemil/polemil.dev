@@ -3,11 +3,21 @@ import { useEffect, useMemo, useState } from "react"
 
 import { cN } from "@/lib"
 import { type Chore } from "../devices"
-import { Again, Field, Links, Message, Seat, Send, Thanks, useThanks } from "../parts"
+import {
+  Again,
+  Field,
+  Links,
+  Message,
+  Seat,
+  Send,
+  Situation,
+  Thanks,
+  useThanks,
+} from "../parts"
 import { useContactForm } from "../useContact"
 import { type Topic } from "../useSpeech"
 import css from "./minitel.module.scss"
-import { getMosaic, type Shape } from "./mosaic"
+import { BOX, getMosaic, type Shape } from "./mosaic"
 
 /** In francs: the first minute is due, then the seconds. */
 const FIRST_MINUTE = 0.37
@@ -54,12 +64,13 @@ const TEST_CARD = Array.from({ length: 100 }, (_, i) => ({
 )
 
 export default function Minitel() {
-  const { text, isSent, line, mood, say, cursor } = useContactForm()
+  const { text, isSent, line, mood, cursor } = useContactForm()
   const { minitel } = text
   const { chore, turn } = cursor
   const thanks = useThanks()
 
-  useEffect(() => say("welcome"), [say])
+  // The situation has the place of the first question.
+  const answer = text.said.welcome.includes(line) ? "" : line
 
   const [shape, color] = isSent
     ? (["heart", COLORS.red] as const)
@@ -91,12 +102,15 @@ export default function Minitel() {
         </svg>
       </div>
 
-      <div className={css.panel} style={{ background: color }} aria-hidden>
-        <svg viewBox="0 0 420 320" shapeRendering="crispEdges" data-eye="">
-          <path d={shade} fill={COLORS.blue} />
-          <path d={mosaic} fill="#0b0b18" />
-        </svg>
-        <p>{line || "Polémil"}</p>
+      <div className={css.panel}>
+        <div className={css.screen} style={{ background: color }} aria-hidden>
+          <svg viewBox={BOX} shapeRendering="crispEdges" data-eye="">
+            <path d={shade} fill={COLORS.blue} />
+            <path d={mosaic} fill="#0b0b18" />
+          </svg>
+          {answer && <p>{answer}</p>}
+        </div>
+        <Situation className={css.facts} />
       </div>
 
       {!isSent ? (

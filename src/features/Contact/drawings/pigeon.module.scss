@@ -217,12 +217,68 @@ $trip: 4s;
   }
 }
 
+// The situation, on a paper of its own.
+.notice {
+  @include desktop {
+    > .wire {
+      display: none;
+    }
+  }
+  @include mobile {
+    position: relative;
+    margin-top: 2.5rem;
+  }
+}
+
+.facts {
+  z-index: 2;
+  border: max(3px, #{u(4px)}) solid $line;
+  background: #fff3d6;
+  transform-origin: 50% u(-20px);
+
+  h2 {
+    margin-bottom: 0.2em;
+    font-size: 1.17em;
+    font-weight: 700;
+  }
+  dt {
+    font-weight: 700;
+  }
+
+  @include desktop {
+    --gap: #{u(18px)};
+    position: absolute;
+    top: u(232px);
+    left: u(1030px);
+    width: u(360px);
+    padding: u(30px) u(18px) u(16px) u(22px);
+    font-size: max(0.75rem, #{u(18px)});
+    line-height: 1.4;
+  }
+  @include mobile {
+    --gap: 1rem;
+    position: relative;
+    padding: 1.375rem 0.875rem 0.75rem 1.125rem;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+
+  @include motion {
+    animation: hang 1.5s ease-out 0.45s backwards;
+  }
+}
+
 // Everything that hangs from the wire or stands on it.
 .line {
   @include mobile {
     --u: calc((100vw - 2.5rem) / 760);
     position: relative;
     margin-top: 9.5rem;
+
+    // The dog is taller than the pigeon.
+    [data-state="sent"] & {
+      margin-top: 12rem;
+    }
   }
 }
 
@@ -457,7 +513,31 @@ $trip: 4s;
     }
   }
 
-  [data-state="sent"] & {
+  .facts > & {
+    left: u(26px);
+
+    @include desktop {
+      top: u(-38px);
+    }
+    @include mobile {
+      top: -26px;
+      left: 18%;
+    }
+  }
+  // The wire goes up there.
+  .facts > & + & {
+    left: u(296px);
+
+    @include desktop {
+      top: u(-40px);
+    }
+    @include mobile {
+      left: 74%;
+    }
+  }
+
+  // Those of the letter fall.
+  [data-state="sent"] .paper > & {
     transform: translateY(100vh) rotate(160deg);
     transition: transform 0.8s cubic-bezier(0.4, -0.3, 0.9, 0.6) 0.55s;
 
@@ -643,7 +723,8 @@ $trip: 4s;
     z-index: 6;
     top: u(300px);
     left: u(200px);
-    width: u(1100px);
+    // The situation is on the right.
+    width: u(800px);
   }
   @include mobile {
     order: -1;
@@ -656,7 +737,7 @@ $trip: 4s;
 
   p {
     margin-bottom: 1.5rem;
-    font-size: u(124px);
+    font-size: u(96px);
     font-weight: 700;
     line-height: 1.12;
 

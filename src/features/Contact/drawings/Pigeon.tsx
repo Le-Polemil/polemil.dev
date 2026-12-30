@@ -1,4 +1,14 @@
-import { Again, Field, Links, Message, Seat, Send, Thanks, useThanks } from "../parts"
+import {
+  Again,
+  Field,
+  Links,
+  Message,
+  Seat,
+  Send,
+  Situation,
+  Thanks,
+  useThanks,
+} from "../parts"
 import { useContactForm } from "../useContact"
 import css from "./pigeon.module.scss"
 
@@ -20,10 +30,17 @@ export default function Pigeon() {
         </>
       )}
 
+      {/* On small screens, it has its own wire. */}
+      <div className={css.notice}>
+        <Wire />
+        <Situation className={css.facts}>
+          <Peg />
+          <Peg />
+        </Situation>
+      </div>
+
       <div className={css.line}>
-        <svg viewBox="0 0 1440 300" className={css.wire} aria-hidden>
-          <path d="M-1000 143L-20 196Q720 236 1460 190L2440 129" />
-        </svg>
+        <Wire />
 
         <div className={css.paper}>
           <div className={css.sheet}>
@@ -66,6 +83,12 @@ export default function Pigeon() {
     </>
   )
 }
+
+const Wire = () => (
+  <svg viewBox="0 0 1440 300" className={css.wire} aria-hidden>
+    <path d="M-1000 143L-20 196Q720 236 1460 190L2440 129" />
+  </svg>
+)
 
 const Peg = () => (
   <svg viewBox="0 0 30 66" className={css.peg} aria-hidden>

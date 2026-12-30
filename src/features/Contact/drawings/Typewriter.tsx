@@ -1,7 +1,17 @@
 import { type CSSProperties } from "react"
 
 import { cN } from "@/lib"
-import { Again, Field, Links, Message, Seat, Send, Thanks, useThanks } from "../parts"
+import {
+  Again,
+  Field,
+  Links,
+  Message,
+  Seat,
+  Send,
+  Situation,
+  Thanks,
+  useThanks,
+} from "../parts"
 import { useContactForm } from "../useContact"
 import css from "./typewriter.module.scss"
 
@@ -26,6 +36,9 @@ export default function Typewriter() {
       <div className={css.desk} />
       <h1 className={css.title}>{typewriter.title}</h1>
       <Links className={css.links} />
+
+      {/* A second sheet, behind the machine. */}
+      <Situation className={css.facts} />
 
       {/* The paper goes behind the machine. */}
       <div className={css.slot}>

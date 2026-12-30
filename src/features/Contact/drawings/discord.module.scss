@@ -362,6 +362,45 @@ $blurple: #5865f2;
   }
 }
 
+// As under a link: lined up with the text of the messages.
+.embed {
+  --gap: #{u(28px)};
+  flex: none;
+  max-width: u(564px);
+  margin: u(-8px) 0 0 u(64px);
+  padding: u(12px) u(16px) u(14px);
+  border-left: 4px solid #f2c14e;
+  border-radius: 4px;
+  background: #2b2d31;
+  font-size: text(18px);
+  line-height: 1.45;
+
+  @include motion {
+    animation: pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+
+  h2 {
+    margin-bottom: 0.2em;
+    font-family: RubikBold;
+  }
+  dt {
+    color: $grey;
+  }
+
+  @include mobile {
+    --gap: 1rem;
+    max-width: none;
+    margin: -0.5rem 0 0 3.25rem;
+    padding: 0.75rem 1rem 0.875rem;
+    font-size: 1rem;
+
+    // The dog comes under it.
+    [data-state="sent"] & {
+      margin: 0 0 11.5rem 3.25rem;
+    }
+  }
+}
+
 .bottom {
   padding: 0 u(28px) u(6px);
 

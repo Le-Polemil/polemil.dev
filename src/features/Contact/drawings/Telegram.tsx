@@ -1,7 +1,17 @@
 import { useRouter } from "next/router"
 
 import { cN } from "@/lib"
-import { Again, Field, Links, Message, Seat, Send, Thanks, useThanks } from "../parts"
+import {
+  Again,
+  Field,
+  Links,
+  Message,
+  Seat,
+  Send,
+  Situation,
+  Thanks,
+  useThanks,
+} from "../parts"
 import { useContactForm } from "../useContact"
 import { getMorse } from "./morse"
 import css from "./telegram.module.scss"
@@ -39,6 +49,10 @@ export default function Telegram() {
           <span>{telegram.price}</span>
           {isFree ? telegram.free : `${price} F`}
         </p>
+
+        <Situation className={css.recipient}>
+          <p>{telegram.recipient}</p>
+        </Situation>
 
         <label className={cN(css.cell, css.firstname)}>
           <span>{text.fields.firstname}</span>

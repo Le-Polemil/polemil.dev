@@ -13,7 +13,11 @@ import {
 import { useLocalStorage } from "usehooks-ts"
 
 import { CONTACT_MAX_LENGTHS } from "@/constants"
-import { type ContactField, type Pages } from "@/content/types"
+import {
+  type ContactField,
+  type Pages,
+  type Situation,
+} from "@/content/types"
 import { useEasterEggs } from "@/features/EasterEggs"
 import { AUTHOR } from "@/lib"
 import { trackEvent } from "@/lib/visits"
@@ -252,7 +256,12 @@ export default function useContact(
   }
 }
 
-type Contact = ReturnType<typeof useContact> & { legalLink: string }
+type Contact = ReturnType<typeof useContact> & {
+  legalLink: string
+  situation: Situation
+  /** Written above the situation. */
+  job: string
+}
 
 const ContactContext = createContext<Contact | undefined>(undefined)
 

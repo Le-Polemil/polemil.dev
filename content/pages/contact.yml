@@ -39,6 +39,7 @@ telegram:
   price: À payer
   free: Offert
   to: Réponse à (e-mail ou téléphone)
+  recipient: Destinataire
   text: Texte
   message: Votre message
   send: Transmettre
