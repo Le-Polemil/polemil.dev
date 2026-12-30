@@ -6,7 +6,7 @@ import { staticProps } from "@/content/staticProps"
 import Experience from "@/features/Experience"
 import { type IPageProps } from "@/types"
 
-export default function Timeline({
+export default function ExperiencesPage({
   previousRoute,
   page,
   educations,
@@ -23,9 +23,9 @@ export default function Timeline({
     </BlocksPage>
   )
 }
-Timeline.hasOwnHeader = true
+ExperiencesPage.hasOwnHeader = true
 
-export const getStaticProps = staticProps("timeline", (locale) => ({
+export const getStaticProps = staticProps("experiences", (locale) => ({
   educations: getEducations(locale),
   jobs: getJobs(locale),
 }))

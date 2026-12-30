@@ -9,6 +9,17 @@ export interface Site {
   keywords: string
 }
 
+/** For recruiters, on the home page and on Contact. See content/situation.yml. */
+export interface Situation {
+  title: string
+  list: Record<
+    "place" | "contract" | "remote" | "availability",
+    { label: string; text: string }
+  >
+  /** Null as long as the PDF is not in /public. */
+  cv: { file: string; label: string; format: string; download: string } | null
+}
+
 export interface ContentImage {
   src: string
   alt?: string
@@ -84,7 +95,11 @@ export interface Job {
   dateEnd?: string
   /** "Juin 2021 à janvier 2023", in the language of the page. */
   period: string
+  /** What the job title means, when it does not say it all. */
+  role?: string[]
   missions: string[]
+  /** What filled the gap before this job. */
+  before?: { title: string; period: string }
 }
 
 export interface Education {
@@ -263,7 +278,10 @@ export interface Pages {
     you: string
     header: { read: string; close: string; sound: { on: string; off: string } }
     links: { linkedin: string; github: string }
-    items: Record<"name" | "photo" | "career" | "contact", ProfileItem> &
+    items: Record<
+      "name" | "photo" | "career" | "contact" | "situation" | "cv",
+      ProfileItem
+    > &
       Record<"job" | "method", ProfileItem & { lines: string[] }> &
       Record<"stack", ProfileItem & { title: string; text: string }>
     career: {
@@ -348,6 +366,8 @@ export interface Pages {
   stack: {
     title: string
     heading: string
+    /** Name of the list of skills, with their number of projects. */
+    counts: string
     previous: string
     next: string
     /** Keys of the projects made with AI. The first ones are written. */
@@ -357,10 +377,12 @@ export interface Pages {
     /** `{count}` stands for a number. */
     more: Plural
   }
-  timeline: {
+  experiences: {
     headTitle: string
     title: string
     missions: string
+    /** Button of a job with a `role`. */
+    role: string
     diplomas: string
     /** `{start}` and `{end}` stand for a month and a year. */
     dates: { since: string; period: string }
@@ -376,6 +398,8 @@ export interface Pages {
     diagram: string
     me: string
     ai: string
+    /** On the steps made by AI alone. */
+    reviewed: string
     steps: Record<string, WorkflowStep>
   }
   hobbies: { title: string; subTitle: string; detailPlaceholder: string }
@@ -400,7 +424,15 @@ export interface Pages {
     }
     pigeon: ContactDevice<"title">
     telegram: ContactDevice<
-      "title" | "words" | "price" | "free" | "to" | "text" | "stop" | "stamp"
+      | "title"
+      | "words"
+      | "price"
+      | "free"
+      | "to"
+      | "recipient"
+      | "text"
+      | "stop"
+      | "stamp"
     >
     sms: ContactDevice<
       | "title"

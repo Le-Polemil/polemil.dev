@@ -9,7 +9,7 @@ import css from "./experience.module.scss"
 interface IExperienceProps {
   jobs: Job[]
   educations: Education[]
-  labels: Pages["timeline"]
+  labels: Pages["experiences"]
 }
 
 /**
@@ -34,7 +34,7 @@ export default function Experience({
             className={cN(css.block, css[job.key])}
             style={{ "--i": index } as CSSProperties}
           >
-            <JobBlock job={job} missionsLabel={labels.missions} />
+            <JobBlock job={job} labels={labels} />
           </li>
         ))}
         <li

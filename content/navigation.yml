@@ -21,13 +21,13 @@
     ru: Как я работаю
   icon: account_tree
   url: /how-i-work
-- key: timeline
+- key: experiences
   label:
     fr: Expérience pro
     en: Experience
     ru: Опыт
   icon: work
-  url: /timeline
+  url: /experiences
 - key: projects
   label:
     fr: Projets
