@@ -346,6 +346,9 @@ $yellow: #ffe94a;
   }
 
   @include mobile {
+    // The dog sits under the button.
+    padding-bottom: var(--dog);
+
     p {
       font-size: 3.75rem;
     }

@@ -98,6 +98,10 @@
 }
 
 .stage {
+  // Height of the dog that comes once the message is gone: see getSize() in
+  // EasterEggs.
+  --dog: clamp(120px, 20vh, 200px);
+
   @include desktop {
     position: absolute;
     top: 50%;
@@ -251,6 +255,25 @@
   a {
     font-family: RubikBold;
     text-decoration: underline;
+  }
+
+  // Away from the situation, which is at the bottom on these two.
+  @include desktop {
+    .discord & {
+      // In the middle of the channel, under its title: see Discord.
+      top: calc(50% - 50vh + #{u(88px)});
+      bottom: auto;
+      left: calc(50% + 25vw - #{u(298px)});
+      width: min(36rem, #{u(760px)});
+    }
+    .minitel & {
+      bottom: u(96px);
+      left: u(560px);
+      width: u(840px);
+      padding: 0.375rem 1rem;
+      line-height: 1.25rem;
+      translate: none;
+    }
   }
 
   @include mobile {

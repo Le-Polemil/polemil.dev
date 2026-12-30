@@ -361,7 +361,8 @@ $red: #b3322a;
   }
   @include mobile {
     grid-column: 1 / -1;
-    padding: 1.25rem 1rem 6rem;
+    // The dog sits under the button.
+    padding: 1.25rem 1rem var(--dog);
     border-top: 2px solid $rule;
     font-size: 1.75rem;
 
